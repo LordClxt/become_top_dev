@@ -117,7 +117,7 @@ type Job struct {
 
 Les champs et méthodes d'`Audit` sont **promus** : on écrit `j.CreatedBy` et `j.Bump()` comme s'ils étaient déclarés dans `Job`. Ce n'est qu'un raccourci : `j.CreatedBy` veut dire `j.Audit.CreatedBy`, et `j.Bump()` veut dire `(&j.Audit).Bump()`. Le champ embarqué reste un champ comme un autre, qu'on peut lire, remplacer ou passer à une fonction sous son nom, `j.Audit`.
 
-Pour l'initialiser dans un littéral, on utilise ce nom : `Job{Audit: Audit{CreatedBy: "ana"}, ID: "j1"}`.
+Pour l'initialiser dans un littéral, on utilise ce nom : `Job{Audit: Audit{CreatedBy: "ana"}, ID: "j1"}`. Depuis **Go 1.27**, la promotion vaut aussi dans les littéraux : `Job{CreatedBy: "ana", ID: "j1"}` compile, à condition que le `go.mod` déclare `go 1.27` ou plus. Avec une version plus ancienne (les TP de ce cours déclarent `go 1.23`), le compilateur refuse : « use of promoted field Audit.CreatedBy in struct literal of type Job requires go1.27 or later ». Ce n'est pas possible à travers un champ embarqué de type pointeur (« invalid implicit pointer indirection to reach CreatedBy »). Le livre, écrit avant Go 1.27, ne connaît que la première forme.
 
 ## Quand deux noms se croisent
 
