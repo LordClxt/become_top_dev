@@ -1,0 +1,94 @@
+id: go-ch06-l04-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "`type Logger struct{}` a une méthode `func (l *Logger) Write(p []byte) (int, error)`. Laquelle de ces lignes ne compile pas ?"
+    choices:
+      - "var w io.Writer = &Logger{}"
+      - "var w io.Writer = Logger{}"
+      - "fmt.Fprintln(&Logger{}, \"x\")"
+      - "var _ io.Writer = (*Logger)(nil)"
+    answer: 1
+    explanation: "Write a un récepteur pointeur : elle est dans l'ensemble de méthodes de *Logger, pas de Logger. Une valeur Logger ne satisfait donc pas io.Writer."
+    concept: go-interface-basics
+    difficulty: 2
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"io"
+      	"strings"
+      )
+
+      type counter struct {
+      	r io.Reader
+      	n int
+      }
+
+      func (c *counter) Read(p []byte) (int, error) {
+      	n, err := c.r.Read(p)
+      	c.n += n
+      	return n, err
+      }
+
+      func main() {
+      	c := &counter{r: strings.NewReader("hello, relay")}
+      	b, _ := io.ReadAll(io.LimitReader(c, 5))
+      	fmt.Println(string(b), c.n >= 5)
+      }
+    answer: "hello true"
+    explanation: "io.LimitReader enveloppe c et s'arrête après 5 octets ; c compte ce qui passe par lui. Les décorateurs s'empilent parce qu'ils ne voient tous qu'un io.Reader. (c.n peut dépasser 5 selon la taille des lectures : d'où le test >= 5.)"
+    concept: go-decorator
+    difficulty: 2
+  - id: q3
+    type: multiple
+    prompt: "Lesquelles de ces affirmations sur les interfaces Go sont vraies ?"
+    choices:
+      - "Un type peut satisfaire une interface déclarée dans un package qu'il n'importe pas"
+      - "Il faut écrire implements pour qu'un type satisfasse une interface"
+      - "io.ReadWriter est déclaré en embarquant io.Reader et io.Writer"
+      - "Ajouter une méthode à une interface publique peut casser du code qui compilait"
+    answer: [0, 2, 3]
+    explanation: "La satisfaction est implicite et ne crée aucune dépendance. Les interfaces se composent par embedding. Une méthode ajoutée à une interface doit exister sur tous les types qui la satisfaisaient : ceux qui ne l'ont pas cessent de compiler là où ils sont utilisés comme cette interface."
+    concept: go-implicit-interface
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Combien d'octets occupe une variable de type `io.Writer` sur une machine 64 bits, et pourquoi ?"
+    choices:
+      - "8 : un pointeur vers la valeur"
+      - "16 : un pointeur vers l'itab (type concret et méthodes) et un pointeur vers la valeur"
+      - "Autant que la valeur rangée"
+      - "24 : comme une slice"
+    answer: 1
+    explanation: "Une interface non vide est un iface { tab *itab; data unsafe.Pointer }. Sa taille ne dépend pas de la valeur rangée, qui est pointée par data."
+    concept: go-interface-basics
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Ton package expose `func NewStore(path string) Store`, où Store est une interface de 12 méthodes avec une seule implémentation. Que recommande le Go idiomatique ?"
+    choices:
+      - "Garder l'interface : c'est plus testable"
+      - "Renvoyer *Store, une struct ; les appelants déclareront chacun la petite interface dont ils ont besoin"
+      - "Renvoyer any"
+      - "Ajouter une deuxième implémentation pour justifier l'interface"
+    answer: 1
+    explanation: "Accepte des interfaces, renvoie des structs. Le type concret donne accès à tout, peut gagner des méthodes sans casser personne, et chaque consommateur peut définir sa petite interface pour ses tests."
+    concept: go-accept-interfaces-return-structs
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Pourquoi les interfaces de la bibliothèque standard (io.Reader, fmt.Stringer) n'ont-elles qu'une méthode ?"
+    choices:
+      - "Une limite du langage"
+      - "Pour aller plus vite à l'exécution"
+      - "Plus une interface est petite, plus de types la satisfont, et plus le code qui l'accepte est réutilisable"
+      - "Par compatibilité avec Java"
+    answer: 2
+    explanation: "« The bigger the interface, the weaker the abstraction. » Un fichier, une connexion réseau, un tampon et un gzip satisfont tous io.Writer parce qu'il ne demande qu'une méthode."
+    concept: go-small-interfaces
+    difficulty: 1

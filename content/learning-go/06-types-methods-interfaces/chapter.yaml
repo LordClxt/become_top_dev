@@ -1,0 +1,24 @@
+id: go-ch06
+title: "Types, méthodes et interfaces"
+subtitle: "Attacher du comportement aux types, composer sans hériter, et laisser les interfaces découpler le code"
+source: { chapter: 7, pages: "167-204" }
+objectives:
+  - "Choisir entre récepteur valeur et récepteur pointeur, et prévoir l'ensemble de méthodes qui en découle"
+  - "Déclarer des types qui documentent l'intention et des énumérations iota dont la valeur zéro est invalide"
+  - "Composer des types par embedding en sachant ce qu'il promeut et pourquoi il n'y a pas de dispatch dynamique"
+  - "Concevoir de petites interfaces déclarées par leur consommateur, et des décorateurs qui les enveloppent"
+  - "Éviter le piège de l'interface non nil qui contient un nil, et utiliser assertions de type et type switch à bon escient"
+  - "Adapter une fonction à une interface et injecter les dépendances par le constructeur pour rendre le code testable"
+mastery_threshold: 0.8
+prerequisites: [go-ch05]
+lessons:
+  - "01-methods-receivers"
+  - "02-iota-type-declarations"
+  - "03-embedding"
+  - "04-implicit-interfaces"
+  - "05-interfaces-nil-type-switches"
+  - "06-func-types-di"
+xp: { assignment: 140, project: 240, boss: 280 }
+boss: boss
+assignment: assignment
+project: project

@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Récepteur pointeur : quand ?"
+    back: "La méthode modifie le récepteur, doit gérer nil, ou le type a déjà une méthode pointeur (cohérence)."
+    concept: go-pointer-vs-value-receiver
+  - id: fc2
+    front: "Ensemble de méthodes de T et de *T ?"
+    back: "T : méthodes à récepteur valeur. *T : valeur et pointeur."
+    concept: go-method-set
+  - id: fc3
+    front: "c.Inc() avec Inc à récepteur *Counter et c un Counter ?"
+    back: "Compile si c est adressable : Go réécrit (&c).Inc()."
+    concept: go-method-set
+  - id: fc4
+    front: "Une méthode à récepteur pointeur appelée sur nil ?"
+    back: "Permis : elle reçoit nil. Elle ne peut pas rendre non-nil le pointeur de l'appelant."
+    concept: go-nil-receiver
+  - id: fc5
+    front: "Valeur de méthode contre expression de méthode ?"
+    back: "c.Inc : fonction liée au récepteur. Counter.String : func(Counter) string, récepteur en premier paramètre."
+    concept: go-method-value-expression
+  - id: fc6
+    front: "Nom du récepteur ?"
+    back: "Court, souvent la première lettre du type. Jamais this ni self."
+    concept: go-method-receiver

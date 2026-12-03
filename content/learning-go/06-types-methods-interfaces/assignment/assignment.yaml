@@ -1,0 +1,12 @@
+id: go-ch06-assignment
+title: "Un championnat et ses classements"
+kind: code
+language: go
+difficulty: 3
+xp: 140
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["league.go"]
+concepts: [go-pointer-vs-value-receiver, go-implicit-interface, go-accept-interfaces-return-structs, go-stringer, go-interface-basics]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

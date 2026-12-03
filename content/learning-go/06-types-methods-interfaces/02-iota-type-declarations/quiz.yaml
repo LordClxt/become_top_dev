@@ -1,0 +1,87 @@
+id: go-ch06-l02-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      type Weekday int
+      const (
+      	Sunday Weekday = iota
+      	Monday
+      	Tuesday
+      )
+      const (
+      	Small = iota * 10
+      	Medium
+      	Large
+      )
+      fmt.Println(Tuesday, Large)
+    answer: "2 20"
+    explanation: "iota repart de 0 dans chaque bloc const. Tuesday est la troisième ligne de son bloc (iota = 2). Large répète « iota * 10 » avec iota = 2 : 20."
+    concept: go-iota-enum
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "`type Temp Celsius`, où `Celsius` a une méthode `ToF()`. Que donne `var t Temp; t.ToF()` ?"
+    choices:
+      - "Ça compile : Temp hérite des méthodes de Celsius"
+      - "Erreur de compilation : t.ToF undefined (type Temp has no field or method ToF)"
+      - "Panique à l'exécution"
+      - "Ça compile seulement si ToF a un récepteur pointeur"
+    answer: 1
+    explanation: "Un type déclaré reprend la représentation de son type sous-jacent, jamais ses méthodes. Il faut écrire Celsius(t).ToF()."
+    concept: go-type-not-inheritance
+    difficulty: 1
+  - id: q3
+    type: single
+    prompt: "Les statuts de facture sont enregistrés en base sous forme d'entier. Quelle déclaration résiste à l'ajout futur d'un statut ?"
+    choices:
+      - "const ( Draft Status = iota; Sent; Paid )"
+      - "const ( Draft Status = 1; Sent Status = 2; Paid Status = 3 ), en ajoutant les nouveaux statuts avec un nouveau numéro"
+      - "const ( Draft Status = iota + 1; Sent; Paid ), en insérant le nouveau statut à sa place logique"
+      - "Un map[string]int global"
+    answer: 1
+    explanation: "Une valeur stockée doit rester stable. Avec iota, insérer une ligne décale les suivantes et change le sens des lignes déjà en base. Des valeurs explicites (ou un type chaîne) ne bougent pas."
+    concept: go-iota-zero-invalid
+    difficulty: 2
+  - id: q4
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      const (
+      	FlagA = 1 << iota
+      	FlagB
+      	FlagC
+      	FlagD
+      )
+      f := FlagA | FlagC | FlagD
+      f &^= FlagC
+      fmt.Println(f, f&FlagD != 0, f&FlagC != 0)
+    answer: "9 true false"
+    explanation: "Les drapeaux valent 1, 2, 4, 8. FlagA | FlagC | FlagD = 13. &^ (et non) efface les bits de FlagC : 13 &^ 4 = 9. FlagD (8) reste, FlagC est effacé."
+    concept: go-bit-flags
+    difficulty: 2
+  - id: q5
+    type: multiple
+    prompt: "Lesquelles de ces méthodes `String` d'un `type Status int` sont correctes pour une valeur hors liste comme `Status(42)` ?"
+    choices:
+      - "return fmt.Sprintf(\"Status(%d)\", int(s))"
+      - "return fmt.Sprintf(\"Status(%v)\", s)"
+      - "return \"Status(\" + strconv.Itoa(int(s)) + \")\""
+      - "return [...]string{\"queued\", \"running\", \"done\"}[s]"
+    answer: [0, 2]
+    explanation: "%v sur s rappelle String à l'infini (débordement de pile, signalé par go vet). Indexer un tableau avec 42 panique (index out of range). Convertir en int d'abord règle les deux problèmes."
+    concept: go-stringer
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Pourquoi déclarer `type Celsius float64` et `type Fahrenheit float64` plutôt que d'utiliser float64 partout ?"
+    choices:
+      - "Pour accélérer les calculs"
+      - "Pour que le compilateur refuse de comparer ou d'additionner des degrés de deux échelles différentes"
+      - "Parce qu'on ne peut pas attacher de méthode à un float64 d'un autre package"
+      - "Pour économiser de la mémoire"
+    answer: 1
+    explanation: "Même représentation, même vitesse : la différence est le contrôle à la compilation (« mismatched types Celsius and Fahrenheit »). C'est aussi vrai qu'on ne peut pas ajouter de méthode à float64, mais ce n'est pas la raison principale de déclarer deux types."
+    concept: go-types-as-documentation
+    difficulty: 1

@@ -1,0 +1,12 @@
+id: go-ch06-l04-lab-io-decorators
+title: "Des décorateurs pour io.Reader et io.Writer"
+kind: code
+language: go
+difficulty: 3
+xp: 60
+timeout_s: 30
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["decorators.go", "report.go"]
+concepts: [go-implicit-interface, go-decorator, go-accept-interfaces-return-structs, go-small-interfaces]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

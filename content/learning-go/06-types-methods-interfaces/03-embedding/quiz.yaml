@@ -1,0 +1,79 @@
+id: go-ch06-l03-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      type Inner struct{ A int }
+
+      func (i Inner) IntPrinter(v int) string { return fmt.Sprintf("Inner: %d", v) }
+      func (i Inner) Double() string           { return i.IntPrinter(i.A * 2) }
+
+      type Outer struct {
+      	Inner
+      	S string
+      }
+
+      func (o Outer) IntPrinter(v int) string { return fmt.Sprintf("Outer: %d", v) }
+
+      func main() {
+      	o := Outer{Inner: Inner{A: 10}, S: "hello"}
+      	fmt.Println(o.Double())
+      	fmt.Println(o.IntPrinter(3))
+      }
+    answer: "Inner: 20\nOuter: 3"
+    explanation: "Double est promue depuis Inner et reçoit o.Inner : i.IntPrinter est celle d'Inner. Appelée directement sur o, IntPrinter est celle d'Outer, qui masque celle d'Inner."
+    concept: go-embedding-not-inheritance
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "`type C struct { A; B }`, où A et B ont chacun un champ `Name`. Que se passe-t-il ?"
+    choices:
+      - "La déclaration de C ne compile pas"
+      - "c.Name désigne le champ de A, déclaré en premier"
+      - "La déclaration compile, mais utiliser c.Name est une erreur (ambiguous selector) : il faut écrire c.A.Name ou c.B.Name"
+      - "c.Name panique à l'exécution"
+    answer: 2
+    explanation: "Deux noms promus au même niveau ne sont pas départagés. Le compilateur ne se plaint que si on utilise le nom ambigu."
+    concept: go-embedding-shadowing
+    difficulty: 2
+  - id: q3
+    type: multiple
+    prompt: "`type Job struct{ Audit }`, avec `func (a Audit) Describe() string` et `func (a *Audit) Bump()`. Lesquelles de ces affirmations sont vraies ?"
+    choices:
+      - "Une valeur Job satisfait interface{ Describe() string }"
+      - "Une valeur Job satisfait interface{ Bump() }"
+      - "Un *Job satisfait interface{ Bump() }"
+      - "j.Bump() compile sur une variable j de type Job"
+    answer: [0, 2, 3]
+    explanation: "Embarquer Audit apporte à Job les méthodes à récepteur Audit, et à *Job celles d'Audit et *Audit. Sur une variable adressable, j.Bump() est réécrit (&j.Audit).Bump() : l'appel direct compile, même si la valeur Job ne satisfait pas l'interface."
+    concept: go-embedding-method-set
+    difficulty: 3
+  - id: q4
+    type: single
+    prompt: "Tu exportes `type Cache struct{ sync.Mutex; items map[string]string }`. Quel est le problème ?"
+    choices:
+      - "Aucun"
+      - "sync.Mutex ne peut pas être embarqué"
+      - "Lock et Unlock sont promues et deviennent publiques : n'importe quel utilisateur peut verrouiller ton cache"
+      - "Le mutex est copié à chaque appel de méthode"
+    answer: 2
+    explanation: "Les méthodes d'un champ embarqué font partie de l'API du type exporté. Un champ nommé non exporté (mu sync.Mutex) garde le verrou privé."
+    concept: go-embedding-promotion
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Une méthode `Notify` de `Base` doit utiliser une mise en forme différente pour chaque notificateur qui embarque `Base`. Que faire en Go ?"
+    choices:
+      - "Redéfinir Format dans chaque type qui embarque Base"
+      - "Donner à Base un champ de type fonction (ou interface) que Notify appelle, rempli par chaque constructeur"
+      - "Déclarer Format abstraite"
+      - "Utiliser super.Format"
+    answer: 1
+    explanation: "L'embedding n'apporte aucun dispatch dynamique : la base doit recevoir le comportement qui varie. Go n'a ni méthode abstraite ni super."
+    concept: go-embedding-not-inheritance
+    difficulty: 2

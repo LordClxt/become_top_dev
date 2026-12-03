@@ -1,0 +1,12 @@
+id: go-ch06-l05-lab-phantom-errors
+title: "Débogage : les erreurs fantômes"
+kind: code
+language: go
+difficulty: 3
+xp: 75
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["errors.go", "validate.go", "queue.go", "handler.go"]
+concepts: [go-interface-nil, go-interface-comparable, go-type-switch, go-type-assertion]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

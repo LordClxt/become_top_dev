@@ -1,0 +1,13 @@
+id: go-ch06-boss
+title: "Boss : l'algèbre des expressions"
+kind: code
+language: go
+difficulty: 5
+xp: 280
+timeout_s: 60
+time_limit_min: 90
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["expr.go"]
+concepts: [go-interface-basics, go-type-switch, go-interface-comparable, go-stringer, go-implicit-interface]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

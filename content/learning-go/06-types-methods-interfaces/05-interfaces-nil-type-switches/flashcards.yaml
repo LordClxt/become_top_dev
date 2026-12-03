@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "Quand une interface est-elle nil ?"
+    back: "Seulement si son type dynamique ET sa valeur sont nil. Un pointeur nil typé rangé dedans la rend non nil."
+    concept: go-interface-nil
+  - id: fc2
+    front: "Que doit renvoyer une fonction error quand tout va bien ?"
+    back: "nil, littéralement. Jamais une variable *MonErreur qui vaut nil."
+    concept: go-interface-nil
+  - id: fc3
+    front: "Quand deux interfaces sont-elles égales ?"
+    back: "Même type dynamique et valeurs égales. Si le type n'est pas comparable (slice, map, func), == panique."
+    concept: go-interface-comparable
+  - id: fc4
+    front: "v.(T) contre x, ok := v.(T) ?"
+    back: "La première panique si v ne contient pas un T ; la seconde renvoie la valeur zéro et false."
+    concept: go-type-assertion
+  - id: fc5
+    front: "Pourquoi l'ordre des case compte-t-il dans un type switch ?"
+    back: "Le premier case qui correspond gagne ; un case interface (error) attrape tous les types qui la satisfont. Précis d'abord."
+    concept: go-type-switch
+  - id: fc6
+    front: "Qu'est-ce qu'une interface optionnelle, et quel est le risque ?"
+    back: "Une interface plus riche testée par assertion pour un chemin rapide (io.WriterTo, http.Flusher). Un décorateur la masque."
+    concept: go-optional-interface
+  - id: fc7
+    front: "Quand utiliser any ?"
+    back: "Pour des données de forme inconnue à la compilation (JSON libre, arguments de fmt). Sinon : une interface avec des méthodes, ou des generics."
+    concept: go-empty-interface

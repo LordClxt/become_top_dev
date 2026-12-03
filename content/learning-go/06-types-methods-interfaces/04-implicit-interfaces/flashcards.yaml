@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Comment un type satisfait-il une interface en Go ?"
+    back: "En ayant toutes ses méthodes dans son ensemble de méthodes. Pas de implements."
+    concept: go-implicit-interface
+  - id: fc2
+    front: "Qui déclare l'interface : le fournisseur du type ou son utilisateur ?"
+    back: "L'utilisateur, avec les seules méthodes dont il a besoin."
+    concept: go-implicit-interface
+  - id: fc3
+    front: "« Accepte des interfaces, renvoie des structs » : pourquoi ?"
+    back: "Paramètre interface : l'appelant passe ce qu'il veut (y compris un faux). Retour concret : toutes les méthodes accessibles, et on peut en ajouter sans casser personne."
+    concept: go-accept-interfaces-return-structs
+  - id: fc4
+    front: "Vérifier à la compilation que *T satisfait io.Writer ?"
+    back: "var _ io.Writer = (*T)(nil)"
+    concept: go-interface-basics
+  - id: fc5
+    front: "Qu'est-ce qu'un décorateur en Go ?"
+    back: "Un type qui contient une interface et la satisfait lui-même, pour ajouter un comportement (gzip.NewWriter, bufio.NewWriter, un middleware HTTP)."
+    concept: go-decorator
+  - id: fc6
+    front: "Que contient une variable d'interface ?"
+    back: "Deux mots : un pointeur vers l'itab (type concret + adresses des méthodes) et un pointeur vers la valeur."
+    concept: go-interface-basics

@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "À quoi sert type HandlerFunc func(ResponseWriter, *Request) avec sa méthode ServeHTTP ?"
+    back: "Adaptateur : une simple fonction, convertie en HandlerFunc, satisfait http.Handler."
+    concept: go-func-type-method
+  - id: fc2
+    front: "Paramètre fonction ou interface ?"
+    back: "Fonction : un seul comportement, sans état. Interface : plusieurs méthodes, un état, ou des implémentations à nommer."
+    concept: go-func-or-interface
+  - id: fc3
+    front: "Injecter une dépendance en Go, concrètement ?"
+    back: "La recevoir en paramètre du constructeur, typée par une petite interface déclarée par celui qui l'utilise."
+    concept: go-dependency-injection
+  - id: fc4
+    front: "Qui joue le rôle du conteneur Spring dans un programme Go ?"
+    back: "main : il construit les dépendances et les passe aux constructeurs. Wire peut générer ce code."
+    concept: go-manual-wiring
+  - id: fc5
+    front: "Peut-on comparer deux fonctions avec == ?"
+    back: "Non : « func can only be compared to nil ». À travers une interface, la comparaison panique."
+    concept: go-func-type-method

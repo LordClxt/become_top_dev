@@ -1,0 +1,87 @@
+id: go-ch06-l05-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      type T struct{}
+
+      func (*T) M() {}
+
+      type I interface{ M() }
+
+      func main() {
+      	var p *T
+      	var i I
+      	fmt.Println(i == nil)
+      	i = p
+      	fmt.Println(i == nil, p == nil)
+      }
+    answer: "true\nfalse true"
+    explanation: "i jamais affectée : type et valeur vides, donc nil. Après i = p, la case type contient *T : i n'est plus nil, même si p, lui, l'est toujours."
+    concept: go-interface-nil
+    difficulty: 2
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      a := errors.New("queue full")
+      b := errors.New("queue full")
+      var c error = a
+      fmt.Println(a == b, a == c, a.Error() == b.Error())
+    answer: "false true true"
+    explanation: "errors.New renvoie à chaque appel un nouveau pointeur : a et b ont le même type et le même texte, mais des valeurs (adresses) différentes. c contient le même pointeur que a."
+    concept: go-interface-comparable
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Que fait `var x, y any = []int{1}, []int{1}; fmt.Println(x == y)` ?"
+    choices:
+      - "Affiche true"
+      - "Affiche false"
+      - "Ne compile pas"
+      - "Compile, puis panique : runtime error: comparing uncomparable type []int"
+    answer: 3
+    explanation: "Les interfaces sont comparables, donc == compile. Mais à l'exécution, les deux contiennent une slice, qui n'est pas comparable : le runtime panique."
+    concept: go-interface-comparable
+    difficulty: 2
+  - id: q4
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      var v any = "relay"
+      n, ok := v.(int)
+      s, ok2 := v.(string)
+      fmt.Println(n, ok, s, ok2)
+    answer: "0 false relay true"
+    explanation: "La forme à deux résultats ne panique jamais : en cas d'échec, elle renvoie la valeur zéro du type demandé et false."
+    concept: go-type-assertion
+    difficulty: 1
+  - id: q5
+    type: multiple
+    prompt: "Dans un type switch `switch x := v.(type)`, lesquelles de ces affirmations sont vraies ?"
+    choices:
+      - "Dans case string, x est de type string"
+      - "Dans case int, float64, x est de type any (le type de v)"
+      - "Tous les case qui correspondent sont exécutés, dans l'ordre"
+      - "Un case error placé en premier attrape toutes les erreurs non nil, quel que soit leur type"
+    answer: [0, 1, 3]
+    explanation: "Seul le premier case qui correspond s'exécute. Avec un seul type, x prend ce type ; avec plusieurs, il garde le type de l'interface."
+    concept: go-type-switch
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Un middleware enveloppe la http.ResponseWriter pour mémoriser le code de réponse. Depuis, le streaming Server-Sent Events ne pousse plus rien avant la fin de la requête. Pourquoi ?"
+    choices:
+      - "Le middleware est trop lent"
+      - "Le décorateur n'a pas de méthode Flush : l'assertion vers http.Flusher échoue sur lui, l'interface optionnelle est masquée"
+      - "HTTP/2 ne permet pas le streaming"
+      - "Il faut appeler WriteHeader deux fois"
+    answer: 1
+    explanation: "Le handler teste w.(http.Flusher) sur la valeur qu'il reçoit : le décorateur. Solutions : implémenter Flush en déléguant, ou ajouter Unwrap() http.ResponseWriter et passer par http.NewResponseController(w).Flush()."
+    concept: go-optional-interface
+    difficulty: 3

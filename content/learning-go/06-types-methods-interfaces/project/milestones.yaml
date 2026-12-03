@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Un état de job qui ne ment pas"
+    goal: "Déclarer State avec iota (zéro invalide), String, ParseState, IsTerminal et CanTransition, la table des transitions autorisées."
+    tests: "go test ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Des exécuteurs qui se branchent"
+    goal: "Déclarer l'interface Executor et l'adaptateur ExecutorFunc, puis les décorateurs WithRetry et WithLogging, et Chain qui les empile dans l'ordre."
+    tests: "go test ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "Valider sans se faire masquer"
+    goal: "Ajouter l'interface optionnelle Validator et Run, qui valide avant d'exécuter ; les décorateurs transmettent la validation et exposent Unwrap ; Run renvoie une erreur vraiment nil en cas de succès."
+    tests: "go test ./... -run TestM3"
+    review: true

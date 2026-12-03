@@ -1,0 +1,93 @@
+id: go-ch06-l01-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"time"
+      )
+
+      type Stats struct {
+      	count int
+      	total time.Duration
+      }
+
+      func (s Stats) Record(d time.Duration) {
+      	s.count++
+      	s.total += d
+      }
+
+      func main() {
+      	var s Stats
+      	s.Record(time.Second)
+      	s.Record(time.Second)
+      	fmt.Println(s.count, s.total)
+      }
+    answer: "0 0s"
+    explanation: "Record a un récepteur valeur : elle modifie une copie de s, perdue au retour. Il faut func (s *Stats) Record."
+    concept: go-pointer-vs-value-receiver
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Un type a une méthode à récepteur pointeur et trois méthodes qui ne modifient rien. Quel récepteur pour ces trois-là ?"
+    choices:
+      - "Valeur, puisqu'elles ne modifient rien"
+      - "Pointeur, par cohérence : dès qu'une méthode du type a un récepteur pointeur, on les met toutes en pointeur"
+      - "Peu importe, le compilateur choisit"
+      - "Valeur pour les petites, pointeur pour les grandes"
+    answer: 1
+    explanation: "La règle usuelle est la cohérence : mélanger les deux sortes de récepteurs rend l'ensemble de méthodes difficile à prévoir, et pousse à copier par erreur une valeur qui ne devrait pas l'être."
+    concept: go-pointer-vs-value-receiver
+    difficulty: 2
+  - id: q3
+    type: multiple
+    prompt: "`Inc` a un récepteur `*Counter`, `String` un récepteur `Counter`. Lesquelles de ces affirmations sont vraies ?"
+    choices:
+      - "Une valeur Counter rangée dans une interface n'a pas la méthode Inc"
+      - "Un *Counter a les deux méthodes"
+      - "c.Inc() sur une variable c de type Counter ne compile pas"
+      - "Un Counter a la méthode String"
+    answer: [0, 1, 3]
+    explanation: "Sur une variable adressable, Go réécrit c.Inc() en (&c).Inc() : ça compile. Mais l'ensemble de méthodes de Counter ne contient que String, celui de *Counter contient les deux."
+    concept: go-method-set
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Pourquoi `Insert` d'un arbre binaire à récepteur nil renvoie-t-il un `*IntTree` ?"
+    choices:
+      - "Par convention, toutes les méthodes renvoient leur récepteur"
+      - "Parce que la méthode ne reçoit qu'une copie du pointeur de l'appelant : elle ne peut pas rendre non-nil sa variable, elle renvoie donc le nouveau nœud"
+      - "Pour permettre la surcharge"
+      - "Parce qu'un récepteur nil est interdit"
+    answer: 1
+    explanation: "Comme tout paramètre pointeur, le récepteur est une copie de l'adresse. Réaffecter it dans la méthode ne change pas la variable root de l'appelant."
+    concept: go-nil-receiver
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Quel est le type de l'expression de méthode `Counter.String` ?"
+    choices:
+      - "func() string"
+      - "func(Counter) string"
+      - "func(*Counter) string"
+      - "string"
+    answer: 1
+    explanation: "Une expression de méthode transforme le récepteur en premier paramètre. La valeur de méthode c.String, elle, est de type func() string, liée à c."
+    concept: go-method-value-expression
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Où peut-on déclarer une méthode sur `type Score int` ?"
+    choices:
+      - "N'importe où"
+      - "Dans le package qui déclare Score"
+      - "Dans le même fichier que Score"
+      - "Dans un package qui importe Score"
+    answer: 1
+    explanation: "Les méthodes d'un type se déclarent dans son package (n'importe quel fichier du package). On ne peut pas ajouter de méthode à un type d'un autre package, ni à int."
+    concept: go-user-types
+    difficulty: 1

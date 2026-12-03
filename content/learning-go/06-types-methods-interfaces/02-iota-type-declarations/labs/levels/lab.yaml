@@ -1,0 +1,12 @@
+id: go-ch06-l02-lab-levels
+title: "Des niveaux de log qui ne mentent pas"
+kind: code
+language: go
+difficulty: 2
+xp: 45
+timeout_s: 30
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["level.go"]
+concepts: [go-iota-enum, go-iota-zero-invalid, go-bit-flags, go-stringer]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

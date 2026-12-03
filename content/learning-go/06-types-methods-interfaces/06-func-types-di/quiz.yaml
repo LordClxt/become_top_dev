@@ -1,0 +1,74 @@
+id: go-ch06-l06-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"net/http"
+      	"net/http/httptest"
+      )
+
+      func main() {
+      	var h http.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+      		fmt.Fprint(w, "hello ", r.URL.Path)
+      	})
+      	rec := httptest.NewRecorder()
+      	h.ServeHTTP(rec, httptest.NewRequest("GET", "/jobs", nil))
+      	fmt.Println(rec.Code, rec.Body.String())
+      }
+    answer: "200 hello /jobs"
+    explanation: "http.HandlerFunc(…) convertit la fonction anonyme ; sa méthode ServeHTTP l'appelle. httptest.NewRecorder est une ResponseWriter de test : le code vaut 200 par défaut dès qu'on écrit le corps."
+    concept: go-func-type-method
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "Que fait `http.HandlerFunc(hello)` ?"
+    choices:
+      - "Appelle hello"
+      - "Crée une goroutine"
+      - "Convertit la fonction hello en valeur de type HandlerFunc, qui a la méthode ServeHTTP et satisfait donc http.Handler"
+      - "Enregistre hello comme route"
+    answer: 2
+    explanation: "C'est une conversion de type, pas un appel. HandlerFunc a le même type sous-jacent que hello, plus une méthode."
+    concept: go-func-type-method
+    difficulty: 1
+  - id: q3
+    type: multiple
+    prompt: "Lesquels de ces changements rendent `NewReportService` plus facile à tester ?"
+    choices:
+      - "Recevoir un io.Writer au lieu d'ouvrir le fichier de rapport dans le constructeur"
+      - "Recevoir une fonction now func() time.Time au lieu d'appeler time.Now()"
+      - "Lire la connexion à la base dans une variable globale initialisée par init()"
+      - "Recevoir une petite interface JobLister déclarée dans le package du service"
+    answer: [0, 1, 3]
+    explanation: "Chaque dépendance reçue peut être remplacée par un faux en test. Une variable globale initialisée par init() fait l'inverse : tous les tests partagent la même dépendance, réelle."
+    concept: go-dependency-injection
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Où un programme Go construit-il et branche-t-il ses dépendances ?"
+    choices:
+      - "Dans un conteneur, à partir d'annotations"
+      - "Dans des fonctions init() de chaque package"
+      - "Dans main (ou une fonction run appelée par main), à la main ; un outil comme Wire peut générer ce code"
+      - "Par réflexion, à la première utilisation"
+    answer: 2
+    explanation: "Le câblage explicite se lit en un coup d'œil. Wire génère le même code à la compilation, sans conteneur à l'exécution."
+    concept: go-manual-wiring
+    difficulty: 1
+  - id: q5
+    type: single
+    prompt: "Ton service utilise un seul client Stripe, et tu n'as pas besoin de le remplacer en test (tu as un serveur de test HTTP). Que faire ?"
+    choices:
+      - "Créer une interface PaymentClient avec toutes les méthodes du client"
+      - "Garder le type concret *billing.Client ; introduire une interface le jour où un faux ou une deuxième implémentation devient nécessaire"
+      - "Utiliser any"
+      - "Mettre le client dans une variable globale"
+    answer: 1
+    explanation: "Une interface sans besoin concret n'apporte qu'une indirection. Commence concret, extrais une petite interface au moment où elle sert."
+    concept: go-func-or-interface
+    difficulty: 2

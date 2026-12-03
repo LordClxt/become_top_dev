@@ -1,0 +1,6 @@
+id: go-ch06-method-sets
+concept: go-method-set
+format: interactive
+justification: "Un tableau à manipuler : choisir pour chaque méthode un récepteur valeur ou pointeur, puis ranger une valeur Counter ou un *Counter dans une interface et voir, case par case, ce qui compile et pourquoi la valeur rangée n'a pas d'adresse."
+entry: MethodSets.tsx
+status: built

@@ -1,0 +1,12 @@
+id: go-ch06-l06-lab-retry-service
+title: "Un service de relance testable"
+kind: code
+language: go
+difficulty: 3
+xp: 60
+timeout_s: 30
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["service.go", "memstore.go"]
+concepts: [go-dependency-injection, go-func-type-method, go-func-or-interface]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

@@ -1,0 +1,6 @@
+id: go-ch06-interface-nil
+concept: go-interface-nil
+format: interactive
+justification: "L'erreur fantôme ne se comprend qu'en voyant les deux cases d'une interface : choisir ce qu'on range dans err et regarder, case par case, pourquoi err == nil devient faux dès que la case type est remplie."
+entry: InterfaceNil.tsx
+status: built

@@ -1,0 +1,12 @@
+id: go-ch06-l03-lab-audit-trail
+title: "Un historique partagé, un notificateur qui obéit"
+kind: code
+language: go
+difficulty: 3
+xp: 55
+timeout_s: 30
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["audit.go", "notify.go"]
+concepts: [go-embedding-promotion, go-embedding-shadowing, go-embedding-not-inheritance, go-embedding-method-set]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

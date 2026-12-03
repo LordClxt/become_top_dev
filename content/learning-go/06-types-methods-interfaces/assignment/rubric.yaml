@@ -1,0 +1,29 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.5
+    source: tests
+  - id: design
+    label: "Méthodes et interfaces"
+    weight: 0.25
+    source: ai
+    levels:
+      4: "Récepteurs pointeur pour ce qui modifie le championnat et cohérents sur le type ; RankPrinter ne dépend que de Ranker et io.Writer ; aucune assertion de type vers *League ; le classement renvoyé est une copie que l'appelant peut modifier sans risque"
+      2: "Correct, mais récepteurs mélangés sans raison, ou RankPrinter qui connaît le type concret"
+      0: "Récepteurs valeur qui perdent les résultats, ou RankPrinter couplé à *League"
+  - id: robustness
+    label: "Robustesse"
+    weight: 0.1
+    source: ai
+    levels:
+      4: "Équipe inconnue, match d'une équipe contre elle-même et score négatif refusés avec une erreur qui cite la donnée fautive ; aucun état modifié en cas d'erreur ; erreurs d'écriture propagées"
+      2: "Les erreurs principales sont gérées mais des cas limites modifient l'état ou perdent l'erreur"
+      0: "Panique ou état incohérent sur une donnée invalide"
+  - id: readability
+    label: "Lisibilité"
+    weight: 0.15
+    source: ai
+    levels:
+      4: "Noms parlants, tri exprimé avec une seule fonction de comparaison claire, fonctions courtes"
+      2: "Lisible mais duplication ou logique de tri difficile à suivre"
+      0: "Difficile à suivre"

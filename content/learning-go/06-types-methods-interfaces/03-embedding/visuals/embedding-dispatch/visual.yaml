@@ -1,0 +1,6 @@
+id: go-ch06-embedding-dispatch
+concept: go-embedding-not-inheritance
+format: interactive
+justification: "Suivre pas à pas le même appel s.Notify en Java et en Go montre où les deux langages divergent : au moment où Notify appelle Format, Java cherche la méthode de l'objet réel, Go appelle celle du champ embarqué. Un troisième onglet montre la correction avec un champ fonction."
+entry: EmbeddingDispatch.tsx
+status: built

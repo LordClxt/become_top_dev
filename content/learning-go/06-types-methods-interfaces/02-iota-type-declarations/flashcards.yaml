@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "type Temp Celsius : Temp a-t-il les méthodes de Celsius ?"
+    back: "Non. Même type sous-jacent, aucune méthode. On convertit : Celsius(t).ToF()."
+    concept: go-type-not-inheritance
+  - id: fc2
+    front: "Que vaut iota, et que fait une ligne sans expression dans un bloc const ?"
+    back: "iota = numéro de la ligne dans le bloc, à partir de 0. Une ligne sans expression répète l'expression et le type de la précédente."
+    concept: go-iota-enum
+  - id: fc3
+    front: "Quelle constante doit valoir 0 dans une énumération ?"
+    back: "Une valeur « pas renseigné » (Unknown), ou aucune (iota + 1) : la valeur zéro d'un champ oublié ne doit pas passer pour une vraie valeur."
+    concept: go-iota-zero-invalid
+  - id: fc4
+    front: "Quand ne pas utiliser iota ?"
+    back: "Pour une valeur stockée ou imposée de l'extérieur : insérer une constante décalerait les suivantes. Valeurs explicites ou type chaîne."
+    concept: go-iota-zero-invalid
+  - id: fc5
+    front: "Combiner et tester des drapeaux 1 << iota ?"
+    back: "Combiner avec |, tester avec p&q != 0 (une) ou p&q == q (toutes), effacer avec &^."
+    concept: go-bit-flags
+  - id: fc6
+    front: "Le piège dans func (s Status) String() string ?"
+    back: "fmt.Sprintf(\"%v\", s) rappelle String à l'infini. Convertir d'abord : int(s). go vet le signale."
+    concept: go-stringer

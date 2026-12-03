@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "Que veut dire j.Bump() si Job embarque Audit et que Bump a un récepteur *Audit ?"
+    back: "(&j.Audit).Bump() : la promotion n'est qu'un raccourci vers le champ embarqué."
+    concept: go-embedding-promotion
+  - id: fc2
+    front: "Job embarque Audit, et les deux ont un champ Version. Que désigne j.Version ?"
+    back: "Celui de Job, qui masque l'autre. Celui d'Audit : j.Audit.Version."
+    concept: go-embedding-shadowing
+  - id: fc3
+    front: "Une méthode de Base appelle b.Format ; Slack embarque Base et a son propre Format. Lequel s'exécute ?"
+    back: "Base.Format. Pas de dispatch dynamique par l'embedding : la méthode reçoit un Base."
+    concept: go-embedding-not-inheritance
+  - id: fc4
+    front: "Peut-on passer un Slack (qui embarque Base) à une fonction qui attend un Base ?"
+    back: "Non. On passe le champ : s.Base."
+    concept: go-embedding-not-inheritance
+  - id: fc5
+    front: "Embarquer T ou *T : quelles méthodes sur la struct externe S ?"
+    back: "T : S a les méthodes valeur de T, *S a celles de T et *T. *T : S et *S ont toutes les méthodes."
+    concept: go-embedding-method-set

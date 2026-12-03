@@ -1,0 +1,14 @@
+id: go-ch06-project
+title: "Relay : des exécuteurs branchables"
+pitch: "Relay sait exécuter un job, mais chaque besoin (relancer, journaliser, valider) a été codé en dur dans la boucle principale. Tu le découpes en petites pièces qui se branchent les unes dans les autres : un état de job sûr, une interface Executor, des décorateurs, et une interface optionnelle que les décorateurs ne doivent pas masquer."
+running_project: go-relay
+kind: code
+language: go
+difficulty: 4
+xp: 240
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["relay.go"]
+concepts: [go-iota-zero-invalid, go-stringer, go-implicit-interface, go-func-type-method, go-decorator, go-optional-interface, go-interface-nil]
+verified: { at: 2026-12-03, solution: pass, starter: fail }
