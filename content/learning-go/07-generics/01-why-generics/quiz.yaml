@@ -1,0 +1,72 @@
+id: go-ch07-l01-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      type Box[T any] struct{ v T }
+
+      func (b Box[T]) Get() T { return b.v }
+
+      func main() {
+      	var a Box[int]
+      	b := Box[[]string]{v: []string{"go"}}
+      	fmt.Println(a.Get(), len(b.Get()), b.Get() == nil)
+      }
+    answer: "0 1 false"
+    explanation: "Box[int] zéro contient 0. Box[[]string] contient la slice donnée. any accepte les slices : Box[[]string] est valide ; on ne peut juste pas comparer deux T entre eux dans Box, mais b.Get() est une []string ordinaire, comparable à nil."
+    concept: go-generic-type
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "Que donne `var s Stack` si `Stack` est déclaré `type Stack[T any] struct{ vals []T }` ?"
+    choices:
+      - "Une pile de any"
+      - "Une pile dont le type sera déduit au premier Push"
+      - "Erreur de compilation : cannot use generic type Stack[T any] without instantiation"
+      - "Une pile de int"
+    answer: 2
+    explanation: "Un type générique doit toujours être instancié : Stack[int], Stack[string]… Il n'existe pas de « type brut » comme en Java."
+    concept: go-generic-type
+    difficulty: 1
+  - id: q3
+    type: multiple
+    prompt: "Lesquels de ces types satisfont la contrainte `comparable` ?"
+    choices:
+      - "string"
+      - "struct{ ID int; Name string }"
+      - "[]int"
+      - "map[string]int"
+      - "*Job"
+    answer: [0, 1, 4]
+    explanation: "Les slices, maps et fonctions ne sont pas comparables avec ==. Une struct l'est si tous ses champs le sont ; un pointeur l'est toujours (on compare les adresses)."
+    concept: go-comparable
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Pourquoi écrire `var zero T` dans une méthode générique ?"
+    choices:
+      - "Pour allouer un T sur le tas"
+      - "Pour obtenir la valeur zéro de T, quel que soit le type (0, \"\", nil, struct vide…), puisque nil ou 0 ne conviennent pas à tous les types"
+      - "Pour réinitialiser la pile"
+      - "C'est obligatoire dans toute fonction générique"
+    answer: 1
+    explanation: "Une variable déclarée sans valeur reçoit la valeur zéro de son type. C'est la seule écriture qui marche pour tout T."
+    concept: go-generic-zero-value
+    difficulty: 1
+  - id: q5
+    type: single
+    prompt: "Quelle est la différence principale entre `Stack[int]` en Go et `Stack<Integer>` en Java ?"
+    choices:
+      - "Aucune"
+      - "Go garde le type à l'exécution et stocke de vrais int, sans emballage ; Java efface le type et emballe chaque valeur dans un Integer"
+      - "Java vérifie les types à la compilation, pas Go"
+      - "Go ne permet pas les types primitifs comme paramètre de type"
+    answer: 1
+    explanation: "Pas d'effacement en Go : la slice interne d'une Stack[int] est une []int. En Java, List<Integer> manipule des références vers des objets Integer."
+    concept: go-generics-motivation
+    difficulty: 2

@@ -1,0 +1,99 @@
+id: go-ch07-l02-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"cmp"
+      	"fmt"
+      )
+
+      func Largest[T cmp.Ordered](xs ...T) T {
+      	best := xs[0]
+      	for _, x := range xs[1:] {
+      		if x > best {
+      			best = x
+      		}
+      	}
+      	return best
+      }
+
+      type Priority int
+
+      func main() {
+      	fmt.Println(Largest(3, 9, 4), Largest("go", "java", "groovy"), Largest(Priority(2), 7))
+      }
+    answer: "9 java 7"
+    explanation: "cmp.Ordered accepte les entiers, les chaînes (ordre lexicographique : java > groovy > go) et Priority, grâce au ~int qu'il contient. Dans le dernier appel, 7 est une constante non typée convertie en Priority."
+    concept: go-cmp-ordered
+    difficulty: 2
+  - id: q2
+    type: multiple
+    prompt: "Sous la contrainte `cmp.Ordered`, lesquelles de ces opérations sur deux valeurs a et b de type T compilent ?"
+    choices:
+      - "a < b"
+      - "a + b"
+      - "a - b"
+      - "a % b"
+    answer: [0, 1]
+    explanation: "Les opérations permises sont celles de tous les types de l'ensemble. Les chaînes se comparent et se concatènent (+), mais n'ont ni soustraction ni modulo."
+    concept: go-type-sets
+    difficulty: 3
+  - id: q3
+    type: single
+    prompt: "Que fait `var x interface{ ~int | ~float64 }` ?"
+    choices:
+      - "Déclare une variable qui peut contenir un int ou un float64"
+      - "Erreur : une interface qui contient des termes de type ne peut servir que de contrainte"
+      - "Déclare une variable de type any"
+      - "Déclare une variable de type int"
+    answer: 1
+    explanation: "« cannot use type … outside a type constraint: interface contains type constraints ». Go n'a pas (encore) de types somme : ces interfaces n'existent que pour contraindre des paramètres de type."
+    concept: go-constraint-only-interface
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "`type Integer interface{ ~int8 | ~int16 | ~int32 | ~int64 }`. Pourquoi `func Plus[T Integer](x T) T { return x + 1000 }` ne compile-t-il pas ?"
+    choices:
+      - "On ne peut pas ajouter une constante à un T"
+      - "1000 ne tient pas dans un int8, l'un des types de l'ensemble : la constante doit être valable pour tous"
+      - "Il manque cmp.Ordered"
+      - "L'opérateur + n'est pas permis sur les entiers signés"
+    answer: 1
+    explanation: "Comme les opérateurs, les constantes doivent convenir à chaque type de l'ensemble. x + 100 compilerait."
+    concept: go-constraint-only-interface
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "`type Differ[T any] interface{ Diff(T) float64 }` et `func Closest[T Differ[T]](xs []T, target T) T`. Que garantit `[T Differ[T]]` ?"
+    choices:
+      - "Que T a une méthode Diff qui accepte n'importe quel Differ"
+      - "Que T a une méthode Diff qui prend un autre T : on ne compare que des valeurs du même type"
+      - "Que T est comparable"
+      - "Rien de plus que [T any]"
+    answer: 1
+    explanation: "La contrainte est paramétrée par T lui-même : un Point2D doit avoir Diff(Point2D) float64. Un Point2D ne peut donc pas être comparé à un Point3D."
+    concept: go-interface-constraint
+    difficulty: 3
+  - id: q6
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      func Convert[T1, T2 ~int | ~int64 | ~float64](in T1) T2 { return T2(in) }
+
+      func main() {
+      	a := Convert[int, float64](7)
+      	b := Convert[float64, int](7.9)
+      	fmt.Println(a/2, b)
+      }
+    answer: "3.5 7"
+    explanation: "T2 n'apparaît qu'en retour : on donne les deux types explicitement. a est un float64 (7/2 = 3.5). Convertir 7.9 en int tronque vers zéro : 7."
+    concept: go-type-inference
+    difficulty: 2

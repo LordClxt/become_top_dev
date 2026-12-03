@@ -1,0 +1,14 @@
+id: go-ch07-project
+title: "Relay : une file de priorité et des lots génériques"
+pitch: "Relay traite les jobs dans l'ordre d'arrivée, et les jobs urgents attendent derrière les rapports PDF de fin de mois. Tu écris une file de priorité générique, des outils pour regrouper et découper les jobs, puis des itérateurs qui vident la file par lots, sans charger plus que nécessaire."
+running_project: go-relay
+kind: code
+language: go
+difficulty: 4
+xp: 250
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["relay.go"]
+concepts: [go-generic-data-structure, go-ordering-func, go-generic-functions, go-comparable, go-range-over-func, go-iterator-laziness, go-iterator-yield-false]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

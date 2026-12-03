@@ -1,0 +1,12 @@
+id: go-ch07-l01-lab-typed-stack
+title: "Échauffement : une pile qui connaît son type"
+kind: code
+language: go
+difficulty: 2
+xp: 40
+timeout_s: 30
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["stack.go"]
+concepts: [go-generic-type, go-generic-zero-value, go-comparable, go-type-parameter]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Que décrit une contrainte ?"
+    back: "Un ensemble de types. Les opérations permises sur T sont celles valables pour tous les types de l'ensemble."
+    concept: go-type-sets
+  - id: fc2
+    front: "int contre ~int dans une contrainte ?"
+    back: "int : le type exact. ~int : tout type dont le type sous-jacent est int (type Millis int)."
+    concept: go-type-sets
+  - id: fc3
+    front: "Que contient cmp.Ordered, et quels opérateurs permet-il ?"
+    back: "Entiers, flottants et chaînes (avec ~). < <= > >= == != et + ; pas - ni %."
+    concept: go-cmp-ordered
+  - id: fc4
+    front: "Quand faut-il écrire les paramètres de type à l'appel ?"
+    back: "Quand un paramètre n'apparaît qu'en retour, ou quand la fonction générique est utilisée comme valeur : Sum[int]."
+    concept: go-type-inference
+  - id: fc5
+    front: "Peut-on déclarer var x interface{ int | float64 } ?"
+    back: "Non : une interface à termes de type ne sert que de contrainte."
+    concept: go-constraint-only-interface
+  - id: fc6
+    front: "À quoi sert [T Differ[T]] ?"
+    back: "Exiger une méthode qui prend un autre T : relier des valeurs du même type concret."
+    concept: go-interface-constraint

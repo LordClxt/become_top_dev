@@ -1,0 +1,6 @@
+id: go-ch07-yield-flow
+concept: go-range-over-func
+format: interactive
+justification: "Avec un itérateur, le contrôle passe sans cesse de la fonction qui produit les valeurs au corps de la boucle et inversement ; suivre pas à pas qui s'exécute, ce que renvoie yield et ce que provoque break rend visible ce qu'aucun texte ne montre bien."
+entry: YieldFlow.tsx
+status: built

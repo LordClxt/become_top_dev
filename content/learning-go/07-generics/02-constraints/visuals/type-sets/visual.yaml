@@ -1,0 +1,6 @@
+id: go-ch07-type-sets
+concept: go-type-sets
+format: interactive
+justification: "Une contrainte est un ensemble de types : cliquer sur une contrainte et voir, type par type, lequel la satisfait, pourquoi, et quels opérateurs elle autorise, rend concrets le rôle de ~ et la différence entre méthodes et termes de type."
+entry: TypeSets.tsx
+status: built

@@ -1,0 +1,67 @@
+id: go-ch07-l03-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      type Person struct {
+      	Name string
+      	Age  int
+      }
+      people := []Person{{"Bob", 50}, {"Ana", 30}, {"Bob", 30}}
+      slices.SortFunc(people, func(a, b Person) int {
+      	return cmp.Or(cmp.Compare(a.Name, b.Name), cmp.Compare(a.Age, b.Age))
+      })
+      fmt.Println(people)
+    answer: "[{Ana 30} {Bob 30} {Bob 50}]"
+    explanation: "cmp.Or renvoie le premier résultat non nul : on compare le nom, puis l'âge seulement si les noms sont égaux."
+    concept: go-ordering-func
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "Pourquoi écrire `NewTree(cmp.Compare[int])` et pas `NewTree(cmp.Compare)` ?"
+    choices:
+      - "cmp.Compare n'accepte que des int"
+      - "On passe cmp.Compare comme valeur, sans l'appeler : sans argument, le compilateur ne peut pas toujours déduire T, il faut l'instancier"
+      - "Pour des raisons de performance"
+      - "C'est une convention de nommage"
+    answer: 1
+    explanation: "Une fonction générique utilisée comme valeur doit être instanciée, sauf si le contexte fixe complètement son type. Écrire le type est le plus clair."
+    concept: go-ordering-func
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "`func Same[T comparable](a, b T) bool { return a == b }`. Que fait `Same[any]([]int{1}, []int{1})` ?"
+    choices:
+      - "Ne compile pas : []int n'est pas comparable"
+      - "Renvoie true"
+      - "Compile (any est comparable, en tant qu'interface), puis panique : comparing uncomparable type []int"
+      - "Renvoie false"
+    answer: 2
+    explanation: "T vaut any, une interface : la contrainte comparable est satisfaite. Les slices sont rangées dans des any, et la comparaison des interfaces panique à l'exécution."
+    concept: go-comparable-interface-panic
+    difficulty: 3
+  - id: q4
+    type: multiple
+    prompt: "Lesquelles de ces déclarations compilent ?"
+    choices:
+      - "type Node[T any] struct { val T; next *Node[T] }"
+      - "func (s *Set[T]) Max() T { … utilise < … } avec Set[T comparable]"
+      - "func Max[T cmp.Ordered](s *Set[T]) T, avec Set[T comparable]"
+      - "func NewTree[T any](f func(a, b T) int) *Tree[T]"
+    answer: [0, 2, 3]
+    explanation: "Un type générique peut se référencer lui-même. Une méthode de Set[T comparable] ne peut pas utiliser < sur T ; une fonction peut exiger cmp.Ordered (dont tous les types sont comparables)."
+    concept: go-method-constraint-limit
+    difficulty: 3
+  - id: q5
+    type: single
+    prompt: "Ton arbre générique doit ranger des `time.Time`. Quelle approche marche ?"
+    choices:
+      - "[T cmp.Ordered], car time.Time est ordonné"
+      - "Une fonction de comparaison, par exemple l'expression de méthode time.Time.Compare"
+      - "Convertir chaque date en string"
+      - "[T comparable] et l'opérateur <"
+    answer: 1
+    explanation: "time.Time est une struct : < ne s'applique pas, elle n'est pas dans cmp.Ordered. Sa méthode Compare a la bonne forme : time.Time.Compare est une func(time.Time, time.Time) int."
+    concept: go-ordering-func
+    difficulty: 2

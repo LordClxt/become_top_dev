@@ -1,0 +1,119 @@
+id: go-ch07-l05-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"iter"
+      )
+
+      func Naturals() iter.Seq[int] {
+      	return func(yield func(int) bool) {
+      		for i := 1; ; i++ {
+      			if !yield(i) {
+      				return
+      			}
+      		}
+      	}
+      }
+
+      func Map[V, W any](seq iter.Seq[V], f func(V) W) iter.Seq[W] {
+      	return func(yield func(W) bool) {
+      		for v := range seq {
+      			if !yield(f(v)) {
+      				return
+      			}
+      		}
+      	}
+      }
+
+      func main() {
+      	sum := 0
+      	for sq := range Map(Naturals(), func(n int) int { return n * n }) {
+      		if sq > 20 {
+      			break
+      		}
+      		sum += sq
+      	}
+      	fmt.Println(sum)
+      }
+    answer: "30"
+    explanation: "1 + 4 + 9 + 16 = 30 ; 25 dépasse 20 et la boucle s'arrête. La source est infinie, mais Map est paresseux : seules 5 valeurs sont produites."
+    concept: go-iterator-laziness
+    difficulty: 2
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      for i, s := range slices.Backward([]string{"x", "y", "z"}) {
+      	fmt.Print(i, s, " ")
+      }
+    answer: "2z 1y 0x"
+    explanation: "slices.Backward renvoie un iter.Seq2 qui parcourt le slice depuis la fin, en gardant les vrais index."
+    concept: go-iter-seq
+    difficulty: 1
+  - id: q3
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"iter"
+      )
+
+      func Count(n int) iter.Seq[int] {
+      	return func(yield func(int) bool) {
+      		for i := 1; i <= n; i++ {
+      			if !yield(i) {
+      				return
+      			}
+      		}
+      	}
+      }
+
+      func firstOver(limit int) int {
+      	for v := range Count(10) {
+      		if v > limit {
+      			return v
+      		}
+      	}
+      	return -1
+      }
+
+      func main() {
+      	fmt.Println(firstOver(2), firstOver(50))
+      }
+    answer: "3 -1"
+    explanation: "return dans le corps de la boucle sort bien de firstOver (le compilateur s'en charge) ; yield renvoie false et Count s'arrête. Sans valeur au-dessus de 50, la boucle se termine et la fonction renvoie -1."
+    concept: go-range-over-func
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Qu'est-ce que `iter.Seq2[K, V]` ?"
+    choices:
+      - "Une interface avec les méthodes Next et Value"
+      - "Le type func(yield func(K, V) bool) : un itérateur qui donne deux valeurs par tour, comme l'index et la valeur d'un slice"
+      - "Une struct qui contient deux slices"
+      - "Un channel de paires"
+    answer: 1
+    explanation: "Un itérateur n'est qu'une fonction ; iter.Seq et iter.Seq2 sont des types de fonction génériques."
+    concept: go-iter-seq
+    difficulty: 1
+  - id: q5
+    type: multiple
+    prompt: "Avec `next, stop := iter.Pull(seq)`, quelles affirmations sont vraies ?"
+    choices:
+      - "next() renvoie la valeur suivante et false quand la séquence est finie"
+      - "Il faut appeler stop si on s'arrête avant la fin, sinon l'itérateur reste suspendu"
+      - "Après stop(), next() renvoie la valeur zéro et false"
+      - "Pull est plus rapide que range"
+    answer: [0, 1, 2]
+    explanation: "Pull s'appuie sur des coroutines du runtime : chaque next() est un changement de contexte, plus cher que range. Après stop, l'itérateur a vu yield renvoyer false et next renvoie (zéro, false)."
+    concept: go-iter-pull
+    difficulty: 3

@@ -796,9 +796,12 @@
         "title": "Types, méthodes et interfaces"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch07",
+        "lesson_count": 5,
         "slug": "07-generics",
-        "title": "Generics"
+        "subtitle": "Écrire le code une fois pour plusieurs types, savoir quand ne pas le faire, et parcourir ses propres collections avec range",
+        "title": "Generics et itérateurs"
        },
        {
         "available": false,
@@ -2132,9 +2135,26 @@
         "title": "Types, méthodes et interfaces"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch07",
+        "lesson_count": 5,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "go-ch07",
+         "labs_passed": 0,
+         "labs_total": 5,
+         "lessons_done": 0,
+         "lessons_total": 5,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 26,
+         "score": 0,
+         "unlocked": false
+        },
         "slug": "07-generics",
-        "title": "Generics"
+        "subtitle": "Écrire le code une fois pour plusieurs types, savoir quand ne pas le faire, et parcourir ses propres collections avec range",
+        "title": "Generics et itérateurs"
        },
        {
         "available": false,
@@ -2620,6 +2640,20 @@
      "mastered": false,
      "quiz_correct": 0,
      "quiz_total": 34,
+     "score": 0,
+     "unlocked": false
+    },
+    "go-ch07": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "go-ch07",
+     "labs_passed": 0,
+     "labs_total": 5,
+     "lessons_done": 0,
+     "lessons_total": 5,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 26,
      "score": 0,
      "unlocked": false
     },
@@ -7493,6 +7527,156 @@
    "title": "Types, méthodes et interfaces"
   },
   "name": "chapter:go-ch06",
+  "status": 200
+ },
+ {
+  "body": {
+   "assignment": {
+    "difficulty": 3,
+    "id": "go-ch07-assignment",
+    "passed": false,
+    "role": "assignment",
+    "title": "Les exercices du livre : Double, Printable et une liste chaînée",
+    "xp": 150
+   },
+   "boss": {
+    "difficulty": 5,
+    "id": "go-ch07-boss",
+    "passed": false,
+    "role": "boss",
+    "title": "Boss : la map triée",
+    "xp": 300
+   },
+   "course": {
+    "id": "go",
+    "title": "Go idiomatique"
+   },
+   "id": "go-ch07",
+   "lessons": [
+    {
+     "completed": false,
+     "duration_min": 40,
+     "id": "go-ch07-l01",
+     "labs": [
+      {
+       "difficulty": 2,
+       "id": "go-ch07-l01-lab-typed-stack",
+       "passed": false,
+       "role": "lab",
+       "title": "Échauffement : une pile qui connaît son type",
+       "xp": 40
+      }
+     ],
+     "title": "Pourquoi les generics : un premier type générique",
+     "xp": 40
+    },
+    {
+     "completed": false,
+     "duration_min": 50,
+     "id": "go-ch07-l02",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch07-l02-lab-stats",
+       "passed": false,
+       "role": "lab",
+       "title": "Des statistiques pour tous les types",
+       "xp": 55
+      }
+     ],
+     "title": "Fonctions génériques et contraintes",
+     "xp": 50
+    },
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "go-ch07-l03",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch07-l03-lab-generic-set",
+       "passed": false,
+       "role": "lab",
+       "title": "Un ensemble générique",
+       "xp": 55
+      }
+     ],
+     "title": "Structures de données génériques",
+     "xp": 45
+    },
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "go-ch07-l04",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch07-l04-lab-latency-dashboard",
+       "passed": false,
+       "role": "lab",
+       "title": "Débogage : le tableau de bord des latences",
+       "xp": 75
+      }
+     ],
+     "title": "Generics idiomatiques : limites, nouveautés et coût",
+     "xp": 50
+    },
+    {
+     "completed": false,
+     "duration_min": 50,
+     "id": "go-ch07-l05",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch07-l05-lab-job-iterators",
+       "passed": false,
+       "role": "lab",
+       "title": "Itérateurs sur l'historique des jobs",
+       "xp": 80
+      }
+     ],
+     "title": "Itérateurs : range sur une fonction (Go 1.23)",
+     "xp": 50
+    }
+   ],
+   "mastery": {
+    "boss_passed": false,
+    "boss_total": 1,
+    "chapter_id": "go-ch07",
+    "labs_passed": 0,
+    "labs_total": 5,
+    "lessons_done": 0,
+    "lessons_total": 5,
+    "mastered": false,
+    "quiz_correct": 0,
+    "quiz_total": 26,
+    "score": 0,
+    "unlocked": false
+   },
+   "mastery_threshold": 0.8,
+   "objectives": [
+    "Reconnaître le code dupliqué ou typé any qu'un paramètre de type rend sûr et lisible",
+    "Écrire des contraintes avec des ensembles de types, ~ et cmp.Ordered, et prévoir quand l'inférence de type échoue",
+    "Construire des structures de données génériques qui reçoivent leur ordre par une fonction, sans panique de comparaison",
+    "Choisir entre generics et interfaces, connaître les méthodes génériques de Go 1.27 et ce que coûtent les formes de type",
+    "Écrire des itérateurs qui respectent yield, les composer paresseusement et utiliser iter.Pull quand il le faut"
+   ],
+   "project": {
+    "difficulty": 4,
+    "id": "go-ch07-project",
+    "passed": false,
+    "role": "project",
+    "title": "Relay : une file de priorité et des lots génériques",
+    "xp": 250
+   },
+   "source": {
+    "chapter": 8,
+    "pages": "205-226"
+   },
+   "subtitle": "Écrire le code une fois pour plusieurs types, savoir quand ne pas le faire, et parcourir ses propres collections avec range",
+   "title": "Generics et itérateurs"
+  },
+  "name": "chapter:go-ch07",
   "status": 200
  },
  {
@@ -30298,6 +30482,840 @@
    "xp": 45
   },
   "name": "lesson:go-ch06-l06",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nRelay garde une pile des changements de configuration, pour pouvoir les annuler un par un. Elle a été écrite avant les generics, avec des `any` :\n\n```go\ntype Stack struct{ vals []any }\n\nfunc (s *Stack) Pop() any { … }\n\nchange := undo.Pop().(ConfigChange) // assertion de type\n```\n\nUn jour, un nouveau code pousse par erreur un `string` (le nom du paramètre au lieu du changement complet) dans cette pile. Tout compile. Trois semaines plus tard, à 3 heures du matin, quelqu'un lance une annulation : `panic: interface conversion: interface {} is string, not main.ConfigChange`.\n\nLe compilateur aurait pu détecter ce bug, s'il avait su que la pile ne contient **que** des `ConfigChange`. C'est exactement ce que permettent les **generics** : écrire la pile une seule fois, pour n'importe quel type, en laissant le compilateur vérifier que chaque pile ne reçoit que le type prévu.\n\n## Le problème des conteneurs de any\n\nAvant Go 1.18, il y avait deux façons d'écrire une structure de données réutilisable, et aucune n'était bonne :\n\n- **une version par type** (`IntStack`, `StringStack`, `ChangeStack`…) : du code dupliqué, corrigé trois fois quand il y a un bug ;\n- **une version avec `any`** : un seul code, mais le compilateur ne vérifie plus rien. On récupère des `any`, qu'il faut convertir avec une assertion de type (module 6) qui panique si on s'est trompé.\n\nLa version `any` a un autre coût : chaque valeur rangée dans un `any` est emballée dans une interface de 16 octets, souvent copiée sur le tas. La bibliothèque standard a vécu avec ces compromis : `math.Max` ne prend que des `float64`, et `sort.Slice` utilise la réflexion.\n\n## Un type générique\n\nAvec les generics, on déclare la pile avec un **paramètre de type**, entre crochets :\n\n```go\ntype Stack[T any] struct {\n\tvals []T\n}\n\nfunc (s *Stack[T]) Push(val T) {\n\ts.vals = append(s.vals, val)\n}\n```\n\nLis `[T any]` comme « pour n'importe quel type T ». `T` est le nom du paramètre (une majuscule, par convention), `any` est sa **contrainte** : l'interface qui dit quels types sont acceptés. Dans le corps, `T` s'utilise comme un type ordinaire. Les méthodes rappellent le paramètre dans leur récepteur : `(s *Stack[T])`.\n\nPour utiliser la pile, on l'**instancie** en donnant le type réel :\n\n```go\nvar undo Stack[ConfigChange]\nundo.Push(change)\nundo.Push(\"timeout\") // erreur de compilation :\n// cannot use \"timeout\" (untyped string constant) as ConfigChange value in argument to undo.Push\n```\n\nLe bug du scénario devient une erreur de compilation. Et `Stack` seul, sans type, ne veut rien dire : `var s Stack` donne « cannot use generic type Stack[T any] without instantiation ».\n\n## Renvoyer « rien » : var zero T\n\n`Pop` doit renvoyer quelque chose quand la pile est vide. Mais quoi ? `nil` n'est pas une valeur valide pour un `int`, `0` ne l'est pas pour une `string`. La solution : déclarer une variable de type `T` sans l'initialiser. Elle vaut la **valeur zéro** de `T`, quel qu'il soit (module 1).\n\n```go\nfunc (s *Stack[T]) Pop() (T, bool) {\n\tif len(s.vals) == 0 {\n\t\tvar zero T\n\t\treturn zero, false\n\t}\n\ttop := s.vals[len(s.vals)-1]\n\ts.vals = s.vals[:len(s.vals)-1]\n\treturn top, true\n}\n```\n\nLe booléen dit si la valeur est réelle : c'est l'idiome « virgule ok » que tu connais déjà pour les maps.\n\n::checkpoint{id=\"c1\"}\n\n## any ne permet rien : comparable\n\n`any` accepte tous les types, donc le compilateur n'autorise sur un `T any` que ce qui marche pour **tous** les types : le stocker, le copier, le renvoyer. Pas l'addition, pas la comparaison. Une méthode `Contains` qui ferait `v == val` est refusée, car `T` pourrait être une slice ou une map, qu'on ne peut pas comparer.\n\n::checkpoint{id=\"c2\"}\n\nPour comparer avec `==` et `!=`, il faut la contrainte prédéclarée **`comparable`** : les types numériques, les strings, les booléens, les pointeurs, les channels, les interfaces, et les structs ou tableaux composés de ces types. C'est aussi la contrainte des clés de map.\n\n## Des fonctions génériques\n\nUne fonction peut aussi avoir des paramètres de type, placés entre son nom et ses paramètres ordinaires :\n\n```go\nfunc Index[T comparable](s []T, v T) int { … }\n```\n\nÀ l'appel, on n'écrit en général pas le type : le compilateur le **déduit** des arguments (c'est l'inférence de type, détaillée en leçon 2).\n\n::checkpoint{id=\"c3\"}\n\n> **Sous le capot :** contrairement à Java, Go ne remplace pas `T` par une interface à l'exécution : une `Stack[int]` contient une vraie `[]int`, avec des éléments de 8 octets, sans emballage. Mesuré avec Go 1.27 : empiler 1 000 entiers (de 1000 à 1999) dans une pile de `any` coûte 1 011 allocations (une par valeur emballée, plus l'agrandissement de la slice), contre 12 pour `Stack[int]` (seulement l'agrandissement). Chaque élément d'une `[]any` occupe 16 octets, contre 8 pour un `int`. La leçon 4 montre comment le compilateur génère le code d'une fonction générique, en le partageant entre types de même forme.\n\n> **Si tu viens de Java/Groovy :** `Stack[T any]` correspond à `class Stack<T>`, et `[T comparable]` à une borne comme `<T extends Comparable<T>>`, en plus simple. Trois différences importantes. **Pas d'effacement de type** : en Java, `List<Integer>` devient `List` d'`Object` à l'exécution, chaque `int` est emballé dans un `Integer` ; en Go, `Stack[int]` stocke des `int`. **Pas de types bruts** : Java tolère `List` sans paramètre, Go refuse `Stack` sans instanciation. **Pas de jokers** (`? extends T`, `? super T`) : ils n'existent pas en Go. Et Groovy, qui ignore les generics à l'exécution comme Java, n'a pas d'équivalent à la vérification que fait le compilateur Go.\n\n> **Dans Laravel Go :** les paramètres de type servent surtout à **nommer le type que le framework doit fabriquer ou lire**. `model.Query[models.Post]()` construit une requête qui renvoie des `Post`, `r.Validate[NewPost]()` décode et valide le formulaire dans une struct `NewPost`, et `model.FromRoute[models.Post](r, \"post\")` charge le modèle nommé par l'URL ([Handlers](https://laravel.com/go/docs/handlers)). Dans ces trois cas, aucun argument ne permet au compilateur de deviner le type : on l'écrit entre crochets. Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Utiliser `Stack` sans instanciation** : il faut `Stack[int]`.\n- **Renvoyer `nil` pour un `T` quelconque** : ne compile pas ; `var zero T`.\n- **Comparer des `T any`** : il faut `[T comparable]`.\n- **Écrire des generics par réflexe** : si une seule version concrète existe, un type concret suffit (leçon 4).\n- **Garder une API en `any`** quand tous les appelants rangent le même type : la vérification du compilateur est gratuite.\n\n## À retenir\n\n- Un conteneur de `any` déplace les erreurs de type à l'exécution et emballe chaque valeur.\n- `[T any]` déclare un paramètre de type ; la contrainte dit quels types sont acceptés.\n- Un type générique s'instancie avant usage : `Stack[int]`.\n- `var zero T` donne la valeur zéro de n'importe quel `T`.\n- `any` ne permet ni `==` ni `!=` ; `comparable` les permet.\n\n## Pour aller plus loin\n\n- [Tour of Go : paramètres de type](https://go.dev/tour/generics/1) et [types génériques](https://go.dev/tour/generics/2)\n- [Tutoriel officiel : débuter avec les generics](https://go.dev/doc/tutorial/generics)\n- [Le blog Go : An Introduction To Generics](https://go.dev/blog/intro-generics)\n- [La spécification : déclarations de paramètres de type](https://go.dev/ref/spec#Type_parameter_declarations)\n- [Go by Example : generics](https://gobyexample.com/generics)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 8, pages 205 à 211.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch07",
+    "title": "Generics et itérateurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\ntype Stack[T any] struct{ vals []T }\n\nfunc (s *Stack[T]) Push(v T) { s.vals = append(s.vals, v) }\n\nfunc (s *Stack[T]) Pop() (T, bool) {\n\tif len(s.vals) == 0 {\n\t\tvar zero T\n\t\treturn zero, false\n\t}\n\ttop := s.vals[len(s.vals)-1]\n\ts.vals = s.vals[:len(s.vals)-1]\n\treturn top, true\n}\n\nfunc main() {\n\tvar s Stack[string]\n\ts.Push(\"a\")\n\ts.Push(\"b\")\n\tv1, _ := s.Pop()\n\tv2, _ := s.Pop()\n\tv3, ok := s.Pop()\n\tfmt.Printf(\"%s %s %q %v\\n\", v1, v2, v3, ok)\n}\n",
+     "id": "c1",
+     "prompt": "Une pile générique de strings, vidée une fois de trop. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Ça compile : tous les types Go sont comparables",
+      "Erreur de compilation : invalid operation: v == val (incomparable types in type set) ; il faut la contrainte comparable",
+      "Ça compile, mais panique si T est une slice",
+      "Ça compile seulement si T est un pointeur"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Tu ajoutes à `Stack[T any]` une méthode `Contains(v T) bool` qui compare chaque élément avec `==`. Que se passe-t-il ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\nfunc Index[T comparable](s []T, v T) int {\n\tfor i, x := range s {\n\t\tif x == v {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\n\ntype Point struct{ X, Y int }\n\nfunc main() {\n\tfmt.Println(\n\t\tIndex([]string{\"a\", \"b\"}, \"b\"),\n\t\tIndex([]Point{{1, 2}, {3, 4}}, Point{3, 4}),\n\t\tIndex([]float64{1.5}, 2),\n\t)\n}\n",
+     "id": "c3",
+     "prompt": "Une fonction générique de recherche, appelée avec trois types différents. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-generics-motivation",
+     "label": "Sans generics, un conteneur réutilisable stocke des any : on perd la vérification du compilateur (assertions qui paniquent à l'exécution) et chaque valeur est emballée dans une interface"
+    },
+    {
+     "id": "go-type-parameter",
+     "label": "Un paramètre de type se déclare entre crochets, avec une contrainte : [T any] ; on l'utilise ensuite comme un type ordinaire"
+    },
+    {
+     "id": "go-generic-type",
+     "label": "Un type générique (type Stack[T any] struct) doit être instancié avec un type (Stack[int]) avant usage ; ses méthodes reprennent le paramètre dans le récepteur (s *Stack[T])"
+    },
+    {
+     "id": "go-generic-zero-value",
+     "label": "Pour renvoyer « rien » d'un type T inconnu, on déclare var zero T : la valeur zéro de T, quelle qu'elle soit"
+    },
+    {
+     "id": "go-comparable",
+     "label": "La contrainte any n'autorise ni == ni != ; la contrainte comparable les autorise, pour les types comparables (pas les slices, maps ni fonctions)"
+    }
+   ],
+   "duration_min": 40,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Plus de vérification à la compilation (assertions qui paniquent) et une interface de 16 octets par valeur, souvent allouée sur le tas.",
+     "concept": "go-generics-motivation",
+     "front": "Que coûte un conteneur de any, comparé à un conteneur générique ?",
+     "id": "fc1"
+    },
+    {
+     "back": "type Stack[T any] struct{ vals []T } ; func (s *Stack[T]) Push(v T) ; var s Stack[int]",
+     "concept": "go-generic-type",
+     "front": "Déclarer une pile générique et l'utiliser ?",
+     "id": "fc2"
+    },
+    {
+     "back": "var zero T ; return zero, false",
+     "concept": "go-generic-zero-value",
+     "front": "Renvoyer « rien » d'un type T ?",
+     "id": "fc3"
+    },
+    {
+     "back": "T pourrait être une slice, une map ou une fonction, non comparables. Il faut [T comparable].",
+     "concept": "go-comparable",
+     "front": "Pourquoi == est-il refusé sur un T any ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Entre le nom et les paramètres : func Index[T comparable](s []T, v T) int",
+     "concept": "go-type-parameter",
+     "front": "Où se placent les paramètres de type d'une fonction ?",
+     "id": "fc5"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Nom (souvent T) déclaré entre crochets, qui représente un type choisi par l'appelant : comme un paramètre de fonction, mais pour un type.",
+     "term": "paramètre de type"
+    },
+    {
+     "definition": "Interface qui dit quels types peuvent remplacer un paramètre de type, et donc quelles opérations sont permises sur lui.",
+     "term": "contrainte"
+    },
+    {
+     "definition": "Le fait de remplacer les paramètres de type par des types réels : Stack[int] est une instanciation de Stack.",
+     "term": "instanciation"
+    }
+   ],
+   "id": "go-ch07-l01",
+   "labs": [
+    {
+     "difficulty": 2,
+     "id": "go-ch07-l01-lab-typed-stack",
+     "passed": false,
+     "role": "lab",
+     "title": "Échauffement : une pile qui connaît son type",
+     "xp": 40
+    }
+   ],
+   "next_id": "go-ch07-l02",
+   "previous_id": null,
+   "quiz_id": "go-ch07-l01-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 3
+   },
+   "source": {
+    "chapter": 8,
+    "pages": "205-211"
+   },
+   "title": "Pourquoi les generics : un premier type générique",
+   "visuals": {},
+   "xp": 40
+  },
+  "name": "lesson:go-ch07-l01",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nLe tableau de bord de Relay calcule des statistiques sur des latences (`time.Duration`), des tailles de file (`int`), des taux d'erreur (`float64`) et des températures de machines (`Celsius`). Il existe donc `MaxDuration`, `MaxInt`, `MaxFloat`… et le jour où on corrige un bug dans l'une (le cas de la slice vide), on oublie les trois autres. L'alternative, tout convertir en `float64` comme le fait `math.Max`, perd de la précision sur les grands `int64` et oblige à reconvertir partout.\n\nUne seule fonction `Max` suffit, à condition de pouvoir dire au compilateur « n'importe quel type qui supporte `<` ». C'est le rôle des **contraintes**.\n\n## Des fonctions génériques\n\nUne fonction générique déclare ses paramètres de type après son nom. Elle peut en avoir plusieurs, séparés par des virgules : `Map[T1, T2 any]` transforme une slice de `T1` en slice de `T2`. Ces trois fonctions, données dans la proposition officielle des generics, sont le « bonjour le monde » des generics :\n\n::checkpoint{id=\"c1\"}\n\nAvant les generics, il fallait les réécrire pour chaque type de slice. Depuis Go 1.21, le package `slices` fournit les plus utiles (`slices.Index`, `slices.Contains`, `slices.SortFunc`, `slices.Max`…) : préfère-les à tes propres versions.\n\n## Une interface comme contrainte\n\nToute interface peut servir de contrainte. Avec `[T fmt.Stringer]`, seuls les types qui ont une méthode `String() string` sont acceptés, et le code peut appeler `v.String()` :\n\n```go\ntype Pair[T fmt.Stringer] struct {\n\tVal1, Val2 T // deux valeurs du MÊME type\n}\n```\n\nCe qu'apporte le paramètre de type par rapport à une simple interface : `Val1` et `Val2` sont garanties **du même type concret**. Deux champs de type `fmt.Stringer` pourraient contenir un `Point2D` et un `time.Duration`.\n\nUne interface peut elle-même avoir un paramètre de type, pour parler de « ce même type » dans ses méthodes :\n\n```go\ntype Differ[T any] interface {\n\tfmt.Stringer\n\tDiff(T) float64\n}\n\nfunc FindCloser[T Differ[T]](p1, p2 Pair[T]) Pair[T] { … }\n```\n\n`[T Differ[T]]` se lit : « T doit avoir une méthode `Diff` qui prend un autre T ». Un `Point2D` qui a `Diff(Point2D) float64` convient.\n\n## Les termes de type : autoriser des opérateurs\n\nLes méthodes ne suffisent pas pour `<`, `+` ou `%` : aucune méthode ne les décrit. On liste donc des **types** dans l'interface, séparés par `|` :\n\n```go\ntype Integer interface {\n\tint | int8 | int16 | int32 | int64 |\n\t\tuint | uint8 | uint16 | uint32 | uint64 | uintptr\n}\n```\n\nL'idée clé : **une contrainte décrit un ensemble de types**, et le compilateur n'autorise sur `T` que ce qui marche pour **tous** les types de l'ensemble. `%` marche pour tous les entiers, donc `Integer` l'autorise. Le résultat dépend du type réel :\n\n::checkpoint{id=\"c2\"}\n\n**Le tilde `~`.** Par défaut, un terme vise le type **exact**. `int` n'accepte pas `type Millis int`, et l'erreur le dit : « possibly missing ~ for int ». Écrire `~int` accepte **tout type dont le type sous-jacent est `int`** (module 6, leçon 2). Dans une contrainte numérique, mets presque toujours `~`, sinon tes propres types en sont exclus.\n\n::checkpoint{id=\"c3\"}\n\n::visual{id=\"go-ch07-type-sets\"}\n\n**cmp.Ordered.** Le cas le plus courant, « tout ce qui se compare avec `<` », est fourni par le package `cmp` depuis Go 1.21 : `cmp.Ordered` contient les entiers, les flottants et les chaînes, tous avec `~`. Le même package offre `cmp.Compare(a, b)` (-1, 0 ou 1) et `cmp.Less(a, b)`. Attention aux opérateurs : `+` est permis sous `cmp.Ordered` (les chaînes se concatènent), mais pas `-` ni `%`, que les chaînes n'ont pas.\n\n**Méthodes et termes ensemble.** Une contrainte peut exiger les deux : `interface{ ~int; String() string }` accepte un type déclaré à partir de `int` **et** doté de `String`. Le compilateur accepte même une contrainte impossible (`interface{ int; String() string }`, puisque `int` n'a pas de méthode), mais refuse toute instanciation : « int does not satisfy … (missing method String) ».\n\n**Seulement des contraintes.** Une interface qui contient des termes de type ne peut pas servir de type ordinaire : `var x Integer` donne « cannot use type Integer outside a type constraint: interface contains type constraints ».\n\n## Inférence de type, et ses limites\n\nÀ l'appel, on n'écrit presque jamais les types : le compilateur les **déduit** des arguments (`Map(kept, func(s string) int {…})` donne `T1 = string`, `T2 = int`). Deux cas où il faut les écrire :\n\n- un paramètre de type qui n'apparaît que dans le **retour** ;\n- une fonction générique utilisée comme **valeur** sans contexte qui fixe son type : `f := Sum` donne « cannot use generic function Sum without instantiation » ; il faut `f := Sum[int]`.\n\n::checkpoint{id=\"c4\"}\n\n**Les constantes aussi sont limitées par l'ensemble.** Avec `Integer`, qui contient `int8`, `in + 1_000` est refusé (« cannot convert 1_000 (untyped int constant 1000) to type T ») : 1 000 ne tient pas dans un `int8`. `in + 100` est accepté.\n\n> **Sous le capot :** une contrainte n'existe qu'à la compilation. Le compilateur s'en sert pour deux choses : vérifier chaque instanciation (le type est-il dans l'ensemble ?) et vérifier le corps de la fonction (l'opération est-elle valable pour tout l'ensemble ?). C'est pour cela que l'erreur sur `1_000` apparaît dès la déclaration de la fonction, avant tout appel. À l'exécution, une fonction comme `Half` est compilée en une version par « forme » de type (leçon 4) : `Half[int]` et `Half[float64]` sont deux codes machine différents, l'un avec une division entière, l'autre avec une division flottante. Vérifié avec Go 1.27.\n\n> **Si tu viens de Java/Groovy :** une contrainte d'interface comme `[T fmt.Stringer]` ressemble à une borne Java `<T extends Stringer>`, et `[T Differ[T]]` à la borne récursive `<T extends Comparable<T>>`. Les termes de type, eux, n'ont pas d'équivalent : Java ne permet pas d'écrire « `int` ou `double` », et ses generics ne marchent qu'avec des objets, d'où `Integer` et l'emballage. En Go, `Max[T cmp.Ordered]` compare directement des `int` avec `<`. Pas de jokers `? extends` non plus : l'inférence et les contraintes couvrent la plupart des besoins.\n\n> **Dans Laravel Go :** la documentation des vues illustre la limite de l'inférence. On peut rendre une fonction des packages `str`, `number` ou `date` disponible dans les templates en l'ajoutant aux `ViewFuncs` de l'application, mais « une fonction générique a besoin de son type entre crochets » : `number.Cents[int64]` ([Templates](https://laravel.com/go/docs/templates)). Passée comme valeur, sans appel, la fonction ne fournit aucun argument dont déduire le type : il faut l'instancier. Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Oublier `~`** dans une contrainte numérique : tes types nommés (`Celsius`, `Millis`) sont refusés.\n- **Supposer un opérateur** que tous les types de l'ensemble n'ont pas : `-` sous `cmp.Ordered`, `%` sous un ensemble qui contient `float64`.\n- **Une constante trop grande** pour l'un des types de l'ensemble.\n- **Utiliser une interface à termes de type comme type de variable** : réservée aux contraintes.\n- **Réécrire `slices.Index` ou `slices.Max`** : la bibliothèque standard les fournit.\n\n## À retenir\n\n- Une fonction générique écrit un algorithme une fois pour tous les types.\n- Toute interface peut être une contrainte ; une interface générique (`Differ[T]`) relie des valeurs du même type.\n- Une contrainte décrit un ensemble de types ; les opérations permises sont celles de tous les types de l'ensemble.\n- `~int` accepte les types déclarés à partir de `int` ; `cmp.Ordered` couvre les types ordonnés.\n- Le compilateur déduit les types des arguments ; sinon, on les écrit entre crochets.\n\n## Pour aller plus loin\n\n- [Tour of Go : fonctions génériques](https://go.dev/tour/generics/1)\n- [Le blog Go : An Introduction To Generics](https://go.dev/blog/intro-generics) (ensembles de types et `~`)\n- [Le blog Go : Everything You Always Wanted to Know About Type Inference](https://go.dev/blog/type-inference)\n- [La spécification : ensembles de types et interfaces générales](https://go.dev/ref/spec#General_interfaces)\n- [La documentation du package cmp](https://pkg.go.dev/cmp) et [du package slices](https://pkg.go.dev/slices)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 8, pages 211 à 218.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch07",
+    "title": "Generics et itérateurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\nfunc Map[T1, T2 any](s []T1, f func(T1) T2) []T2 {\n\tr := make([]T2, len(s))\n\tfor i, v := range s {\n\t\tr[i] = f(v)\n\t}\n\treturn r\n}\n\nfunc Filter[T any](s []T, keep func(T) bool) []T {\n\tvar r []T\n\tfor _, v := range s {\n\t\tif keep(v) {\n\t\t\tr = append(r, v)\n\t\t}\n\t}\n\treturn r\n}\n\nfunc Reduce[T1, T2 any](s []T1, init T2, f func(T2, T1) T2) T2 {\n\tr := init\n\tfor _, v := range s {\n\t\tr = f(r, v)\n\t}\n\treturn r\n}\n\nfunc main() {\n\twords := []string{\"One\", \"Potato\", \"Two\", \"Potato\"}\n\tkept := Filter(words, func(s string) bool { return s != \"Potato\" })\n\tlengths := Map(kept, func(s string) int { return len(s) })\n\tsum := Reduce(lengths, 0, func(acc, n int) int { return acc + n })\n\tfmt.Println(kept, lengths, sum)\n}\n",
+     "id": "c1",
+     "prompt": "Map, Filter et Reduce génériques, enchaînés. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\ntype Number interface{ ~int | ~float64 }\n\nfunc Half[T Number](x T) T { return x / 2 }\n\ntype Celsius float64\n\nfunc main() {\n\tfmt.Println(Half(7), Half(7.0), Half(Celsius(9)))\n}\n",
+     "id": "c2",
+     "prompt": "La même fonction générique, avec trois types. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "30",
+      "Erreur : Millis does not satisfy Integer (possibly missing ~ for int in Integer)",
+      "Une panique à l'exécution",
+      "60"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "`type Integer interface{ int | int64 }`, `func Sum[T Integer](xs ...T) T`, et `type Millis int`. Que donne `Sum(Millis(10), Millis(20))` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Convert(x)",
+      "Convert[int64](x)",
+      "Convert[int, int64](x), car T2 n'apparaît que dans le type de retour : rien ne permet de le déduire",
+      "int64(Convert(x))"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "`func Convert[T1, T2 Integer](in T1) T2 { return T2(in) }`. Comment appeler Convert pour transformer un int en int64 ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-generic-functions",
+     "label": "Une fonction générique abstrait un algorithme (Map, Filter, Reduce) une fois pour tous les types ; plusieurs paramètres de type se séparent par des virgules"
+    },
+    {
+     "id": "go-interface-constraint",
+     "label": "Toute interface peut servir de contrainte : [T fmt.Stringer] exige la méthode ; une interface peut elle-même avoir un paramètre de type (Differ[T]) pour parler du même type T"
+    },
+    {
+     "id": "go-type-sets",
+     "label": "Une contrainte décrit un ensemble de types ; les termes de type (int | float64) listent des types exacts, ~int accepte tout type dont le type sous-jacent est int ; les opérateurs permis sont ceux valables pour tous les types de l'ensemble"
+    },
+    {
+     "id": "go-cmp-ordered",
+     "label": "cmp.Ordered regroupe les types ordonnés (nombres et chaînes, avec ~) ; cmp.Compare renvoie -1, 0 ou 1 et cmp.Less un booléen"
+    },
+    {
+     "id": "go-type-inference",
+     "label": "Le compilateur déduit les types des arguments ; un paramètre de type utilisé seulement en retour, ou une fonction générique passée comme valeur, s'écrit explicitement : Convert[int, int64](x)"
+    },
+    {
+     "id": "go-constraint-only-interface",
+     "label": "Une interface qui contient des termes de type ne sert que de contrainte (pas de variable de ce type) ; les constantes et opérateurs utilisables dépendent de tous les types de l'ensemble"
+    }
+   ],
+   "duration_min": 50,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Un ensemble de types. Les opérations permises sur T sont celles valables pour tous les types de l'ensemble.",
+     "concept": "go-type-sets",
+     "front": "Que décrit une contrainte ?",
+     "id": "fc1"
+    },
+    {
+     "back": "int : le type exact. ~int : tout type dont le type sous-jacent est int (type Millis int).",
+     "concept": "go-type-sets",
+     "front": "int contre ~int dans une contrainte ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Entiers, flottants et chaînes (avec ~). < <= > >= == != et + ; pas - ni %.",
+     "concept": "go-cmp-ordered",
+     "front": "Que contient cmp.Ordered, et quels opérateurs permet-il ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Quand un paramètre n'apparaît qu'en retour, ou quand la fonction générique est utilisée comme valeur : Sum[int].",
+     "concept": "go-type-inference",
+     "front": "Quand faut-il écrire les paramètres de type à l'appel ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Non : une interface à termes de type ne sert que de contrainte.",
+     "concept": "go-constraint-only-interface",
+     "front": "Peut-on déclarer var x interface{ int | float64 } ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Exiger une méthode qui prend un autre T : relier des valeurs du même type concret.",
+     "concept": "go-interface-constraint",
+     "front": "À quoi sert [T Differ[T]] ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Un type écrit dans une interface de contrainte, seul ou séparé par | : int | float64. ~int est un terme qui vise tous les types dont le type sous-jacent est int.",
+     "term": "terme de type"
+    },
+    {
+     "definition": "L'ensemble des types qui satisfont une contrainte. any : tous ; ~int | ~int64 : int, int64 et tous les types déclarés à partir d'eux.",
+     "term": "ensemble de types (type set)"
+    },
+    {
+     "definition": "Le compilateur déduit les paramètres de type à partir des arguments de l'appel, pour qu'on n'ait pas à les écrire.",
+     "term": "inférence de type"
+    }
+   ],
+   "id": "go-ch07-l02",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch07-l02-lab-stats",
+     "passed": false,
+     "role": "lab",
+     "title": "Des statistiques pour tous les types",
+     "xp": 55
+    }
+   ],
+   "next_id": "go-ch07-l03",
+   "previous_id": "go-ch07-l01",
+   "quiz_id": "go-ch07-l02-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 8,
+    "pages": "211-218"
+   },
+   "title": "Fonctions génériques et contraintes",
+   "visuals": {
+    "go-ch07-type-sets": {
+     "concept": "go-type-sets",
+     "entry": "TypeSets.tsx",
+     "format": "interactive",
+     "id": "go-ch07-type-sets",
+     "justification": "Une contrainte est un ensemble de types : cliquer sur une contrainte et voir, type par type, lequel la satisfait, pourquoi, et quels opérateurs elle autorise, rend concrets le rôle de ~ et la différence entre méthodes et termes de type.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 50
+  },
+  "name": "lesson:go-ch07-l02",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nRelay indexe ses jobs par date d'échéance dans un arbre binaire de recherche, et ses machines par nom dans un autre. Le premier arbre range des `time.Time`, le second des structs `Machine`. Avec `cmp.Ordered` comme contrainte, aucun des deux ne marche : `time.Time` n'est pas un type ordonné au sens de `<` (on compare avec sa méthode `Compare`), et une struct non plus.\n\nLa solution du livre est élégante : ne pas demander au type de savoir se comparer, mais **demander à l'utilisateur de l'arbre une fonction de comparaison**. Un même `Tree[T]` sert alors pour les entiers, les dates, les structs, dans n'importe quel ordre.\n\n## Une structure générique\n\nOn sépare l'arbre (ce que voit l'utilisateur) de ses nœuds (le détail interne). Les deux sont génériques, et un nœud pointe vers des nœuds **du même type** :\n\n```go\ntype Node[T any] struct {\n\tval         T\n\tleft, right *Node[T]\n}\n\ntype Tree[T any] struct {\n\tcmp  func(a, b T) int\n\troot *Node[T]\n}\n\nfunc NewTree[T any](f func(a, b T) int) *Tree[T] {\n\treturn &Tree[T]{cmp: f}\n}\n```\n\nLa contrainte est `any` : l'arbre ne compare jamais lui-même deux `T`, il appelle `t.cmp`. Une **fonction de comparaison** renvoie un nombre négatif si `a` vient avant `b`, zéro s'ils sont équivalents, positif sinon. C'est la convention de `cmp.Compare`, de `slices.SortFunc`, de `strings.Compare` et de la méthode `Compare` de `time.Time`.\n\n## Trois façons de fournir l'ordre\n\n- **`cmp.Compare[int]`** pour un type ordonné. Le `[int]` est obligatoire : on passe la fonction **comme valeur**, sans l'appeler, et aucun argument ne permet au compilateur de deviner le type (leçon 2).\n- **Une fonction à toi**, pour une struct : comparer le nom, puis l'âge en cas d'égalité. `cmp.Or` (Go 1.22) renvoie le premier de ses arguments qui n'est pas zéro, ce qui rend ces comparaisons à plusieurs critères très lisibles.\n- **Une expression de méthode** (module 6, leçon 1) : si `Person` a une méthode `Order(other Person) int`, alors `Person.Order` est une fonction `func(Person, Person) int`. Pour les dates, `time.Time.Compare` fait l'affaire.\n\n::checkpoint{id=\"c1\"}\n\n## comparable et les interfaces\n\n`comparable` paraît sûr : le compilateur refuse `Same([]int{1}, []int{1})`. Mais les **interfaces** sont comparables (module 6, leçon 5), donc `Same[Thinger]` compile, quelle que soit la valeur rangée dans l'interface. Si c'est une slice, `==` panique à l'exécution.\n\n::checkpoint{id=\"c2\"}\n\nEn pratique : une structure générique dont la contrainte est `comparable` (un ensemble, un cache, une map) peut paniquer si quelqu'un l'instancie avec un type interface et y range des valeurs non comparables. Préfère des clés de types concrets (chaînes, entiers, structs simples) ; si une API doit accepter des interfaces, documente-le.\n\n## Une méthode ne peut pas exiger plus que son type\n\nUn ensemble générique `Set[T comparable]` a des méthodes `Add`, `Has`, `Union`… qui n'ont besoin que de `==`. Pour renvoyer ses éléments **triés**, il faudrait `<`, donc `cmp.Ordered`. Une méthode ne peut pas durcir la contrainte du type : dans `func (s Set[T]) …`, `T` reste `comparable`. On écrit alors une **fonction** avec sa propre contrainte, qui n'acceptera que les `Set` dont les éléments s'ordonnent.\n\n::checkpoint{id=\"c3\"}\n\nLa bibliothèque standard suit cette règle partout : `slices.Sort` (qui exige `cmp.Ordered`) et `slices.SortFunc` (qui accepte tout type, avec une fonction de comparaison) sont deux fonctions, et `maps.Keys` renvoie des clés que `slices.Sorted` trie seulement si elles sont ordonnées.\n\n> **Sous le capot :** `struct{}` est un type de taille nulle : `unsafe.Sizeof(struct{}{})` vaut 0. On lit souvent qu'un ensemble `map[T]struct{}` économise de la mémoire par rapport à `map[T]bool`. Mesuré avec Go 1.27 sur un million de clés `int64`, c'est faux : les deux occupent 36,1 octets par entrée, car le runtime aligne chaque case de la table. On écrit `struct{}` pour **dire** « seules les clés comptent », pas pour gagner de la place. Côté code généré, `Node[*Job]` et `Node[*Machine]` partagent les mêmes méthodes compilées : tous les types pointeurs ont la même forme pour le compilateur (leçon 4). Enfin, l'appel `t.cmp(v, n.val)` passe par une valeur de fonction : un appel indirect, que le compilateur ne peut en général pas *inliner*. Pour un arbre de `int` sur un chemin critique, une version spécialisée peut être plus rapide ; mesure avant de t'en soucier (module 13).\n\n> **Si tu viens de Java/Groovy :** le motif est celui de `TreeMap(Comparator<? super K>)` : la collection reçoit un comparateur au lieu d'exiger `Comparable`. La fonction de comparaison Go joue le rôle du `Comparator`, `cmp.Or` celui de `Comparator.comparing(...).thenComparing(...)`, et l'expression de méthode `Person.Order` celui de la référence de méthode `Person::order`. En Groovy, l'opérateur `<=>` renvoie aussi -1, 0 ou 1 : c'est exactement la convention de `cmp.Compare`.\n\n> **Dans Laravel Go :** les types génériques apparaissent dans l'API publique. Un choix proposé dans une commande de console est un `console.Item[Environment]`, dont le champ `Value` a le type de l'énumération ([Console](https://laravel.com/go/docs/console)). Le fournisseur d'utilisateurs de l'authentification est `auth.ModelUsers[User]`, une struct générique que l'on peut **embarquer** (module 6, leçon 3) pour remplacer certaines méthodes : `type Users struct{ auth.ModelUsers[User] }` ([Authentication](https://laravel.com/go/docs/authentication)). Et une règle de validation qui vérifie qu'un identifiant existe en base s'écrit `model.Exists[models.Tag]()` ([Model relationships](https://laravel.com/go/docs/model-relationships)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Exiger `cmp.Ordered`** pour une structure qui devrait aussi accepter des structs ou des `time.Time` : une fonction de comparaison est plus souple.\n- **Oublier l'instanciation** en passant `cmp.Compare` comme valeur : il faut `cmp.Compare[int]`.\n- **Une fonction de comparaison incohérente** (qui dit `a < b` et `b < a`) : l'arbre perd des éléments sans erreur.\n- **Instancier une structure `comparable` avec un type interface** et y ranger des slices : panique à l'exécution.\n- **Chercher à durcir la contrainte dans une méthode** : écris une fonction.\n\n## À retenir\n\n- Une structure générique se compose de types génériques (`Tree[T]`, `Node[T]`) et d'un constructeur générique.\n- Une fonction de comparaison `func(a, b T) int` rend la structure utilisable avec tous les types.\n- `cmp.Compare[int]`, une fonction à toi, ou une expression de méthode fournissent l'ordre.\n- `comparable` accepte les interfaces, dont `==` peut paniquer à l'exécution.\n- Une méthode garde la contrainte de son type ; pour exiger plus, écris une fonction.\n\n## Pour aller plus loin\n\n- [Le blog Go : All your comparable types](https://go.dev/blog/comparable), l'article de Robert Griesemer cité par le livre.\n- [La documentation de cmp.Or](https://pkg.go.dev/cmp#Or) et [de slices.SortFunc](https://pkg.go.dev/slices#SortFunc)\n- [Tour of Go : types génériques](https://go.dev/tour/generics/2)\n- [Le blog Go : Deconstructing Type Parameters](https://go.dev/blog/deconstructing-type-parameters), sur la signature de `slices.Clone`.\n\n> **Source :** *Learning Go*, 2e éd., chapitre 8, pages 218 à 222.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch07",
+    "title": "Generics et itérateurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"cmp\"\n\t\"fmt\"\n)\n\ntype Node[T any] struct {\n\tval         T\n\tleft, right *Node[T]\n}\n\ntype Tree[T any] struct {\n\tcmp  func(a, b T) int\n\troot *Node[T]\n\tsize int\n}\n\nfunc NewTree[T any](f func(a, b T) int) *Tree[T] { return &Tree[T]{cmp: f} }\n\nfunc (t *Tree[T]) Add(v T) {\n\tp := &t.root\n\tfor *p != nil {\n\t\tswitch c := t.cmp(v, (*p).val); {\n\t\tcase c < 0:\n\t\t\tp = &(*p).left\n\t\tcase c > 0:\n\t\t\tp = &(*p).right\n\t\tdefault:\n\t\t\treturn\n\t\t}\n\t}\n\t*p = &Node[T]{val: v}\n\tt.size++\n}\n\ntype Person struct {\n\tName string\n\tAge  int\n}\n\nfunc (p Person) Order(o Person) int {\n\treturn cmp.Or(cmp.Compare(p.Name, o.Name), cmp.Compare(p.Age, o.Age))\n}\n\nfunc main() {\n\tints := NewTree(cmp.Compare[int])\n\tfor _, v := range []int{10, 30, 15, 30} {\n\t\tints.Add(v)\n\t}\n\tpeople := NewTree(Person.Order)\n\tpeople.Add(Person{\"Bob\", 30})\n\tpeople.Add(Person{\"Maria\", 35})\n\tpeople.Add(Person{\"Bob\", 30})\n\tpeople.Add(Person{\"Bob\", 50})\n\tfmt.Println(ints.size, people.size)\n}\n",
+     "id": "c1",
+     "prompt": "Un arbre générique qui reçoit sa fonction de comparaison. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\ntype Thinger interface{ Thing() }\n\ntype ThingerInt int\n\nfunc (ThingerInt) Thing() {}\n\ntype ThingerSlice []int\n\nfunc (ThingerSlice) Thing() {}\n\nfunc Same[T comparable](a, b T) bool { return a == b }\n\nfunc main() {\n\tdefer func() { fmt.Println(\"panic:\", recover()) }()\n\tvar a, b Thinger = ThingerInt(2), ThingerInt(2)\n\tfmt.Println(Same(a, b))\n\ta, b = ThingerSlice{1}, ThingerSlice{1}\n\tfmt.Println(Same(a, b))\n}\n",
+     "id": "c2",
+     "prompt": "Une fonction générique qui compare avec ==, appelée avec des interfaces. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "func (s Set[T]) Sorted() []T, en triant avec <",
+      "func (s Set[T cmp.Ordered]) Sorted() []T",
+      "Une fonction : func Sorted[T cmp.Ordered](s Set[T]) []T, qui pose sa propre contrainte",
+      "Impossible en Go"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Tu as `type Set[T comparable] struct{ m map[T]struct{} }` et tu veux une opération qui renvoie les éléments triés. Comment l'écrire ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-generic-data-structure",
+     "label": "Une structure générique (Tree[T], Node[T]) stocke des T et ses méthodes reçoivent le paramètre par le récepteur ; un constructeur générique (NewTree[T]) prépare ses champs"
+    },
+    {
+     "id": "go-ordering-func",
+     "label": "Plutôt que d'exiger cmp.Ordered, une structure peut recevoir une fonction de comparaison func(a, b T) int : elle accepte alors aussi les structs (cmp.Compare[int], une fonction, ou une expression de méthode Person.Order)"
+    },
+    {
+     "id": "go-comparable-interface-panic",
+     "label": "Une interface satisfait comparable à la compilation, mais == panique à l'exécution si la valeur rangée n'est pas comparable (une slice)"
+    },
+    {
+     "id": "go-method-constraint-limit",
+     "label": "Une méthode ne peut pas durcir la contrainte du type (Set[T comparable] ne peut pas avoir une méthode réservée aux T ordonnés) : on écrit alors une fonction, avec sa propre contrainte"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Pour accepter aussi les structs et time.Time, dans n'importe quel ordre.",
+     "concept": "go-ordering-func",
+     "front": "Pourquoi un arbre générique reçoit-il une fonction de comparaison plutôt que d'exiger cmp.Ordered ?",
+     "id": "fc1"
+    },
+    {
+     "back": "cmp.Compare[int], une fonction à soi (avec cmp.Or pour plusieurs critères), une expression de méthode (Person.Order, time.Time.Compare).",
+     "concept": "go-ordering-func",
+     "front": "Trois façons de fournir l'ordre à NewTree ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Non : une interface satisfait comparable, et == panique si elle contient une slice ou une map.",
+     "concept": "go-comparable-interface-panic",
+     "front": "comparable protège-t-il de toute panique de == ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Non. On écrit une fonction : func Sorted[T cmp.Ordered](s *Set[T]) []T.",
+     "concept": "go-method-constraint-limit",
+     "front": "Une méthode de Set[T comparable] peut-elle exiger cmp.Ordered ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Mesuré en Go 1.27 avec des clés int64 : non, même taille. struct{} sert à dire « seulement des clés ».",
+     "concept": "go-generic-data-structure",
+     "front": "map[T]struct{} économise-t-il de la mémoire par rapport à map[T]bool ?",
+     "id": "fc5"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Fonction func(a, b T) int qui renvoie un nombre négatif si a vient avant b, 0 s'ils sont équivalents, positif sinon. cmp.Compare en est une pour les types ordonnés.",
+     "term": "fonction de comparaison"
+    },
+    {
+     "definition": "Person.Order : la méthode Order transformée en fonction dont le premier paramètre est le récepteur (module 6, leçon 1).",
+     "term": "expression de méthode"
+    }
+   ],
+   "id": "go-ch07-l03",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch07-l03-lab-generic-set",
+     "passed": false,
+     "role": "lab",
+     "title": "Un ensemble générique",
+     "xp": 55
+    }
+   ],
+   "next_id": "go-ch07-l04",
+   "previous_id": "go-ch07-l02",
+   "quiz_id": "go-ch07-l03-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 3
+   },
+   "source": {
+    "chapter": 8,
+    "pages": "218-222"
+   },
+   "title": "Structures de données génériques",
+   "visuals": {},
+   "xp": 45
+  },
+  "name": "lesson:go-ch07-l03",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nAprès l'arrivée des generics, une équipe de Relay les a mis partout : `Repository[T any]`, `Service[T Entity]`, `Handler[Req, Resp any]`, et des contraintes à cinq méthodes. Le code compile, mais chaque nouveau développeur met une journée à comprendre une simple requête, les messages d'erreur font dix lignes, et la « version générique plus rapide » d'une fonction chaude est en fait plus lente.\n\nLes generics de Go sont volontairement **limités**. Savoir ce qu'ils ne font pas, ce qui a changé depuis le livre, et ce qu'ils coûtent vraiment, permet de les utiliser là où ils simplifient, et seulement là.\n\n## Ce que Go ne fait pas\n\n- **Pas de surcharge d'opérateurs** : un type à toi ne peut pas définir `+` ou `[]`. Le livre ajoute qu'on ne peut pas utiliser `range` sur un conteneur maison : c'était vrai à sa parution, ce ne l'est plus depuis Go 1.23 et les **itérateurs** (leçon 5).\n- **Pas de paramètres de type variadiques** : `...T` exige que tous les arguments aient le même type.\n- **Pas de spécialisation** (une version particulière pour `int` à côté de la version générique), pas de **curryfication** de paramètres de type, pas de **métaprogrammation** à la compilation.\n\n## Ce qui a changé : les méthodes génériques (Go 1.27)\n\nLe livre explique qu'une méthode ne peut pas avoir ses propres paramètres de type, ce qui empêche d'enchaîner `liste.Map(…).Reduce(…)`. **Go 1.27 a levé cette limite** : une méthode peut déclarer des paramètres de type, en plus de ceux de son récepteur.\n\n::checkpoint{id=\"c1\"}\n\nTrois précisions, vérifiées avec Go 1.27 :\n\n- il faut que le `go.mod` déclare `go 1.27` ou plus, sinon : « generic method requires go1.27 or later » ;\n- une **interface ne peut pas** déclarer de méthode générique : « interface method must have no type parameters » ;\n- comme une fonction générique, une méthode générique doit être instanciée pour servir de valeur : `words.Map[int]`.\n\n::checkpoint{id=\"c2\"}\n\n## Ce qu'il faut préférer : la bibliothèque standard\n\nAvant d'écrire une fonction générique, vérifie qu'elle n'existe pas déjà :\n\n- `slices` : `Index`, `Contains`, `Insert`, `Delete`, `Sort`, `SortFunc`, `BinarySearch`, `Max`, `Compact`, `Equal`… ;\n- `maps` : `Clone`, `Equal`, `Keys`, `Values`, `Collect`… ;\n- `cmp` : `Ordered`, `Compare`, `Less`, `Or` ;\n- `sync.OnceValue` et `sync.OnceValues` : une fonction exécutée une seule fois, qui mémorise son résultat (module 10).\n\n::checkpoint{id=\"c3\"}\n\n## Quand utiliser les generics\n\nUne règle simple, tirée du blog officiel : **utilise un paramètre de type quand tu écris exactement le même code pour plusieurs types**. Les cas typiques : les conteneurs (pile, ensemble, cache, file de priorité) et les algorithmes sur slices, maps et channels.\n\nNe les utilise **pas** :\n\n- quand le comportement **varie** selon le type : c'est le rôle des interfaces et de leurs méthodes ;\n- pour remplacer un paramètre interface « pour la performance » sans mesurer ;\n- pour une seule instanciation : un type concret est plus simple à lire.\n\n::checkpoint{id=\"c4\"}\n\n## Ce que coûtent les generics\n\nEn C++, le compilateur génère une copie complète du code pour chaque type utilisé. Go fait un compromis : il génère une copie par **forme de type** (*GC shape*). Deux types ont la même forme quand ils ont la même représentation en mémoire : `int` et `type MyInt int`, `float64` et `type Celsius float64`, et **tous les pointeurs**, quel que soit le type pointé. Pour que le code partagé sache à quel type il a affaire (pour appeler une méthode, par exemple), l'appelant lui passe un **dictionnaire** caché, propre à chaque instanciation.\n\n::visual{id=\"go-ch07-gc-shapes\"}\n\nConséquence : le binaire reste petit, la compilation rapide, et un appel de méthode à travers une contrainte peut coûter une indirection de plus. Le livre mesurait, en Go 1.20, un appel générique 30 % plus lent que l'appel par interface équivalent. Le compilateur a progressé depuis : dans le bac à sable du cours (Go 1.27, arm64), le même test donne 2,2 ns contre 2,1 ns, soit quelques pour cent. Le seul conseil durable : mesurer (module 13).\n\n> **Sous le capot :** `go tool nm` sur un programme qui appelle `Max(1, 2)`, `Max(MyInt(3), 4)`, `Max(1.5, 2.5)`, `Max(Celsius(1), 2)` et `Max(\"a\", \"b\")` ne montre que trois fonctions : `main.Max[go.shape.int]`, `main.Max[go.shape.float64]` et `main.Max[go.shape.string]`. Avec `First([]*A{…})` et `First([]*B{…})`, une seule : `main.First[go.shape.*uint8]`. L'assembleur (`go build -gcflags=-S`) montre l'appelant qui charge `main..dict.Max[main.MyInt]` dans un registre avant d'appeler le code partagé : c'est le dictionnaire. La fonction `Max[go.shape.int]` reçoit 24 octets d'arguments, le dictionnaire plus deux entiers. Vérifié avec Go 1.27.\n\n> **Si tu viens de Java/Groovy :** Java efface les types (un seul code, tout en `Object`, des conversions à l'exécution) ; C++ et Rust copient le code pour chaque type ; Go est entre les deux, avec ses formes et ses dictionnaires. Les méthodes génériques de Go 1.27 ressemblent aux méthodes génériques Java (`<R> Stream<R> map(Function<T, R>)`), avec une restriction que Java n'a pas : elles ne peuvent pas figurer dans une interface. Et la bibliothèque `slices` remplit le rôle des méthodes de `Collections` et d'une partie de l'API `Stream`, en fonctions plutôt qu'en méthodes chaînées.\n\n> **Dans Laravel Go :** le framework exige Go 1.27 et utilise les méthodes génériques dans son API. Le constructeur de requêtes `db.Table(\"users\")` a des méthodes comme `LazyByIDDesc[User](ctx, 500, \"id\")`, qui interroge la table page par page (500 lignes) et renvoie les lignes une à une, décodées en `User` : le paramètre de type est déclaré **sur la méthode**, pas sur `db.Table` ([Queries](https://laravel.com/go/docs/queries)). Sans méthodes génériques, une telle API devrait passer par une fonction qui prend la requête en argument. Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Des generics partout** : du code plus difficile à lire, pour un seul type réel.\n- **Remplacer une interface par un paramètre de type pour la vitesse** sans mesurer.\n- **Réécrire ce que `slices`, `maps` et `cmp` fournissent.**\n- **Utiliser une méthode générique avec un `go.mod` antérieur à 1.27**, ou espérer qu'elle satisfasse une interface.\n- **Croire le livre sur les méthodes génériques et `range`** : deux points ont changé depuis (Go 1.27 et Go 1.23).\n\n## À retenir\n\n- Pas de surcharge d'opérateurs, de paramètres variadiques typés, ni de spécialisation.\n- Depuis Go 1.27, les méthodes peuvent avoir leurs propres paramètres de type, mais pas dans une interface.\n- Le compilateur partage le code par forme de type et passe un dictionnaire par instanciation.\n- Generics pour du code identique sur plusieurs types ; interfaces pour un comportement qui varie.\n- Préfère `slices`, `maps`, `cmp` et `sync.OnceValue` à tes propres versions.\n\n## Pour aller plus loin\n\n- [Le blog Go : When To Use Generics](https://go.dev/blog/when-generics)\n- [La spécification : déclarations de méthodes (méthodes génériques)](https://go.dev/ref/spec#Method_declarations)\n- [La note de conception sur les formes GC et les dictionnaires](https://github.com/golang/proposal/blob/master/design/generics-implementation-dictionaries-go1.18.md)\n- [La documentation de sync.OnceValue](https://pkg.go.dev/sync#OnceValue) et [du package maps](https://pkg.go.dev/maps)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 8, pages 222 à 226.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch07",
+    "title": "Generics et itérateurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\ntype List[E any] []E\n\nfunc (l List[E]) Filter(keep func(E) bool) List[E] {\n\tvar r List[E]\n\tfor _, x := range l {\n\t\tif keep(x) {\n\t\t\tr = append(r, x)\n\t\t}\n\t}\n\treturn r\n}\n\nfunc (l List[E]) Map[F any](f func(E) F) List[F] {\n\tr := make(List[F], len(l))\n\tfor i, x := range l {\n\t\tr[i] = f(x)\n\t}\n\treturn r\n}\n\nfunc main() {\n\twords := List[string]{\"go\", \"relay\", \"laravel\"}\n\tlengths := words.\n\t\tFilter(func(w string) bool { return len(w) > 2 }).\n\t\tMap(func(w string) int { return len(w) })\n\tfmt.Println(lengths)\n}\n",
+     "id": "c1",
+     "prompt": "Une méthode générique (Go 1.27) qui permet d'enchaîner Filter et Map. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Oui, depuis Go 1.27",
+      "Non : « interface method must have no type parameters » ; une méthode générique ne peut donc pas servir à satisfaire une interface",
+      "Oui, si F est comparable",
+      "Oui, mais seulement dans le même package"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Peut-on écrire `type Mapper interface { Map[F any](f func(int) F) []F }` en Go 1.27 ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "calls := 0\nload := sync.OnceValue(func() int {\n\tcalls++\n\treturn 42\n})\nfmt.Println(load(), load(), calls)\n",
+     "id": "c3",
+     "prompt": "sync.OnceValue, un générique de la bibliothèque standard. Qu'affiche ce code ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Oui, les generics sont toujours plus rapides que les interfaces",
+      "Non : le code générique est partagé par forme de type et passe un dictionnaire ; le gain n'est pas garanti (le livre mesurait 30 % de perte en Go 1.20). On garde l'interface, et on mesure si la performance compte",
+      "Oui, car le compilateur génère une copie par type comme en C++",
+      "Non, car les generics ne peuvent pas appeler de méthode"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Une fonction `func Describe(a Ager) string` prend une interface. Un collègue propose de la réécrire `func Describe[T Ager](a T) string` « pour aller plus vite ». Que répondre ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-generics-left-out",
+     "label": "Go n'a ni surcharge d'opérateurs, ni paramètres de type variadiques, ni spécialisation, ni métaprogrammation ; une interface ne peut pas déclarer de méthode générique"
+    },
+    {
+     "id": "go-generic-methods",
+     "label": "Depuis Go 1.27 (go.mod en go 1.27), une méthode peut déclarer ses propres paramètres de type (func (l List[E]) Map[F any](…) List[F]), ce qui permet d'enchaîner les appels ; le livre, antérieur, dit le contraire"
+    },
+    {
+     "id": "go-gc-shape-stenciling",
+     "label": "Le compilateur génère une version de code par forme de type (go.shape.int, go.shape.*uint8 pour tous les pointeurs) et passe un dictionnaire caché par instanciation ; les types de même représentation partagent le code"
+    },
+    {
+     "id": "go-generics-when",
+     "label": "Utiliser les generics pour du code identique sur plusieurs types (conteneurs, algorithmes sur slices et maps) ; garder une interface quand le comportement varie selon le type ; ne pas convertir une interface en paramètre de type pour la performance sans mesurer"
+    },
+    {
+     "id": "go-stdlib-generics",
+     "label": "La bibliothèque standard fournit slices, maps, cmp et sync.OnceValue / OnceValues : à préférer aux versions maison"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Go 1.27, avec go 1.27 dans le go.mod. Pas dans une interface : « interface method must have no type parameters ».",
+     "concept": "go-generic-methods",
+     "front": "Depuis quelle version une méthode peut-elle avoir ses propres paramètres de type ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Une catégorie de types partageant le même code machine : même représentation (int et MyInt) ou tous les pointeurs (go.shape.*uint8).",
+     "concept": "go-gc-shape-stenciling",
+     "front": "Qu'est-ce qu'une forme de type (GC shape) ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Il donne au code partagé le type réel de l'instanciation (méthodes, taille, conversions). Un par instanciation : dict.Max[int], dict.Max[main.MyInt].",
+     "concept": "go-gc-shape-stenciling",
+     "front": "À quoi sert le dictionnaire passé au code générique ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Même code pour plusieurs types : generics. Comportement qui varie selon le type : interface. Pour la vitesse : mesurer d'abord.",
+     "concept": "go-generics-when",
+     "front": "Generics ou interface ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Surcharge d'opérateurs, paramètres de type variadiques, spécialisation, métaprogrammation.",
+     "concept": "go-generics-left-out",
+     "front": "Quatre choses que les generics de Go ne font pas ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Renvoie une fonction qui exécute f une seule fois et renvoie ensuite toujours le même résultat, typé T.",
+     "concept": "go-stdlib-generics",
+     "front": "Que fait sync.OnceValue(f) ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Catégorie de types que le compilateur traite avec le même code machine : même représentation en mémoire (int et MyInt), ou tous les pointeurs.",
+     "term": "forme de type (GC shape)"
+    },
+    {
+     "definition": "Paramètre caché, propre à chaque instanciation, qui donne au code partagé les informations sur le type réel (méthodes, taille, conversions).",
+     "term": "dictionnaire"
+    },
+    {
+     "definition": "Méthode qui déclare ses propres paramètres de type, en plus de ceux de son récepteur. Ajoutée en Go 1.27.",
+     "term": "méthode générique"
+    }
+   ],
+   "id": "go-ch07-l04",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch07-l04-lab-latency-dashboard",
+     "passed": false,
+     "role": "lab",
+     "title": "Débogage : le tableau de bord des latences",
+     "xp": 75
+    }
+   ],
+   "next_id": "go-ch07-l05",
+   "previous_id": "go-ch07-l03",
+   "quiz_id": "go-ch07-l04-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 8,
+    "pages": "222-226"
+   },
+   "title": "Generics idiomatiques : limites, nouveautés et coût",
+   "visuals": {
+    "go-ch07-gc-shapes": {
+     "concept": "go-gc-shape-stenciling",
+     "entry": "GcShapes.tsx",
+     "format": "interactive",
+     "id": "go-ch07-gc-shapes",
+     "justification": "Choisir des instanciations et voir quel code machine le compilateur génère pour chacune (les noms réels relevés avec go tool nm en Go 1.27) rend visible le partage par forme : MyInt réutilise le code de int, et tous les pointeurs partagent une seule version.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 50
+  },
+  "name": "lesson:go-ch07-l04",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n> **Leçon complémentaire.** Les itérateurs sont arrivés avec Go 1.23, après la rédaction du livre, qui note encore qu'on « ne peut pas utiliser range sur un conteneur défini par l'utilisateur ». Tout ce qui suit a été vérifié avec Go 1.27.\n\n## Pourquoi c'est important\n\nRelay garde l'historique des derniers jobs dans un anneau de taille fixe. Le tableau de bord veut le parcourir. Avant Go 1.23, trois solutions, toutes imparfaites :\n\n1. **Renvoyer une copie** (`func (r *Ring) Jobs() []Job`) : une allocation de toute la liste à chaque appel, même pour lire le premier job.\n2. **Prendre une fonction** (`r.Each(func(j Job) bool {…})`) : pas de copie, mais `break` et `return` ne marchent pas dans la fonction ; il faut renvoyer `false` à la main, et un `return` à l'intérieur ne sort pas de la fonction appelante.\n3. **Renvoyer un channel** : une goroutine par parcours, environ 50 fois plus lent, et une goroutine bloquée pour toujours si la boucle s'arrête avant la fin (module 10).\n\nGo 1.23 a gardé l'idée de la solution 2 et a demandé au compilateur de la rendre aussi naturelle qu'une boucle sur un slice.\n\n## L'idée : range sur une fonction\n\nUn itérateur est une fonction qui reçoit une fonction `yield` et l'appelle pour chaque valeur :\n\n```go\nfunc (r *Ring) Backward() iter.Seq[Job] {\n\treturn func(yield func(Job) bool) {\n\t\tfor i := r.n - 1; i >= 0; i-- {\n\t\t\tif !yield(r.buf[(r.start+i)%len(r.buf)]) {\n\t\t\t\treturn // la boucle a demandé l'arrêt\n\t\t\t}\n\t\t}\n\t}\n}\n\nfor j := range ring.Backward() {\n\tfmt.Println(j.ID)\n}\n```\n\nLe package `iter` nomme les deux formes :\n\n```go\ntype Seq[V any] func(yield func(V) bool)\ntype Seq2[K, V any] func(yield func(K, V) bool)\n```\n\n`Seq` donne une valeur par tour (`for v := range seq`), `Seq2` en donne deux (`for k, v := range seq2`), comme l'index et la valeur d'un slice. Par convention, une méthode `All` renvoie un `Seq2` (position et valeur), et une méthode `Backward` ou `Values` un `Seq`.\n\nLe compilateur réécrit le corps de la boucle en une fonction, qu'il passe comme `yield`. Le contrôle fait donc des allers-retours : l'itérateur produit une valeur, le corps s'exécute, l'itérateur reprend.\n\n::checkpoint{id=\"c1\"}\n\n::visual{id=\"go-ch07-yield-flow\"}\n\n## La règle d'or : s'arrêter quand yield renvoie false\n\n`yield` renvoie `false` quand le corps de la boucle y met fin : `break`, ou `return` vers la fonction appelante. La spécification le dit ainsi : « yield returns false and must not be called again ». L'itérateur doit alors rendre la main **sans plus jamais appeler yield**. S'il continue, le runtime l'arrête net :\n\n```text\npanic: runtime error: range function continued iteration after function for loop body returned false\n```\n\n::checkpoint{id=\"c2\"}\n\nEn échange, le corps de la boucle garde tout son sens : `return` sort de la fonction qui contient la boucle (pas seulement du corps), et un `defer` écrit dans la boucle s'exécute à la fin de cette fonction, comme avec une boucle ordinaire.\n\n## Composer sans rien calculer d'avance\n\nUn adaptateur prend un itérateur et en renvoie un autre :\n\n```go\nfunc Filter[V any](seq iter.Seq[V], keep func(V) bool) iter.Seq[V] {\n\treturn func(yield func(V) bool) {\n\t\tfor v := range seq {\n\t\t\tif keep(v) && !yield(v) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n```\n\n`Filter(Count(1_000_000), pair)` ne calcule **rien** : il renvoie une fonction. Les valeurs ne sont produites qu'au moment où une boucle les demande, une par une, et s'arrêtent avec elle. On peut donc enchaîner `Filter`, `Map` et `Take` sur une source infinie.\n\nLa bibliothèque standard fournit déjà les itérateurs courants :\n\n- `slices.All`, `slices.Values`, `slices.Backward`, `slices.Chunk` produisent des itérateurs à partir d'un slice ;\n- `slices.Collect`, `slices.Sorted`, `slices.AppendSeq` construisent un slice à partir d'un itérateur ;\n- `maps.Keys`, `maps.Values`, `maps.All` parcourent une map ; `maps.Collect` et `maps.Insert` en remplissent une.\n\n::checkpoint{id=\"c3\"}\n\n## Tirer plutôt que pousser : iter.Pull\n\nAvec `range`, c'est l'itérateur qui mène. Pour avancer dans **deux** séquences au même rythme (associer le premier job au premier libellé, le deuxième au deuxième…), deux boucles imbriquées ne conviennent pas. `iter.Pull` renverse le contrôle :\n\n```go\nnext, stop := iter.Pull(labels)\ndefer stop()\nfor job := range jobs {\n\tlabel, ok := next()\n\tif !ok {\n\t\treturn\n\t}\n\t// …\n}\n```\n\n`next()` renvoie la valeur suivante et `false` à la fin. `stop()` signale qu'on n'en veut plus : l'itérateur voit `yield` renvoyer `false` et peut libérer ses ressources. **Oublier `stop`** laisse l'itérateur suspendu en mémoire.\n\n::checkpoint{id=\"c4\"}\n\n> **Sous le capot :** dans l'assembleur, le corps de `for v := range Count(10)` dans `main` devient une fonction nommée `main.main-range1` : c'est le `yield` que reçoit l'itérateur. Quand l'itérateur et le corps sont assez petits, le compilateur intègre tout (« inlining call to seq.func1 ») et le coût disparaît : dans le bac à sable du cours, sommer un million d'entiers prend 2,1 ms avec un slice, 2,1 ms avec un `iter.Seq` (0 allocation), et 115 ms avec un channel et une goroutine. `iter.Pull`, lui, s'appuie sur des coroutines du runtime (`runtime.newcoro`, `coroswitch`) : chaque `next()` est un changement de contexte, plus cher qu'un appel de `yield`. Préfère `range`, et garde `Pull` pour les cas où il est indispensable. Vérifié avec Go 1.27.\n\n> **Si tu viens de Java/Groovy :** un `Iterator<T>` Java est un itérateur **pull** (`hasNext`/`next`) ; l'itérateur Go est **push**, comme `Iterable.forEach` ou le `each { }` de Groovy. La différence : dans un `each` Groovy, `return` ne fait que passer à l'élément suivant, et sortir tôt demande `find`, `any` ou une exception ; en Go, `break` et `return` fonctionnent dans le corps de la boucle. La chaîne `Filter`/`Map`/`Take` ressemble à un `Stream` Java (paresseux, une valeur à la fois), mais sans type spécial : un itérateur n'est qu'une fonction. `iter.Pull` fournit l'équivalent d'un `Iterator` quand on en a besoin.\n\n> **Dans Laravel Go :** pour traiter une grande table sans tout charger en mémoire, la documentation recommande `for subscriber, err := range db.Cursor[Subscriber](ctx, \"select * from subscribers order by id\")`. C'est un `iter.Seq2` dont la deuxième valeur est une erreur : chaque ligne arrive avec l'erreur éventuelle de sa lecture. La documentation prévient que le curseur « garde une connexion du pool jusqu'à la fin de la boucle » : il faut donc laisser le travail lent hors de la boucle, et un `break` libère la connexion, ce qui est exactement le rôle du `false` renvoyé par `yield` ([Database](https://laravel.com/go/docs/database)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Ignorer le résultat de `yield`** : panique au premier `break`.\n- **Oublier `stop` après `iter.Pull`** : l'itérateur reste suspendu en mémoire.\n- **Croire qu'un adaptateur calcule tout de suite** : rien ne se passe avant la boucle, et une source infinie ne pose aucun problème tant que la boucle s'arrête.\n- **Parcourir deux fois un itérateur à usage unique** : un itérateur qui lit un fichier ou un curseur de base de données ne peut souvent servir qu'une fois. Les itérateurs d'un slice ou d'une map, eux, peuvent être relancés.\n- **Utiliser un channel comme générateur** : plus lent, et une goroutine fuit si la boucle s'arrête avant la fin.\n\n## À retenir\n\n- Un itérateur est une fonction `func(yield func(V) bool)` ; `iter.Seq` et `iter.Seq2` la nomment.\n- `range` transforme le corps de la boucle en `yield` ; `break`, `return` et `defer` gardent leur sens.\n- Quand `yield` renvoie `false`, l'itérateur s'arrête.\n- Les adaptateurs sont paresseux ; `slices` et `maps` en fournissent déjà beaucoup.\n- `iter.Pull` donne `next` et `stop` pour tirer les valeurs ; toujours appeler `stop`.\n\n## Pour aller plus loin\n\n- [Le blog Go : Range Over Function Types](https://go.dev/blog/range-functions)\n- [La documentation du package iter](https://pkg.go.dev/iter)\n- [La spécification : l'instruction for avec range](https://go.dev/ref/spec#For_range)\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch07",
+    "title": "Generics et itérateurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"iter\"\n)\n\nfunc Count(n int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tfor i := 1; i <= n; i++ {\n\t\t\tfmt.Print(\"p\", i, \" \")\n\t\t\tif !yield(i) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc main() {\n\tfor v := range Count(3) {\n\t\tfmt.Print(\"r\", v, \" \")\n\t\tif v == 2 {\n\t\t\tbreak\n\t\t}\n\t}\n}\n",
+     "id": "c1",
+     "prompt": "Qu'affiche ce programme ? (Les deux fonctions écrivent sur la même ligne.)",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "La boucle s'arrête, et la deuxième valeur est ignorée en silence",
+      "Le programme panique : « range function continued iteration after function for loop body returned false »",
+      "Le compilateur refuse l'itérateur",
+      "La boucle reprend après le break et affiche 2"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Un itérateur appelle `yield(1)` puis `yield(2)` sans regarder ce que renvoie yield. Que se passe-t-il avec `for v := range it { break }` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "m := map[string]int{\"b\": 2, \"a\": 1, \"c\": 3}\nfmt.Println(slices.Sorted(maps.Keys(m)))\nfmt.Println(slices.Collect(slices.Chunk([]int{1, 2, 3, 4, 5}, 2)))\n",
+     "id": "c3",
+     "prompt": "Des itérateurs de la bibliothèque standard. Qu'affiche ce code ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Parce que range ne fonctionne pas sur un iter.Seq",
+      "Parce qu'avec range, c'est l'itérateur qui mène : on ne peut pas avancer dans deux séquences au même rythme avec deux boucles imbriquées. Pull donne une fonction next pour tirer les valeurs de l'une pendant qu'on parcourt l'autre ; il faut appeler stop",
+      "Parce que Pull est plus rapide que range",
+      "Parce que Pull copie la séquence dans un slice"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Pourquoi utiliser `iter.Pull` pour associer deux séquences élément par élément ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-range-over-func",
+     "label": "Depuis Go 1.23, range accepte une fonction func(yield func(V) bool) : le compilateur transforme le corps de la boucle en fonction yield ; break, continue, return et defer gardent leur sens habituel"
+    },
+    {
+     "id": "go-iter-seq",
+     "label": "iter.Seq[V] et iter.Seq2[K, V] nomment les deux formes d'itérateur ; par convention, une méthode All renvoie un Seq2 et une fonction Values un Seq"
+    },
+    {
+     "id": "go-iterator-yield-false",
+     "label": "Quand yield renvoie false (break, return), l'itérateur doit s'arrêter ; s'il continue, le programme panique : range function continued iteration after function for loop body returned false"
+    },
+    {
+     "id": "go-iterator-laziness",
+     "label": "Les adaptateurs (Filter, Map, Take) composent des itérateurs sans rien calculer d'avance : seules les valeurs demandées par la boucle sont produites"
+    },
+    {
+     "id": "go-iter-pull",
+     "label": "iter.Pull transforme un itérateur « push » en paire next/stop pour tirer les valeurs une à une (parcourir deux séquences ensemble) ; stop doit toujours être appelé"
+    }
+   ],
+   "duration_min": 50,
+   "extra": true,
+   "flashcards": [
+    {
+     "back": "func(yield func(V) bool), nommée iter.Seq[V] ; avec deux valeurs : func(yield func(K, V) bool), iter.Seq2[K, V].",
+     "concept": "go-iter-seq",
+     "front": "Quelle est la forme d'un itérateur Go ?",
+     "id": "fc1"
+    },
+    {
+     "back": "S'arrêter et ne plus appeler yield. Sinon : panic « range function continued iteration after function for loop body returned false ».",
+     "concept": "go-iterator-yield-false",
+     "front": "Que doit faire un itérateur quand yield renvoie false ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Une fonction yield générée par le compilateur ; break, return et defer y gardent leur sens habituel.",
+     "concept": "go-range-over-func",
+     "front": "Que devient le corps d'une boucle range sur une fonction ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Rien : il renvoie une fonction. Les valeurs sont produites une à une quand la boucle les demande.",
+     "concept": "go-iterator-laziness",
+     "front": "Que calcule Filter(Count(1_000_000), pair) avant la boucle ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Pour tirer les valeurs une à une, par exemple pour parcourir deux séquences au même rythme. Toujours appeler stop (defer stop()).",
+     "concept": "go-iter-pull",
+     "front": "Quand utiliser iter.Pull ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Itérateur : aussi rapide qu'un slice quand tout est inliné, sans copie. Channel : bien plus lent et risque de fuite de goroutine.",
+     "concept": "go-range-over-func",
+     "front": "Itérateur, channel ou slice pour parcourir une collection ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "En Go, une fonction qui reçoit une fonction yield et l'appelle pour chaque valeur, tant que yield renvoie true.",
+     "term": "itérateur"
+    },
+    {
+     "definition": "La fonction que l'itérateur appelle pour transmettre une valeur à la boucle. Elle renvoie false quand la boucle veut s'arrêter.",
+     "term": "yield"
+    },
+    {
+     "definition": "Push : l'itérateur pousse les valeurs vers la boucle (iter.Seq). Pull : l'appelant les tire une à une avec next() (iter.Pull, ou Iterator en Java).",
+     "term": "itérateur push / pull"
+    },
+    {
+     "definition": "Qui ne calcule une valeur qu'au moment où on la demande.",
+     "term": "paresseux"
+    }
+   ],
+   "id": "go-ch07-l05",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch07-l05-lab-job-iterators",
+     "passed": false,
+     "role": "lab",
+     "title": "Itérateurs sur l'historique des jobs",
+     "xp": 80
+    }
+   ],
+   "next_id": null,
+   "previous_id": "go-ch07-l04",
+   "quiz_id": "go-ch07-l05-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 8,
+    "pages": "222",
+    "url": "https://go.dev/blog/range-functions"
+   },
+   "title": "Itérateurs : range sur une fonction (Go 1.23)",
+   "visuals": {
+    "go-ch07-yield-flow": {
+     "concept": "go-range-over-func",
+     "entry": "YieldFlow.tsx",
+     "format": "interactive",
+     "id": "go-ch07-yield-flow",
+     "justification": "Avec un itérateur, le contrôle passe sans cesse de la fonction qui produit les valeurs au corps de la boucle et inversement ; suivre pas à pas qui s'exécute, ce que renvoie yield et ce que provoque break rend visible ce qu'aucun texte ne montre bien.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 50
+  },
+  "name": "lesson:go-ch07-l05",
   "status": 200
  },
  {
@@ -65304,6 +66322,381 @@
    ]
   },
   "name": "quiz:go-ch06-l06-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch07-l01-quiz",
+   "language": "go",
+   "lesson_id": "go-ch07-l01",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\ntype Box[T any] struct{ v T }\n\nfunc (b Box[T]) Get() T { return b.v }\n\nfunc main() {\n\tvar a Box[int]\n\tb := Box[[]string]{v: []string{\"go\"}}\n\tfmt.Println(a.Get(), len(b.Get()), b.Get() == nil)\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Une pile de any",
+      "Une pile dont le type sera déduit au premier Push",
+      "Erreur de compilation : cannot use generic type Stack[T any] without instantiation",
+      "Une pile de int"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q2",
+     "prompt": "Que donne `var s Stack` si `Stack` est déclaré `type Stack[T any] struct{ vals []T }` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "string",
+      "struct{ ID int; Name string }",
+      "[]int",
+      "map[string]int",
+      "*Job"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Lesquels de ces types satisfont la contrainte `comparable` ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Pour allouer un T sur le tas",
+      "Pour obtenir la valeur zéro de T, quel que soit le type (0, \"\", nil, struct vide…), puisque nil ou 0 ne conviennent pas à tous les types",
+      "Pour réinitialiser la pile",
+      "C'est obligatoire dans toute fonction générique"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q4",
+     "prompt": "Pourquoi écrire `var zero T` dans une méthode générique ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Aucune",
+      "Go garde le type à l'exécution et stocke de vrais int, sans emballage ; Java efface le type et emballe chaque valeur dans un Integer",
+      "Java vérifie les types à la compilation, pas Go",
+      "Go ne permet pas les types primitifs comme paramètre de type"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Quelle est la différence principale entre `Stack[int]` en Go et `Stack<Integer>` en Java ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch07-l01-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch07-l02-quiz",
+   "language": "go",
+   "lesson_id": "go-ch07-l02",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"cmp\"\n\t\"fmt\"\n)\n\nfunc Largest[T cmp.Ordered](xs ...T) T {\n\tbest := xs[0]\n\tfor _, x := range xs[1:] {\n\t\tif x > best {\n\t\t\tbest = x\n\t\t}\n\t}\n\treturn best\n}\n\ntype Priority int\n\nfunc main() {\n\tfmt.Println(Largest(3, 9, 4), Largest(\"go\", \"java\", \"groovy\"), Largest(Priority(2), 7))\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "a < b",
+      "a + b",
+      "a - b",
+      "a % b"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q2",
+     "prompt": "Sous la contrainte `cmp.Ordered`, lesquelles de ces opérations sur deux valeurs a et b de type T compilent ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Déclare une variable qui peut contenir un int ou un float64",
+      "Erreur : une interface qui contient des termes de type ne peut servir que de contrainte",
+      "Déclare une variable de type any",
+      "Déclare une variable de type int"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Que fait `var x interface{ ~int | ~float64 }` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "On ne peut pas ajouter une constante à un T",
+      "1000 ne tient pas dans un int8, l'un des types de l'ensemble : la constante doit être valable pour tous",
+      "Il manque cmp.Ordered",
+      "L'opérateur + n'est pas permis sur les entiers signés"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "`type Integer interface{ ~int8 | ~int16 | ~int32 | ~int64 }`. Pourquoi `func Plus[T Integer](x T) T { return x + 1000 }` ne compile-t-il pas ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Que T a une méthode Diff qui accepte n'importe quel Differ",
+      "Que T a une méthode Diff qui prend un autre T : on ne compare que des valeurs du même type",
+      "Que T est comparable",
+      "Rien de plus que [T any]"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q5",
+     "prompt": "`type Differ[T any] interface{ Diff(T) float64 }` et `func Closest[T Differ[T]](xs []T, target T) T`. Que garantit `[T Differ[T]]` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\nfunc Convert[T1, T2 ~int | ~int64 | ~float64](in T1) T2 { return T2(in) }\n\nfunc main() {\n\ta := Convert[int, float64](7)\n\tb := Convert[float64, int](7.9)\n\tfmt.Println(a/2, b)\n}\n",
+     "difficulty": 2,
+     "id": "q6",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    }
+   ]
+  },
+  "name": "quiz:go-ch07-l02-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch07-l03-quiz",
+   "language": "go",
+   "lesson_id": "go-ch07-l03",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "type Person struct {\n\tName string\n\tAge  int\n}\npeople := []Person{{\"Bob\", 50}, {\"Ana\", 30}, {\"Bob\", 30}}\nslices.SortFunc(people, func(a, b Person) int {\n\treturn cmp.Or(cmp.Compare(a.Name, b.Name), cmp.Compare(a.Age, b.Age))\n})\nfmt.Println(people)\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce code ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "cmp.Compare n'accepte que des int",
+      "On passe cmp.Compare comme valeur, sans l'appeler : sans argument, le compilateur ne peut pas toujours déduire T, il faut l'instancier",
+      "Pour des raisons de performance",
+      "C'est une convention de nommage"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Pourquoi écrire `NewTree(cmp.Compare[int])` et pas `NewTree(cmp.Compare)` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Ne compile pas : []int n'est pas comparable",
+      "Renvoie true",
+      "Compile (any est comparable, en tant qu'interface), puis panique : comparing uncomparable type []int",
+      "Renvoie false"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q3",
+     "prompt": "`func Same[T comparable](a, b T) bool { return a == b }`. Que fait `Same[any]([]int{1}, []int{1})` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "type Node[T any] struct { val T; next *Node[T] }",
+      "func (s *Set[T]) Max() T { … utilise < … } avec Set[T comparable]",
+      "func Max[T cmp.Ordered](s *Set[T]) T, avec Set[T comparable]",
+      "func NewTree[T any](f func(a, b T) int) *Tree[T]"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q4",
+     "prompt": "Lesquelles de ces déclarations compilent ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "[T cmp.Ordered], car time.Time est ordonné",
+      "Une fonction de comparaison, par exemple l'expression de méthode time.Time.Compare",
+      "Convertir chaque date en string",
+      "[T comparable] et l'opérateur <"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Ton arbre générique doit ranger des `time.Time`. Quelle approche marche ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch07-l03-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch07-l04-quiz",
+   "language": "go",
+   "lesson_id": "go-ch07-l04",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\ntype Box[T any] struct{ v T }\n\nfunc (b Box[T]) Then[U any](f func(T) U) Box[U] { return Box[U]{f(b.v)} }\n\nfunc main() {\n\tb := Box[int]{20}.\n\t\tThen(func(n int) string { return strconv.Itoa(n + 1) }).\n\t\tThen(func(s string) int { return len(s) })\n\tfmt.Println(b.v)\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce code (Go 1.27) ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Trois, une par type",
+      "Une seule, First[go.shape.*uint8], partagée par tous les pointeurs ; un dictionnaire différent est passé à chaque appel",
+      "Aucune : Go efface les types comme Java",
+      "Une par package"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q2",
+     "prompt": "Combien de fonctions le compilateur génère-t-il pour `First[T any](xs []T) T` appelée avec `[]*Job`, `[]*Machine` et `[]*User` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Une fonction qui écrit des logs différemment selon la destination (fichier, réseau, stdout)",
+      "Une file de priorité qui doit fonctionner pour des jobs, des événements et des entiers, avec exactement le même code",
+      "Un handler HTTP utilisé une seule fois",
+      "Rendre un appel de méthode par interface plus rapide, sans mesure"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Pour quel besoin un paramètre de type est-il le plus justifié ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Surcharger l'opérateur + pour un type à soi",
+      "Déclarer une méthode générique dans une interface",
+      "Déclarer une méthode générique sur un type concret",
+      "Écrire une version spécialisée d'une fonction générique pour int"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Qu'est-ce que Go ne permet pas, même en 1.27 ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "ids := []int{42, 7, 19}\nfmt.Println(slices.Max(ids), slices.Index(ids, 7), slices.Contains(ids, 3))\n",
+     "difficulty": 1,
+     "id": "q5",
+     "prompt": "Qu'affiche ce code ?",
+     "type": "code-output"
+    }
+   ]
+  },
+  "name": "quiz:go-ch07-l04-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch07-l05-quiz",
+   "language": "go",
+   "lesson_id": "go-ch07-l05",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"iter\"\n)\n\nfunc Naturals() iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tfor i := 1; ; i++ {\n\t\t\tif !yield(i) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc Map[V, W any](seq iter.Seq[V], f func(V) W) iter.Seq[W] {\n\treturn func(yield func(W) bool) {\n\t\tfor v := range seq {\n\t\t\tif !yield(f(v)) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc main() {\n\tsum := 0\n\tfor sq := range Map(Naturals(), func(n int) int { return n * n }) {\n\t\tif sq > 20 {\n\t\t\tbreak\n\t\t}\n\t\tsum += sq\n\t}\n\tfmt.Println(sum)\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "for i, s := range slices.Backward([]string{\"x\", \"y\", \"z\"}) {\n\tfmt.Print(i, s, \" \")\n}\n",
+     "difficulty": 1,
+     "id": "q2",
+     "prompt": "Qu'affiche ce code ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"iter\"\n)\n\nfunc Count(n int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tfor i := 1; i <= n; i++ {\n\t\t\tif !yield(i) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc firstOver(limit int) int {\n\tfor v := range Count(10) {\n\t\tif v > limit {\n\t\t\treturn v\n\t\t}\n\t}\n\treturn -1\n}\n\nfunc main() {\n\tfmt.Println(firstOver(2), firstOver(50))\n}\n",
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Une interface avec les méthodes Next et Value",
+      "Le type func(yield func(K, V) bool) : un itérateur qui donne deux valeurs par tour, comme l'index et la valeur d'un slice",
+      "Une struct qui contient deux slices",
+      "Un channel de paires"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q4",
+     "prompt": "Qu'est-ce que `iter.Seq2[K, V]` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "next() renvoie la valeur suivante et false quand la séquence est finie",
+      "Il faut appeler stop si on s'arrête avant la fin, sinon l'itérateur reste suspendu",
+      "Après stop(), next() renvoie la valeur zéro et false",
+      "Pull est plus rapide que range"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q5",
+     "prompt": "Avec `next, stop := iter.Pull(seq)`, quelles affirmations sont vraies ?",
+     "type": "multiple"
+    }
+   ]
+  },
+  "name": "quiz:go-ch07-l05-quiz",
   "status": 200
  },
  {
@@ -114528,6 +115921,414 @@
  },
  {
   "body": {
+   "chapter_id": "go-ch07",
+   "checks": [],
+   "concepts": [
+    "go-interface-constraint",
+    "go-type-sets",
+    "go-constraint-only-interface",
+    "go-generic-data-structure",
+    "go-comparable",
+    "go-iter-seq"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch07-assignment",
+   "instructions": "## Contexte\n\nLe chapitre 8 de *Learning Go* se termine par trois exercices. Tu les fais ici, avec des tests, et avec une petite extension : la liste chaînée se parcourt avec `range`, grâce à un itérateur (leçon 5).\n\n## Ta mission\n\nDans `generics.go` :\n\n| Élément | Rôle |\n|---|---|\n| `Number` | une contrainte qui accepte tous les entiers et flottants, **y compris** les types définis à partir d'eux (`type Score int`, `time.Duration`) |\n| `Double[T Number](v T) T` | renvoie `v * 2`, dans le type de `v` |\n| `Printable` | une contrainte : le type a une méthode `String() string` **et** son type sous-jacent est `int` ou `float64` |\n| `Celsius` (`float64`), `Priority` (`int`) | deux types qui satisfont `Printable` : `Celsius(21.5).String()` vaut `\"21.5°C\"`, `Priority(3).String()` vaut `\"P3\"` |\n| `Describe[T Printable](v T) string` | renvoie `\"21.5°C (21.5)\"` ou `\"P3 (3)\"` : l'affichage, puis la valeur brute |\n| `List[T comparable]` | une liste simplement chaînée : chaque nœud garde une valeur et un pointeur vers le suivant |\n| `Add(v)` | ajoute à la fin, **en temps constant** |\n| `Insert(v, pos)` | insère à la position `pos` ; `pos <= 0` insère en tête, `pos >= Len()` à la fin |\n| `Index(v) int` | position de la première occurrence, `-1` si absente |\n| `Len() int` | nombre d'éléments |\n| `All() iter.Seq[T]` | parcourt les valeurs de la tête à la queue |\n\n### Règles\n\n- La valeur zéro d'une `List` est une liste vide utilisable : `var l List[string]; l.Add(\"go\")`.\n- `Double` ne doit accepter que des nombres : `Double(\"go\")` ne doit pas compiler.\n- Pour la valeur brute de `Describe`, pas d'assertion de type : la contrainte suffit pour convertir `v`.\n- `All` respecte le `false` renvoyé par `yield`.\n\nLance `go test ./...` pour vérifier, et `go test -bench . ./...` pour voir que `Add` reste rapide sur 10 000 éléments.\n\n### Pour réfléchir\n\n1. Pourquoi `Double(uint8(200))` vaut-il 144 ?\n2. Pourquoi `List` exige-t-elle `comparable` et pas seulement `any` ? Quelle méthode en a besoin ?\n3. Pourquoi `float64(v)` compile-t-il dans `Describe`, alors qu'il ne compilerait pas avec `T fmt.Stringer` ?\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "assignment",
+   "rubric": [
+    {
+     "id": "correctness",
+     "label": "Correction (tests)",
+     "source": "tests",
+     "weight": 0.5
+    },
+    {
+     "id": "design",
+     "label": "Contraintes et types génériques",
+     "levels": {
+      "0": "Contrainte any avec assertions, ou liste non générique",
+      "2": "Correct, mais une contrainte trop large ou sans ~, une assertion de type, ou un Add qui parcourt toute la liste",
+      "4": "Number utilise ~ pour chaque terme et accepte aussi les types définis ; Printable combine fmt.Stringer et ~int | ~float64 ; Describe convertit grâce à la contrainte, sans any ni assertion de type ; List garde un pointeur de queue pour un Add en temps constant et un type de nœud générique non exporté"
+     },
+     "source": "ai",
+     "weight": 0.25
+    },
+    {
+     "id": "robustness",
+     "label": "Robustesse",
+     "levels": {
+      "0": "Panique ou liste incohérente sur des positions limites",
+      "2": "Les cas courants marchent, mais un cas limite d'Insert corrompt la queue ou panique",
+      "4": "Insert gère liste vide, tête, fin et positions hors bornes sans panique et garde la queue à jour ; All s'arrête quand yield renvoie false ; la valeur zéro est utilisable"
+     },
+     "source": "ai",
+     "weight": 0.1
+    },
+    {
+     "id": "readability",
+     "label": "Lisibilité",
+     "levels": {
+      "0": "Difficile à suivre",
+      "2": "Lisible mais duplication ou conditions imbriquées difficiles à suivre",
+      "4": "Noms clairs, cas limites d'Insert traités en tête de fonction, pas de duplication entre Add et Insert"
+     },
+     "source": "ai",
+     "weight": 0.15
+    }
+   ],
+   "source": null,
+   "title": "Les exercices du livre : Double, Printable et une liste chaînée",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "generics.go": "package lab\n\nimport (\n\t\"fmt\"\n\t\"iter\"\n)\n\n// Number regroupe les entiers et les flottants, y compris les types définis à partir d'eux.\ntype Number interface {\n\t// TODO\n}\n\n// Double renvoie v * 2, dans le type de v.\n// TODO : remplace any par la bonne contrainte.\nfunc Double[T any](v T) T {\n\treturn v\n}\n\n// Printable : un type qui sait s'afficher et dont le type sous-jacent est int ou float64.\ntype Printable interface {\n\tfmt.Stringer\n\t// TODO\n}\n\n// Celsius est une température.\ntype Celsius float64\n\n// String renvoie par exemple \"21.5°C\". TODO\nfunc (c Celsius) String() string { return \"\" }\n\n// Priority est la priorité d'un job, de 1 à 5.\ntype Priority int\n\n// String renvoie par exemple \"P3\". TODO\nfunc (p Priority) String() string { return \"\" }\n\n// Describe renvoie « affichage (valeur brute) », par exemple « 21.5°C (21.5) ».\nfunc Describe[T Printable](v T) string {\n\t// TODO\n\treturn \"\"\n}\n\n// List est une liste simplement chaînée. Sa valeur zéro est une liste vide utilisable.\n// TODO : les champs, et un type de nœud générique.\ntype List[T comparable] struct{}\n\n// Add ajoute v à la fin, en temps constant.\nfunc (l *List[T]) Add(v T) {}\n\n// Insert insère v à la position pos : pos <= 0 en tête, pos >= Len() à la fin.\nfunc (l *List[T]) Insert(v T, pos int) {}\n\n// Index renvoie la position de la première occurrence de v, -1 si v est absent.\nfunc (l *List[T]) Index(v T) int { return -1 }\n\n// Len renvoie le nombre d'éléments.\nfunc (l *List[T]) Len() int { return 0 }\n\n// All parcourt les valeurs de la tête à la queue.\nfunc (l *List[T]) All() iter.Seq[T] {\n\treturn func(yield func(T) bool) {}\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/generics_test.go": "package lab\n\nimport (\n\t\"fmt\"\n\t\"slices\"\n\t\"testing\"\n\t\"time\"\n)\n\ntype Score int\n\nfunc TestDouble(t *testing.T) {\n\tif got := Double(21); got != 42 {\n\t\tt.Errorf(\"Double(21) = %d ; attendu 42\", got)\n\t}\n\tif got := Double(1.25); got != 2.5 {\n\t\tt.Errorf(\"Double(1.25) = %g ; attendu 2.5\", got)\n\t}\n\tif got := Double(float32(0.5)); got != 1 {\n\t\tt.Errorf(\"Double(float32(0.5)) = %g ; attendu 1\", got)\n\t}\n\tif got := Double(uint8(200)); got != 144 {\n\t\tt.Errorf(\"Double(uint8(200)) = %d ; attendu 144 (l'arithmétique de uint8 boucle)\", got)\n\t}\n\tvar s Score = 7\n\tif got := Double(s); got != 14 {\n\t\tt.Errorf(\"Double(Score(7)) = %d ; attendu 14\", got)\n\t}\n\tif got := Double(1500 * time.Millisecond); got != 3*time.Second {\n\t\tt.Errorf(\"Double(1.5s) = %v ; attendu 3s (time.Duration est un int64)\", got)\n\t}\n}\n\nfunc TestPrintable(t *testing.T) {\n\tif got := Celsius(21.5).String(); got != \"21.5°C\" {\n\t\tt.Errorf(\"Celsius(21.5).String() = %q\", got)\n\t}\n\tif got := Priority(3).String(); got != \"P3\" {\n\t\tt.Errorf(\"Priority(3).String() = %q\", got)\n\t}\n\tif got := Describe(Celsius(21.5)); got != \"21.5°C (21.5)\" {\n\t\tt.Errorf(\"Describe(Celsius(21.5)) = %q ; attendu \\\"21.5°C (21.5)\\\"\", got)\n\t}\n\tif got := Describe(Priority(3)); got != \"P3 (3)\" {\n\t\tt.Errorf(\"Describe(Priority(3)) = %q ; attendu \\\"P3 (3)\\\"\", got)\n\t}\n\tif got := fmt.Sprint(Priority(5)); got != \"P5\" {\n\t\tt.Errorf(\"fmt.Sprint(Priority(5)) = %q : Priority doit satisfaire fmt.Stringer\", got)\n\t}\n}\n\nfunc collect[T comparable](l *List[T]) []T {\n\tvar out []T\n\tfor v := range l.All() {\n\t\tout = append(out, v)\n\t}\n\treturn out\n}\n\nfunc TestListAddIndex(t *testing.T) {\n\tvar l List[string] // valeur zéro utilisable\n\tif l.Len() != 0 || l.Index(\"x\") != -1 || len(collect(&l)) != 0 {\n\t\tt.Fatal(\"une liste vide doit avoir Len 0, Index -1 et rien à parcourir\")\n\t}\n\tfor _, s := range []string{\"go\", \"relay\", \"go\", \"laravel\"} {\n\t\tl.Add(s)\n\t}\n\tif got := collect(&l); !slices.Equal(got, []string{\"go\", \"relay\", \"go\", \"laravel\"}) {\n\t\tt.Fatalf(\"après Add : %v\", got)\n\t}\n\tif l.Len() != 4 {\n\t\tt.Fatalf(\"Len = %d ; attendu 4\", l.Len())\n\t}\n\tfor v, want := range map[string]int{\"go\": 0, \"relay\": 1, \"laravel\": 3, \"java\": -1} {\n\t\tif got := l.Index(v); got != want {\n\t\t\tt.Errorf(\"Index(%q) = %d ; attendu %d\", v, got, want)\n\t\t}\n\t}\n}\n\nfunc TestListInsert(t *testing.T) {\n\tvar l List[int]\n\tl.Insert(10, 0) // liste vide\n\tl.Add(30)\n\tl.Insert(20, 1) // au milieu\n\tl.Insert(5, -3) // en tête\n\tl.Insert(40, 4) // à la fin (pos == Len)\n\tl.Insert(50, 99)\n\tif got := collect(&l); !slices.Equal(got, []int{5, 10, 20, 30, 40, 50}) {\n\t\tt.Fatalf(\"après Insert : %v ; attendu [5 10 20 30 40 50]\", got)\n\t}\n\tl.Add(60) // la queue doit suivre les insertions en fin\n\tif got := collect(&l); !slices.Equal(got, []int{5, 10, 20, 30, 40, 50, 60}) || l.Len() != 7 {\n\t\tt.Fatalf(\"Add après Insert en fin : %v (Len %d)\", got, l.Len())\n\t}\n\tvar single List[int]\n\tsingle.Insert(1, 0)\n\tsingle.Add(2)\n\tif got := collect(&single); !slices.Equal(got, []int{1, 2}) {\n\t\tt.Fatalf(\"Insert en tête d'une liste vide puis Add : %v ; attendu [1 2]\", got)\n\t}\n}\n\nfunc TestListAllBreak(t *testing.T) {\n\tvar l List[int]\n\tfor i := range 5 {\n\t\tl.Add(i)\n\t}\n\tdefer func() {\n\t\tif p := recover(); p != nil {\n\t\t\tt.Fatalf(\"break dans range l.All() a paniqué : %v\", p)\n\t\t}\n\t}()\n\tn := 0\n\tfor range l.All() {\n\t\tn++\n\t\tif n == 2 {\n\t\t\tbreak\n\t\t}\n\t}\n\tif n != 2 {\n\t\tt.Fatalf(\"%d tours ; attendu 2\", n)\n\t}\n}\n\nfunc BenchmarkAdd(b *testing.B) {\n\tfor range b.N {\n\t\tvar l List[int]\n\t\tfor i := range 10_000 {\n\t\t\tl.Add(i)\n\t\t}\n\t}\n}\n"
+    }
+   },
+   "xp": 150
+  },
+  "name": "exercise:go-ch07-assignment",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch07",
+   "checks": [],
+   "concepts": [
+    "go-generic-data-structure",
+    "go-cmp-ordered",
+    "go-generic-zero-value",
+    "go-range-over-func",
+    "go-iterator-yield-false"
+   ],
+   "debrief": "",
+   "difficulty": 5,
+   "id": "go-ch07-boss",
+   "instructions": "## Contexte\n\nLe planificateur de Relay garde les jobs différés **triés par heure d'exécution** : il doit trouver « le prochain job à lancer après 14 h 05 », lister « tous les jobs entre 14 h et 15 h », et en retirer à tout moment. Une `map` Go ne garde aucun ordre, et un slice trié coûte O(n) à chaque insertion. Il faut une **map triée**, générique, que la bibliothèque standard ne fournit pas.\n\nLes clés sont de n'importe quel type ordonné (`cmp.Ordered` : entiers, flottants, chaînes), les valeurs de n'importe quel type. La valeur zéro d'une `OrderedMap` est une map vide et utilisable.\n\n## Ta mission\n\nDans `omap.go` :\n\n| Méthode | Rôle |\n|---|---|\n| `Put(k, v) bool` | associe `v` à `k` ; renvoie `true` si une valeur existante a été remplacée |\n| `Get(k) (V, bool)` | la valeur de `k` |\n| `Delete(k) bool` | retire `k` ; renvoie `true` s'il était présent |\n| `Len() int` | le nombre de clés |\n| `Height() int` | la hauteur de l'arbre : 0 si vide, 1 pour une seule clé |\n| `All() iter.Seq2[K, V]` | les paires par clé croissante |\n| `Backward() iter.Seq2[K, V]` | les paires par clé décroissante |\n| `Range(lo, hi) iter.Seq2[K, V]` | les paires dont la clé est dans `[lo, hi)`, par clé croissante ; vide si `lo >= hi` |\n| `Floor(k) (K, V, bool)` | la plus grande clé `<= k` |\n| `Ceil(k) (K, V, bool)` | la plus petite clé `>= k` |\n\n### Exigences\n\n- `Put`, `Get`, `Delete`, `Floor` et `Ceil` en **O(log n)**, y compris quand les clés arrivent **déjà triées** (c'est le cas des heures d'exécution). Un test insère 100 000 clés croissantes et vérifie que la hauteur reste celle d'un arbre AVL ; il en supprime ensuite la moitié et vérifie à nouveau.\n- `Range` ne visite pas les parties de l'arbre hors de l'intervalle.\n- Tous les itérateurs respectent le `false` renvoyé par `yield`.\n- Un test compare ta map à une `map` Go sur 20 000 opérations aléatoires.\n\nTu choisis la structure : arbre AVL, arbre rouge-noir, ou autre arbre équilibré dont la hauteur respecte la borne AVL (moins de 1,44 log₂(n + 2)).\n\nPas d'indice pour ce boss. Lance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "boss",
+   "rubric": [],
+   "source": null,
+   "title": "Boss : la map triée",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "omap.go": "package lab\n\nimport (\n\t\"cmp\"\n\t\"iter\"\n)\n\n// OrderedMap est une map triée par clé, sur un arbre équilibré. Sa valeur zéro est vide et utilisable.\ntype OrderedMap[K cmp.Ordered, V any] struct {\n\t// TODO\n}\n\n// Len renvoie le nombre de clés.\nfunc (m *OrderedMap[K, V]) Len() int { return 0 }\n\n// Height renvoie la hauteur de l'arbre (0 si vide, 1 pour une seule clé).\nfunc (m *OrderedMap[K, V]) Height() int { return 0 }\n\n// Put associe v à k et indique si une valeur existante a été remplacée.\nfunc (m *OrderedMap[K, V]) Put(k K, v V) (replaced bool) { return false }\n\n// Get renvoie la valeur de k.\nfunc (m *OrderedMap[K, V]) Get(k K) (V, bool) {\n\tvar zero V\n\treturn zero, false\n}\n\n// Delete retire k et indique s'il était présent.\nfunc (m *OrderedMap[K, V]) Delete(k K) bool { return false }\n\n// All parcourt les paires par clé croissante.\nfunc (m *OrderedMap[K, V]) All() iter.Seq2[K, V] {\n\treturn func(yield func(K, V) bool) {}\n}\n\n// Backward parcourt les paires par clé décroissante.\nfunc (m *OrderedMap[K, V]) Backward() iter.Seq2[K, V] {\n\treturn func(yield func(K, V) bool) {}\n}\n\n// Range parcourt les paires dont la clé est dans [lo, hi), par clé croissante.\nfunc (m *OrderedMap[K, V]) Range(lo, hi K) iter.Seq2[K, V] {\n\treturn func(yield func(K, V) bool) {}\n}\n\n// Floor renvoie la plus grande clé <= k.\nfunc (m *OrderedMap[K, V]) Floor(k K) (K, V, bool) {\n\tvar zk K\n\tvar zv V\n\treturn zk, zv, false\n}\n\n// Ceil renvoie la plus petite clé >= k.\nfunc (m *OrderedMap[K, V]) Ceil(k K) (K, V, bool) {\n\tvar zk K\n\tvar zv V\n\treturn zk, zv, false\n}\n\nvar _ = cmp.Compare[int]\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/omap_test.go": "package lab\n\nimport (\n\t\"iter\"\n\t\"maps\"\n\t\"math\"\n\t\"math/rand\"\n\t\"slices\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc keys[K comparable, V any](seq iter.Seq2[K, V]) []K {\n\tvar out []K\n\tfor k := range seq {\n\t\tout = append(out, k)\n\t}\n\treturn out\n}\n\nfunc TestBasics(t *testing.T) {\n\tvar m OrderedMap[string, int] // valeur zéro utilisable\n\tif m.Len() != 0 || m.Height() != 0 {\n\t\tt.Fatal(\"une map vide doit avoir Len 0 et Height 0\")\n\t}\n\tif _, ok := m.Get(\"x\"); ok {\n\t\tt.Fatal(\"Get sur une map vide doit renvoyer false\")\n\t}\n\tfor i, k := range []string{\"relay\", \"go\", \"laravel\", \"api\", \"worker\"} {\n\t\tif m.Put(k, i) {\n\t\t\tt.Fatalf(\"Put(%q) sur une nouvelle clé doit renvoyer false\", k)\n\t\t}\n\t}\n\tif !m.Put(\"go\", 42) {\n\t\tt.Fatal(\"Put sur une clé existante doit renvoyer true\")\n\t}\n\tif v, ok := m.Get(\"go\"); !ok || v != 42 || m.Len() != 5 {\n\t\tt.Fatalf(\"Get(go) = %d, %v (Len %d) ; attendu 42, true, 5\", v, ok, m.Len())\n\t}\n\tif got := keys(m.All()); !slices.Equal(got, []string{\"api\", \"go\", \"laravel\", \"relay\", \"worker\"}) {\n\t\tt.Fatalf(\"All = %v\", got)\n\t}\n\tif got := keys(m.Backward()); !slices.Equal(got, []string{\"worker\", \"relay\", \"laravel\", \"go\", \"api\"}) {\n\t\tt.Fatalf(\"Backward = %v\", got)\n\t}\n\tif !m.Delete(\"laravel\") || m.Delete(\"laravel\") || m.Len() != 4 {\n\t\tt.Fatal(\"Delete doit renvoyer true puis false, et Len passer à 4\")\n\t}\n\tif got := keys(m.All()); !slices.Equal(got, []string{\"api\", \"go\", \"relay\", \"worker\"}) {\n\t\tt.Fatalf(\"All après Delete = %v\", got)\n\t}\n}\n\nfunc TestFloorCeilRange(t *testing.T) {\n\tvar m OrderedMap[int, string]\n\tfor _, k := range []int{10, 20, 30, 40, 50} {\n\t\tm.Put(k, \"v\")\n\t}\n\ttype fc struct {\n\t\tq       int\n\t\tfloor   int\n\t\tfloorOK bool\n\t\tceil    int\n\t\tceilOK  bool\n\t}\n\tfor _, c := range []fc{\n\t\t{5, 0, false, 10, true}, {10, 10, true, 10, true}, {25, 20, true, 30, true},\n\t\t{50, 50, true, 50, true}, {99, 50, true, 0, false},\n\t} {\n\t\tif k, _, ok := m.Floor(c.q); k != c.floor || ok != c.floorOK {\n\t\t\tt.Errorf(\"Floor(%d) = %d, %v ; attendu %d, %v\", c.q, k, ok, c.floor, c.floorOK)\n\t\t}\n\t\tif k, _, ok := m.Ceil(c.q); k != c.ceil || ok != c.ceilOK {\n\t\t\tt.Errorf(\"Ceil(%d) = %d, %v ; attendu %d, %v\", c.q, k, ok, c.ceil, c.ceilOK)\n\t\t}\n\t}\n\tif got := keys(m.Range(20, 40)); !slices.Equal(got, []int{20, 30}) {\n\t\tt.Errorf(\"Range(20, 40) = %v ; attendu [20 30] (hi exclu)\", got)\n\t}\n\tif got := keys(m.Range(15, 100)); !slices.Equal(got, []int{20, 30, 40, 50}) {\n\t\tt.Errorf(\"Range(15, 100) = %v\", got)\n\t}\n\tif got := keys(m.Range(40, 40)); len(got) != 0 {\n\t\tt.Errorf(\"Range(40, 40) = %v ; attendu vide\", got)\n\t}\n\tif got := keys(m.Range(45, 20)); len(got) != 0 {\n\t\tt.Errorf(\"Range(45, 20) = %v ; attendu vide\", got)\n\t}\n}\n\nfunc TestBreakDoesNotPanic(t *testing.T) {\n\tvar m OrderedMap[int, int]\n\tfor i := range 100 {\n\t\tm.Put(i, i)\n\t}\n\tdefer func() {\n\t\tif p := recover(); p != nil {\n\t\t\tt.Fatalf(\"break dans un range a paniqué : %v\", p)\n\t\t}\n\t}()\n\tfor _, seq := range []iter.Seq2[int, int]{m.All(), m.Backward(), m.Range(10, 90)} {\n\t\tn := 0\n\t\tfor range seq {\n\t\t\tn++\n\t\t\tif n == 3 {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tif n != 3 {\n\t\t\tt.Fatalf(\"%d tours ; attendu 3\", n)\n\t\t}\n\t}\n}\n\nfunc TestMatchesBuiltinMap(t *testing.T) {\n\tr := rand.New(rand.NewSource(42))\n\tvar m OrderedMap[int, int]\n\tref := map[int]int{}\n\tfor i := range 20_000 {\n\t\tk := r.Intn(2_000)\n\t\tswitch r.Intn(3) {\n\t\tcase 0, 1:\n\t\t\t_, existed := ref[k]\n\t\t\tif m.Put(k, i) != existed {\n\t\t\t\tt.Fatalf(\"opération %d : Put(%d) renvoie %v ; attendu %v\", i, k, !existed, existed)\n\t\t\t}\n\t\t\tref[k] = i\n\t\tcase 2:\n\t\t\t_, existed := ref[k]\n\t\t\tif m.Delete(k) != existed {\n\t\t\t\tt.Fatalf(\"opération %d : Delete(%d) renvoie %v ; attendu %v\", i, k, !existed, existed)\n\t\t\t}\n\t\t\tdelete(ref, k)\n\t\t}\n\t}\n\tif m.Len() != len(ref) {\n\t\tt.Fatalf(\"Len = %d ; attendu %d\", m.Len(), len(ref))\n\t}\n\twant := slices.Sorted(maps.Keys(ref))\n\tif got := keys(m.All()); !slices.Equal(got, want) {\n\t\tt.Fatalf(\"All ne correspond pas aux clés triées (%d contre %d clés)\", len(got), len(want))\n\t}\n\tfor k, v := range ref {\n\t\tif got, ok := m.Get(k); !ok || got != v {\n\t\t\tt.Fatalf(\"Get(%d) = %d, %v ; attendu %d\", k, got, ok, v)\n\t\t}\n\t}\n}\n\nfunc maxHeight(n int) int {\n\t// Un arbre AVL de n nœuds a une hauteur < 1,4405 log2(n+2) - 0,3277.\n\treturn int(1.4405*math.Log2(float64(n+2)) - 0.3277)\n}\n\nfunc TestBalancedOnSortedInserts(t *testing.T) {\n\tconst n = 100_000\n\tvar m OrderedMap[int, struct{}]\n\tstart := time.Now()\n\tfor i := range n {\n\t\tm.Put(i, struct{}{})\n\t}\n\tif h, limit := m.Height(), maxHeight(n); h == 0 || h > limit {\n\t\tt.Fatalf(\"hauteur %d après %d insertions croissantes ; attendu entre 1 et %d (arbre équilibré)\", h, n, limit)\n\t}\n\tfor i := 0; i < n; i += 2 {\n\t\tm.Delete(i)\n\t}\n\tif h, limit := m.Height(), maxHeight(n/2); h > limit {\n\t\tt.Fatalf(\"hauteur %d après suppression de la moitié des clés ; attendu au plus %d\", h, limit)\n\t}\n\tif k, _, ok := m.Floor(50_000); !ok || k != 49_999 {\n\t\tt.Fatalf(\"Floor(50000) = %d, %v ; attendu 49999\", k, ok)\n\t}\n\tif d := time.Since(start); d > 5*time.Second {\n\t\tt.Fatalf(\"%v pour 150 000 opérations : l'arbre n'est probablement pas équilibré\", d)\n\t}\n}\n"
+    }
+   },
+   "xp": 300
+  },
+  "name": "exercise:go-ch07-boss",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch07",
+   "checks": [],
+   "concepts": [
+    "go-generic-type",
+    "go-generic-zero-value",
+    "go-comparable",
+    "go-type-parameter"
+   ],
+   "debrief": "",
+   "difficulty": 2,
+   "id": "go-ch07-l01-lab-typed-stack",
+   "instructions": "## Contexte\n\nLa pile d'annulation de Relay est écrite avec des `any`, et elle a déjà provoqué une panique en production (voir la leçon). Tu la réécris avec un paramètre de type, et tu ajoutes deux fonctions utilitaires génériques dont l'équipe a besoin.\n\n## Ta mission\n\nDans `stack.go`, transforme `Stack` en type générique `Stack[T any]` :\n\n- `Push(v)` empile ;\n- `Pop()` dépile et renvoie `(valeur, true)`, ou `(valeur zéro de T, false)` si la pile est vide ;\n- `Peek()` renvoie le sommet sans le retirer, avec la même convention ;\n- `Len()` renvoie le nombre d'éléments.\n\nUne `Stack[T]` zéro (`var s Stack[int]`) doit être prête à l'emploi.\n\nPuis écris deux fonctions génériques :\n\n- `Index(s, v)` renvoie la position de la première occurrence de `v` dans la slice `s`, ou `-1` ;\n- `Reverse(s)` renvoie une **nouvelle** slice avec les éléments dans l'ordre inverse, sans modifier `s`.\n\nChoisis pour chacune la contrainte la plus large possible : `Reverse` doit accepter des slices de slices, `Index` ne le peut pas.\n\nNe modifie que `stack.go`.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch07-l01",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Échauffement : une pile qui connaît son type",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "stack.go": "package lab\n\n// Stack est une pile d'annulation. Elle accepte n'importe quoi… y compris des erreurs.\ntype Stack struct {\n\tvals []any\n}\n\n// Push empile v.\nfunc (s *Stack) Push(v any) { s.vals = append(s.vals, v) }\n\n// Pop dépile le sommet.\nfunc (s *Stack) Pop() (any, bool) {\n\tif len(s.vals) == 0 {\n\t\treturn nil, false\n\t}\n\ttop := s.vals[len(s.vals)-1]\n\ts.vals = s.vals[:len(s.vals)-1]\n\treturn top, true\n}\n\n// Len renvoie le nombre d'éléments.\nfunc (s *Stack) Len() int { return len(s.vals) }\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/stack_test.go": "package lab\n\nimport (\n\t\"slices\"\n\t\"testing\"\n)\n\ntype change struct{ Key, Old, New string }\n\nfunc TestStackOfStructs(t *testing.T) {\n\tvar s Stack[change]\n\ts.Push(change{\"timeout\", \"30s\", \"60s\"})\n\ts.Push(change{\"workers\", \"4\", \"8\"})\n\tif s.Len() != 2 {\n\t\tt.Fatalf(\"Len = %d\", s.Len())\n\t}\n\ttop, ok := s.Peek()\n\tif !ok || top.Key != \"workers\" || s.Len() != 2 {\n\t\tt.Fatalf(\"Peek = %+v, %v ; Len = %d\", top, ok, s.Len())\n\t}\n\tc, ok := s.Pop()\n\tif !ok || c.Key != \"workers\" {\n\t\tt.Fatalf(\"Pop = %+v, %v\", c, ok)\n\t}\n\tc, _ = s.Pop()\n\tif c.New != \"60s\" || s.Len() != 0 {\n\t\tt.Fatalf(\"second Pop = %+v\", c)\n\t}\n}\n\nfunc TestEmptyStackReturnsZero(t *testing.T) {\n\tvar ints Stack[int]\n\tif v, ok := ints.Pop(); ok || v != 0 {\n\t\tt.Fatalf(\"Pop sur pile vide = %v, %v\", v, ok)\n\t}\n\tvar strs Stack[string]\n\tif v, ok := strs.Peek(); ok || v != \"\" {\n\t\tt.Fatalf(\"Peek sur pile vide = %q, %v\", v, ok)\n\t}\n\tvar ptrs Stack[*change]\n\tif v, ok := ptrs.Pop(); ok || v != nil {\n\t\tt.Fatalf(\"Pop sur pile vide de pointeurs = %v, %v\", v, ok)\n\t}\n}\n\nfunc TestStackLIFO(t *testing.T) {\n\tvar s Stack[int]\n\tfor i := range 100 {\n\t\ts.Push(i)\n\t}\n\tfor i := 99; i >= 0; i-- {\n\t\tif v, ok := s.Pop(); !ok || v != i {\n\t\t\tt.Fatalf(\"Pop = %d, %v ; attendu %d\", v, ok, i)\n\t\t}\n\t}\n}\n\nfunc TestIndex(t *testing.T) {\n\tif Index([]string{\"a\", \"b\", \"b\"}, \"b\") != 1 {\n\t\tt.Error(\"Index de b doit valoir 1 (première occurrence)\")\n\t}\n\tif Index([]change{{Key: \"x\"}}, change{Key: \"x\"}) != 0 {\n\t\tt.Error(\"Index doit comparer des structs\")\n\t}\n\tif Index([]float64{1.5, 2}, 3) != -1 || Index[int](nil, 1) != -1 {\n\t\tt.Error(\"absent : -1\")\n\t}\n}\n\nfunc TestReverse(t *testing.T) {\n\tin := []int{1, 2, 3}\n\tout := Reverse(in)\n\tif !slices.Equal(out, []int{3, 2, 1}) || !slices.Equal(in, []int{1, 2, 3}) {\n\t\tt.Fatalf(\"Reverse(%v) = %v ; l'entrée ne doit pas changer\", in, out)\n\t}\n\tnested := Reverse([][]int{{1}, {2, 3}})\n\tif len(nested) != 2 || nested[0][0] != 2 {\n\t\tt.Fatalf(\"Reverse de slices de slices = %v\", nested)\n\t}\n\tif got := Reverse([]string{}); got == nil || len(got) != 0 {\n\t\tt.Fatalf(\"Reverse d'une slice vide = %#v, attendu une slice vide non nil\", got)\n\t}\n}\n"
+    }
+   },
+   "xp": 40
+  },
+  "name": "exercise:go-ch07-l01-lab-typed-stack",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch07",
+   "checks": [],
+   "concepts": [
+    "go-generic-functions",
+    "go-type-sets",
+    "go-cmp-ordered",
+    "go-interface-constraint"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch07-l02-lab-stats",
+   "instructions": "## Contexte\n\nLe tableau de bord de Relay a une fonction de statistique par type : `float64` partout, avec des conversions dans tous les sens, et des latences `time.Duration` arrondies au passage. Tu remplaces le tout par des fonctions génériques.\n\n## Ta mission\n\nDans `stats.go` :\n\n| Fonction | Rôle |\n|---|---|\n| `Number` | une contrainte qui accepte tous les entiers et flottants **et les types déclarés à partir d'eux** (`time.Duration`, `Celsius`) |\n| `Sum(xs)` | la somme, du même type que les éléments ; `0` pour une slice vide |\n| `Mean(xs)` | la moyenne en `float64`, et `false` pour une slice vide |\n| `Max(xs)` | le plus grand élément et `true` ; valeur zéro et `false` si vide ; marche aussi pour des chaînes |\n| `MinMax(xs)` | le plus petit, le plus grand, et `false` si vide |\n| `Clamp(v, lo, hi)` | `v` ramené dans l'intervalle `[lo, hi]` |\n| `SortedKeys(m)` | les clés d'une map, triées |\n| `CountBy(xs, key)` | combien d'éléments par valeur de `key(x)` |\n\nChoisis pour chaque paramètre de type la contrainte **la plus large** qui permet d'écrire la fonction : `CountBy` doit accepter n'importe quels éléments, et des clés de n'importe quel type utilisable dans une map.\n\nNe modifie que `stats.go`.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch07-l02",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Des statistiques pour tous les types",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "stats.go": "package lab\n\n// Sum additionne des float64.\nfunc Sum(xs []float64) float64 {\n\tvar s float64\n\tfor _, x := range xs {\n\t\ts += x\n\t}\n\treturn s\n}\n\n// Max renvoie le plus grand float64.\nfunc Max(xs []float64) (float64, bool) {\n\tvar best float64\n\tfor _, x := range xs {\n\t\tif x > best {\n\t\t\tbest = x\n\t\t}\n\t}\n\treturn best, len(xs) > 0\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/stats_test.go": "package lab\n\nimport (\n\t\"maps\"\n\t\"slices\"\n\t\"testing\"\n\t\"time\"\n)\n\ntype Celsius float64\n\ntype job struct {\n\tID     string\n\tStatus string\n\tTook   time.Duration\n}\n\nfunc TestSumKeepsType(t *testing.T) {\n\tlat := []time.Duration{120 * time.Millisecond, 80 * time.Millisecond, 1 * time.Second}\n\tvar total time.Duration = Sum(lat)\n\tif total != 1200*time.Millisecond {\n\t\tt.Fatalf(\"Sum des latences = %v\", total)\n\t}\n\tif Sum([]int{}) != 0 || Sum([]uint8{200, 50}) != 250 {\n\t\tt.Fatal(\"Sum d'entiers incorrecte\")\n\t}\n\tif got := Sum([]Celsius{20.5, 21.5}); got != 42 {\n\t\tt.Fatalf(\"Sum de Celsius = %v\", got)\n\t}\n}\n\nfunc TestMean(t *testing.T) {\n\tif m, ok := Mean([]int{1, 2}); !ok || m != 1.5 {\n\t\tt.Fatalf(\"Mean([1 2]) = %v, %v ; attendu 1.5 (pas de division entière)\", m, ok)\n\t}\n\tif m, ok := Mean([]time.Duration{time.Second, 2 * time.Second}); !ok || time.Duration(m) != 1500*time.Millisecond {\n\t\tt.Fatalf(\"Mean des durées = %v\", m)\n\t}\n\tif _, ok := Mean([]float64{}); ok {\n\t\tt.Fatal(\"Mean d'une slice vide doit renvoyer false\")\n\t}\n}\n\nfunc TestMax(t *testing.T) {\n\tif v, ok := Max([]int{-5, -2, -9}); !ok || v != -2 {\n\t\tt.Fatalf(\"Max de négatifs = %v, %v ; attendu -2\", v, ok)\n\t}\n\tif v, ok := Max([]string{\"pear\", \"apple\", \"zucchini\"}); !ok || v != \"zucchini\" {\n\t\tt.Fatalf(\"Max de chaînes = %q\", v)\n\t}\n\tif v, ok := Max([]Celsius{}); ok || v != 0 {\n\t\tt.Fatalf(\"Max vide = %v, %v\", v, ok)\n\t}\n}\n\nfunc TestMinMax(t *testing.T) {\n\tlo, hi, ok := MinMax([]time.Duration{3 * time.Second, time.Second, 2 * time.Second})\n\tif !ok || lo != time.Second || hi != 3*time.Second {\n\t\tt.Fatalf(\"MinMax = %v %v %v\", lo, hi, ok)\n\t}\n\tif _, _, ok := MinMax([]int(nil)); ok {\n\t\tt.Fatal(\"MinMax vide doit renvoyer false\")\n\t}\n\tlo2, hi2, _ := MinMax([]int{-3})\n\tif lo2 != -3 || hi2 != -3 {\n\t\tt.Fatalf(\"un seul élément : %v %v\", lo2, hi2)\n\t}\n}\n\nfunc TestClamp(t *testing.T) {\n\tif Clamp(15, 0, 10) != 10 || Clamp(-1, 0, 10) != 0 || Clamp(5, 0, 10) != 5 {\n\t\tt.Fatal(\"Clamp sur des int\")\n\t}\n\tif Clamp(Celsius(-40), -20, 50) != -20 {\n\t\tt.Fatal(\"Clamp sur des Celsius\")\n\t}\n\tif Clamp(\"m\", \"b\", \"k\") != \"k\" {\n\t\tt.Fatal(\"Clamp sur des chaînes\")\n\t}\n}\n\nfunc TestSortedKeys(t *testing.T) {\n\tm := map[string]int{\"workers\": 4, \"retries\": 3, \"batch\": 50}\n\tif got := SortedKeys(m); !slices.Equal(got, []string{\"batch\", \"retries\", \"workers\"}) {\n\t\tt.Fatalf(\"SortedKeys = %v\", got)\n\t}\n\tif got := SortedKeys(map[int]bool{3: true, 1: true}); !slices.Equal(got, []int{1, 3}) {\n\t\tt.Fatalf(\"SortedKeys d'une map[int]bool = %v\", got)\n\t}\n}\n\nfunc TestCountBy(t *testing.T) {\n\tjobs := []job{{\"a\", \"done\", 0}, {\"b\", \"failed\", 0}, {\"c\", \"done\", 0}}\n\tgot := CountBy(jobs, func(j job) string { return j.Status })\n\tif !maps.Equal(got, map[string]int{\"done\": 2, \"failed\": 1}) {\n\t\tt.Fatalf(\"CountBy statut = %v\", got)\n\t}\n\tslow := CountBy(jobs, func(j job) bool { return j.Took > time.Second })\n\tif slow[false] != 3 {\n\t\tt.Fatalf(\"CountBy booléen = %v\", slow)\n\t}\n\ttype key struct{ status string }\n\tbyStruct := CountBy([]string{\"x\", \"y\", \"x\"}, func(s string) key { return key{s} })\n\tif byStruct[key{\"x\"}] != 2 {\n\t\tt.Fatalf(\"CountBy avec une clé struct = %v\", byStruct)\n\t}\n}\n"
+    }
+   },
+   "xp": 55
+  },
+  "name": "exercise:go-ch07-l02-lab-stats",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch07",
+   "checks": [],
+   "concepts": [
+    "go-generic-data-structure",
+    "go-method-constraint-limit",
+    "go-comparable",
+    "go-ordering-func"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch07-l03-lab-generic-set",
+   "instructions": "## Contexte\n\nRelay compare sans cesse des groupes : les workers attendus et ceux qui répondent, les étiquettes d'un job et celles qu'un worker accepte, les machines de deux régions. Chaque fois, quelqu'un réécrit une boucle sur une `map[string]bool`. Tu écris un ensemble générique, une fois pour toutes.\n\n## Ta mission\n\nDans `set.go`, `Set[T comparable]` :\n\n| Élément | Rôle |\n|---|---|\n| `NewSet(items...)` | crée un ensemble avec ces éléments (doublons ignorés) |\n| `Add(v)`, `Remove(v)` | ajoute, retire (retirer un absent ne fait rien) |\n| `Has(v)`, `Len()` | présence, nombre d'éléments |\n| `Union(o)`, `Intersect(o)`, `Difference(o)` | renvoient un **nouvel** ensemble, sans modifier les deux autres ; `Difference` garde ce qui est dans l'ensemble mais pas dans `o` |\n| `Equal(o)` | mêmes éléments |\n| `Values()` | les éléments, dans un ordre quelconque |\n\nUne valeur zéro `var s Set[string]` doit être utilisable : `Has` et `Len` répondent, et `Add` fonctionne.\n\nPuis deux **fonctions** (pas des méthodes : relis la leçon pour savoir pourquoi) :\n\n- `Sorted(s)` renvoie les éléments triés, pour un ensemble d'éléments ordonnés ;\n- `SortedFunc(s, cmp)` renvoie les éléments triés avec une fonction de comparaison, pour n'importe quel ensemble.\n\nNe modifie que `set.go`.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch07-l03",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Un ensemble générique",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "set.go": "package lab\n\n// StringSet est un ensemble de chaînes. Il en faudrait un par type…\ntype StringSet map[string]bool\n\n// Add ajoute v.\nfunc (s StringSet) Add(v string) { s[v] = true }\n\n// Has dit si v est présent.\nfunc (s StringSet) Has(v string) bool { return s[v] }\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/set_test.go": "package lab\n\nimport (\n\t\"cmp\"\n\t\"slices\"\n\t\"strings\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc TestZeroValue(t *testing.T) {\n\tvar s Set[string]\n\tif s.Has(\"x\") || s.Len() != 0 {\n\t\tt.Fatal(\"un Set zéro est vide\")\n\t}\n\ts.Remove(\"x\")\n\ts.Add(\"x\")\n\ts.Add(\"x\")\n\tif !s.Has(\"x\") || s.Len() != 1 {\n\t\tt.Fatalf(\"après Add : Has=%v Len=%d\", s.Has(\"x\"), s.Len())\n\t}\n}\n\nfunc TestNewSetAndRemove(t *testing.T) {\n\ts := NewSet(3, 1, 3, 2)\n\tif s.Len() != 3 || !s.Has(1) || s.Has(4) {\n\t\tt.Fatalf(\"NewSet(3,1,3,2) : Len=%d\", s.Len())\n\t}\n\ts.Remove(3)\n\ts.Remove(42)\n\tif s.Has(3) || s.Len() != 2 {\n\t\tt.Fatal(\"Remove\")\n\t}\n}\n\nfunc TestSetOperations(t *testing.T) {\n\texpected := NewSet(\"w1\", \"w2\", \"w3\", \"w4\")\n\talive := NewSet(\"w2\", \"w4\", \"w9\")\n\tif got := Sorted(expected.Intersect(alive)); !slices.Equal(got, []string{\"w2\", \"w4\"}) {\n\t\tt.Errorf(\"Intersect = %v\", got)\n\t}\n\tif got := Sorted(expected.Difference(alive)); !slices.Equal(got, []string{\"w1\", \"w3\"}) {\n\t\tt.Errorf(\"Difference = %v\", got)\n\t}\n\tif got := Sorted(expected.Union(alive)); !slices.Equal(got, []string{\"w1\", \"w2\", \"w3\", \"w4\", \"w9\"}) {\n\t\tt.Errorf(\"Union = %v\", got)\n\t}\n\tif expected.Len() != 4 || alive.Len() != 3 {\n\t\tt.Error(\"les opérations ne doivent pas modifier leurs opérandes\")\n\t}\n\tvar empty Set[string]\n\tif expected.Intersect(&empty).Len() != 0 || expected.Union(&empty).Len() != 4 || empty.Difference(expected).Len() != 0 {\n\t\tt.Error(\"opérations avec un ensemble zéro\")\n\t}\n}\n\nfunc TestEqual(t *testing.T) {\n\tif !NewSet(1, 2).Equal(NewSet(2, 1)) || NewSet(1, 2).Equal(NewSet(1, 3)) || NewSet(1).Equal(NewSet(1, 2)) {\n\t\tt.Fatal(\"Equal\")\n\t}\n\tvar a, b Set[int]\n\tif !a.Equal(&b) {\n\t\tt.Fatal(\"deux ensembles zéro sont égaux\")\n\t}\n}\n\ntype machine struct {\n\tRegion string\n\tName   string\n}\n\nfunc TestStructElementsAndSortedFunc(t *testing.T) {\n\ts := NewSet(machine{\"eu\", \"b\"}, machine{\"us\", \"a\"}, machine{\"eu\", \"a\"}, machine{\"eu\", \"b\"})\n\tif s.Len() != 3 {\n\t\tt.Fatalf(\"Len = %d\", s.Len())\n\t}\n\tgot := SortedFunc(s, func(x, y machine) int {\n\t\treturn cmp.Or(strings.Compare(x.Region, y.Region), strings.Compare(x.Name, y.Name))\n\t})\n\twant := []machine{{\"eu\", \"a\"}, {\"eu\", \"b\"}, {\"us\", \"a\"}}\n\tif !slices.Equal(got, want) {\n\t\tt.Fatalf(\"SortedFunc = %v\", got)\n\t}\n}\n\nfunc TestSortedFuncWithTime(t *testing.T) {\n\tbase := time.Date(2026, 12, 3, 6, 30, 0, 0, time.UTC)\n\ts := NewSet(base.Add(time.Hour), base, base.Add(-time.Hour))\n\tgot := SortedFunc(s, time.Time.Compare)\n\tif !got[0].Equal(base.Add(-time.Hour)) || !got[2].Equal(base.Add(time.Hour)) {\n\t\tt.Fatalf(\"SortedFunc avec time.Time.Compare = %v\", got)\n\t}\n}\n\ntype Region string\n\nfunc TestSortedNamedType(t *testing.T) {\n\tif got := Sorted(NewSet[Region](\"us\", \"eu\", \"ap\")); !slices.Equal(got, []Region{\"ap\", \"eu\", \"us\"}) {\n\t\tt.Fatalf(\"Sorted de Region = %v\", got)\n\t}\n}\n\nfunc TestValuesIsACopy(t *testing.T) {\n\ts := NewSet(1, 2)\n\tv := s.Values()\n\tv[0] = 99\n\tif s.Has(99) {\n\t\tt.Fatal(\"modifier Values() ne doit pas modifier l'ensemble\")\n\t}\n}\n"
+    }
+   },
+   "xp": 55
+  },
+  "name": "exercise:go-ch07-l03-lab-generic-set",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch07",
+   "checks": [],
+   "concepts": [
+    "go-generic-zero-value",
+    "go-generics-when",
+    "go-comparable-interface-panic",
+    "go-stdlib-generics"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch07-l04-lab-latency-dashboard",
+   "instructions": "## Le ticket\n\n> **#402. Le tableau de bord des latences ment, puis plante.** Depuis qu'on a « généricisé » les utilitaires de statistiques, la latence minimale affichée vaut toujours 0 ms, sur toutes les routes. Pire : après avoir ouvert la vue « requêtes lentes » ou le résumé d'une route, la liste complète des requêtes affiche des doublons et des requêtes disparues. Et le tableau de bord s'arrête net quand on clique sur le détail d'une route. Tout compile, et le code a été relu.\n\nLe comportement attendu :\n\n| Appel | Résultat attendu |\n|---|---|\n| `Min(xs)` | la plus petite valeur de `xs`, `false` si `xs` est vide |\n| `Filter(xs, keep)` | un nouveau slice ; `xs` n'est **jamais** modifié |\n| `d.Summarize(route)` | `Count`, `Min`, `Max` des requêtes de la route (`\"\"` = toutes) |\n| `d.Slow(limit)` | les requêtes plus lentes que `limit`, dans l'ordre |\n| `d.Cached(route)` | le résumé de la route, calculé une seule fois par route ; `d.Misses()` compte les calculs |\n\n## Ta mission\n\nLe code est réparti entre `stats.go`, `filter.go`, `cache.go` et `dashboard.go`. Trouve **toutes** les causes racines et corrige-les là où elles sont, sans changer les signatures exportées de `Min`, `Max`, `Filter`, `Map`, `NewCache`, `GetOrCompute`, `NewDashboard`, `Summarize`, `Cached`, `Slow`, `Requests` et `Misses`.\n\nAvant de corriger, note pour toi-même, cause par cause :\n\n1. pourquoi le code compile ;\n2. quel est le plus petit exemple qui reproduit le bug.\n\nPour la troisième cause, cherche la correction qui fait que le compilateur **refuse** le code fautif, plutôt qu'une correction qui l'évite seulement à l'exécution.\n\nLance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch07-l04",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Débogage : le tableau de bord des latences",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "cache.go": "package lab\n\n// Cache mémorise des valeurs calculées, par clé.\ntype Cache[K comparable, V any] struct {\n\tdata   map[K]V\n\tmisses int\n}\n\n// NewCache crée un cache vide.\nfunc NewCache[K comparable, V any]() *Cache[K, V] {\n\treturn &Cache[K, V]{data: map[K]V{}}\n}\n\n// GetOrCompute renvoie la valeur de k, en la calculant avec compute la première fois.\nfunc (c *Cache[K, V]) GetOrCompute(k K, compute func() V) V {\n\tif v, ok := c.data[k]; ok {\n\t\treturn v\n\t}\n\tc.misses++\n\tv := compute()\n\tc.data[k] = v\n\treturn v\n}\n\n// Misses renvoie le nombre de calculs effectués.\nfunc (c *Cache[K, V]) Misses() int { return c.misses }\n",
+     "dashboard.go": "package lab\n\nimport (\n\t\"strings\"\n\t\"time\"\n)\n\n// Request est une requête HTTP mesurée.\ntype Request struct {\n\tRoute   string\n\tLatency time.Duration\n}\n\n// Summary résume les latences d'un ensemble de requêtes.\ntype Summary struct {\n\tCount    int\n\tMin, Max time.Duration\n}\n\n// Dashboard affiche les statistiques de latence de Relay.\ntype Dashboard struct {\n\treqs  []Request\n\tcache *Cache[any, Summary]\n}\n\n// NewDashboard crée un tableau de bord sur reqs.\nfunc NewDashboard(reqs []Request) *Dashboard {\n\treturn &Dashboard{reqs: reqs, cache: NewCache[any, Summary]()}\n}\n\n// Requests renvoie toutes les requêtes du tableau de bord.\nfunc (d *Dashboard) Requests() []Request { return d.reqs }\n\n// Summarize calcule le résumé des requêtes de route (\"\" = toutes les routes).\nfunc (d *Dashboard) Summarize(route string) Summary {\n\treqs := d.reqs\n\tif route != \"\" {\n\t\treqs = Filter(d.reqs, func(r Request) bool { return r.Route == route })\n\t}\n\tlat := Map(reqs, func(r Request) time.Duration { return r.Latency })\n\tminL, _ := Min(lat)\n\tmaxL, _ := Max(lat)\n\treturn Summary{Count: len(reqs), Min: minL, Max: maxL}\n}\n\n// Cached renvoie le résumé d'une route, calculé une seule fois par route.\nfunc (d *Dashboard) Cached(route string) Summary {\n\tkey := strings.Split(route, \"/\")\n\treturn d.cache.GetOrCompute(key, func() Summary { return d.Summarize(route) })\n}\n\n// Misses renvoie le nombre de résumés calculés par Cached.\nfunc (d *Dashboard) Misses() int { return d.cache.Misses() }\n\n// Slow renvoie les requêtes plus lentes que limit.\nfunc (d *Dashboard) Slow(limit time.Duration) []Request {\n\treturn Filter(d.reqs, func(r Request) bool { return r.Latency > limit })\n}\n",
+     "filter.go": "package lab\n\n// Filter renvoie les éléments de xs pour lesquels keep renvoie true.\n// xs ne doit pas être modifié.\nfunc Filter[T any](xs []T, keep func(T) bool) []T {\n\tout := xs[:0]\n\tfor _, x := range xs {\n\t\tif keep(x) {\n\t\t\tout = append(out, x)\n\t\t}\n\t}\n\treturn out\n}\n\n// Map applique f à chaque élément de xs.\nfunc Map[T, U any](xs []T, f func(T) U) []U {\n\tout := make([]U, len(xs))\n\tfor i, x := range xs {\n\t\tout[i] = f(x)\n\t}\n\treturn out\n}\n",
+     "stats.go": "package lab\n\nimport \"cmp\"\n\n// Min renvoie la plus petite valeur de xs, et false si xs est vide.\nfunc Min[T cmp.Ordered](xs []T) (T, bool) {\n\tvar best T\n\tif len(xs) == 0 {\n\t\treturn best, false\n\t}\n\tfor _, x := range xs {\n\t\tif x < best {\n\t\t\tbest = x\n\t\t}\n\t}\n\treturn best, true\n}\n\n// Max renvoie la plus grande valeur de xs, et false si xs est vide.\nfunc Max[T cmp.Ordered](xs []T) (T, bool) {\n\tvar best T\n\tif len(xs) == 0 {\n\t\treturn best, false\n\t}\n\tbest = xs[0]\n\tfor _, x := range xs[1:] {\n\t\tif x > best {\n\t\t\tbest = x\n\t\t}\n\t}\n\treturn best, true\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/dashboard_test.go": "package lab\n\nimport (\n\t\"slices\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc ms(n int) time.Duration { return time.Duration(n) * time.Millisecond }\n\nfunc sample() []Request {\n\treturn []Request{\n\t\t{\"/jobs\", ms(120)},\n\t\t{\"/jobs/42\", ms(35)},\n\t\t{\"/health\", ms(2)},\n\t\t{\"/jobs\", ms(480)},\n\t\t{\"/jobs/42\", ms(15)},\n\t\t{\"/health\", ms(3)},\n\t}\n}\n\nfunc TestMinUsesValues(t *testing.T) {\n\tif got, ok := Min([]int{7, 3, 9}); !ok || got != 3 {\n\t\tt.Fatalf(\"Min([7 3 9]) = %d, %v ; attendu 3, true\", got, ok)\n\t}\n\tif got, _ := Min([]int{-4, -2}); got != -4 {\n\t\tt.Fatalf(\"Min([-4 -2]) = %d ; attendu -4\", got)\n\t}\n\tif got, _ := Min([]string{\"relay\", \"go\"}); got != \"go\" {\n\t\tt.Fatalf(\"Min([relay go]) = %q ; attendu \\\"go\\\"\", got)\n\t}\n\tif _, ok := Min([]int(nil)); ok {\n\t\tt.Fatal(\"Min(nil) doit renvoyer false\")\n\t}\n}\n\nfunc TestSummaryMinLatency(t *testing.T) {\n\td := NewDashboard(sample())\n\tgot := d.Summarize(\"\")\n\twant := Summary{Count: 6, Min: ms(2), Max: ms(480)}\n\tif got != want {\n\t\tt.Fatalf(\"Summarize(\\\"\\\") = %+v ; attendu %+v\", got, want)\n\t}\n\tgot = d.Summarize(\"/jobs/42\")\n\twant = Summary{Count: 2, Min: ms(15), Max: ms(35)}\n\tif got != want {\n\t\tt.Fatalf(\"Summarize(\\\"/jobs/42\\\") = %+v ; attendu %+v\", got, want)\n\t}\n}\n\nfunc TestFilterKeepsInput(t *testing.T) {\n\txs := []int{1, 2, 3, 4, 5, 6}\n\tevens := Filter(xs, func(x int) bool { return x%2 == 0 })\n\tif !slices.Equal(evens, []int{2, 4, 6}) {\n\t\tt.Fatalf(\"Filter = %v ; attendu [2 4 6]\", evens)\n\t}\n\tif !slices.Equal(xs, []int{1, 2, 3, 4, 5, 6}) {\n\t\tt.Fatalf(\"Filter a modifié l'entrée : %v\", xs)\n\t}\n}\n\nfunc TestSlowKeepsRequests(t *testing.T) {\n\td := NewDashboard(sample())\n\tslow := d.Slow(ms(100))\n\tif len(slow) != 2 || slow[0].Latency != ms(120) || slow[1].Latency != ms(480) {\n\t\tt.Fatalf(\"Slow(100ms) = %v\", slow)\n\t}\n\tif !slices.Equal(d.Requests(), sample()) {\n\t\tt.Fatalf(\"après Slow, la liste complète est corrompue : %v\", d.Requests())\n\t}\n\t_ = d.Summarize(\"/health\")\n\tif !slices.Equal(d.Requests(), sample()) {\n\t\tt.Fatalf(\"après Summarize(\\\"/health\\\"), la liste complète est corrompue : %v\", d.Requests())\n\t}\n}\n\nfunc TestCachedRouteDetail(t *testing.T) {\n\td := NewDashboard(sample())\n\tvar got Summary\n\tfunc() {\n\t\tdefer func() {\n\t\t\tif r := recover(); r != nil {\n\t\t\t\tt.Fatalf(\"Cached(\\\"/jobs\\\") a paniqué : %v\", r)\n\t\t\t}\n\t\t}()\n\t\tgot = d.Cached(\"/jobs\")\n\t\t_ = d.Cached(\"/jobs\")\n\t\t_ = d.Cached(\"/health\")\n\t}()\n\tif want := (Summary{Count: 2, Min: ms(120), Max: ms(480)}); got != want {\n\t\tt.Fatalf(\"Cached(\\\"/jobs\\\") = %+v ; attendu %+v\", got, want)\n\t}\n\tif d.Misses() != 2 {\n\t\tt.Fatalf(\"Misses = %d ; attendu 2 (un calcul par route)\", d.Misses())\n\t}\n}\n\nfunc TestCacheGeneric(t *testing.T) {\n\tc := NewCache[string, int]()\n\tn := 0\n\tfor range 3 {\n\t\tif v := c.GetOrCompute(\"k\", func() int { n++; return 7 }); v != 7 {\n\t\t\tt.Fatalf(\"GetOrCompute = %d ; attendu 7\", v)\n\t\t}\n\t}\n\tif n != 1 || c.Misses() != 1 {\n\t\tt.Fatalf(\"compute appelé %d fois, Misses = %d ; attendu 1 et 1\", n, c.Misses())\n\t}\n}\n"
+    }
+   },
+   "xp": 75
+  },
+  "name": "exercise:go-ch07-l04-lab-latency-dashboard",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch07",
+   "checks": [],
+   "concepts": [
+    "go-range-over-func",
+    "go-iter-seq",
+    "go-iterator-laziness",
+    "go-iter-pull"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch07-l05-lab-job-iterators",
+   "instructions": "## Le contexte\n\nRelay garde l'historique des derniers jobs soumis dans un anneau (`Ring`) de taille fixe : quand il est plein, un nouveau job écrase le plus ancien. Le tableau de bord veut parcourir cet historique (du plus ancien au plus récent, ou l'inverse), le filtrer, le transformer et l'associer à d'autres données, **sans copier l'anneau dans un slice à chaque fois**.\n\n`NewRing`, `Push` et `Len` sont fournis. Le job de position `i` (0 = le plus ancien) est `r.buf[(r.start+i)%len(r.buf)]`.\n\n## Ta mission\n\nDans `ring.go` :\n\n1. `All() iter.Seq2[int, Job]` : la position et le job, du plus ancien au plus récent.\n2. `Backward() iter.Seq[Job]` : les jobs du plus récent au plus ancien.\n\nDans `seq.go`, des adaptateurs génériques qui fonctionnent sur **n'importe quelle** séquence, y compris infinie :\n\n3. `Filter(seq, keep)` : ne garde que les valeurs acceptées.\n4. `Map(seq, f)` : transforme chaque valeur.\n5. `Take(seq, n)` : les `n` premières valeurs au plus, sans demander la `n+1`-ième.\n6. `Zip(a, b)` : les paires `(a₁, b₁), (a₂, b₂)…`, jusqu'à la fin de la plus courte.\n\nRègles à respecter, toutes vérifiées par les tests :\n\n- un itérateur qui reçoit `false` de `yield` s'arrête **immédiatement** (sinon : panique au premier `break`) ;\n- `Filter`, `Map` et `Take` sont **paresseux** : ils ne produisent rien avant la boucle, et seulement ce qui est demandé ;\n- `Zip` ne peut pas parcourir deux séquences avec deux `range` imbriqués : utilise `iter.Pull` sur `b`, et appelle `stop` dans **tous** les cas.\n\nLance `go test ./...` pour vérifier.\n\n## Pour aller plus loin\n\nÉcris `Chunk[V any](seq iter.Seq[V], size int) iter.Seq[[]V]`, qui regroupe les valeurs par paquets, et compare avec `slices.Chunk`, qui ne fonctionne que sur un slice.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch07-l05",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Itérateurs sur l'historique des jobs",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "ring.go": "package lab\n\nimport \"iter\"\n\n// Job est un travail soumis à Relay.\ntype Job struct {\n\tID       string\n\tPriority int\n}\n\n// Ring garde les derniers jobs soumis : quand il est plein, Push écrase le plus ancien.\ntype Ring struct {\n\tbuf   []Job\n\tstart int // index du plus ancien\n\tn     int // nombre d'éléments\n}\n\n// NewRing crée un anneau de capacité capacity (au moins 1).\nfunc NewRing(capacity int) *Ring {\n\treturn &Ring{buf: make([]Job, max(capacity, 1))}\n}\n\n// Push ajoute j, en écrasant le plus ancien si l'anneau est plein.\nfunc (r *Ring) Push(j Job) {\n\tif r.n < len(r.buf) {\n\t\tr.buf[(r.start+r.n)%len(r.buf)] = j\n\t\tr.n++\n\t\treturn\n\t}\n\tr.buf[r.start] = j\n\tr.start = (r.start + 1) % len(r.buf)\n}\n\n// Len renvoie le nombre de jobs gardés.\nfunc (r *Ring) Len() int { return r.n }\n\n// All parcourt les jobs du plus ancien au plus récent, avec leur position (0 = le plus ancien).\n// Le job de position i est r.buf[(r.start+i)%len(r.buf)].\nfunc (r *Ring) All() iter.Seq2[int, Job] {\n\t// TODO\n\treturn func(yield func(int, Job) bool) {}\n}\n\n// Backward parcourt les jobs du plus récent au plus ancien.\nfunc (r *Ring) Backward() iter.Seq[Job] {\n\t// TODO\n\treturn func(yield func(Job) bool) {}\n}\n",
+     "seq.go": "package lab\n\nimport \"iter\"\n\n// Filter renvoie les valeurs de seq pour lesquelles keep renvoie true, sans rien calculer d'avance.\nfunc Filter[V any](seq iter.Seq[V], keep func(V) bool) iter.Seq[V] {\n\t// TODO\n\treturn func(yield func(V) bool) {}\n}\n\n// Map applique f à chaque valeur de seq, au moment où elle est demandée.\nfunc Map[V, W any](seq iter.Seq[V], f func(V) W) iter.Seq[W] {\n\t// TODO\n\treturn func(yield func(W) bool) {}\n}\n\n// Take renvoie au plus les n premières valeurs de seq, et ne demande pas la suivante.\nfunc Take[V any](seq iter.Seq[V], n int) iter.Seq[V] {\n\t// TODO\n\treturn func(yield func(V) bool) {}\n}\n\n// Zip associe les valeurs de a et de b deux à deux, et s'arrête à la fin de la plus courte.\n// Utilise iter.Pull sur b, et n'oublie pas stop.\nfunc Zip[A, B any](a iter.Seq[A], b iter.Seq[B]) iter.Seq2[A, B] {\n\t// TODO\n\treturn func(yield func(A, B) bool) {}\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/iter_test.go": "package lab\n\nimport (\n\t\"iter\"\n\t\"slices\"\n\t\"testing\"\n)\n\nfunc ids(seq iter.Seq[Job]) []string {\n\tvar out []string\n\tfor j := range seq {\n\t\tout = append(out, j.ID)\n\t}\n\treturn out\n}\n\nfunc ring(capacity int, idsIn ...string) *Ring {\n\tr := NewRing(capacity)\n\tfor i, id := range idsIn {\n\t\tr.Push(Job{ID: id, Priority: i + 1})\n\t}\n\treturn r\n}\n\n// naturals produit 1, 2, 3… sans fin et compte les valeurs produites.\nfunc naturals(produced *int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tfor i := 1; ; i++ {\n\t\t\t*produced++\n\t\t\tif !yield(i) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc TestAllOldestFirst(t *testing.T) {\n\tr := ring(3, \"a\", \"b\", \"c\", \"d\", \"e\") // a et b écrasés\n\tvar pos []int\n\tvar got []string\n\tfor i, j := range r.All() {\n\t\tpos = append(pos, i)\n\t\tgot = append(got, j.ID)\n\t}\n\tif !slices.Equal(got, []string{\"c\", \"d\", \"e\"}) || !slices.Equal(pos, []int{0, 1, 2}) {\n\t\tt.Fatalf(\"All = %v aux positions %v ; attendu [c d e] aux positions [0 1 2]\", got, pos)\n\t}\n}\n\nfunc TestBackwardNewestFirst(t *testing.T) {\n\tr := ring(4, \"a\", \"b\", \"c\", \"d\", \"e\")\n\tif got := ids(r.Backward()); !slices.Equal(got, []string{\"e\", \"d\", \"c\", \"b\"}) {\n\t\tt.Fatalf(\"Backward = %v ; attendu [e d c b]\", got)\n\t}\n\tif got := ids(NewRing(2).Backward()); len(got) != 0 {\n\t\tt.Fatalf(\"Backward d'un anneau vide = %v\", got)\n\t}\n}\n\nfunc TestBreakDoesNotPanic(t *testing.T) {\n\tr := ring(5, \"a\", \"b\", \"c\", \"d\")\n\tdefer func() {\n\t\tif p := recover(); p != nil {\n\t\t\tt.Fatalf(\"break dans une boucle range a paniqué : %v (l'itérateur doit s'arrêter quand yield renvoie false)\", p)\n\t\t}\n\t}()\n\tn := 0\n\tfor range r.All() {\n\t\tn++\n\t\tif n == 2 {\n\t\t\tbreak\n\t\t}\n\t}\n\tfor range r.Backward() {\n\t\tn++\n\t\tbreak\n\t}\n\tfor range Filter(r.Backward(), func(Job) bool { return true }) {\n\t\tn++\n\t\tbreak\n\t}\n\tfor range Map(r.Backward(), func(j Job) string { return j.ID }) {\n\t\tn++\n\t\tbreak\n\t}\n\tfor range Zip(r.Backward(), r.Backward()) {\n\t\tn++\n\t\tbreak\n\t}\n\tif n != 6 {\n\t\tt.Fatalf(\"%d tours de boucle ; attendu 6\", n)\n\t}\n}\n\nfunc TestFilterMapLazy(t *testing.T) {\n\tproduced := 0\n\teven := Filter(naturals(&produced), func(n int) bool { return n%2 == 0 })\n\tsquares := Map(even, func(n int) int { return n * n })\n\tif produced != 0 {\n\t\tt.Fatalf(\"Filter et Map ne doivent rien produire avant la boucle (%d valeurs produites)\", produced)\n\t}\n\tvar got []int\n\tfor v := range squares {\n\t\tgot = append(got, v)\n\t\tif len(got) == 3 {\n\t\t\tbreak\n\t\t}\n\t}\n\tif !slices.Equal(got, []int{4, 16, 36}) {\n\t\tt.Fatalf(\"carrés des pairs = %v ; attendu [4 16 36]\", got)\n\t}\n\tif produced != 6 {\n\t\tt.Fatalf(\"%d valeurs produites ; attendu 6 (1 à 6)\", produced)\n\t}\n}\n\nfunc TestTake(t *testing.T) {\n\tproduced := 0\n\tgot := slices.Collect(Take(naturals(&produced), 3))\n\tif !slices.Equal(got, []int{1, 2, 3}) {\n\t\tt.Fatalf(\"Take(naturals, 3) = %v ; attendu [1 2 3]\", got)\n\t}\n\tif produced != 3 {\n\t\tt.Fatalf(\"Take a demandé %d valeurs ; attendu 3 (pas une de plus)\", produced)\n\t}\n\tif got := slices.Collect(Take(slices.Values([]int{1, 2}), 5)); !slices.Equal(got, []int{1, 2}) {\n\t\tt.Fatalf(\"Take d'une séquence courte = %v ; attendu [1 2]\", got)\n\t}\n\tproduced = 0\n\tif got := slices.Collect(Take(naturals(&produced), 0)); len(got) != 0 || produced != 0 {\n\t\tt.Fatalf(\"Take(…, 0) = %v après %d valeurs produites ; attendu [] et 0\", got, produced)\n\t}\n}\n\nfunc TestZip(t *testing.T) {\n\tr := ring(5, \"a\", \"b\", \"c\")\n\tstopped := false\n\tlabels := func(yield func(string) bool) {\n\t\tdefer func() { stopped = true }()\n\t\tfor _, l := range []string{\"un\", \"deux\", \"trois\", \"quatre\"} {\n\t\t\tif !yield(l) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n\tvar got []string\n\tfor j, l := range Zip(r.Backward(), iter.Seq[string](labels)) {\n\t\tgot = append(got, j.ID+\"=\"+l)\n\t}\n\tif !slices.Equal(got, []string{\"c=un\", \"b=deux\", \"a=trois\"}) {\n\t\tt.Fatalf(\"Zip = %v ; attendu [c=un b=deux a=trois]\", got)\n\t}\n\tif !stopped {\n\t\tt.Fatal(\"la séquence tirée avec iter.Pull n'a pas été libérée : appelle stop\")\n\t}\n\tgot = nil\n\tfor j, n := range Zip(r.Backward(), slices.Values([]int{1})) {\n\t\tgot = append(got, j.ID+\"=\", string(rune('0'+n)))\n\t}\n\tif !slices.Equal(got, []string{\"c=\", \"1\"}) {\n\t\tt.Fatalf(\"Zip avec b plus courte = %v ; attendu une seule paire\", got)\n\t}\n}\n"
+    }
+   },
+   "xp": 80
+  },
+  "name": "exercise:go-ch07-l05-lab-job-iterators",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch07",
+   "checks": [],
+   "concepts": [
+    "go-generic-data-structure",
+    "go-ordering-func",
+    "go-generic-functions",
+    "go-comparable",
+    "go-range-over-func",
+    "go-iterator-laziness",
+    "go-iterator-yield-false"
+   ],
+   "debrief": "",
+   "difficulty": 4,
+   "id": "go-ch07-project",
+   "instructions": "## Contexte\n\nRelay exécute les jobs dans l'ordre d'arrivée. Ce matin, une alerte de sécurité (priorité 1) a attendu vingt minutes derrière trois cents rapports PDF (priorité 5). L'équipe veut :\n\n- une **file de priorité** réutilisable pour les jobs, mais aussi pour les relances planifiées et les webhooks ;\n- des outils pour **regrouper** les jobs par file et les **découper** en lots ;\n- un moyen de **vider la file par lots** de façon paresseuse, pour envoyer les jobs aux workers sans tout charger d'un coup.\n\nTu travailles dans `relay.go`. Les tests déclarent leur propre type `Job` : ton code ne doit dépendre d'aucun type de job précis.\n\n## Jalon 1 : une file de priorité générique\n\n```go\nfunc NewPriorityQueue[T any](less func(a, b T) bool) *PriorityQueue[T]\n```\n\n- `less(a, b)` vaut `true` si `a` doit sortir **avant** `b` : la même file sert de file min, de file max ou de file sur des structs.\n- `Push(v)`, `Pop() (T, bool)`, `Peek() (T, bool)` et `Len() int`. Sur une file vide, `Pop` et `Peek` renvoient la valeur zéro et `false`.\n- `Push` et `Pop` en **O(log n)** : un test compte les appels à `less`. Utilise un **tas binaire** rangé dans un slice : le parent de l'indice `i` est `(i-1)/2`, ses enfants `2i+1` et `2i+2`.\n\n## Jalon 2 : regrouper et découper\n\n- `GroupBy(items, key)` renvoie une `map[K][]T` : les éléments par clé, dans leur ordre d'origine. Une liste vide donne une map vide, pas `nil`.\n- `Partition(items, keep)` renvoie deux slices : les éléments qui vérifient `keep`, puis les autres.\n- `Batch(items, size)` renvoie des paquets de `size` éléments au plus ; `size < 1` compte comme 1. Les paquets **ne partagent pas** la mémoire de `items` : ajouter à un paquet ne doit rien écraser.\n\n## Jalon 3 : des itérateurs\n\n- `(q *PriorityQueue[T]) Drain() iter.Seq[T]` retire un élément par tour de boucle, par ordre de priorité. Après un `break`, les éléments non lus **restent dans la file**.\n- `Batches(seq, size) iter.Seq[[]T]` regroupe les valeurs de **n'importe quelle** séquence par paquets de `size`, le dernier pouvant être incomplet. Il ne lit **pas plus de valeurs que nécessaire** : si la boucle s'arrête après deux paquets de 4, la source n'a fourni que 8 valeurs. Chaque paquet est un nouveau slice.\n\nCombinés, ils donnent l'envoi par lots : `for lot := range Batches(q.Drain(), 50) { workers.Send(lot) }`.\n\nLance `go test ./... -run TestM1` (puis `TestM2`, `TestM3`) pour valider jalon par jalon.\n\n### Pour réfléchir\n\n1. Pourquoi la file prend-elle une fonction `less` plutôt que d'exiger `T cmp.Ordered` ?\n2. Dans `Pop`, pourquoi remettre à zéro la case libérée du slice avant de le raccourcir ?\n3. Avec `Batches(q.Drain(), 4)` et un `break` après le premier lot, combien de jobs restent dans la file ? Pourquoi est-ce exactement ce qu'on veut ?\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [
+    {
+     "goal": "Écrire PriorityQueue[T] sur un tas binaire, avec une fonction de comparaison fournie au constructeur : Push, Pop, Peek et Len, en O(log n).",
+     "id": "m1",
+     "review": false,
+     "tests": "go test ./... -run TestM1",
+     "title": "Une file de priorité pour tous les types"
+    },
+    {
+     "goal": "Écrire GroupBy (deux paramètres de type, dont une clé comparable), Partition et Batch, qui renvoie des paquets indépendants de l'entrée.",
+     "id": "m2",
+     "review": false,
+     "tests": "go test ./... -run TestM2",
+     "title": "Regrouper et découper"
+    },
+    {
+     "goal": "Ajouter la méthode Drain, un itérateur qui retire les jobs par priorité et s'arrête au break, et la fonction Batches, qui regroupe n'importe quelle séquence par paquets de façon paresseuse.",
+     "id": "m3",
+     "review": true,
+     "tests": "go test ./... -run TestM3",
+     "title": "Vider la file par lots, sans rien lire de trop"
+    }
+   ],
+   "palette": [],
+   "role": "project",
+   "rubric": [],
+   "source": null,
+   "title": "Relay : une file de priorité et des lots génériques",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "relay.go": "package lab\n\nimport \"iter\"\n\n// ---- Jalon 1 : une file de priorité générique ----\n\n// PriorityQueue sort toujours l'élément le plus prioritaire selon less.\n// TODO : les champs (un tas binaire dans un slice est conseillé).\ntype PriorityQueue[T any] struct{}\n\n// NewPriorityQueue crée une file vide : less(a, b) vaut true si a doit sortir avant b.\nfunc NewPriorityQueue[T any](less func(a, b T) bool) *PriorityQueue[T] {\n\treturn &PriorityQueue[T]{}\n}\n\n// Len renvoie le nombre d'éléments.\nfunc (q *PriorityQueue[T]) Len() int { return 0 }\n\n// Push ajoute v, en O(log n).\nfunc (q *PriorityQueue[T]) Push(v T) {}\n\n// Peek renvoie l'élément le plus prioritaire sans le retirer.\nfunc (q *PriorityQueue[T]) Peek() (T, bool) {\n\tvar zero T\n\treturn zero, false\n}\n\n// Pop retire et renvoie l'élément le plus prioritaire, en O(log n).\nfunc (q *PriorityQueue[T]) Pop() (T, bool) {\n\tvar zero T\n\treturn zero, false\n}\n\n// ---- Jalon 2 : regrouper et découper ----\n\n// GroupBy range items par clé, en gardant l'ordre d'origine dans chaque groupe.\nfunc GroupBy[T any, K comparable](items []T, key func(T) K) map[K][]T {\n\treturn nil\n}\n\n// Partition sépare items en deux : ceux qui vérifient keep, puis les autres.\nfunc Partition[T any](items []T, keep func(T) bool) (yes, no []T) {\n\treturn nil, nil\n}\n\n// Batch découpe items en paquets de size éléments au plus (size < 1 compte comme 1).\n// Les paquets ne partagent pas la mémoire de items.\nfunc Batch[T any](items []T, size int) [][]T {\n\treturn nil\n}\n\n// ---- Jalon 3 : des itérateurs paresseux ----\n\n// Drain retire les éléments par ordre de priorité, un par tour de boucle.\n// Un break laisse les éléments non lus dans la file.\nfunc (q *PriorityQueue[T]) Drain() iter.Seq[T] {\n\treturn func(yield func(T) bool) {}\n}\n\n// Batches regroupe les valeurs de seq par paquets de size (size < 1 compte comme 1),\n// sans lire plus de valeurs que nécessaire. Chaque paquet est un nouveau slice.\nfunc Batches[T any](seq iter.Seq[T], size int) iter.Seq[[]T] {\n\treturn func(yield func([]T) bool) {}\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/relay_test.go": "package lab\n\nimport (\n\t\"cmp\"\n\t\"iter\"\n\t\"math/rand\"\n\t\"slices\"\n\t\"testing\"\n)\n\ntype Job struct {\n\tID       string\n\tPriority int // 1 = le plus urgent\n\tSeq      int // ordre d'arrivée\n\tQueue    string\n}\n\nfunc byUrgency(a, b Job) bool {\n\tif a.Priority != b.Priority {\n\t\treturn a.Priority < b.Priority\n\t}\n\treturn a.Seq < b.Seq\n}\n\nfunc jobs() []Job {\n\treturn []Job{\n\t\t{\"a\", 3, 1, \"mail\"}, {\"b\", 1, 2, \"pdf\"}, {\"c\", 2, 3, \"mail\"},\n\t\t{\"d\", 1, 4, \"mail\"}, {\"e\", 5, 5, \"pdf\"}, {\"f\", 2, 6, \"sms\"},\n\t}\n}\n\nfunc ids(js []Job) []string {\n\tvar out []string\n\tfor _, j := range js {\n\t\tout = append(out, j.ID)\n\t}\n\treturn out\n}\n\n// ---- Jalon 1 ----\n\nfunc TestM1PopOrder(t *testing.T) {\n\tq := NewPriorityQueue(byUrgency)\n\tfor _, j := range jobs() {\n\t\tq.Push(j)\n\t}\n\tif q.Len() != 6 {\n\t\tt.Fatalf(\"Len = %d ; attendu 6\", q.Len())\n\t}\n\tif top, ok := q.Peek(); !ok || top.ID != \"b\" || q.Len() != 6 {\n\t\tt.Fatalf(\"Peek = %v, %v (Len %d) ; attendu b, true, sans retirer\", top.ID, ok, q.Len())\n\t}\n\tvar got []Job\n\tfor q.Len() > 0 {\n\t\tj, _ := q.Pop()\n\t\tgot = append(got, j)\n\t}\n\tif want := []string{\"b\", \"d\", \"c\", \"f\", \"a\", \"e\"}; !slices.Equal(ids(got), want) {\n\t\tt.Fatalf(\"ordre de sortie %v ; attendu %v\", ids(got), want)\n\t}\n\tif _, ok := q.Pop(); ok {\n\t\tt.Fatal(\"Pop sur une file vide doit renvoyer false\")\n\t}\n\tif _, ok := q.Peek(); ok {\n\t\tt.Fatal(\"Peek sur une file vide doit renvoyer false\")\n\t}\n}\n\nfunc TestM1AnyTypeAndOrder(t *testing.T) {\n\tmax := NewPriorityQueue(func(a, b int) bool { return a > b })\n\tmin := NewPriorityQueue(cmp.Less[string])\n\tr := rand.New(rand.NewSource(7))\n\tvar all []int\n\tfor range 500 {\n\t\tv := r.Intn(1000)\n\t\tall = append(all, v)\n\t\tmax.Push(v)\n\t}\n\tfor _, s := range []string{\"relay\", \"go\", \"laravel\", \"api\"} {\n\t\tmin.Push(s)\n\t}\n\tslices.Sort(all)\n\tslices.Reverse(all)\n\tfor i, want := range all {\n\t\tif got, _ := max.Pop(); got != want {\n\t\t\tt.Fatalf(\"pop n°%d = %d ; attendu %d (file max sur 500 entiers)\", i, got, want)\n\t\t}\n\t}\n\tvar words []string\n\tfor min.Len() > 0 {\n\t\tw, _ := min.Pop()\n\t\twords = append(words, w)\n\t}\n\tif !slices.Equal(words, []string{\"api\", \"go\", \"laravel\", \"relay\"}) {\n\t\tt.Fatalf(\"file min de strings : %v\", words)\n\t}\n}\n\nfunc TestM1Logarithmic(t *testing.T) {\n\tcalls := 0\n\tq := NewPriorityQueue(func(a, b int) bool { calls++; return a < b })\n\tconst n = 1 << 14\n\tfor i := n; i > 0; i-- {\n\t\tq.Push(i)\n\t}\n\tfor q.Len() > 0 {\n\t\tq.Pop()\n\t}\n\t// Un tas binaire fait de l'ordre de 3 n log2(n) comparaisons ; une file triée par insertion en fait ~n²/2.\n\tif limit := 4 * n * 14; calls > limit {\n\t\tt.Fatalf(\"%d comparaisons pour %d Push et Pop ; attendu moins de %d (O(log n) par opération)\", calls, n, limit)\n\t}\n}\n\n// ---- Jalon 2 ----\n\nfunc TestM2GroupBy(t *testing.T) {\n\tg := GroupBy(jobs(), func(j Job) string { return j.Queue })\n\tif len(g) != 3 {\n\t\tt.Fatalf(\"%d groupes ; attendu 3\", len(g))\n\t}\n\tif !slices.Equal(ids(g[\"mail\"]), []string{\"a\", \"c\", \"d\"}) || !slices.Equal(ids(g[\"pdf\"]), []string{\"b\", \"e\"}) || !slices.Equal(ids(g[\"sms\"]), []string{\"f\"}) {\n\t\tt.Fatalf(\"groupes : %v\", g)\n\t}\n\tbyPrio := GroupBy(jobs(), func(j Job) int { return j.Priority })\n\tif !slices.Equal(ids(byPrio[1]), []string{\"b\", \"d\"}) {\n\t\tt.Fatalf(\"groupe de priorité 1 : %v\", ids(byPrio[1]))\n\t}\n\tif empty := GroupBy([]Job(nil), func(j Job) string { return j.Queue }); empty == nil || len(empty) != 0 {\n\t\tt.Fatalf(\"GroupBy d'une liste vide doit renvoyer une map vide utilisable, pas %v\", empty)\n\t}\n}\n\nfunc TestM2Partition(t *testing.T) {\n\turgent, rest := Partition(jobs(), func(j Job) bool { return j.Priority <= 2 })\n\tif !slices.Equal(ids(urgent), []string{\"b\", \"c\", \"d\", \"f\"}) || !slices.Equal(ids(rest), []string{\"a\", \"e\"}) {\n\t\tt.Fatalf(\"Partition = %v / %v\", ids(urgent), ids(rest))\n\t}\n\tevens, odds := Partition([]int{1, 2, 3, 4}, func(n int) bool { return n%2 == 0 })\n\tif !slices.Equal(evens, []int{2, 4}) || !slices.Equal(odds, []int{1, 3}) {\n\t\tt.Fatalf(\"Partition d'entiers = %v / %v\", evens, odds)\n\t}\n}\n\nfunc TestM2Batch(t *testing.T) {\n\txs := []int{1, 2, 3, 4, 5, 6, 7}\n\tgot := Batch(xs, 3)\n\tif len(got) != 3 || !slices.Equal(got[0], []int{1, 2, 3}) || !slices.Equal(got[2], []int{7}) {\n\t\tt.Fatalf(\"Batch(7 éléments, 3) = %v\", got)\n\t}\n\tgot[0] = append(got[0], 99) // ne doit pas écraser xs[3]\n\tgot[1][0] = -1\n\tif !slices.Equal(xs, []int{1, 2, 3, 4, 5, 6, 7}) {\n\t\tt.Fatalf(\"modifier un paquet a modifié l'entrée : %v\", xs)\n\t}\n\tif got := Batch(xs, 0); len(got) != 7 {\n\t\tt.Fatalf(\"Batch(…, 0) doit faire des paquets de 1, pas %v\", got)\n\t}\n\tif got := Batch([]string(nil), 2); len(got) != 0 {\n\t\tt.Fatalf(\"Batch d'une liste vide = %v\", got)\n\t}\n}\n\n// ---- Jalon 3 ----\n\nfunc TestM3DrainBreak(t *testing.T) {\n\tq := NewPriorityQueue(byUrgency)\n\tfor _, j := range jobs() {\n\t\tq.Push(j)\n\t}\n\tvar got []string\n\tfor j := range q.Drain() {\n\t\tgot = append(got, j.ID)\n\t\tif len(got) == 2 {\n\t\t\tbreak\n\t\t}\n\t}\n\tif !slices.Equal(got, []string{\"b\", \"d\"}) || q.Len() != 4 {\n\t\tt.Fatalf(\"Drain avec break après 2 : %v, Len %d ; attendu [b d] et 4 restants\", got, q.Len())\n\t}\n\tgot = nil\n\tfor j := range q.Drain() {\n\t\tgot = append(got, j.ID)\n\t}\n\tif !slices.Equal(got, []string{\"c\", \"f\", \"a\", \"e\"}) || q.Len() != 0 {\n\t\tt.Fatalf(\"second Drain : %v, Len %d\", got, q.Len())\n\t}\n}\n\nfunc counting(n int, read *int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tfor i := 1; i <= n; i++ {\n\t\t\t*read++\n\t\t\tif !yield(i) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc TestM3Batches(t *testing.T) {\n\tread := 0\n\tvar got [][]int\n\tfor b := range Batches(counting(7, &read), 3) {\n\t\tgot = append(got, b)\n\t}\n\tif len(got) != 3 || !slices.Equal(got[0], []int{1, 2, 3}) || !slices.Equal(got[1], []int{4, 5, 6}) || !slices.Equal(got[2], []int{7}) {\n\t\tt.Fatalf(\"Batches(1..7, 3) = %v\", got)\n\t}\n\tgot[0][0] = 100\n\tif got[1][0] != 4 {\n\t\tt.Fatal(\"les paquets partagent leur mémoire : chaque paquet doit être un nouveau slice\")\n\t}\n\tread = 0\n\tfor b := range Batches(counting(1000, &read), 4) {\n\t\tif b[0] == 5 {\n\t\t\tbreak\n\t\t}\n\t}\n\tif read != 8 {\n\t\tt.Fatalf(\"%d valeurs lues pour 2 paquets de 4 ; attendu 8 (paresseux)\", read)\n\t}\n}\n\nfunc TestM3Pipeline(t *testing.T) {\n\tq := NewPriorityQueue(byUrgency)\n\tfor _, j := range jobs() {\n\t\tq.Push(j)\n\t}\n\tvar sent [][]string\n\tdefer func() {\n\t\tif p := recover(); p != nil {\n\t\t\tt.Fatalf(\"break dans Batches(q.Drain()) a paniqué : %v\", p)\n\t\t}\n\t}()\n\tfor b := range Batches(q.Drain(), 4) {\n\t\tsent = append(sent, ids(b))\n\t\tbreak\n\t}\n\tif len(sent) != 1 || !slices.Equal(sent[0], []string{\"b\", \"d\", \"c\", \"f\"}) || q.Len() != 2 {\n\t\tt.Fatalf(\"premier paquet %v, Len %d ; attendu [b d c f] et 2 restants\", sent, q.Len())\n\t}\n\tif got := slices.Collect(Batches(slices.Values([]int{}), 3)); len(got) != 0 {\n\t\tt.Fatalf(\"Batches d'une séquence vide = %v ; attendu aucun paquet\", got)\n\t}\n}\n"
+    }
+   },
+   "xp": 250
+  },
+  "name": "exercise:go-ch07-project",
+  "status": 200
+ },
+ {
+  "body": {
    "chapter_id": "go-ch10",
    "checks": [],
    "concepts": [
@@ -128196,9 +129997,26 @@
         "title": "Types, méthodes et interfaces"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch07",
+        "lesson_count": 5,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "go-ch07",
+         "labs_passed": 0,
+         "labs_total": 5,
+         "lessons_done": 0,
+         "lessons_total": 5,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 26,
+         "score": 0,
+         "unlocked": false
+        },
         "slug": "07-generics",
-        "title": "Generics"
+        "subtitle": "Écrire le code une fois pour plusieurs types, savoir quand ne pas le faire, et parcourir ses propres collections avec range",
+        "title": "Generics et itérateurs"
        },
        {
         "available": false,
@@ -129054,6 +130872,20 @@
      "mastered": false,
      "quiz_correct": 0,
      "quiz_total": 34,
+     "score": 0,
+     "unlocked": false
+    },
+    "go-ch07": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "go-ch07",
+     "labs_passed": 0,
+     "labs_total": 5,
+     "lessons_done": 0,
+     "lessons_total": 5,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 26,
      "score": 0,
      "unlocked": false
     },

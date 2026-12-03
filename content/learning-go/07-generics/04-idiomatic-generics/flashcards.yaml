@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Depuis quelle version une méthode peut-elle avoir ses propres paramètres de type ?"
+    back: "Go 1.27, avec go 1.27 dans le go.mod. Pas dans une interface : « interface method must have no type parameters »."
+    concept: go-generic-methods
+  - id: fc2
+    front: "Qu'est-ce qu'une forme de type (GC shape) ?"
+    back: "Une catégorie de types partageant le même code machine : même représentation (int et MyInt) ou tous les pointeurs (go.shape.*uint8)."
+    concept: go-gc-shape-stenciling
+  - id: fc3
+    front: "À quoi sert le dictionnaire passé au code générique ?"
+    back: "Il donne au code partagé le type réel de l'instanciation (méthodes, taille, conversions). Un par instanciation : dict.Max[int], dict.Max[main.MyInt]."
+    concept: go-gc-shape-stenciling
+  - id: fc4
+    front: "Generics ou interface ?"
+    back: "Même code pour plusieurs types : generics. Comportement qui varie selon le type : interface. Pour la vitesse : mesurer d'abord."
+    concept: go-generics-when
+  - id: fc5
+    front: "Quatre choses que les generics de Go ne font pas ?"
+    back: "Surcharge d'opérateurs, paramètres de type variadiques, spécialisation, métaprogrammation."
+    concept: go-generics-left-out
+  - id: fc6
+    front: "Que fait sync.OnceValue(f) ?"
+    back: "Renvoie une fonction qui exécute f une seule fois et renvoie ensuite toujours le même résultat, typé T."
+    concept: go-stdlib-generics

@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "Pourquoi un arbre générique reçoit-il une fonction de comparaison plutôt que d'exiger cmp.Ordered ?"
+    back: "Pour accepter aussi les structs et time.Time, dans n'importe quel ordre."
+    concept: go-ordering-func
+  - id: fc2
+    front: "Trois façons de fournir l'ordre à NewTree ?"
+    back: "cmp.Compare[int], une fonction à soi (avec cmp.Or pour plusieurs critères), une expression de méthode (Person.Order, time.Time.Compare)."
+    concept: go-ordering-func
+  - id: fc3
+    front: "comparable protège-t-il de toute panique de == ?"
+    back: "Non : une interface satisfait comparable, et == panique si elle contient une slice ou une map."
+    concept: go-comparable-interface-panic
+  - id: fc4
+    front: "Une méthode de Set[T comparable] peut-elle exiger cmp.Ordered ?"
+    back: "Non. On écrit une fonction : func Sorted[T cmp.Ordered](s *Set[T]) []T."
+    concept: go-method-constraint-limit
+  - id: fc5
+    front: "map[T]struct{} économise-t-il de la mémoire par rapport à map[T]bool ?"
+    back: "Mesuré en Go 1.27 avec des clés int64 : non, même taille. struct{} sert à dire « seulement des clés »."
+    concept: go-generic-data-structure

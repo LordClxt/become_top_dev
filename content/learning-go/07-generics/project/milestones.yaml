@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Une file de priorité pour tous les types"
+    goal: "Écrire PriorityQueue[T] sur un tas binaire, avec une fonction de comparaison fournie au constructeur : Push, Pop, Peek et Len, en O(log n)."
+    tests: "go test ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Regrouper et découper"
+    goal: "Écrire GroupBy (deux paramètres de type, dont une clé comparable), Partition et Batch, qui renvoie des paquets indépendants de l'entrée."
+    tests: "go test ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "Vider la file par lots, sans rien lire de trop"
+    goal: "Ajouter la méthode Drain, un itérateur qui retire les jobs par priorité et s'arrête au break, et la fonction Batches, qui regroupe n'importe quelle séquence par paquets de façon paresseuse."
+    tests: "go test ./... -run TestM3"
+    review: true

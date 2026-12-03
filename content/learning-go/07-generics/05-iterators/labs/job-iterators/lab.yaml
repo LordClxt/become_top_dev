@@ -1,0 +1,12 @@
+id: go-ch07-l05-lab-job-iterators
+title: "Itérateurs sur l'historique des jobs"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["ring.go", "seq.go"]
+concepts: [go-range-over-func, go-iter-seq, go-iterator-laziness, go-iter-pull]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

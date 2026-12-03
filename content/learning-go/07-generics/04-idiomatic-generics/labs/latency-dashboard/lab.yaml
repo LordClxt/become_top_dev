@@ -1,0 +1,12 @@
+id: go-ch07-l04-lab-latency-dashboard
+title: "Débogage : le tableau de bord des latences"
+kind: code
+language: go
+difficulty: 3
+xp: 75
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["stats.go", "filter.go", "cache.go", "dashboard.go"]
+concepts: [go-generic-zero-value, go-generics-when, go-comparable-interface-panic, go-stdlib-generics]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

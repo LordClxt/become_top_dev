@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Quelle est la forme d'un itérateur Go ?"
+    back: "func(yield func(V) bool), nommée iter.Seq[V] ; avec deux valeurs : func(yield func(K, V) bool), iter.Seq2[K, V]."
+    concept: go-iter-seq
+  - id: fc2
+    front: "Que doit faire un itérateur quand yield renvoie false ?"
+    back: "S'arrêter et ne plus appeler yield. Sinon : panic « range function continued iteration after function for loop body returned false »."
+    concept: go-iterator-yield-false
+  - id: fc3
+    front: "Que devient le corps d'une boucle range sur une fonction ?"
+    back: "Une fonction yield générée par le compilateur ; break, return et defer y gardent leur sens habituel."
+    concept: go-range-over-func
+  - id: fc4
+    front: "Que calcule Filter(Count(1_000_000), pair) avant la boucle ?"
+    back: "Rien : il renvoie une fonction. Les valeurs sont produites une à une quand la boucle les demande."
+    concept: go-iterator-laziness
+  - id: fc5
+    front: "Quand utiliser iter.Pull ?"
+    back: "Pour tirer les valeurs une à une, par exemple pour parcourir deux séquences au même rythme. Toujours appeler stop (defer stop())."
+    concept: go-iter-pull
+  - id: fc6
+    front: "Itérateur, channel ou slice pour parcourir une collection ?"
+    back: "Itérateur : aussi rapide qu'un slice quand tout est inliné, sans copie. Channel : bien plus lent et risque de fuite de goroutine."
+    concept: go-range-over-func

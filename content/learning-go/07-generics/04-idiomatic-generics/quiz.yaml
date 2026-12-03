@@ -1,0 +1,73 @@
+id: go-ch07-l04-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce code (Go 1.27) ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"strconv"
+      )
+
+      type Box[T any] struct{ v T }
+
+      func (b Box[T]) Then[U any](f func(T) U) Box[U] { return Box[U]{f(b.v)} }
+
+      func main() {
+      	b := Box[int]{20}.
+      		Then(func(n int) string { return strconv.Itoa(n + 1) }).
+      		Then(func(s string) int { return len(s) })
+      	fmt.Println(b.v)
+      }
+    answer: "2"
+    explanation: "Then déclare son propre paramètre U : Box[int] devient Box[string] (\"21\"), puis Box[int] (len(\"21\") = 2)."
+    concept: go-generic-methods
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "Combien de fonctions le compilateur génère-t-il pour `First[T any](xs []T) T` appelée avec `[]*Job`, `[]*Machine` et `[]*User` ?"
+    choices:
+      - "Trois, une par type"
+      - "Une seule, First[go.shape.*uint8], partagée par tous les pointeurs ; un dictionnaire différent est passé à chaque appel"
+      - "Aucune : Go efface les types comme Java"
+      - "Une par package"
+    answer: 1
+    explanation: "Tous les pointeurs ont la même forme. Le code est partagé, le dictionnaire caché porte le type réel."
+    concept: go-gc-shape-stenciling
+    difficulty: 3
+  - id: q3
+    type: single
+    prompt: "Pour quel besoin un paramètre de type est-il le plus justifié ?"
+    choices:
+      - "Une fonction qui écrit des logs différemment selon la destination (fichier, réseau, stdout)"
+      - "Une file de priorité qui doit fonctionner pour des jobs, des événements et des entiers, avec exactement le même code"
+      - "Un handler HTTP utilisé une seule fois"
+      - "Rendre un appel de méthode par interface plus rapide, sans mesure"
+    answer: 1
+    explanation: "Même code pour plusieurs types : generics. Comportement qui varie selon le type : interface. Un seul type : pas de generics."
+    concept: go-generics-when
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Qu'est-ce que Go ne permet pas, même en 1.27 ?"
+    choices:
+      - "Surcharger l'opérateur + pour un type à soi"
+      - "Déclarer une méthode générique dans une interface"
+      - "Déclarer une méthode générique sur un type concret"
+      - "Écrire une version spécialisée d'une fonction générique pour int"
+    answer: [0, 1, 3]
+    explanation: "Les méthodes génériques sur un type concret existent depuis Go 1.27 ; ni dans les interfaces, ni avec de la surcharge ou de la spécialisation."
+    concept: go-generics-left-out
+    difficulty: 2
+  - id: q5
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      ids := []int{42, 7, 19}
+      fmt.Println(slices.Max(ids), slices.Index(ids, 7), slices.Contains(ids, 3))
+    answer: "42 1 false"
+    explanation: "slices fournit Max, Index et Contains pour tout type adapté : pas besoin de les réécrire."
+    concept: go-stdlib-generics
+    difficulty: 1

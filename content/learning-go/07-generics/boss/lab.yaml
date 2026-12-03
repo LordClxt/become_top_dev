@@ -1,0 +1,13 @@
+id: go-ch07-boss
+title: "Boss : la map triée"
+kind: code
+language: go
+difficulty: 5
+xp: 300
+timeout_s: 60
+time_limit_min: 120
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["omap.go"]
+concepts: [go-generic-data-structure, go-cmp-ordered, go-generic-zero-value, go-range-over-func, go-iterator-yield-false]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

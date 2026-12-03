@@ -44,6 +44,8 @@ KNOWN_IMPORTS = {
     "atomic.": "sync/atomic",
     "time.": "time",
     "context.": "context",
+    "cmp.": "cmp",
+    "iter.": "iter",
 }
 
 
@@ -116,7 +118,7 @@ def main() -> int:
                 (d / "package.json").write_text('{"type":"module"}\n')
                 (d / "main.ts").write_text(q["code"].rstrip() + "\n")
             else:
-                (d / "go.mod").write_text("module q\n\ngo 1.23\n")
+                (d / "go.mod").write_text("module q\n\ngo 1.27\n")  # version du cours (course.yaml runtime: go1.27)
                 (d / "main.go").write_text(wrap(q["code"]))
         run = {"groovy": "groovy main.groovy 2>&1", "java": "java -XX:TieredStopAtLevel=1" + (f" -cp '{quiz_cp}'" if quiz_cp else "") + " Main.java 2>&1",
                "typescript": "node main.ts 2>&1",

@@ -1,0 +1,22 @@
+id: go-ch07
+title: "Generics et itérateurs"
+subtitle: "Écrire le code une fois pour plusieurs types, savoir quand ne pas le faire, et parcourir ses propres collections avec range"
+source: { chapter: 8, pages: "205-226" }
+objectives:
+  - "Reconnaître le code dupliqué ou typé any qu'un paramètre de type rend sûr et lisible"
+  - "Écrire des contraintes avec des ensembles de types, ~ et cmp.Ordered, et prévoir quand l'inférence de type échoue"
+  - "Construire des structures de données génériques qui reçoivent leur ordre par une fonction, sans panique de comparaison"
+  - "Choisir entre generics et interfaces, connaître les méthodes génériques de Go 1.27 et ce que coûtent les formes de type"
+  - "Écrire des itérateurs qui respectent yield, les composer paresseusement et utiliser iter.Pull quand il le faut"
+mastery_threshold: 0.8
+prerequisites: [go-ch06]
+lessons:
+  - "01-why-generics"
+  - "02-constraints"
+  - "03-generic-data-structures"
+  - "04-idiomatic-generics"
+  - "05-iterators"
+xp: { assignment: 150, project: 250, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

@@ -1,0 +1,6 @@
+id: go-ch07-gc-shapes
+concept: go-gc-shape-stenciling
+format: interactive
+justification: "Choisir des instanciations et voir quel code machine le compilateur génère pour chacune (les noms réels relevés avec go tool nm en Go 1.27) rend visible le partage par forme : MyInt réutilise le code de int, et tous les pointeurs partagent une seule version."
+entry: GcShapes.tsx
+status: built

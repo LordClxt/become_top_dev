@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "Que coûte un conteneur de any, comparé à un conteneur générique ?"
+    back: "Plus de vérification à la compilation (assertions qui paniquent) et une interface de 16 octets par valeur, souvent allouée sur le tas."
+    concept: go-generics-motivation
+  - id: fc2
+    front: "Déclarer une pile générique et l'utiliser ?"
+    back: "type Stack[T any] struct{ vals []T } ; func (s *Stack[T]) Push(v T) ; var s Stack[int]"
+    concept: go-generic-type
+  - id: fc3
+    front: "Renvoyer « rien » d'un type T ?"
+    back: "var zero T ; return zero, false"
+    concept: go-generic-zero-value
+  - id: fc4
+    front: "Pourquoi == est-il refusé sur un T any ?"
+    back: "T pourrait être une slice, une map ou une fonction, non comparables. Il faut [T comparable]."
+    concept: go-comparable
+  - id: fc5
+    front: "Où se placent les paramètres de type d'une fonction ?"
+    back: "Entre le nom et les paramètres : func Index[T comparable](s []T, v T) int"
+    concept: go-type-parameter

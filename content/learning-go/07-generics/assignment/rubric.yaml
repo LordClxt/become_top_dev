@@ -1,0 +1,29 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.5
+    source: tests
+  - id: design
+    label: "Contraintes et types génériques"
+    weight: 0.25
+    source: ai
+    levels:
+      4: "Number utilise ~ pour chaque terme et accepte aussi les types définis ; Printable combine fmt.Stringer et ~int | ~float64 ; Describe convertit grâce à la contrainte, sans any ni assertion de type ; List garde un pointeur de queue pour un Add en temps constant et un type de nœud générique non exporté"
+      2: "Correct, mais une contrainte trop large ou sans ~, une assertion de type, ou un Add qui parcourt toute la liste"
+      0: "Contrainte any avec assertions, ou liste non générique"
+  - id: robustness
+    label: "Robustesse"
+    weight: 0.1
+    source: ai
+    levels:
+      4: "Insert gère liste vide, tête, fin et positions hors bornes sans panique et garde la queue à jour ; All s'arrête quand yield renvoie false ; la valeur zéro est utilisable"
+      2: "Les cas courants marchent, mais un cas limite d'Insert corrompt la queue ou panique"
+      0: "Panique ou liste incohérente sur des positions limites"
+  - id: readability
+    label: "Lisibilité"
+    weight: 0.15
+    source: ai
+    levels:
+      4: "Noms clairs, cas limites d'Insert traités en tête de fonction, pas de duplication entre Add et Insert"
+      2: "Lisible mais duplication ou conditions imbriquées difficiles à suivre"
+      0: "Difficile à suivre"

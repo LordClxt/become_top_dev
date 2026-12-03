@@ -1,0 +1,12 @@
+id: go-ch07-assignment
+title: "Les exercices du livre : Double, Printable et une liste chaînée"
+kind: code
+language: go
+difficulty: 3
+xp: 150
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["generics.go"]
+concepts: [go-interface-constraint, go-type-sets, go-constraint-only-interface, go-generic-data-structure, go-comparable, go-iter-seq]
+verified: { at: 2026-12-03, solution: pass, starter: fail }
