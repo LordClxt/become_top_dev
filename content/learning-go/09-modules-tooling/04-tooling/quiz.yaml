@@ -1,0 +1,74 @@
+id: go-ch09-l04-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quel outil trouve `s := fmt.Sprintf(\"Hello\")` inutile, alors que go vet ne dit rien ?"
+    choices:
+      - "gofmt"
+      - "staticcheck (S1039)"
+      - "govulncheck"
+      - "go build"
+    answer: 1
+    explanation: "go vet vérifie la cohérence des formats, pas leur utilité. staticcheck signale « unnecessary use of fmt.Sprintf (S1039) »."
+    concept: go-vet-linters
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "govulncheck signale une faille dans gopkg.in/yaml.v2 v2.2.7, corrigée en v2.2.8. Que conseille le livre ?"
+    choices:
+      - "go get -u gopkg.in/yaml.v2, pour prendre la dernière version"
+      - "go get -u=patch gopkg.in/yaml.v2 : le plus petit changement qui corrige"
+      - "Supprimer la dépendance"
+      - "Ignorer l'alerte si les tests passent"
+    answer: 1
+    explanation: "Le plus petit changement possible limite le risque de casser autre chose ; un correctif ne change pas l'API."
+    concept: go-vet-linters
+    difficulty: 2
+  - id: q3
+    type: multiple
+    prompt: "Quelles déclarations sont acceptées par le compilateur ?"
+    choices:
+      - "`//go:embed logo.png` au-dessus de `var logo []byte` (variable de package)"
+      - "`//go:embed templates` au-dessus de `var tmpl embed.FS` (variable de package)"
+      - "`//go:embed config.json` au-dessus d'une variable locale dans main"
+      - "`//go:embed *.txt` au-dessus de `var all string`, quand le motif trouve trois fichiers"
+    answer: [0, 1]
+    explanation: "On embarque seulement dans une variable de package, de type string, []byte ou embed.FS. Une string ou un []byte ne peut recevoir qu'un seul fichier."
+    concept: go-embed
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Un fichier commence par `//go:build integration`. Quand est-il compilé ?"
+    choices:
+      - "Toujours"
+      - "Seulement avec go build, go run ou go test -tags integration"
+      - "Seulement sous Linux"
+      - "Jamais : integration n'est pas une valeur de GOOS"
+    answer: 1
+    explanation: "Une étiquette personnalisée n'est active qu'avec -tags. Le livre s'en sert pour séparer les tests d'intégration."
+    concept: go-build-tags
+    difficulty: 1
+  - id: q5
+    type: single
+    prompt: "Ton binaire doit afficher sa version (`relay --version` → 1.4.2) sans modifier le code à chaque livraison. Que fais-tu ?"
+    choices:
+      - "Lire un fichier VERSION à côté du binaire"
+      - "Déclarer `var version = \"dev\"` dans main et construire avec `go build -ldflags \"-X main.version=1.4.2\"`"
+      - "Utiliser une constante et la modifier à chaque livraison"
+      - "Utiliser go generate pour écrire la version dans un fichier texte"
+    answer: 1
+    explanation: "Vérifié avec Go 1.27 : -X remplace la valeur d'une variable string de package à l'édition de liens, et go version -m garde la trace du drapeau. debug.ReadBuildInfo donne en plus la révision Git."
+    concept: go-buildinfo
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Sous Linux, comment construire Relay pour un Mac Apple Silicon ?"
+    choices:
+      - "Impossible sans un Mac"
+      - "GOOS=darwin GOARCH=arm64 go build"
+      - "go build -target=macos"
+      - "GOOS=macos go build"
+    answer: 1
+    explanation: "darwin est le nom de GOOS pour macOS, arm64 celui de GOARCH pour Apple Silicon."
+    concept: go-build-tags
+    difficulty: 1

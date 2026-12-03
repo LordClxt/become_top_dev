@@ -1,0 +1,63 @@
+id: go-ch09-l01-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Que veut dire la ligne `go 1.27` d'un go.mod ?"
+    choices:
+      - "Le module ne compile qu'avec exactement Go 1.27"
+      - "La version minimale de Go et le niveau de langage du module : avec une version plus ancienne, Go 1.21+ télécharge la chaîne d'outils requise (sauf GOTOOLCHAIN=local, qui refuse)"
+      - "Un commentaire pour les humains, sans effet"
+      - "La version de Go utilisée par les dépendances"
+    answer: 1
+    explanation: "La directive go est une version minimale et fixe les règles du langage pour ce module (comme la sémantique des boucles de Go 1.22)."
+    concept: go-go-directive
+    difficulty: 2
+  - id: q2
+    type: multiple
+    prompt: "Dans le package jobs, quels identifiants sont visibles depuis un autre package ?"
+    choices:
+      - "type Job struct"
+      - "func validPriority(p int) bool"
+      - "le champ ID de Job"
+      - "le champ priority de Job"
+      - "var ErrInvalid = errors.New(…)"
+    answer: [0, 2, 4]
+    explanation: "Une majuscule initiale exporte : Job, son champ ID et ErrInvalid. validPriority et le champ priority restent internes au package."
+    concept: go-export-capitalization
+    difficulty: 1
+  - id: q3
+    type: single
+    prompt: "Deux packages s'appellent rand : math/rand et crypto/rand. Comment les utiliser dans le même fichier ?"
+    choices:
+      - "Impossible"
+      - "Avec un alias d'import : crand \"crypto/rand\", puis crand.Read(…)"
+      - "Avec un dot import : . \"crypto/rand\""
+      - "En les important dans deux fichiers du même package, sans alias"
+    answer: 1
+    explanation: "Un alias donne un autre nom local au package. Le dot import est déconseillé (on ne sait plus d'où vient un nom)."
+    concept: go-package-naming
+    difficulty: 1
+  - id: q4
+    type: single
+    prompt: "Que signifie `// indirect` après une ligne require ?"
+    choices:
+      - "La dépendance est facultative"
+      - "C'est une dépendance d'une dépendance, pas importée directement par ton code ; c'est un simple commentaire, sans effet sur la compilation"
+      - "La dépendance est téléchargée à la demande"
+      - "La dépendance est remplacée par une copie locale"
+    answer: 1
+    explanation: "Le livre précise qu'il n'y a aucune différence fonctionnelle : c'est de la documentation pour le lecteur du go.mod."
+    concept: go-module
+    difficulty: 1
+  - id: q5
+    type: single
+    prompt: "Ton package s'appelle `queue`. Quel nom donner à sa fonction qui crée une file ?"
+    choices:
+      - "NewQueue, appelée queue.NewQueue()"
+      - "New, appelée queue.New()"
+      - "CreateQueueInstance"
+      - "newQueue, pour qu'elle reste privée"
+    answer: 1
+    explanation: "Le nom du package fait partie de l'appel : queue.New se lit tout seul. queue.NewQueue bégaie ; newQueue ne serait pas utilisable hors du package."
+    concept: go-package-naming
+    difficulty: 1

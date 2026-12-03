@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Une configuration embarquée"
+    goal: "Embarquer defaults/relay.json avec //go:embed, puis appliquer les fichiers conf.d/*.json d'un fs.FS dans l'ordre de leurs noms, en ignorant ceux qui commencent par _, en refusant les champs inconnus et en citant le fichier fautif."
+    tests: "go test ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Un registre explicite, sans init"
+    goal: "Remplacer la map globale remplie par init par un type Registry dont la valeur zéro fonctionne, sûr en concurrence, avec des erreurs ErrDuplicate et ErrUnknown, et une fonction Builtin qui crée un registre neuf à chaque appel."
+    tests: "go test ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "Un binaire qui dit ce qu'il est"
+    goal: "Écrire Version et About à partir de runtime/debug.BuildInfo (ldflags, version du module, révision Git), et faire recevoir le registre à New."
+    tests: "go test ./... -run TestM3"
+    review: true

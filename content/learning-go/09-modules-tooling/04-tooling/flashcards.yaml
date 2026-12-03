@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "L'ordre des linters conseillé par le livre ?"
+    back: "go vet (obligatoire), puis staticcheck (peu de faux positifs), puis revive, puis golangci-lint configuré en équipe. Et govulncheck dans chaque build."
+    concept: go-vet-linters
+  - id: fc2
+    front: "Trois types possibles pour une variable //go:embed ?"
+    back: "string ou []byte pour un seul fichier ; embed.FS pour des répertoires et des motifs."
+    concept: go-embed
+  - id: fc3
+    front: "help, help/* ou all:help ?"
+    back: "help ignore les fichiers . et _ ; help/* inclut ceux du premier niveau ; all:help les inclut à tous les niveaux."
+    concept: go-embed
+  - id: fc4
+    front: "Le code généré par go generate se commite-t-il ?"
+    back: "Oui : on lit tout le code et on compile sans les outils de génération. Automatise go generate avant le build pour ne pas oublier de régénérer."
+    concept: go-generate
+  - id: fc5
+    front: "Comment savoir quelles versions de modules sont dans un binaire ?"
+    back: "go version -m binaire, ou govulncheck -mode binary binaire. Depuis le code : runtime/debug.ReadBuildInfo()."
+    concept: go-buildinfo
+  - id: fc6
+    front: "Suffixe de nom ou //go:build ?"
+    back: "Le suffixe (_windows, _arm64) se lit d'un coup d'œil mais n'accepte que GOOS et GOARCH ; //go:build accepte &&, ||, !, unix, cgo, go1.22 et tes étiquettes. Le livre note que la bibliothèque standard utilise parfois les deux."
+    concept: go-build-tags
+  - id: fc7
+    front: "go install ou directive tool ?"
+    back: "go install outil@version installe pour toi seul, dans GOBIN. Depuis Go 1.24, tool dans le go.mod versionne l'outil avec le projet, lancé par go tool nom."
+    concept: go-run-install

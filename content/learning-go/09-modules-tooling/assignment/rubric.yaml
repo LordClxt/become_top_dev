@@ -1,0 +1,29 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.5
+    source: tests
+  - id: versioning
+    label: "Versions et chemins"
+    weight: 0.25
+    source: ai
+    levels:
+      4: "La v2 vit dans add/v2 avec le chemin example.com/add/v2 ; la v1 garde sa signature ; le go.mod de lab requiert v1.0.1 et v2.0.0 ; les replace visent les répertoires sans version à droite ; totals.go importe les deux versions avec un alias clair"
+      2: "Les tests passent, mais un alias obscur, une version incohérente ou un replace inutile"
+      0: "La v1 modifiée de façon incompatible, ou la v2 sans /v2"
+  - id: docs
+    label: "Documentation"
+    weight: 0.15
+    source: ai
+    levels:
+      4: "Commentaires de package et de fonction qui commencent par le nom, phrases complètes, lien déclaré avec la syntaxe [texte] et [texte]: URL ; Number explique pourquoi ~ est utilisé"
+      2: "Commentaires présents mais minimalistes, ou URL brute dans le texte"
+      0: "Documentation absente ou trompeuse"
+  - id: readability
+    label: "Lisibilité"
+    weight: 0.1
+    source: ai
+    levels:
+      4: "Contrainte Number lisible (une ligne par famille de types), aucune conversion inutile dans totals.go"
+      2: "Correct mais des conversions ou du code en trop"
+      0: "Difficile à suivre"

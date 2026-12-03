@@ -1,0 +1,6 @@
+id: go-ch09-import-rules
+concept: go-internal-package
+format: interactive
+justification: "La règle d'internal dépend de la position relative de deux répertoires dans l'arbre du module : choisir un package qui importe et un package importé, puis voir la réponse du compilateur et le sous-arbre autorisé surligné, rend la règle évidente en quelques essais."
+entry: ImportRules.tsx
+status: built

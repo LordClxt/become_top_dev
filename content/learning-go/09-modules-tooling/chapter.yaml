@@ -1,0 +1,20 @@
+id: go-ch09
+title: "Modules, packages et outillage"
+subtitle: "Découper un module en packages, choisir et publier des versions, et se servir de la chaîne d'outils de Go comme d'une équipe de relecteurs"
+source: { chapter: 10, pages: "247-310" }
+objectives:
+  - "Découper un module en packages bien nommés, exporter le strict nécessaire et documenter l'API avec des commentaires go doc"
+  - "Protéger le code interne avec internal, casser un cycle d'imports et éviter init"
+  - "Ajouter, mettre à jour et publier des dépendances en comprenant la sélection de version minimale et les versions majeures en /vN"
+  - "Embarquer des fichiers, générer du code, lire les informations de build et cibler plusieurs plateformes"
+mastery_threshold: 0.8
+prerequisites: [go-ch08]
+lessons:
+  - "01-modules-packages"
+  - "02-organizing"
+  - "03-versions"
+  - "04-tooling"
+xp: { assignment: 150, project: 260, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

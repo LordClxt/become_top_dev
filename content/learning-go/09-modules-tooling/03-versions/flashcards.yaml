@@ -1,0 +1,33 @@
+cards:
+  - id: fc1
+    front: "go get ./... ou go get chemin@version ?"
+    back: "go get ./... ajoute les modules importés par ton code ; go get chemin@version ajoute un module précis ou change sa version (y compris vers le bas)."
+    concept: go-third-party
+  - id: fc2
+    front: "Que fait go mod tidy ?"
+    back: "Il aligne go.mod et go.sum sur le code : ajoute ce qui manque, retire ce qui ne sert plus, corrige les // indirect."
+    concept: go-third-party
+  - id: fc3
+    front: "MVS en une phrase ?"
+    back: "Pour chaque module, la plus haute des versions demandées dans le graphe : la plus petite qui satisfait tous les « au moins »."
+    concept: go-mvs
+  - id: fc4
+    front: "go get -u=patch ou go get -u ?"
+    back: "-u=patch : le dernier correctif de la même mineure. -u : la dernière version mineure ou corrective. Jamais une pré-version, jamais une autre majeure."
+    concept: go-semver
+  - id: fc5
+    front: "Pourquoi /v2 dans le chemin ?"
+    back: "Une version incompatible n'est plus le même package : un nouveau chemin permet d'importer v1 et v2 côte à côte et de migrer progressivement."
+    concept: go-semantic-import-versioning
+  - id: fc6
+    front: "exclude ou retract ?"
+    back: "exclude, dans ton go.mod : tu refuses une version d'un autre module. retract, dans le go.mod de ton module publié : tu retires une de tes versions."
+    concept: go-exclude-retract
+  - id: fc7
+    front: "go.work : on le commite ?"
+    back: "Non : il pointe vers des copies locales de ta machine. GOWORK=off permet de vérifier que le module compile sans lui."
+    concept: go-workspace
+  - id: fc8
+    front: "Que protège la base de sommes de contrôle ?"
+    back: "Contre une version modifiée après publication (étiquette réécrite, dépôt piraté) : l'empreinte ne correspond plus, le module est refusé."
+    concept: go-module-proxy

@@ -1,0 +1,74 @@
+id: go-ch09-l03-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "À quoi sert go.sum ?"
+    choices:
+      - "À lister les dépendances directes, comme go.mod"
+      - "À garder l'empreinte de chaque version de module utilisée ; un module téléchargé dont l'empreinte diffère est refusé"
+      - "À accélérer la compilation"
+      - "À rien en équipe : on peut l'ignorer dans Git"
+    answer: 1
+    explanation: "go.sum rend les builds reproductibles et sûrs : une version modifiée après coup donne « checksum mismatch » puis « SECURITY ERROR ». Commite-le avec go.mod."
+    concept: go-third-party
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Dans quel ordre vont ces versions, de la plus ancienne à la plus récente ?"
+    choices:
+      - "v1.10.0, v1.9.0, v1.9.0-rc.1"
+      - "v1.9.0-rc.1, v1.9.0, v1.10.0"
+      - "v1.9.0, v1.9.0-rc.1, v1.10.0"
+      - "v1.10.0, v1.9.0-rc.1, v1.9.0"
+    answer: 1
+    explanation: "Les nombres se comparent comme des nombres (10 > 9), et une pré-version précède la version finale."
+    concept: go-semver
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Ton go.mod demande d v1.2.0, une dépendance demande d v1.4.1, une autre d v1.3.0. La dernière version publiée est v1.6.0. Quelle version est compilée ?"
+    choices:
+      - "v1.2.0"
+      - "v1.3.0"
+      - "v1.4.1"
+      - "v1.6.0"
+    answer: 2
+    explanation: "MVS retient la plus haute des versions demandées : v1.4.1. Pour passer en v1.6.0, il faut le demander avec go get -u ou go get d@v1.6.0."
+    concept: go-mvs
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Tu publies la v2 de example.com/tax, qui casse l'API. Que dois-tu changer ?"
+    choices:
+      - "La ligne module du go.mod devient example.com/tax/v2"
+      - "Les imports entre packages du module utilisent example.com/tax/v2/..."
+      - "Poser une étiquette v2.0.0"
+      - "Renommer le dépôt en tax-v2"
+    answer: [0, 1, 2]
+    explanation: "La règle d'import sémantique : le chemin finit par /v2 partout, et l'étiquette suit SemVer. Le dépôt garde son nom ; le code v2 va dans un sous-répertoire v2 ou une branche."
+    concept: go-semantic-import-versioning
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Ton go.mod contient `exclude example.com/d v1.2.3`. b demandait d v1.2.3, c demande v1.2.0, et v1.2.4 existe. Quelle version de d est retenue ?"
+    choices:
+      - "v1.2.4, la suivante de la version exclue"
+      - "v1.2.0 : l'exigence de b est ignorée, il reste celle de c"
+      - "v1.2.3 malgré tout, car b en a besoin"
+      - "Aucune : la compilation échoue"
+    answer: 1
+    explanation: "Vérifié avec Go 1.27 : depuis Go 1.16, une exigence vers une version exclue est ignorée, sans passer à la suivante."
+    concept: go-exclude-retract
+    difficulty: 3
+  - id: q6
+    type: single
+    prompt: "Ton entreprise héberge ses modules sur git.acme.internal. Que configures-tu pour que leurs noms ne partent pas vers le proxy public ?"
+    choices:
+      - "GOPROXY=off"
+      - "GOPRIVATE=git.acme.internal"
+      - "Un replace par module"
+      - "Un go.work"
+    answer: 1
+    explanation: "Les modules qui correspondent à GOPRIVATE sont téléchargés directement depuis leur dépôt, sans passer par le proxy ni la base de sommes de contrôle publics."
+    concept: go-module-proxy
+    difficulty: 2

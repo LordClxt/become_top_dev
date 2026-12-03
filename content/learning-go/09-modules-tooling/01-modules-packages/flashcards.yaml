@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Dépôt, module, package : lequel est versionné ?"
+    back: "Le module : un ensemble de packages distribué et versionné comme une unité, défini par un go.mod."
+    concept: go-module
+  - id: fc2
+    front: "Les trois directives principales d'un go.mod ?"
+    back: "module (le chemin unique), go (version minimale et niveau de langage), require (dépendances et versions minimales)."
+    concept: go-module
+  - id: fc3
+    front: "Pourquoi la directive go change-t-elle le comportement des boucles ?"
+    back: "Elle fixe le niveau de langage du module : la variable de boucle par tour (Go 1.22) ne s'applique qu'avec go 1.22 ou plus."
+    concept: go-go-directive
+  - id: fc4
+    front: "Comment exporter un identifiant ?"
+    back: "En commençant son nom par une majuscule. Pas de mot-clé : l'unité d'encapsulation est le package."
+    concept: go-export-capitalization
+  - id: fc5
+    front: "Chemin d'import ou nom de package : lequel utilise-t-on dans le code ?"
+    back: "Le nom de la clause package. Le chemin (module + répertoire) ne sert qu'à l'import."
+    concept: go-package
+  - id: fc6
+    front: "Trois règles de nommage de package ?"
+    back: "Court et en minuscules ; dire ce qu'il fournit (pas util) ; ne pas bégayer (jobs.New, pas jobs.NewJob)."
+    concept: go-package-naming

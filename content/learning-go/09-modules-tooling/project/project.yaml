@@ -1,0 +1,14 @@
+id: go-ch09-project
+title: "Relay : un binaire qui se suffit à lui-même"
+pitch: "Relay ne démarre que s'il est lancé depuis la racine du dépôt, ses drivers vivent dans un état global rempli par init, et personne ne sait quelle version tourne en production. Tu embarques sa configuration par défaut, tu remplaces init par un registre explicite, et tu lui apprends à dire sa version et ses dépendances à partir de ses informations de build."
+running_project: go-relay
+kind: code
+language: go
+difficulty: 4
+xp: 260
+timeout_s: 90
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["config/config.go", "drivers/drivers.go", "version.go", "relay.go"]
+concepts: [go-embed, go-init, go-module-layout, go-buildinfo, go-doc-comments]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

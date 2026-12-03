@@ -1,0 +1,73 @@
+id: go-ch09-l02-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Le package `lab/queue/internal/codec` peut être importé par :"
+    choices:
+      - "Tout package du module lab"
+      - "Seulement lab/queue et les packages sous lab/queue (par exemple lab/queue/worker)"
+      - "Seulement lab/queue/internal et ses sous-packages"
+      - "Personne : internal sert aux tests"
+    answer: 1
+    explanation: "Un package internal est importable par le répertoire parent de internal et tout ce qui est en dessous. Ici le parent est lab/queue."
+    concept: go-internal-package
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "jobs importe queue, et queue importe jobs. Quelle correction est la plus idiomatique ?"
+    choices:
+      - "Fusionner tout dans un seul package, toujours"
+      - "Retirer la dépendance qui va dans le mauvais sens (ici la méthode qui fait importer queue à jobs), ou déplacer le code partagé dans un package que les deux importent"
+      - "Importer queue avec un alias pour tromper le compilateur"
+      - "Utiliser un import avec _"
+    answer: 1
+    explanation: "Le livre propose de fusionner si les deux packages sont trop liés, sinon de déplacer ce qui crée la dépendance. Un alias ou un import _ ne change rien au graphe."
+    concept: go-import-cycle
+    difficulty: 2
+  - id: q3
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      var a = b + 1
+      var b = f()
+
+      func f() int { fmt.Println("f"); return 1 }
+
+      func init() { fmt.Println("init", a, b) }
+
+      func main() { fmt.Println("main") }
+    answer: |
+      f
+      init 2 1
+      main
+    explanation: "Les variables du package sont initialisées dans l'ordre de leurs dépendances : b avant a, même si a est écrite d'abord. Puis init s'exécute, puis main."
+    concept: go-init
+    difficulty: 3
+  - id: q4
+    type: multiple
+    prompt: "Quels commentaires suivent les conventions de go doc ?"
+    choices:
+      - "`// Package queue range les jobs en attente.` juste au-dessus de `package queue`"
+      - "`// Cette fonction crée une file.` au-dessus de `func New()`"
+      - "`// New crée une file vide.` au-dessus de `func New()`"
+      - "`// New crée une file vide.` séparé de `func New()` par une ligne vide"
+    answer: [0, 2]
+    explanation: "Le commentaire est collé à la déclaration et commence par le nom de ce qu'il documente. Une ligne vide le détache : go doc ne l'associe plus à New."
+    concept: go-doc-comments
+    difficulty: 1
+  - id: q5
+    type: single
+    prompt: "Tu renommes `OldName` en `NewName` dans une bibliothèque publiée. Comment ne pas casser les utilisateurs ?"
+    choices:
+      - "Ajouter `type OldName = NewName` : un alias, même type, avec un commentaire Deprecated"
+      - "Ajouter `type OldName NewName` : un type défini identique"
+      - "Rien : Go met à jour les imports automatiquement"
+      - "Publier une v2 obligatoirement"
+    answer: 0
+    explanation: "Un alias est le même type : les valeurs passent de l'un à l'autre sans conversion, et les méthodes sont partagées. `type OldName NewName` crée un nouveau type sans les méthodes."
+    concept: go-type-alias
+    difficulty: 2

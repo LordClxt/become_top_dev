@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Qui peut importer a/b/internal/c ?"
+    back: "a/b et tout ce qui est sous a/b. Le parent du répertoire internal fixe la frontière."
+    concept: go-internal-package
+  - id: fc2
+    front: "Comment commence un bon commentaire de package ? D'une fonction ?"
+    back: "« Package nom … » juste au-dessus de la clause package ; « NomDeLaFonction … » juste au-dessus de la fonction, sans ligne vide."
+    concept: go-doc-comments
+  - id: fc3
+    front: "Deux façons de casser un cycle d'imports ?"
+    back: "Retirer la dépendance qui va dans le mauvais sens, ou déplacer le code partagé dans un troisième package que les deux importent. Si les deux sont indissociables, les fusionner."
+    concept: go-import-cycle
+  - id: fc4
+    front: "Ordre d'initialisation d'un package ?"
+    back: "Ses imports d'abord, puis ses variables dans l'ordre des dépendances, puis ses fonctions init dans l'ordre des fichiers et de déclaration, puis main."
+    concept: go-init
+  - id: fc5
+    front: "type A = B ou type A B ?"
+    back: "type A = B est un alias (le même type, %T affiche B). type A B est un nouveau type avec la même structure mais sans les méthodes de B."
+    concept: go-type-alias
+  - id: fc6
+    front: "Pourquoi éviter init ?"
+    back: "Il s'exécute dès l'import, sans paramètres ni erreur à renvoyer, et rend le comportement implicite. Réserve-le à une initialisation simple et sans effet extérieur."
+    concept: go-init

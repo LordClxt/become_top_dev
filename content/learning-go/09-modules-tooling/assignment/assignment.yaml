@@ -1,0 +1,12 @@
+id: go-ch09-assignment
+title: "Les exercices du livre : publier add en v1, puis en v2"
+kind: code
+language: go
+difficulty: 3
+xp: 150
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["go.mod", "totals.go", "add/add.go", "add/v2/go.mod", "add/v2/add.go"]
+concepts: [go-doc-comments, go-semantic-import-versioning, go-semver, go-type-sets, go-buildinfo]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

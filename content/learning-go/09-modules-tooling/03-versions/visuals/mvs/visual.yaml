@@ -1,0 +1,6 @@
+id: go-ch09-mvs
+concept: go-mvs
+format: interactive
+justification: "La sélection de version minimale surprend parce qu'elle ne prend ni la dernière version publiée ni la plus ancienne : changer les exigences de trois modules, exclure une version, et voir aussitôt la version retenue et celle que donnerait go get -u, montre la règle « la plus haute des versions demandées » mieux qu'un paragraphe."
+entry: MvsExplorer.tsx
+status: built

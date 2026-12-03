@@ -1,0 +1,13 @@
+id: go-ch09-boss
+title: "Boss : le vérificateur d'imports"
+kind: code
+language: go
+difficulty: 5
+xp: 300
+timeout_s: 90
+time_limit_min: 90
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["graph.go"]
+concepts: [go-internal-package, go-import-cycle, go-module-layout, go-package]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

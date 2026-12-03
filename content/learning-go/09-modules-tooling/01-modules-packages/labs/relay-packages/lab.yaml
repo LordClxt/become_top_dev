@@ -1,0 +1,12 @@
+id: go-ch09-l01-lab-relay-packages
+title: "Sortir Relay d'un seul fichier"
+kind: code
+language: go
+difficulty: 2
+xp: 60
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["relay.go", "jobs/jobs.go", "text-format/format.go"]
+concepts: [go-package, go-export-capitalization, go-package-naming, go-module]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

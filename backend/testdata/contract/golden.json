@@ -812,9 +812,12 @@
         "title": "Les erreurs"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch09",
+        "lesson_count": 4,
         "slug": "09-modules-tooling",
-        "title": "Modules et outillage"
+        "subtitle": "Découper un module en packages, choisir et publier des versions, et se servir de la chaîne d'outils de Go comme d'une équipe de relecteurs",
+        "title": "Modules, packages et outillage"
        }
       ],
       "id": "go-idiomatic",
@@ -2182,9 +2185,26 @@
         "title": "Les erreurs"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch09",
+        "lesson_count": 4,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "go-ch09",
+         "labs_passed": 0,
+         "labs_total": 4,
+         "lessons_done": 0,
+         "lessons_total": 4,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 22,
+         "score": 0,
+         "unlocked": false
+        },
         "slug": "09-modules-tooling",
-        "title": "Modules et outillage"
+        "subtitle": "Découper un module en packages, choisir et publier des versions, et se servir de la chaîne d'outils de Go comme d'une équipe de relecteurs",
+        "title": "Modules, packages et outillage"
        }
       ],
       "id": "go-idiomatic",
@@ -2688,6 +2708,20 @@
      "mastered": false,
      "quiz_correct": 0,
      "quiz_total": 20,
+     "score": 0,
+     "unlocked": false
+    },
+    "go-ch09": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "go-ch09",
+     "labs_passed": 0,
+     "labs_total": 4,
+     "lessons_done": 0,
+     "lessons_total": 4,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 22,
      "score": 0,
      "unlocked": false
     },
@@ -7843,6 +7877,138 @@
    "title": "Les erreurs"
   },
   "name": "chapter:go-ch08",
+  "status": 200
+ },
+ {
+  "body": {
+   "assignment": {
+    "difficulty": 3,
+    "id": "go-ch09-assignment",
+    "passed": false,
+    "role": "assignment",
+    "title": "Les exercices du livre : publier add en v1, puis en v2",
+    "xp": 150
+   },
+   "boss": {
+    "difficulty": 5,
+    "id": "go-ch09-boss",
+    "passed": false,
+    "role": "boss",
+    "title": "Boss : le vérificateur d'imports",
+    "xp": 300
+   },
+   "course": {
+    "id": "go",
+    "title": "Go idiomatique"
+   },
+   "id": "go-ch09",
+   "lessons": [
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "go-ch09-l01",
+     "labs": [
+      {
+       "difficulty": 2,
+       "id": "go-ch09-l01-lab-relay-packages",
+       "passed": false,
+       "role": "lab",
+       "title": "Sortir Relay d'un seul fichier",
+       "xp": 60
+      }
+     ],
+     "title": "Modules, packages et imports",
+     "xp": 45
+    },
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "go-ch09-l02",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch09-l02-lab-break-the-cycle",
+       "passed": false,
+       "role": "lab",
+       "title": "Casser le cycle, cacher le codec, documenter",
+       "xp": 70
+      }
+     ],
+     "title": "Organiser un module : documentation, internal, cycles et init",
+     "xp": 50
+    },
+    {
+     "completed": false,
+     "duration_min": 50,
+     "id": "go-ch09-l03",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch09-l03-lab-mvs-resolver",
+       "passed": false,
+       "role": "lab",
+       "title": "Écrire la sélection de version minimale",
+       "xp": 80
+      }
+     ],
+     "title": "Dépendances et versions : go get, go.sum et la sélection de version minimale",
+     "xp": 50
+    },
+    {
+     "completed": false,
+     "duration_min": 50,
+     "id": "go-ch09-l04",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch09-l04-lab-help-system",
+       "passed": false,
+       "role": "lab",
+       "title": "Débogage : l'aide embarquée qui ne trouve rien",
+       "xp": 80
+      }
+     ],
+     "title": "L'outillage : linters, embed, go generate, build info et contraintes de build",
+     "xp": 50
+    }
+   ],
+   "mastery": {
+    "boss_passed": false,
+    "boss_total": 1,
+    "chapter_id": "go-ch09",
+    "labs_passed": 0,
+    "labs_total": 4,
+    "lessons_done": 0,
+    "lessons_total": 4,
+    "mastered": false,
+    "quiz_correct": 0,
+    "quiz_total": 22,
+    "score": 0,
+    "unlocked": false
+   },
+   "mastery_threshold": 0.8,
+   "objectives": [
+    "Découper un module en packages bien nommés, exporter le strict nécessaire et documenter l'API avec des commentaires go doc",
+    "Protéger le code interne avec internal, casser un cycle d'imports et éviter init",
+    "Ajouter, mettre à jour et publier des dépendances en comprenant la sélection de version minimale et les versions majeures en /vN",
+    "Embarquer des fichiers, générer du code, lire les informations de build et cibler plusieurs plateformes"
+   ],
+   "project": {
+    "difficulty": 4,
+    "id": "go-ch09-project",
+    "passed": false,
+    "role": "project",
+    "title": "Relay : un binaire qui se suffit à lui-même",
+    "xp": 260
+   },
+   "source": {
+    "chapter": 10,
+    "pages": "247-310"
+   },
+   "subtitle": "Découper un module en packages, choisir et publier des versions, et se servir de la chaîne d'outils de Go comme d'une équipe de relecteurs",
+   "title": "Modules, packages et outillage"
+  },
+  "name": "chapter:go-ch09",
   "status": 200
  },
  {
@@ -32138,6 +32304,809 @@
    "xp": 50
   },
   "name": "lesson:go-ch08-l04",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nRelay tient dans un seul fichier `main.go` de 2 000 lignes. Tout est visible depuis partout : le handler HTTP modifie directement les champs internes de la file, et un test qui vérifie le format des jobs doit démarrer tout le serveur. Personne n'ose plus rien renommer, parce que n'importe quelle fonction peut être utilisée n'importe où.\n\nLes **packages** découpent le code en morceaux qui ne montrent que ce qu'ils veulent bien exporter. Les **modules** regroupent ces packages, les versionnent et déclarent leurs dépendances. C'est la base de toute application Go de plus d'un fichier, et de tout framework comme Laravel Go.\n\n## Dépôt, module, package\n\nTrois notions, de la plus large à la plus fine :\n\n- un **dépôt** (*repository*) : l'endroit où le code est stocké dans un gestionnaire de versions ;\n- un **module** : un ensemble de packages distribué et versionné **comme une unité** ; en pratique, un module par dépôt ;\n- un **package** : un répertoire de fichiers `.go`.\n\n::checkpoint{id=\"c1\"}\n\n## Le fichier go.mod\n\nUn répertoire devient la racine d'un module quand il contient un `go.mod`, créé avec `go mod init CHEMIN` :\n\n```text\nmodule github.com/acme/relay\n\ngo 1.27\n\nrequire (\n\tgithub.com/shopspring/decimal v1.3.1\n\tgolang.org/x/sys v0.25.0 // indirect\n)\n```\n\n- **`module`** : le **chemin du module**, son identifiant unique, en général l'adresse de son dépôt. Il préfixe tous les chemins d'import du module.\n- **`go`** : la version minimale de Go et le **niveau de langage** du module.\n- **`require`** : les modules dont il dépend, avec leur version minimale. `// indirect` marque une dépendance de dépendance ; c'est un simple commentaire, sans effet.\n\nLa directive `go` a un effet concret. Depuis Go 1.22, une boucle `for` crée une nouvelle variable à chaque tour, mais **seulement** dans les modules dont le `go.mod` déclare `go 1.22` ou plus. Chaque module garde ainsi la sémantique pour laquelle il a été écrit. Si la directive demande une version plus récente que celle installée, Go 1.21 et suivants téléchargent la chaîne d'outils nécessaire ; la directive `toolchain` et la variable `GOTOOLCHAIN` règlent ce comportement (`GOTOOLCHAIN=local` l'interdit).\n\n::checkpoint{id=\"c2\"}\n\n## Exporter : la majuscule\n\nPas de mot-clé `public` ni `private` : un identifiant de niveau package (constante, variable, type, fonction, méthode, champ) qui commence par une **majuscule** est exporté ; sinon, il n'est visible que dans son propre package.\n\n```go\npackage jobs\n\nvar ErrInvalid = errors.New(\"invalid job\") // exporté\n\ntype Job struct {\n\tID       string // champ exporté\n\tpriority int    // champ visible seulement dans le package jobs\n}\n\nfunc validPriority(p int) bool { return p >= 1 && p <= 5 } // non exporté\n```\n\nTout ce que tu exportes fait partie de ton **API** : il faudra le documenter et le garder compatible. Exporte le minimum.\n\n## Créer et importer un package\n\nChaque fichier commence par sa **clause package**. Tous les fichiers d'un répertoire portent la même. Pour l'utiliser ailleurs, on l'importe par son **chemin** : le chemin du module suivi du répertoire.\n\n```go\n// fichier main.go, à la racine du module github.com/acme/relay\nimport (\n\t\"github.com/acme/relay/jobs\"\n\ttextfmt \"github.com/acme/relay/text-format\" // alias explicite\n)\n\nfunc main() {\n\tj, err := jobs.New(\"j1\", 2)\n\t// …\n\tfmt.Println(textfmt.Job(j))\n}\n```\n\nLe nom utilisé dans le code est celui de la **clause package**, pas celui du répertoire. Ils sont presque toujours identiques ; quand ils diffèrent (un répertoire `text-format`, impossible comme identifiant), écris un alias explicite pour que le lecteur ne se demande pas d'où vient `textfmt`.\n\n::checkpoint{id=\"c3\"}\n\nLes imports sont **par fichier** : chaque fichier importe ce qu'il utilise, et un import inutilisé est une erreur de compilation.\n\n## Nommer ses packages\n\n- Un nom **court, en minuscules**, qui dit ce que le package **fournit** : `jobs`, `queue`, `textfmt`. Pas `util`, `common` ou `helpers`, qui ne disent rien et attirent tout.\n- Le nom du package fait partie de chaque appel : **ne le répète pas** dans les identifiants. `jobs.New` plutôt que `jobs.NewJob`, `queue.Push` plutôt que `queue.QueuePush`.\n- Pour un conflit de noms (deux packages `rand`), un **alias** : `crand \"crypto/rand\"`. Évite le point (`. \"fmt\"`, qui rend l'origine des noms invisible) ; le blank import (`_ \"pkg\"`) importe seulement pour les effets de bord du package.\n\n::checkpoint{id=\"c4\"}\n\n> **Sous le capot :** la sémantique des boucles par module se vérifie en deux lignes. Dans le bac à sable du cours (Go 1.27.2, `GOTOOLCHAIN=local`), le même programme qui garde `&v` à chaque tour affiche `true 3 3 3` (une seule variable) avec `go 1.21` dans le `go.mod`, et `false 1 2 3` (une variable par tour) avec `go 1.22`. Avec `go 1.99`, la commande refuse de compiler : « go.mod requires go >= 1.99 (running go 1.27.2; GOTOOLCHAIN=local) ». C'est ce mécanisme, le niveau de langage par module, qui a permis à Go de changer la règle des boucles sans casser les dépendances écrites avant.\n\n> **Si tu viens de Java/Groovy :** un package Go ressemble à un package Java, mais la visibilité n'a que deux niveaux (exporté ou non, par la majuscule), sans `protected` ni `private` de classe : l'unité d'encapsulation est le **package**, pas la classe. Un module Go est l'équivalent d'un artefact Maven (`groupId:artifactId:version`) ; le chemin de module joue le rôle du `groupId` en nom de domaine inversé. Le `go.mod` est un `pom.xml` ou un `build.gradle` réduit aux dépendances, sans plugins ni phases de build. En Grails, le découpage se fait souvent par couche (`controllers/`, `services/`, `domain/`) ; en Go, on découpe par **fonctionnalité** (leçon 2).\n\n> **Dans Laravel Go :** « Your application's Go module is always named app » : les packages de ton application s'importent donc par des chemins comme `app/models`, et un répertoire `billing` que tu ajoutes devient le package `app/billing`. Ceux du framework ont des chemins `go.laravel.com/…` (`go.laravel.com/web`, `go.laravel.com/model`). La documentation reprend aussi la règle de nommage de cette leçon : « Name each package for what it provides, such as billing with a billing.Charge function, not for the kind of code it holds (like util) ». Le framework exige Go 1.27 ou plus : c'est la directive `go` du `go.mod` qui l'impose ([Directory Structure](https://laravel.com/go/docs/structure), [Installation](https://laravel.com/go/docs/installation)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Tout exporter « au cas où »** : chaque identifiant exporté est une promesse de compatibilité.\n- **Un package `util`** : il grossit sans fin et crée des dépendances partout.\n- **Un nom de package différent du répertoire sans alias** : le lecteur cherche d'où vient le nom.\n- **Une majuscule dans un chemin de module** : il est sensible à la casse ; évite les majuscules.\n- **Oublier que `go` dans le go.mod change le langage** : monter la version peut changer le comportement des boucles.\n\n## À retenir\n\n- Dépôt ⊃ module ⊃ package ; le module est l'unité de version.\n- `go.mod` : `module` (le chemin), `go` (version minimale et niveau de langage), `require`.\n- Majuscule = exporté ; le package est l'unité d'encapsulation.\n- Chemin d'import = chemin du module + répertoire ; nom = clause package.\n- Des noms de package courts, utiles, sans bégaiement.\n\n## Pour aller plus loin\n\n- [Référence des modules Go : go.mod](https://go.dev/ref/mod#go-mod-file)\n- [Le blog Go : Package names](https://go.dev/blog/package-names)\n- [La documentation sur les chaînes d'outils (toolchain, GOTOOLCHAIN)](https://go.dev/doc/toolchain)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 10, pages 247 à 255.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch09",
+    "title": "Modules, packages et outillage"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "Un package",
+      "Un module : tous ses packages sortent ensemble, avec la même version",
+      "Un fichier .go",
+      "Un dépôt, quel que soit le nombre de modules qu'il contient"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Qu'est-ce qui est versionné comme une unité, avec un numéro comme v1.4.2 ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Un bug du compilateur",
+      "Le premier module déclare go 1.21 dans son go.mod : la nouvelle sémantique des boucles (une variable par tour, Go 1.22) ne s'applique qu'aux modules qui déclarent go 1.22 ou plus",
+      "Le premier module a été compilé avec -race",
+      "L'ordre des fichiers dans le module"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Avec Go 1.27 installé, le même code `for _, v := range xs { ps = append(ps, &v) }` donne trois pointeurs identiques dans un module, et trois pointeurs différents dans un autre. Pourquoi ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "import \"github.com/acme/relay/textfmt\" puis textfmt.Job(j)",
+      "import \"github.com/acme/relay/text-format\" puis text-format.Job(j)",
+      "import \"github.com/acme/relay/text-format\" puis textfmt.Job(j)",
+      "import \"textfmt\" puis textfmt.Job(j)"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Le répertoire `text-format` du module `github.com/acme/relay` contient des fichiers qui commencent par `package textfmt`. Comment l'utilise-t-on ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "package util, avec util.NewJob et util.FormatJob",
+      "package jobs, avec jobs.NewJob et jobs.JobPriority",
+      "package jobs, avec jobs.New et jobs.Priority",
+      "package jobsPackage, avec jobsPackage.New"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Quelle API respecte les conventions de nommage de Go ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-module",
+     "label": "Un module est un ensemble de packages versionné comme une unité ; il est défini par un fichier go.mod (directive module : son chemin unique, directive go : la version minimale et le niveau de langage, require : ses dépendances)"
+    },
+    {
+     "id": "go-go-directive",
+     "label": "La directive go fixe le niveau de langage du module : depuis Go 1.22, une boucle for crée une variable par tour seulement si le go.mod du module déclare go 1.22 ou plus ; toolchain et GOTOOLCHAIN choisissent la chaîne d'outils"
+    },
+    {
+     "id": "go-package",
+     "label": "Un package est un répertoire de fichiers .go qui commencent par la même clause package ; son chemin d'import est le chemin du module suivi du répertoire, son nom est celui de la clause package"
+    },
+    {
+     "id": "go-export-capitalization",
+     "label": "Un identifiant de package qui commence par une majuscule est exporté (partie de l'API), sinon il n'est visible que dans son package"
+    },
+    {
+     "id": "go-package-naming",
+     "label": "Un nom de package est court, en minuscules, décrit ce qu'il fournit (pas util ni common) et ne se répète pas dans ses identifiants (jobs.New, pas jobs.NewJob) ; un alias d'import résout un conflit de noms"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Le module : un ensemble de packages distribué et versionné comme une unité, défini par un go.mod.",
+     "concept": "go-module",
+     "front": "Dépôt, module, package : lequel est versionné ?",
+     "id": "fc1"
+    },
+    {
+     "back": "module (le chemin unique), go (version minimale et niveau de langage), require (dépendances et versions minimales).",
+     "concept": "go-module",
+     "front": "Les trois directives principales d'un go.mod ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Elle fixe le niveau de langage du module : la variable de boucle par tour (Go 1.22) ne s'applique qu'avec go 1.22 ou plus.",
+     "concept": "go-go-directive",
+     "front": "Pourquoi la directive go change-t-elle le comportement des boucles ?",
+     "id": "fc3"
+    },
+    {
+     "back": "En commençant son nom par une majuscule. Pas de mot-clé : l'unité d'encapsulation est le package.",
+     "concept": "go-export-capitalization",
+     "front": "Comment exporter un identifiant ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Le nom de la clause package. Le chemin (module + répertoire) ne sert qu'à l'import.",
+     "concept": "go-package",
+     "front": "Chemin d'import ou nom de package : lequel utilise-t-on dans le code ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Court et en minuscules ; dire ce qu'il fournit (pas util) ; ne pas bégayer (jobs.New, pas jobs.NewJob).",
+     "concept": "go-package-naming",
+     "front": "Trois règles de nommage de package ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Ensemble de packages distribué et versionné comme une unité, défini par un go.mod à sa racine.",
+     "term": "module"
+    },
+    {
+     "definition": "Identifiant unique du module (souvent l'URL de son dépôt, comme github.com/org/relay), préfixe de tous ses chemins d'import.",
+     "term": "chemin de module"
+    },
+    {
+     "definition": "Répertoire de code Go ; unité de compilation, d'espace de noms et de visibilité.",
+     "term": "package"
+    }
+   ],
+   "id": "go-ch09-l01",
+   "labs": [
+    {
+     "difficulty": 2,
+     "id": "go-ch09-l01-lab-relay-packages",
+     "passed": false,
+     "role": "lab",
+     "title": "Sortir Relay d'un seul fichier",
+     "xp": 60
+    }
+   ],
+   "next_id": "go-ch09-l02",
+   "previous_id": null,
+   "quiz_id": "go-ch09-l01-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 10,
+    "pages": "247-255"
+   },
+   "title": "Modules, packages et imports",
+   "visuals": {},
+   "xp": 45
+  },
+  "name": "lesson:go-ch09-l01",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nRelay est maintenant découpé en packages (leçon 1). Trois problèmes apparaissent vite :\n\n- une équipe voisine importe `relay/jobs/codec`, un détail d'implémentation, et chaque changement de format casse son service ;\n- `jobs` importe `queue`, `queue` importe `jobs`, et le compilateur refuse de construire le projet ;\n- un nouveau développeur ne sait pas à quoi sert chaque package, et doit lire tout le code.\n\nGo donne un outil pour chacun : la **documentation** dans le code, le répertoire **`internal`**, et l'interdiction des **cycles**, qui force une structure claire.\n\n## Documenter dans le code\n\nUn commentaire placé **juste avant** une déclaration, sans ligne vide, la documente. Il commence par le nom de ce qu'il décrit :\n\n```go\n// Package jobs définit les jobs de Relay et leur validation.\npackage jobs\n\n// New crée un job valide, ou renvoie une erreur qui enveloppe [ErrInvalid].\n//\n// La priorité va de 1 (urgent) à 5.\nfunc New(id string, priority int) (Job, error)\n```\n\n- un paragraphe vide sépare les paragraphes ; `# Titre` crée un titre ; une ligne indentée est un bloc de code ; `- ` une liste ;\n- `[ErrInvalid]` ou `[queue.Queue]` créent des liens ;\n- le commentaire du package va avant la clause `package`, dans un seul fichier (souvent `doc.go` quand il est long).\n\n`go doc jobs.New` l'affiche dans le terminal, et pkg.go.dev le publie pour les modules publics. Documente **tout ce qui est exporté**.\n\n## internal : un package réservé\n\nUn package situé sous un répertoire nommé **`internal`** ne peut être importé que par le code situé **sous le parent** de ce répertoire. Le compilateur refuse tous les autres, y compris dans le même module. Choisis un package importateur et un package importé dans le visuel ci-dessous :\n\n::visual{id=\"go-ch09-import-rules\"}\n\n::checkpoint{id=\"c1\"}\n\nC'est l'outil pour partager du code entre plusieurs packages d'un module **sans** l'ajouter à l'API publique.\n\n## Pas de cycles\n\nSi `jobs` importe `queue` et `queue` importe `jobs`, directement ou à travers d'autres packages, la compilation échoue : `import cycle not allowed`. C'est voulu : les cycles ralentissent la compilation et emmêlent le code. Trois sorties :\n\n1. **déplacer** la fonction qui crée le cycle du côté de ses dépendances ;\n2. **fusionner** les deux packages, s'ils sont si liés qu'ils n'en forment qu'un ;\n3. **extraire** ce qu'ils partagent dans un troisième package, ou **inverser** la dépendance avec une interface déclarée chez l'utilisateur (module 6).\n\n::checkpoint{id=\"c2\"}\n\n## Organiser un module\n\n- Un petit module (une bibliothèque) tient souvent dans **un seul package**, à la racine.\n- Une application garde un `main` minimal (dans `cmd/nom/` si le module produit plusieurs programmes) qui assemble les packages.\n- Découpe par **fonctionnalité** (`jobs`, `queue`, `web`), pas par couche (`models`, `services`, `controllers`) : un changement de fonctionnalité touche alors un seul package.\n- Le livre met en garde contre les gabarits de répertoires « standard » qui circulent sur internet : ce ne sont pas des règles de Go, et ils ajoutent souvent des niveaux inutiles.\n\n## Renommer sans casser\n\nUn identifiant exporté est une promesse. Pour renommer sans casser les utilisateurs, on garde l'ancien nom en plus du nouveau :\n\n- une **fonction** : l'ancienne appelle la nouvelle ;\n- une **constante** : `const OldName = NewName` ;\n- un **type** : un **alias**, `type Task = Job`. C'est le même type sous deux noms, avec les mêmes méthodes. Il n'existe pas d'alias pour une variable ou un champ de struct.\n\n::checkpoint{id=\"c4\"}\n\n## Éviter init\n\nUne fonction `func init()` (sans paramètre ni résultat) s'exécute automatiquement au chargement du package, après l'initialisation de ses variables, et avant `main`. Un package peut en avoir plusieurs. Le problème : rien dans le code appelant ne montre qu'elle s'exécute. Le livre recommande de **l'éviter**, sauf pour initialiser des variables de package qui ne changeront plus (une table, une expression régulière). Les anciens « blank imports » qui enregistrent un pilote par effet de bord (`_ \"github.com/lib/pq\"`) sont un motif à ne pas reproduire : préfère un enregistrement explicite.\n\n::checkpoint{id=\"c3\"}\n\n> **Sous le capot :** messages et ordre vérifiés avec Go 1.27. Importer `jobs/internal/codec` depuis `cmd/relay` donne `use of internal package lab/jobs/internal/codec not allowed`, alors que `jobs/store` compile. Deux packages qui s'importent mutuellement donnent `imports lab/b from a.go` / `imports lab/a from b.go: import cycle not allowed`. Pour l'initialisation, la spécification ne garantit pas l'ordre des fichiers, mais la commande `go` les présente au compilateur triés par nom : les `init` de `a.go` passent avant ceux de `b.go`. Les variables, elles, suivent leurs dépendances, quel que soit le fichier. Enfin, `fmt.Printf(\"%T\", v)` sur une valeur déclarée avec l'alias `Bar` affiche `main.Foo` : l'alias n'existe que dans le code source.\n\n> **Si tu viens de Java/Groovy :** Java autorise les cycles entre packages (et Grails en crée facilement entre services) ; Go les refuse, ce qui force une hiérarchie claire. `internal` ressemble aux modules Java (JPMS), où seuls les packages listés dans `exports` sont visibles de l'extérieur, mais sans fichier de déclaration : c'est le nom du répertoire qui fait la règle. La doc Go est du texte simple dans les commentaires, sans balises `@param` ni `@return` comme en Javadoc. Et `init` rappelle les blocs `static { }` Java : du code exécuté implicitement au chargement, avec les mêmes défauts.\n\n> **Dans Laravel Go :** la documentation de la structure d'une application tranche sur `internal` : « Put them at the root rather than in an internal directory, because no other module imports your application » : une application n'a pas d'API publique à protéger. Les packages du framework, eux, sont importés par toutes les applications, et c'est là que la frontière entre API publique et détails internes compte ([Directory Structure](https://laravel.com/go/docs/structure)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Un commentaire qui ne commence pas par le nom** : il se lit mal dans `go doc`, et les outils le signalent.\n- **Exposer un détail d'implémentation** hors d'`internal` : quelqu'un finira par l'importer.\n- **Casser un cycle en copiant du code** : deux copies divergeront.\n- **Découper par couche** : chaque fonctionnalité touche tous les packages, et les cycles apparaissent.\n- **Un `init` qui fait des entrées-sorties** (ouvrir une base, lire un fichier) : invisible, impossible à tester, et il s'exécute même dans les tests.\n\n## À retenir\n\n- Un commentaire juste avant une déclaration la documente ; il commence par son nom.\n- `internal` réserve un package au sous-arbre de son parent.\n- Pas de cycles d'imports : déplacer, fusionner ou extraire.\n- Découper par fonctionnalité ; un `main` minimal.\n- `type Ancien = Nouveau` renomme un type sans casser.\n- `init` s'exécute implicitement : à éviter.\n\n## Pour aller plus loin\n\n- [Go Doc Comments](https://go.dev/doc/comment)\n- [Organizing a Go module](https://go.dev/doc/modules/layout)\n- [La spécification : initialisation des packages](https://go.dev/ref/spec#Package_initialization)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 10, pages 255 à 264.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch09",
+    "title": "Modules, packages et outillage"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "github.com/acme/relay/cmd/relay",
+      "github.com/acme/relay/jobs/store",
+      "github.com/acme/relay/web",
+      "N'importe quel package du même module"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Dans le module github.com/acme/relay, quel package peut importer `github.com/acme/relay/jobs/internal/codec` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Ajouter un blank import pour casser le cycle",
+      "Déplacer Submit dans le package queue (queue.Submit ou q.Push(j)) : jobs n'a plus besoin d'importer queue",
+      "Copier le type Job dans queue",
+      "Mettre les deux packages sous internal"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Le package jobs importe queue (pour la méthode `Job.Submit(q *queue.Queue)`), et queue importe jobs (pour stocker des `jobs.Job`). Le compilateur répond « import cycle not allowed ». Quelle correction est la plus simple ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\nvar B = trace(\"B\", A+1)\nvar A = trace(\"A\", 1)\n\nfunc trace(name string, v int) int {\n\tfmt.Println(\"var\", name)\n\treturn v\n}\n\nfunc init() { fmt.Println(\"init 1\") }\nfunc init() { fmt.Println(\"init 2\") }\n\nfunc main() { fmt.Println(\"main\", A, B) }\n",
+     "id": "c3",
+     "prompt": "Dans quel ordre Go initialise-t-il ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "type Task Job : un nouveau type défini à partir de Job",
+      "type Task = Job : un alias, le même type sous deux noms, avec les mêmes méthodes",
+      "var Task = Job",
+      "Rien : Go met à jour les appelants automatiquement"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Tu veux renommer le type exporté `jobs.Task` en `jobs.Job` sans casser les programmes qui utilisent encore `jobs.Task`. Que garder ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-doc-comments",
+     "label": "Un commentaire placé juste avant une déclaration la documente ; il commence par le nom de ce qu'il décrit ; go doc et pkg.go.dev l'affichent, avec titres (#), listes, blocs de code indentés et liens [Nom]"
+    },
+    {
+     "id": "go-internal-package",
+     "label": "Un package situé sous un répertoire internal ne peut être importé que par le code situé sous le parent de ce répertoire : le compilateur refuse les autres (« use of internal package … not allowed »)"
+    },
+    {
+     "id": "go-import-cycle",
+     "label": "Go interdit les dépendances circulaires entre packages (« import cycle not allowed ») ; on les casse en fusionnant les packages, en extrayant ce qu'ils partagent dans un troisième, ou en inversant la dépendance avec une interface"
+    },
+    {
+     "id": "go-module-layout",
+     "label": "Un petit module tient dans un package ; une application garde un main minimal et range son code par fonctionnalité (jobs, queue, web), pas par couche (models, services)"
+    },
+    {
+     "id": "go-type-alias",
+     "label": "type Ancien = Nouveau déclare un alias : le même type sous deux noms, avec les mêmes méthodes, ce qui permet de renommer un type exporté sans casser ses utilisateurs"
+    },
+    {
+     "id": "go-init",
+     "label": "Les variables de package sont initialisées dans l'ordre de leurs dépendances, puis les fonctions init s'exécutent avant main, implicitement : à éviter, sauf pour initialiser des valeurs de package qui ne changeront plus"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "a/b et tout ce qui est sous a/b. Le parent du répertoire internal fixe la frontière.",
+     "concept": "go-internal-package",
+     "front": "Qui peut importer a/b/internal/c ?",
+     "id": "fc1"
+    },
+    {
+     "back": "« Package nom … » juste au-dessus de la clause package ; « NomDeLaFonction … » juste au-dessus de la fonction, sans ligne vide.",
+     "concept": "go-doc-comments",
+     "front": "Comment commence un bon commentaire de package ? D'une fonction ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Retirer la dépendance qui va dans le mauvais sens, ou déplacer le code partagé dans un troisième package que les deux importent. Si les deux sont indissociables, les fusionner.",
+     "concept": "go-import-cycle",
+     "front": "Deux façons de casser un cycle d'imports ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Ses imports d'abord, puis ses variables dans l'ordre des dépendances, puis ses fonctions init dans l'ordre des fichiers et de déclaration, puis main.",
+     "concept": "go-init",
+     "front": "Ordre d'initialisation d'un package ?",
+     "id": "fc4"
+    },
+    {
+     "back": "type A = B est un alias (le même type, %T affiche B). type A B est un nouveau type avec la même structure mais sans les méthodes de B.",
+     "concept": "go-type-alias",
+     "front": "type A = B ou type A B ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Il s'exécute dès l'import, sans paramètres ni erreur à renvoyer, et rend le comportement implicite. Réserve-le à une initialisation simple et sans effet extérieur.",
+     "concept": "go-init",
+     "front": "Pourquoi éviter init ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Commentaire placé juste avant une déclaration de niveau package (ou la clause package), sans ligne vide, qui sert de documentation.",
+     "term": "commentaire de documentation"
+    },
+    {
+     "definition": "Nom de répertoire spécial : ce qu'il contient n'est importable que depuis le sous-arbre de son parent.",
+     "term": "internal"
+    },
+    {
+     "definition": "Deuxième nom pour un type existant (type A = B). Contrairement à type A B, aucun nouveau type n'est créé.",
+     "term": "alias de type"
+    }
+   ],
+   "id": "go-ch09-l02",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch09-l02-lab-break-the-cycle",
+     "passed": false,
+     "role": "lab",
+     "title": "Casser le cycle, cacher le codec, documenter",
+     "xp": 70
+    }
+   ],
+   "next_id": "go-ch09-l03",
+   "previous_id": "go-ch09-l01",
+   "quiz_id": "go-ch09-l02-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 10,
+    "pages": "255-264"
+   },
+   "title": "Organiser un module : documentation, internal, cycles et init",
+   "visuals": {
+    "go-ch09-import-rules": {
+     "concept": "go-internal-package",
+     "entry": "ImportRules.tsx",
+     "format": "interactive",
+     "id": "go-ch09-import-rules",
+     "justification": "La règle d'internal dépend de la position relative de deux répertoires dans l'arbre du module : choisir un package qui importe et un package importé, puis voir la réponse du compilateur et le sous-arbre autorisé surligné, rend la règle évidente en quelques essais.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 50
+  },
+  "name": "lesson:go-ch09-l02",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nRelay utilise une bibliothèque de calcul de taxes. Après une mise à jour, une commande en production affiche `unknown zip: 12345`, alors que tout marchait la veille. Sur le poste d'un collègue, en revanche, tout fonctionne. Les deux binaires n'utilisent pas la même version de la bibliothèque, et personne ne sait dire laquelle.\n\nCette leçon explique comment Go choisit les versions, comment le savoir à coup sûr, et comment revenir en arrière. L'idée centrale tient en une phrase : **chaque `go.mod` dit « au moins cette version », et Go retient la plus petite version qui satisfait tout le monde.**\n\n## Ajouter un module tiers\n\nOn importe un package tiers comme un package de la bibliothèque standard, avec son chemin complet, qui indique le dépôt :\n\n```go\nimport (\n\t\"github.com/learning-go-book-2e/formatter\"\n\t\"github.com/shopspring/decimal\"\n)\n```\n\nTant que le `go.mod` ne mentionne pas ces modules, `go build` refuse et suggère la commande : `no required module provides package github.com/shopspring/decimal; to add it: go get github.com/shopspring/decimal`.\n\nDeux façons de les ajouter :\n\n- **`go get ./...`** lit les imports de ton code et ajoute les modules manquants ;\n- **`go get chemin`**, ou `chemin@version`, ajoute ou change la version d'un module précis.\n\nLe `go.mod` obtient alors des lignes `require`. Les modules que ton code n'importe pas lui-même, mais dont tes dépendances ont besoin, sont marqués `// indirect`. Un module sans étiquette de version reçoit une **pseudo-version**, comme `v0.0.0-20220918024742-1835a89362c9`.\n\nUn second fichier apparaît : **`go.sum`**. Pour chaque module, il garde une empreinte du code et une de son `go.mod`. À chaque téléchargement, Go recalcule l'empreinte et refuse le module si elle diffère. Vérifié dans le bac à sable du cours : en modifiant une empreinte de `go.sum`, `go run` répond `verifying example.com/d@v1.2.3: checksum mismatch`, puis `SECURITY ERROR`.\n\nCommite toujours `go.mod` et `go.sum` : quiconque reconstruit ton module obtient exactement le même binaire. Et lance **`go mod tidy`** pour synchroniser les deux fichiers avec ton code : il ajoute ce qui manque, retire ce qui ne sert plus et corrige les marques `// indirect`.\n\n## Changer de version\n\n```\n$ go list -m -versions github.com/learning-go-book-2e/simpletax\ngithub.com/learning-go-book-2e/simpletax v1.0.0 v1.1.0\n$ go get github.com/learning-go-book-2e/simpletax@v1.0.0\ngo: downgraded github.com/learning-go-book-2e/simpletax v1.1.0 => v1.0.0\n```\n\nC'est la réponse au bug du début : `go list -m all` affiche la version de chaque module compilé, et `go get module@version` en change une.\n\nLes versions suivent **SemVer** : `vMAJEUR.MINEUR.CORRECTIF`. Le **correctif** répare un bug, la **mineure** ajoute une fonctionnalité sans rien casser, la **majeure** casse la compatibilité. Pour monter :\n\n- `go get -u=patch module` : le dernier correctif de la même mineure ;\n- `go get -u module` : la dernière version mineure ou corrective.\n\nUne **pré-version** comme `v1.4.0-beta1` vient avant `v1.4.0`. Go ne la choisit jamais seul : il faut la demander explicitement avec `@v1.4.0-beta1`.\n\n## La sélection de version minimale\n\nQue se passe-t-il quand plusieurs dépendances demandent des versions différentes d'un même module ? Go applique la **sélection de version minimale** (MVS, *Minimal Version Selection*) : il retient la plus haute des versions demandées dans tous les `go.mod` du graphe.\n\nLe mot « minimale » trompe souvent. Chaque exigence veut dire « au moins cette version ». La plus haute des exigences est donc la **plus petite version qui les satisfait toutes**. Go ne prend pas la dernière version publiée, et ne compile jamais deux versions mineures du même module.\n\n::visual{id=\"go-ch09-mvs\"}\n\n::checkpoint{id=\"c1\"}\n\n`go mod graph` affiche toutes les exigences, une par ligne : `parent dépendance@version`. Dans l'exemple du livre, `fatih/color` demande `go-isatty` v0.0.14 et `go-colorable` demande v0.0.12 : Go retient v0.0.14, même si v0.0.16 existe.\n\nEt si un module ne fonctionne pas avec la version retenue ? La **règle de compatibilité des imports** répond : « If an old package and a new package have the same import path, the new package must be backward compatible with the old package. » Une version mineure qui casse quelque chose est un bug du module. Le livre le reconnaît : la réponse n'est pas toujours satisfaisante, mais elle évite les copies multiples d'un même package, avec leurs états globaux en double, que connaissent d'autres écosystèmes comme npm.\n\nRedescendre peut avoir des effets de bord :\n\n::checkpoint{id=\"c2\"}\n\n## Les versions majeures changent le chemin\n\nUne version qui casse l'API ne peut pas garder le même chemin : d'après la règle de compatibilité, ce ne serait plus le même package. D'où la **règle d'import sémantique** :\n\n- la version majeure augmente ;\n- à partir de v2, le chemin du module finit par `/vN`.\n\n```go\nimport \"github.com/learning-go-book-2e/simpletax/v2\"\n```\n\nv1 et v2 sont alors deux modules distincts. Un programme peut utiliser les deux en même temps, et migrer petit à petit. Vérifié avec Go 1.27 : un même `main.go` importe `example.com/d` et `example.com/d/v2`, et `go mod tidy` écrit les deux lignes `require`.\n\n::checkpoint{id=\"c3\"}\n\nPour publier une v2 de ton propre module : le `module` du `go.mod` et tous les imports internes finissent par `/v2`. Le livre conseille de ranger le code dans un sous-répertoire `v2`, ou dans une branche, puis de poser l'étiquette `v2.0.0`.\n\n## Publier, remplacer, exclure, retirer\n\nPublier un module, c'est le pousser dans un dépôt et poser une étiquette SemVer comme `v1.3.4`. Il n'y a pas de dépôt central où téléverser. Ajoute un fichier `LICENSE` : la communauté Go préfère les licences permissives (BSD, MIT, Apache), car le code tiers est compilé dans chaque binaire.\n\nTrois directives du `go.mod` règlent les cas difficiles :\n\n| Directive | Dans quel go.mod | Effet |\n|---|---|---|\n| `replace a => fork v1.0.0` | le tien | utilise un fork, ou un répertoire local, à la place de `a` |\n| `exclude a v1.2.3` | le tien | ignore toute exigence vers `a v1.2.3` |\n| `retract v1.5.0 // raison` | celui du module publié | demande aux autres de ne plus utiliser une de **tes** versions |\n\nDeux comportements vérifiés avec Go 1.27 :\n\n- **exclude ne passe pas à la version suivante.** a, b et c demandent d en v1.1.0, v1.2.3 et v1.2.0 ; avec `exclude example.com/d v1.2.3`, Go retient **v1.2.0**. L'exigence de b est simplement ignorée ;\n- **retract laisse les anciens builds tranquilles.** `go list -m -versions` cache la version retirée, `@latest` et `go get -u` l'évitent, mais `go get d@v1.3.0` l'installe quand même, avec l'avertissement `retracted by module author: corrompt les données`.\n\n::checkpoint{id=\"c4\"}\n\n## Travailler sur deux modules à la fois\n\nTu corriges une bibliothèque et l'application qui l'utilise, avant de publier quoi que ce soit. Un `replace` vers `../ma-lib` marche, mais le livre le déconseille : on oublie de le retirer, et le module ne compile plus chez personne.\n\nL'outil prévu est l'**espace de travail** :\n\n```\n$ go work init ./app\n$ go work use ./lib\n```\n\nLe fichier `go.work` liste les modules locaux ; les imports entre eux utilisent les copies locales. Vérifié dans le bac à sable : `app` importe `example.com/lib` sans aucun `require`, et `go run .` affiche `5`. Avec `GOWORK=off`, le même code échoue : `no required module provides package example.com/lib`.\n\n**Ne commite pas `go.work`.** Il décrit ta machine, pas le projet.\n\n::checkpoint{id=\"c5\"}\n\n## D'où viennent les modules\n\nPar défaut, `go get` ne contacte pas directement GitHub : il passe par **proxy.golang.org**, un proxy de Google qui garde une copie de chaque version demandée. Une version supprimée du dépôt reste donc disponible. Une **base de sommes de contrôle** garde l'empreinte de chaque version : si quelqu'un réécrit une étiquette, l'empreinte ne correspond plus, et le module est refusé.\n\nTrois variables d'environnement changent ce comportement :\n\n- `GOPROXY=direct` télécharge depuis les dépôts, sans proxy ;\n- `GOPROXY=https://mon-proxy` utilise ton propre proxy (Athens, Artifactory…) ;\n- `GOPRIVATE=*.example.com,company.com/repo` télécharge ces modules directement, sans révéler leur nom au proxy public.\n\n> **Sous le capot :** toutes les sorties de cette leçon viennent d'un faux proxy construit dans le bac à sable : un répertoire servi avec `GOPROXY=file:///…`, qui contient pour chaque version un `list`, un `.info`, un `.mod` et un `.zip`. C'est exactement le protocole d'un vrai proxy, sans réseau. `go mod graph` y montre aussi des nœuds `go@1.27` et `toolchain@go1.27` : depuis Go 1.21, la version de Go est traitée comme une dépendance, sélectionnée elle aussi par MVS. Le livre ne parle pas d'un dernier détail : depuis Go 1.17, un module en `go 1.17` ou plus liste dans son `go.mod` **toutes** les dépendances nécessaires à ses packages, directes et indirectes. Go peut alors ignorer le reste du graphe (« graph pruning ») et ne lit plus les `go.mod` des dépendances lointaines. Dans le lab, tu écriras l'algorithme d'origine, celui de l'article de Russ Cox : parcourir tout le graphe et garder la plus haute version de chaque module.\n\n> **Si tu viens de Java/Groovy :** Maven, face à deux versions d'une même dépendance, prend la plus **proche** de ton projet dans l'arbre (« nearest wins »), et Gradle la plus **haute** du graphe, ce qui rapproche Gradle de MVS. Mais il n'y a pas de dépôt central comme Maven Central : le chemin du module est l'adresse du dépôt, et le proxy de Google n'est qu'un cache. Pas de plage de versions comme `[1.2,2.0)`, pas de `SNAPSHOT` : une version est immuable, vérifiée par `go.sum`. Et une version majeure change le chemin d'import, comme si `com.acme:tax` devenait `com.acme:tax2`.\n\n> **Dans Laravel Go :** une bibliothèque se gère comme n'importe quel module : « General-purpose Go modules, such as an SDK for a payment provider, work in any Go program, and you add them with go get as usual ». Pour un package Laravel développé en même temps que l'application, la documentation recommande le même outil que le livre : « you may point Go at your local checkout instead by creating a workspace with go work init . ../inspire » ([Packages](https://laravel.com/go/docs/packages)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Ne pas commiter `go.sum`** : les builds ne sont plus reproductibles.\n- **Croire que Go prend la dernière version** : il prend la plus haute version **demandée**. Pour monter, `go get -u`.\n- **Changer la majeure sans changer le chemin** : une v2 doit finir par `/v2`, dans le `go.mod` et dans chaque import.\n- **Commiter un `replace` vers un répertoire local, ou un `go.work`** : le module ne compile plus chez les autres.\n- **Confondre `exclude` et `retract`** : `exclude` concerne les versions des autres, `retract` les tiennes.\n\n## À retenir\n\n- `go get` ajoute ou change une version ; `go mod tidy` aligne `go.mod` et `go.sum` sur le code ; `go list -m all` dit ce qui est compilé.\n- MVS retient la plus haute des versions demandées : la plus petite qui satisfait tout le monde.\n- À partir de v2, le chemin finit par `/vN` : chaque majeure est un module distinct.\n- `replace`, `exclude` et `retract` règlent forks, versions à éviter et versions à retirer.\n- `go.work` pour travailler sur plusieurs modules, jamais commité.\n\n## Pour aller plus loin\n\n- [La référence des modules Go](https://go.dev/ref/mod)\n- [Russ Cox, Minimal Version Selection](https://research.swtch.com/vgo-mvs)\n- [Le blog Go : Go Modules: v2 and Beyond](https://go.dev/blog/v2-go-modules)\n- [Tutoriel : Getting started with multi-module workspaces](https://go.dev/doc/tutorial/workspaces)\n- [La spécification SemVer 2.0.0](https://semver.org/)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 10, pages 264 à 285.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch09",
+    "title": "Modules, packages et outillage"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "d v1.3.0 : Go prend toujours la dernière version publiée",
+      "d v1.1.0 : la plus petite version demandée",
+      "d v1.2.3 : la plus haute des versions demandées, qui les satisfait toutes",
+      "Trois copies de d, une par module"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Ton module dépend de a, b et c. Leurs go.mod demandent d en v1.1.0, v1.2.3 et v1.2.0. La version v1.3.0 de d est publiée. Que retient `go list -m all` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Il refuse : b et c demandent plus",
+      "Il descend d en v1.1.0 et retire b et c du go.mod, puisque leurs versions exigent mieux que v1.1.0 ; ton code qui les importe ne compile plus",
+      "Il descend d, et b et c utilisent v1.1.0 malgré leur go.mod",
+      "Il ne change rien"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Toujours avec a, b et c. Tu lances `go get example.com/d@v1.1.0` pour revenir à une version plus ancienne. Que fait Go ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "github.com/learning-go-book-2e/simpletax, en changeant seulement la version dans go.mod",
+      "github.com/learning-go-book-2e/simpletax/v2",
+      "github.com/learning-go-book-2e/simpletax@v2",
+      "github.com/learning-go-book-2e/v2/simpletax"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "simpletax publie une version qui casse son API. Quel chemin d'import utilise un programme qui veut cette nouvelle version ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "exclude ton/module v1.5.0",
+      "retract v1.5.0 // perd des données",
+      "replace ton/module v1.5.0 => ton/module v1.5.1",
+      "Rien : supprimer l'étiquette v1.5.0 du dépôt suffit"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Tu as publié v1.5.0 de ta bibliothèque avec un bug grave. Que mets-tu dans ton go.mod, avant de publier v1.5.1 ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Ajouter `replace github.com/acme/relay-sdk => ../relay-sdk` dans le go.mod de relay et le commiter",
+      "Créer un go.work avec `go work init ./relay` et `go work use ./relay-sdk`, et ne pas le commiter",
+      "Copier le code de relay-sdk dans relay",
+      "Publier une version de relay-sdk à chaque modification"
+     ],
+     "code": null,
+     "id": "c5",
+     "prompt": "Tu modifies en même temps l'application relay et la bibliothèque relay-sdk, qui n'est pas encore publiée. Que fais-tu ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-third-party",
+     "label": "On importe un module tiers par son chemin ; go get l'ajoute au go.mod (require, avec // indirect pour les dépendances de dépendances) et go.sum garde l'empreinte de chaque module, vérifiée à chaque téléchargement ; go mod tidy synchronise les deux fichiers avec le code"
+    },
+    {
+     "id": "go-semver",
+     "label": "Les versions suivent SemVer : vMAJEUR.MINEUR.CORRECTIF ; le correctif répare, la mineure ajoute sans casser, la majeure casse ; une pré-version (v1.4.0-beta1) précède la version finale et n'est jamais choisie sans être demandée"
+    },
+    {
+     "id": "go-mvs",
+     "label": "La sélection de version minimale retient, pour chaque module, la plus haute des versions demandées par tous les go.mod du graphe : ni la dernière publiée, ni plusieurs versions à la fois"
+    },
+    {
+     "id": "go-semantic-import-versioning",
+     "label": "Une version majeure à partir de v2 change le chemin du module, qui finit par /vN : v1 et v2 sont deux modules différents, qu'un programme peut importer en même temps"
+    },
+    {
+     "id": "go-exclude-retract",
+     "label": "replace redirige un module vers un fork ou un répertoire ; exclude empêche ton module d'utiliser une version d'un autre ; retract, dans ton propre go.mod, retire une de tes versions publiées"
+    },
+    {
+     "id": "go-workspace",
+     "label": "Un fichier go.work (go work init, go work use) fait utiliser des copies locales de modules à la place des versions publiées ; il reste sur ta machine et ne se commite pas"
+    },
+    {
+     "id": "go-module-proxy",
+     "label": "go get passe par un proxy (proxy.golang.org) qui garde une copie de chaque version, et vérifie les empreintes auprès d'une base de sommes de contrôle ; GOPROXY change de proxy, GOPRIVATE contourne les deux pour les dépôts privés"
+    }
+   ],
+   "duration_min": 50,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "go get ./... ajoute les modules importés par ton code ; go get chemin@version ajoute un module précis ou change sa version (y compris vers le bas).",
+     "concept": "go-third-party",
+     "front": "go get ./... ou go get chemin@version ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Il aligne go.mod et go.sum sur le code : ajoute ce qui manque, retire ce qui ne sert plus, corrige les // indirect.",
+     "concept": "go-third-party",
+     "front": "Que fait go mod tidy ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Pour chaque module, la plus haute des versions demandées dans le graphe : la plus petite qui satisfait tous les « au moins ».",
+     "concept": "go-mvs",
+     "front": "MVS en une phrase ?",
+     "id": "fc3"
+    },
+    {
+     "back": "-u=patch : le dernier correctif de la même mineure. -u : la dernière version mineure ou corrective. Jamais une pré-version, jamais une autre majeure.",
+     "concept": "go-semver",
+     "front": "go get -u=patch ou go get -u ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Une version incompatible n'est plus le même package : un nouveau chemin permet d'importer v1 et v2 côte à côte et de migrer progressivement.",
+     "concept": "go-semantic-import-versioning",
+     "front": "Pourquoi /v2 dans le chemin ?",
+     "id": "fc5"
+    },
+    {
+     "back": "exclude, dans ton go.mod : tu refuses une version d'un autre module. retract, dans le go.mod de ton module publié : tu retires une de tes versions.",
+     "concept": "go-exclude-retract",
+     "front": "exclude ou retract ?",
+     "id": "fc6"
+    },
+    {
+     "back": "Non : il pointe vers des copies locales de ta machine. GOWORK=off permet de vérifier que le module compile sans lui.",
+     "concept": "go-workspace",
+     "front": "go.work : on le commite ?",
+     "id": "fc7"
+    },
+    {
+     "back": "Contre une version modifiée après publication (étiquette réécrite, dépôt piraté) : l'empreinte ne correspond plus, le module est refusé.",
+     "concept": "go-module-proxy",
+     "front": "Que protège la base de sommes de contrôle ?",
+     "id": "fc8"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Fichier qui contient l'empreinte (hash) de chaque version de module utilisée et de son go.mod. Un module téléchargé dont l'empreinte diffère est refusé.",
+     "term": "go.sum"
+    },
+    {
+     "definition": "Module qui n'est importé par aucun de tes packages, mais dont une de tes dépendances a besoin. Le go.mod la marque avec // indirect.",
+     "term": "dépendance indirecte"
+    },
+    {
+     "definition": "Version fabriquée par Go pour un commit sans étiquette, par exemple v0.0.0-20220918024742-1835a89362c9 (date et début du hash du commit).",
+     "term": "pseudo-version"
+    },
+    {
+     "definition": "La liste des modules et versions effectivement compilés, affichée par go list -m all.",
+     "term": "liste de construction"
+    }
+   ],
+   "id": "go-ch09-l03",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch09-l03-lab-mvs-resolver",
+     "passed": false,
+     "role": "lab",
+     "title": "Écrire la sélection de version minimale",
+     "xp": 80
+    }
+   ],
+   "next_id": "go-ch09-l04",
+   "previous_id": "go-ch09-l02",
+   "quiz_id": "go-ch09-l03-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 5
+   },
+   "source": {
+    "chapter": 10,
+    "pages": "264-285"
+   },
+   "title": "Dépendances et versions : go get, go.sum et la sélection de version minimale",
+   "visuals": {
+    "go-ch09-mvs": {
+     "concept": "go-mvs",
+     "entry": "MvsExplorer.tsx",
+     "format": "interactive",
+     "id": "go-ch09-mvs",
+     "justification": "La sélection de version minimale surprend parce qu'elle ne prend ni la dernière version publiée ni la plus ancienne : changer les exigences de trois modules, exclure une version, et voir aussitôt la version retenue et celle que donnerait go get -u, montre la règle « la plus haute des versions demandées » mieux qu'un paragraphe.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 50
+  },
+  "name": "lesson:go-ch09-l03",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nRelay part en production. Trois questions arrivent la même semaine :\n\n- le binaire doit contenir ses gabarits d'e-mail et son aide, sans fichiers à copier à côté ;\n- l'équipe sécurité demande quelles versions de bibliothèques tournent sur le serveur ;\n- un développeur sous Windows ne peut plus compiler le projet.\n\nLa chaîne d'outils de Go répond aux trois. Cette leçon passe en revue les outils que tu utiliseras chaque semaine, et les pièges qui ne produisent aucun message d'erreur.\n\n## Lancer et installer\n\n`go run main.go` compile le programme dans un répertoire temporaire, le lance, puis efface le binaire. Pratique pour un essai : Go s'utilise alors comme un langage de script.\n\n`go install` télécharge le code d'un outil, le compile et place le binaire dans `GOBIN` (par défaut `~/go/bin`) :\n\n```\n$ go install github.com/rakyll/hey@latest\n```\n\nDepuis Go 1.24, après la parution du livre, un projet peut aussi **versionner ses outils** dans son `go.mod`, avec une directive `tool`, et les lancer avec `go tool nom`. Vérifié dans le bac à sable : avec `tool lab/cmd/hello` dans le `go.mod`, `go tool hello` affiche `hello from tool`.\n\n## Les linters\n\n`go vet` fait partie de Go. Il signale des erreurs probables, comme un format qui ne correspond pas à son argument :\n\n```\nmain.go:8:14: fmt.Printf format %d has arg \"x\" of wrong type string\n```\n\nD'autres outils vont plus loin. Le livre conseille de les adopter dans cet ordre :\n\n1. **`go vet`**, obligatoire dans le build ;\n2. **`staticcheck`**, plus de 150 vérifications et très peu de faux positifs. Il trouve par exemple `s := fmt.Sprintf(\"Hello\")`, inutile (S1039), et une erreur affectée mais jamais lue (SA4006). `go vet` laisse passer les deux ;\n3. **`revive`**, configurable, pour le style ;\n4. **`golangci-lint`**, qui en regroupe plus de 50, à configurer avec l'équipe dans un `.golangci.yml` commité.\n\nUn linter peut se tromper : tu n'es pas obligé de suivre chaque suggestion. Pour en ignorer une, ajoute le commentaire prévu par l'outil, avec la raison.\n\nLes failles de sécurité demandent un outil à part : **`govulncheck`**. Il compare tes dépendances à la base de vulnérabilités de l'équipe Go, et ne signale fortement que celles dont ton code **appelle** la fonction fautive, avec la ligne d'appel. Le livre conseille ensuite le plus petit changement possible : `go get -u=patch`.\n\n## Embarquer des fichiers\n\nUn programme Go se livre en un seul binaire. Pour garder cet avantage quand il a besoin de fichiers (gabarits, aide, données), on les **embarque** :\n\n```go\nimport _ \"embed\"\n\n//go:embed passwords.txt\nvar passwords string\n```\n\nDeux conditions :\n\n- importer `embed`. Avec un `_` si tu n'utilises pas `embed.FS` ;\n- placer la directive juste au-dessus d'une variable **de package**, de type `string`, `[]byte` ou `embed.FS`.\n\nLe chemin est vérifié à la compilation : un fichier absent donne une erreur, pas une variable vide. Mais la directive doit être **exacte** :\n\n::checkpoint{id=\"c1\"}\n\nPour un répertoire, on utilise `embed.FS`, un système de fichiers en lecture seule qui implémente `fs.FS`. On le parcourt avec `fs.WalkDir` et on le lit avec `ReadFile`. Le nom du répertoire fait partie des chemins : on lit `help/jobs.txt`, pas `jobs.txt`. Vérifié : `ReadFile(\"a.txt\")` sur `//go:embed help` répond `open a.txt: file does not exist`.\n\nLes fichiers dont le nom commence par `.` ou `_` sont **ignorés** quand on embarque un répertoire. Deux façons de les inclure :\n\n::checkpoint{id=\"c2\"}\n\nAutre piège vérifié avec Go 1.27 : `//go:embed help/*` échoue si un sous-répertoire ne contient que des fichiers ignorés : `cannot embed directory help/sub: contains no embeddable files`.\n\n## Générer du code\n\n`go generate` ne fait rien par lui-même. Il cherche les commentaires `//go:generate` et exécute leurs commandes, dans le répertoire du fichier :\n\n```go\n//go:generate stringer -type=Direction\n```\n\nOn s'en sert pour produire du code à partir d'un schéma (protobuf avec `protoc`) ou d'un type (`stringer`, qui écrit la méthode `String` d'une énumération). Les commandes reçoivent des variables comme `$GOFILE` et `$GOPACKAGE`, et `go generate -n` les affiche sans les lancer. Vérifié dans le bac à sable : `echo \"GOFILE=$GOFILE GOPACKAGE=$GOPACKAGE\"` affiche `GOFILE=d.go GOPACKAGE=lab`.\n\n::checkpoint{id=\"c4\"}\n\n## Ce que sait un binaire\n\nChaque binaire construit par `go build` contient ses informations de build. `go version -m` les affiche :\n\n```\napp: go1.27.2\n\tpath\tlab\n\tmod\tlab\t(devel)\n\tbuild\t-ldflags=\"-X main.version=1.4.2\"\n\tbuild\tCGO_ENABLED=1\n\tbuild\tGOARCH=arm64\n\tbuild\tGOOS=linux\n```\n\nDans un dépôt Git, on y trouve aussi `vcs.revision`, `vcs.time` et `vcs.modified`. Le livre cite Log4j : en Java, il a fallu chercher partout quelle version tournait. En Go, la liste est dans le binaire, et `govulncheck -mode binary` la lit directement. Depuis le programme, `runtime/debug.ReadBuildInfo()` renvoie les mêmes informations.\n\n::checkpoint{id=\"c5\"}\n\n## Compiler pour une autre plateforme\n\nUn binaire Go est natif : il ne fonctionne que sur un système et un processeur. Mais compiler pour un autre est trivial : il suffit de fixer `GOOS` et `GOARCH`.\n\n```\n$ GOOS=linux GOARCH=amd64 go build\n```\n\nVérifié dans le bac à sable, sous Linux : `GOOS=darwin go build` produit un binaire qui commence par les octets `cf fa ed fe`, la signature d'un exécutable Mach-O de macOS.\n\nQuand une plateforme a besoin de code différent, deux outils réservent un fichier à certaines plateformes :\n\n- **le nom du fichier** : `open_windows.go`, `cpu_arm64.go`, `x_windows_arm64.go`. Seules les valeurs de `GOOS` et `GOARCH` comptent comme suffixes ;\n- **une contrainte de build** en tête du fichier, avant la clause `package` et suivie d'une ligne vide : `//go:build linux || darwin`. Elle accepte `&&`, `||`, `!`, les parenthèses, les versions de Go (`go1.22`), les méta-contraintes `unix` et `cgo`, et des étiquettes à toi, activées avec `-tags`. `//go:build ignore` exclut un fichier.\n\n::checkpoint{id=\"c3\"}\n\nLe lab de cette leçon réunit ces pièges : quatre bugs, aucun message du compilateur sous Linux.\n\n> **Sous le capot :** le package `go/build` applique les mêmes règles que `go build`, et on peut l'interroger depuis un test : `ctx := build.Default; ctx.GOOS = \"windows\"; p, _ := ctx.ImportDir(\".\", 0)` donne dans `p.GoFiles` les fichiers compilés pour Windows. C'est ainsi que le lab vérifie quatre plateformes sans les compiler. De même, `go list -f '{{.EmbedFiles}}'` affiche les fichiers qu'une directive `//go:embed` a retenus : le moyen le plus rapide de voir qu'un `_order.txt` manque. Enfin, `-ldflags \"-X main.version=1.4.2\"` remplace à l'édition de liens la valeur d'une variable `string` de package : vérifié, le programme affiche `version 1.4.2`, et `go version -m` garde la trace du drapeau.\n\n> **Si tu viens de Java/Groovy :** `//go:embed` remplace les ressources du classpath (`getResourceAsStream`), mais tout est vérifié à la compilation. `go generate` ressemble aux plug-ins de génération de Maven ou Gradle et aux processeurs d'annotations, sauf qu'il ne s'exécute **jamais** tout seul pendant le build. Les linters jouent le rôle de SpotBugs, Checkstyle ou PMD, et `govulncheck` celui de l'OWASP Dependency-Check, en plus précis puisqu'il suit les appels. Il n'y a pas de JVM : un binaire par plateforme, mais la compilation croisée tient en deux variables d'environnement.\n\n> **Dans Laravel Go :** la documentation de déploiement résume les avantages du binaire unique : « Your application compiles to a single binary, with your migrations, seeders, and views built in », et pour un serveur différent de ta machine : `GOOS=linux GOARCH=amd64 go build -o app .` ([Deployment](https://laravel.com/go/docs/deployment)). Un package réutilisable embarque ses propres vues : « embed your package's views with //go:embed » ([Packages](https://laravel.com/go/docs/packages)). Et avant chaque pull request, la documentation recommande `go test ./...`, `gofmt -w .` et `go vet ./...` ([Development](https://laravel.com/go/docs/development)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Un espace dans une directive** (`// go:embed`, `// go:build`) : elle devient un commentaire, sans aucun message.\n- **Oublier `all:`** : les fichiers `.` et `_` d'un répertoire ne sont pas embarqués.\n- **Oublier le nom du répertoire** dans `ReadFile` : les chemins d'un `embed.FS` le contiennent.\n- **Nommer un fichier `_unix.go`** en croyant le réserver à Unix : il faut `//go:build unix`.\n- **Ne pas commiter le code généré**, ou oublier de régénérer avant le build.\n\n## À retenir\n\n- `go vet` toujours, puis `staticcheck` ; `govulncheck` dans chaque build.\n- `//go:embed` met des fichiers dans le binaire ; `all:` pour les fichiers cachés.\n- `go generate` lance des générateurs ; le résultat se commite.\n- `go version -m` dit ce qu'un binaire contient ; `debug.ReadBuildInfo` le dit au programme.\n- `GOOS`/`GOARCH` pour la cible ; suffixe de nom ou `//go:build` pour le code propre à une plateforme.\n\n## Pour aller plus loin\n\n- [La documentation du package embed](https://pkg.go.dev/embed)\n- [Contraintes de build (go/build)](https://pkg.go.dev/go/build#hdr-Build_Constraints)\n- [Le blog Go : Generating code](https://go.dev/blog/generate)\n- [Tutoriel : Find and fix vulnerable dependencies with govulncheck](https://go.dev/doc/tutorial/govulncheck)\n- [Les vérifications de staticcheck](https://staticcheck.dev/docs/checks/)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 11, pages 287 à 310.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch09",
+    "title": "Modules, packages et outillage"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "\"Relay\\n\"",
+      "\"\" : avec un espace après //, ce n'est plus une directive, juste un commentaire ; banner garde sa valeur zéro",
+      "Une erreur de compilation : pattern banner.txt: no matching files",
+      "Une panique au démarrage"
+     ],
+     "code": "import _ \"embed\"\n\n// go:embed banner.txt\nvar banner string\n",
+     "id": "c1",
+     "prompt": "Ce code compile, et go vet ne dit rien. banner.txt contient « Relay ». Qu'affiche `fmt.Printf(\"%q\\n\", banner)` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "help/a.txt et help/sub/v.txt",
+      "help/.hidden, help/_order.txt, help/a.txt et help/sub/v.txt",
+      "Les cinq fichiers",
+      "Seulement help/a.txt"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Le répertoire help contient a.txt, _order.txt, .hidden, sub/v.txt et sub/_s.txt. Quels fichiers contient `//go:embed help/*` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Il compile open_windows.go seulement",
+      "« open redeclared in this block » : unix n'est pas un suffixe de nom reconnu, donc open_unix.go est compilé partout",
+      "Il compile open_unix.go seulement",
+      "Il refuse de compiler pour Windows depuis Linux"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Un package contient open_unix.go et open_windows.go, qui déclarent tous deux `func open() string`. Que donne `GOOS=windows go build` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "De ne jamais commiter le code généré, et de lancer go generate à chaque build en CI",
+      "De commiter le code généré, et d'automatiser go generate avant go build (par exemple dans le Makefile)",
+      "De remplacer go generate par un Makefile",
+      "De modifier le code généré à la main quand il ne convient pas"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Tu génères du code avec stringer. Le livre conseille :",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Recompiler et redéployer par sécurité",
+      "`go version -m binaire` pour lire les modules et versions compilés dedans, ou `govulncheck -mode binary binaire`",
+      "Chercher dans l'historique Git",
+      "Rien : Go n'est pas concerné par les failles de bibliothèques"
+     ],
+     "code": null,
+     "id": "c5",
+     "prompt": "Un serveur tourne depuis des mois avec un binaire dont personne ne connaît la version. Une faille est publiée dans une bibliothèque. Que fais-tu d'abord ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-run-install",
+     "label": "go run compile et lance un programme sans garder le binaire ; go install outil@version installe un outil dans GOBIN ; depuis Go 1.24, la directive tool du go.mod versionne les outils du projet, lancés avec go tool"
+    },
+    {
+     "id": "go-vet-linters",
+     "label": "go vet signale des erreurs probables (format Printf, copie de verrou…) ; staticcheck, revive et golangci-lint vont plus loin ; govulncheck cherche les vulnérabilités connues que ton code appelle vraiment"
+    },
+    {
+     "id": "go-embed",
+     "label": "//go:embed copie des fichiers dans le binaire, dans une variable de package de type string, []byte ou embed.FS ; un répertoire exclut les fichiers commençant par . ou _, sauf avec /* (premier niveau) ou all: (tous les niveaux)"
+    },
+    {
+     "id": "go-generate",
+     "label": "go generate exécute les commandes des commentaires //go:generate (protoc, stringer…) ; le code généré se commite, et la génération s'automatise avant le build"
+    },
+    {
+     "id": "go-buildinfo",
+     "label": "Chaque binaire contient ses informations de build : version de Go, modules et versions, réglages, révision Git ; go version -m les affiche, runtime/debug.ReadBuildInfo les lit depuis le programme"
+    },
+    {
+     "id": "go-build-tags",
+     "label": "GOOS et GOARCH choisissent la plateforme cible ; un fichier est réservé à une plateforme par un suffixe de nom (_windows, _arm64) ou par une contrainte //go:build placée avant la clause package"
+    }
+   ],
+   "duration_min": 50,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "go vet (obligatoire), puis staticcheck (peu de faux positifs), puis revive, puis golangci-lint configuré en équipe. Et govulncheck dans chaque build.",
+     "concept": "go-vet-linters",
+     "front": "L'ordre des linters conseillé par le livre ?",
+     "id": "fc1"
+    },
+    {
+     "back": "string ou []byte pour un seul fichier ; embed.FS pour des répertoires et des motifs.",
+     "concept": "go-embed",
+     "front": "Trois types possibles pour une variable //go:embed ?",
+     "id": "fc2"
+    },
+    {
+     "back": "help ignore les fichiers . et _ ; help/* inclut ceux du premier niveau ; all:help les inclut à tous les niveaux.",
+     "concept": "go-embed",
+     "front": "help, help/* ou all:help ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Oui : on lit tout le code et on compile sans les outils de génération. Automatise go generate avant le build pour ne pas oublier de régénérer.",
+     "concept": "go-generate",
+     "front": "Le code généré par go generate se commite-t-il ?",
+     "id": "fc4"
+    },
+    {
+     "back": "go version -m binaire, ou govulncheck -mode binary binaire. Depuis le code : runtime/debug.ReadBuildInfo().",
+     "concept": "go-buildinfo",
+     "front": "Comment savoir quelles versions de modules sont dans un binaire ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Le suffixe (_windows, _arm64) se lit d'un coup d'œil mais n'accepte que GOOS et GOARCH ; //go:build accepte &&, ||, !, unix, cgo, go1.22 et tes étiquettes. Le livre note que la bibliothèque standard utilise parfois les deux.",
+     "concept": "go-build-tags",
+     "front": "Suffixe de nom ou //go:build ?",
+     "id": "fc6"
+    },
+    {
+     "back": "go install outil@version installe pour toi seul, dans GOBIN. Depuis Go 1.24, tool dans le go.mod versionne l'outil avec le projet, lancé par go tool nom.",
+     "concept": "go-run-install",
+     "front": "go install ou directive tool ?",
+     "id": "fc7"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Outil qui analyse le code source sans l'exécuter et signale des erreurs probables ou du code peu idiomatique.",
+     "term": "linter"
+    },
+    {
+     "definition": "Commentaire spécial lu par les outils Go, écrit sans espace après // : //go:embed, //go:generate, //go:build.",
+     "term": "directive"
+    },
+    {
+     "definition": "Condition booléenne (//go:build linux && !arm64) qui décide si un fichier fait partie de la compilation.",
+     "term": "contrainte de build"
+    },
+    {
+     "definition": "Produire un binaire pour un autre système ou un autre processeur que la machine qui compile, en fixant GOOS et GOARCH.",
+     "term": "compilation croisée"
+    }
+   ],
+   "id": "go-ch09-l04",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch09-l04-lab-help-system",
+     "passed": false,
+     "role": "lab",
+     "title": "Débogage : l'aide embarquée qui ne trouve rien",
+     "xp": 80
+    }
+   ],
+   "next_id": null,
+   "previous_id": "go-ch09-l03",
+   "quiz_id": "go-ch09-l04-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 5
+   },
+   "source": {
+    "chapter": 11,
+    "pages": "287-310"
+   },
+   "title": "L'outillage : linters, embed, go generate, build info et contraintes de build",
+   "visuals": {},
+   "xp": 50
+  },
+  "name": "lesson:go-ch09-l04",
   "status": 200
  },
  {
@@ -67793,6 +68762,354 @@
    ]
   },
   "name": "quiz:go-ch08-l04-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch09-l01-quiz",
+   "language": "go",
+   "lesson_id": "go-ch09-l01",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "Le module ne compile qu'avec exactement Go 1.27",
+      "La version minimale de Go et le niveau de langage du module : avec une version plus ancienne, Go 1.21+ télécharge la chaîne d'outils requise (sauf GOTOOLCHAIN=local, qui refuse)",
+      "Un commentaire pour les humains, sans effet",
+      "La version de Go utilisée par les dépendances"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Que veut dire la ligne `go 1.27` d'un go.mod ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "type Job struct",
+      "func validPriority(p int) bool",
+      "le champ ID de Job",
+      "le champ priority de Job",
+      "var ErrInvalid = errors.New(…)"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q2",
+     "prompt": "Dans le package jobs, quels identifiants sont visibles depuis un autre package ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Impossible",
+      "Avec un alias d'import : crand \"crypto/rand\", puis crand.Read(…)",
+      "Avec un dot import : . \"crypto/rand\"",
+      "En les important dans deux fichiers du même package, sans alias"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q3",
+     "prompt": "Deux packages s'appellent rand : math/rand et crypto/rand. Comment les utiliser dans le même fichier ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "La dépendance est facultative",
+      "C'est une dépendance d'une dépendance, pas importée directement par ton code ; c'est un simple commentaire, sans effet sur la compilation",
+      "La dépendance est téléchargée à la demande",
+      "La dépendance est remplacée par une copie locale"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q4",
+     "prompt": "Que signifie `// indirect` après une ligne require ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "NewQueue, appelée queue.NewQueue()",
+      "New, appelée queue.New()",
+      "CreateQueueInstance",
+      "newQueue, pour qu'elle reste privée"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q5",
+     "prompt": "Ton package s'appelle `queue`. Quel nom donner à sa fonction qui crée une file ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch09-l01-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch09-l02-quiz",
+   "language": "go",
+   "lesson_id": "go-ch09-l02",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "Tout package du module lab",
+      "Seulement lab/queue et les packages sous lab/queue (par exemple lab/queue/worker)",
+      "Seulement lab/queue/internal et ses sous-packages",
+      "Personne : internal sert aux tests"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Le package `lab/queue/internal/codec` peut être importé par :",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Fusionner tout dans un seul package, toujours",
+      "Retirer la dépendance qui va dans le mauvais sens (ici la méthode qui fait importer queue à jobs), ou déplacer le code partagé dans un package que les deux importent",
+      "Importer queue avec un alias pour tromper le compilateur",
+      "Utiliser un import avec _"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "jobs importe queue, et queue importe jobs. Quelle correction est la plus idiomatique ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\nvar a = b + 1\nvar b = f()\n\nfunc f() int { fmt.Println(\"f\"); return 1 }\n\nfunc init() { fmt.Println(\"init\", a, b) }\n\nfunc main() { fmt.Println(\"main\") }\n",
+     "difficulty": 3,
+     "id": "q3",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "`// Package queue range les jobs en attente.` juste au-dessus de `package queue`",
+      "`// Cette fonction crée une file.` au-dessus de `func New()`",
+      "`// New crée une file vide.` au-dessus de `func New()`",
+      "`// New crée une file vide.` séparé de `func New()` par une ligne vide"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q4",
+     "prompt": "Quels commentaires suivent les conventions de go doc ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Ajouter `type OldName = NewName` : un alias, même type, avec un commentaire Deprecated",
+      "Ajouter `type OldName NewName` : un type défini identique",
+      "Rien : Go met à jour les imports automatiquement",
+      "Publier une v2 obligatoirement"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Tu renommes `OldName` en `NewName` dans une bibliothèque publiée. Comment ne pas casser les utilisateurs ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch09-l02-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch09-l03-quiz",
+   "language": "go",
+   "lesson_id": "go-ch09-l03",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "À lister les dépendances directes, comme go.mod",
+      "À garder l'empreinte de chaque version de module utilisée ; un module téléchargé dont l'empreinte diffère est refusé",
+      "À accélérer la compilation",
+      "À rien en équipe : on peut l'ignorer dans Git"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "À quoi sert go.sum ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "v1.10.0, v1.9.0, v1.9.0-rc.1",
+      "v1.9.0-rc.1, v1.9.0, v1.10.0",
+      "v1.9.0, v1.9.0-rc.1, v1.10.0",
+      "v1.10.0, v1.9.0-rc.1, v1.9.0"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Dans quel ordre vont ces versions, de la plus ancienne à la plus récente ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "v1.2.0",
+      "v1.3.0",
+      "v1.4.1",
+      "v1.6.0"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Ton go.mod demande d v1.2.0, une dépendance demande d v1.4.1, une autre d v1.3.0. La dernière version publiée est v1.6.0. Quelle version est compilée ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "La ligne module du go.mod devient example.com/tax/v2",
+      "Les imports entre packages du module utilisent example.com/tax/v2/...",
+      "Poser une étiquette v2.0.0",
+      "Renommer le dépôt en tax-v2"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Tu publies la v2 de example.com/tax, qui casse l'API. Que dois-tu changer ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "v1.2.4, la suivante de la version exclue",
+      "v1.2.0 : l'exigence de b est ignorée, il reste celle de c",
+      "v1.2.3 malgré tout, car b en a besoin",
+      "Aucune : la compilation échoue"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q5",
+     "prompt": "Ton go.mod contient `exclude example.com/d v1.2.3`. b demandait d v1.2.3, c demande v1.2.0, et v1.2.4 existe. Quelle version de d est retenue ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "GOPROXY=off",
+      "GOPRIVATE=git.acme.internal",
+      "Un replace par module",
+      "Un go.work"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q6",
+     "prompt": "Ton entreprise héberge ses modules sur git.acme.internal. Que configures-tu pour que leurs noms ne partent pas vers le proxy public ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch09-l03-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch09-l04-quiz",
+   "language": "go",
+   "lesson_id": "go-ch09-l04",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "gofmt",
+      "staticcheck (S1039)",
+      "govulncheck",
+      "go build"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "Quel outil trouve `s := fmt.Sprintf(\"Hello\")` inutile, alors que go vet ne dit rien ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "go get -u gopkg.in/yaml.v2, pour prendre la dernière version",
+      "go get -u=patch gopkg.in/yaml.v2 : le plus petit changement qui corrige",
+      "Supprimer la dépendance",
+      "Ignorer l'alerte si les tests passent"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "govulncheck signale une faille dans gopkg.in/yaml.v2 v2.2.7, corrigée en v2.2.8. Que conseille le livre ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "`//go:embed logo.png` au-dessus de `var logo []byte` (variable de package)",
+      "`//go:embed templates` au-dessus de `var tmpl embed.FS` (variable de package)",
+      "`//go:embed config.json` au-dessus d'une variable locale dans main",
+      "`//go:embed *.txt` au-dessus de `var all string`, quand le motif trouve trois fichiers"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Quelles déclarations sont acceptées par le compilateur ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Toujours",
+      "Seulement avec go build, go run ou go test -tags integration",
+      "Seulement sous Linux",
+      "Jamais : integration n'est pas une valeur de GOOS"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q4",
+     "prompt": "Un fichier commence par `//go:build integration`. Quand est-il compilé ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Lire un fichier VERSION à côté du binaire",
+      "Déclarer `var version = \"dev\"` dans main et construire avec `go build -ldflags \"-X main.version=1.4.2\"`",
+      "Utiliser une constante et la modifier à chaque livraison",
+      "Utiliser go generate pour écrire la version dans un fichier texte"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Ton binaire doit afficher sa version (`relay --version` → 1.4.2) sans modifier le code à chaque livraison. Que fais-tu ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Impossible sans un Mac",
+      "GOOS=darwin GOARCH=arm64 go build",
+      "go build -target=macos",
+      "GOOS=macos go build"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q6",
+     "prompt": "Sous Linux, comment construire Relay pour un Mac Apple Silicon ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch09-l04-quiz",
   "status": 200
  },
  {
@@ -117793,6 +119110,386 @@
  },
  {
   "body": {
+   "chapter_id": "go-ch09",
+   "checks": [],
+   "concepts": [
+    "go-doc-comments",
+    "go-semantic-import-versioning",
+    "go-semver",
+    "go-type-sets",
+    "go-buildinfo"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch09-assignment",
+   "instructions": "## Contexte\n\nLe chapitre 10 de *Learning Go* se termine par trois exercices : publier un module `Add` en v1.0.0, ajouter sa documentation en v1.0.1, puis le rendre générique en v2.0.0. Le bac à sable n'a pas de réseau, donc pas de dépôt ni d'étiquettes : tu simules la publication avec des **`replace` vers des répertoires**. Le module `lab` joue le rôle de Relay, qui utilise ta bibliothèque.\n\n```\ngo.mod          module lab, ton application\ntotals.go       le code de Relay qui utilise add\nadd/go.mod      module example.com/add (la v1)\nadd/add.go\nadd/v2/go.mod   la v2, dans un sous-répertoire comme le conseille le livre\nadd/v2/add.go\n```\n\n## Ta mission\n\n1. **v1.0.1, la documentation** (`add/add.go`). Ajoute un commentaire de package qui commence par `Package add `, et un commentaire pour `Add` qui commence par `Add ` et contient un lien vers `https://www.mathsisfun.com/numbers/addition.html`. Utilise la syntaxe des liens de go doc : `[texte]` dans la phrase, et `[texte]: URL` sur une ligne à part, en fin de commentaire. **Ne change pas la signature** de `Add(a, b int) int` : une version corrective ne casse rien.\n2. **v2.0.0, le générique** (`add/v2`). Corrige le `go.mod` : une v2 a un chemin qui finit par `/v2`. Puis écris :\n   - `Number`, une contrainte qui accepte tous les types entiers et flottants, **y compris les types définis** à partir d'eux, comme `type Celsius float32` ;\n   - `Add[T Number](a, b T) T` ;\n   - les mêmes commentaires de documentation, plus un pour `Number`.\n\n   Le livre utilise `golang.org/x/exp/constraints`, inaccessible sans réseau : écris la contrainte toi-même.\n3. **Le go.mod de `lab`** requiert `example.com/add v1.0.1` et `example.com/add/v2 v2.0.0`, chacun avec son `replace` vers son répertoire.\n4. **`totals.go`**. `JobCount` garde la v1. `Revenue` et `AvgLatency` passent à la v2, sans conversion en `int` : aujourd'hui, `AvgLatency(1.5, 2.0)` renvoie `1.5` au lieu de `1.75`.\n\n## Comment c'est vérifié\n\n`go test ./...` à la racine. Les tests :\n\n- appellent les deux versions de `Add`, y compris avec `Celsius` et un `uint8` qui déborde ;\n- lisent les **informations de build du binaire de test** (`debug.ReadBuildInfo`) pour vérifier les versions requises ;\n- lisent les deux `go.mod` et les commentaires de documentation avec `go/doc`.\n\nSi tu vois `finding module for package example.com/add/v2` suivi d'une erreur réseau, c'est que le `go.mod` de `lab` ne requiert pas encore la v2 : sans `require` ni `replace`, Go essaie de la télécharger.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "assignment",
+   "rubric": [
+    {
+     "id": "correctness",
+     "label": "Correction (tests)",
+     "source": "tests",
+     "weight": 0.5
+    },
+    {
+     "id": "versioning",
+     "label": "Versions et chemins",
+     "levels": {
+      "0": "La v1 modifiée de façon incompatible, ou la v2 sans /v2",
+      "2": "Les tests passent, mais un alias obscur, une version incohérente ou un replace inutile",
+      "4": "La v2 vit dans add/v2 avec le chemin example.com/add/v2 ; la v1 garde sa signature ; le go.mod de lab requiert v1.0.1 et v2.0.0 ; les replace visent les répertoires sans version à droite ; totals.go importe les deux versions avec un alias clair"
+     },
+     "source": "ai",
+     "weight": 0.25
+    },
+    {
+     "id": "docs",
+     "label": "Documentation",
+     "levels": {
+      "0": "Documentation absente ou trompeuse",
+      "2": "Commentaires présents mais minimalistes, ou URL brute dans le texte",
+      "4": "Commentaires de package et de fonction qui commencent par le nom, phrases complètes, lien déclaré avec la syntaxe [texte] et [texte]: URL ; Number explique pourquoi ~ est utilisé"
+     },
+     "source": "ai",
+     "weight": 0.15
+    },
+    {
+     "id": "readability",
+     "label": "Lisibilité",
+     "levels": {
+      "0": "Difficile à suivre",
+      "2": "Correct mais des conversions ou du code en trop",
+      "4": "Contrainte Number lisible (une ligne par famille de types), aucune conversion inutile dans totals.go"
+     },
+     "source": "ai",
+     "weight": 0.1
+    }
+   ],
+   "source": null,
+   "title": "Les exercices du livre : publier add en v1, puis en v2",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "add/add.go": "package add\n\nfunc Add(a, b int) int {\n\treturn a + b\n}\n",
+     "add/v2/add.go": "package add\n\n// TODO : Number et Add générique.\n",
+     "add/v2/go.mod": "module example.com/add\n\ngo 1.23\n",
+     "go.mod": "module lab\n\ngo 1.23\n\nrequire example.com/add v1.0.0\n\nreplace example.com/add => ./add\n",
+     "totals.go": "// Package lab calcule les totaux de Relay pendant la migration de add v1 vers add v2.\npackage lab\n\nimport (\n\taddv1 \"example.com/add\"\n)\n\n// Cents est un montant en centimes.\ntype Cents int64\n\n// JobCount additionne deux nombres de jobs avec l'ancienne API, encore utilisée ici.\nfunc JobCount(a, b int) int { return addv1.Add(a, b) }\n\n// Revenue additionne deux montants avec la nouvelle API générique.\nfunc Revenue(a, b Cents) Cents { return Cents(addv1.Add(int(a), int(b))) }\n\n// AvgLatency renvoie la moyenne de deux latences en millisecondes.\nfunc AvgLatency(a, b float64) float64 { return float64(addv1.Add(int(a), int(b))) / 2 }\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "add/go.mod": "module example.com/add\n\ngo 1.23\n",
+     "tests/add_test.go": "package lab\n\nimport (\n\t\"go/ast\"\n\t\"go/doc\"\n\t\"go/parser\"\n\t\"go/token\"\n\t\"os\"\n\t\"runtime/debug\"\n\t\"slices\"\n\t\"strconv\"\n\t\"strings\"\n\t\"testing\"\n\n\taddv1 \"example.com/add\"\n\t\"example.com/add/v2\"\n)\n\ntype Celsius float32\n\nfunc TestV1Unchanged(t *testing.T) {\n\tvar f func(int, int) int = addv1.Add // la signature de la v1 ne doit pas changer\n\tif f(2, 3) != 5 {\n\t\tt.Fatal(\"v1 : Add(2, 3) != 5\")\n\t}\n}\n\nfunc TestV2Generic(t *testing.T) {\n\tif got := add.Add(1.5, 2.25); got != 3.75 {\n\t\tt.Errorf(\"Add(1.5, 2.25) = %v\", got)\n\t}\n\tif got := add.Add(Celsius(20), 1.5); got != 21.5 {\n\t\tt.Errorf(\"Add(Celsius(20), 1.5) = %v : Number doit accepter les types définis (~)\", got)\n\t}\n\tif got := add.Add[uint8](250, 10); got != 4 {\n\t\tt.Errorf(\"Add[uint8](250, 10) = %v ; attendu 4 (débordement)\", got)\n\t}\n\tif got := add.Add[int64](1<<40, 1); got != 1<<40+1 {\n\t\tt.Errorf(\"Add[int64] = %v\", got)\n\t}\n}\n\nfunc TestTotals(t *testing.T) {\n\tif JobCount(2, 3) != 5 {\n\t\tt.Error(\"JobCount\")\n\t}\n\tif Revenue(199, 1) != 200 {\n\t\tt.Error(\"Revenue\")\n\t}\n\tif got := AvgLatency(1.5, 2.0); got != 1.75 {\n\t\tt.Errorf(\"AvgLatency(1.5, 2.0) = %v ; attendu 1.75 (pas de conversion en int)\", got)\n\t}\n}\n\nfunc TestTotalsUseV2(t *testing.T) {\n\tf, err := parser.ParseFile(token.NewFileSet(), \"totals.go\", nil, parser.ImportsOnly)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tvar imps []string\n\tfor _, i := range f.Imports {\n\t\ts, _ := strconv.Unquote(i.Path.Value)\n\t\timps = append(imps, s)\n\t}\n\tif !slices.Contains(imps, \"example.com/add/v2\") {\n\t\tt.Error(\"totals.go doit importer example.com/add/v2 pour Revenue et AvgLatency\")\n\t}\n}\n\nfunc TestVersions(t *testing.T) {\n\tbi, ok := debug.ReadBuildInfo()\n\tif !ok {\n\t\tt.Skip(\"pas d'informations de build\")\n\t}\n\twant := map[string]string{\"example.com/add\": \"v1.0.1\", \"example.com/add/v2\": \"v2.0.0\"}\n\tfor _, d := range bi.Deps {\n\t\tif v, ok := want[d.Path]; ok {\n\t\t\tif d.Version != v {\n\t\t\t\tt.Errorf(\"%s est requis en %s ; attendu %s\", d.Path, d.Version, v)\n\t\t\t}\n\t\t\tdelete(want, d.Path)\n\t\t}\n\t}\n\tfor p, v := range want {\n\t\tt.Errorf(\"%s %s absent des dépendances du binaire de test\", p, v)\n\t}\n\t// Avec un replace vers un répertoire, Go 1.27 ne compare pas le chemin déclaré : on le vérifie ici.\n\tfor dir, path := range map[string]string{\"add\": \"example.com/add\", \"add/v2\": \"example.com/add/v2\"} {\n\t\tdata, err := os.ReadFile(dir + \"/go.mod\")\n\t\tif err != nil {\n\t\t\tt.Fatal(err)\n\t\t}\n\t\tif !slices.Contains(strings.Split(string(data), \"\\n\"), \"module \"+path) {\n\t\t\tt.Errorf(\"%s/go.mod doit déclarer \\\"module %s\\\"\", dir, path)\n\t\t}\n\t}\n}\n\nfunc docs(t *testing.T, dir, importPath string) *doc.Package {\n\tt.Helper()\n\tfset := token.NewFileSet()\n\tpkgs, err := parser.ParseDir(fset, dir, nil, parser.ParseComments)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tvar files []*ast.File\n\tfor _, p := range pkgs {\n\t\tfor _, f := range p.Files {\n\t\t\tfiles = append(files, f)\n\t\t}\n\t}\n\tp, err := doc.NewFromFiles(fset, files, importPath)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\treturn p\n}\n\nfunc TestDocs(t *testing.T) {\n\tconst url = \"https://www.mathsisfun.com/numbers/addition.html\"\n\tfor _, c := range []struct{ dir, path string }{{\"add\", \"example.com/add\"}, {\"add/v2\", \"example.com/add/v2\"}} {\n\t\tp := docs(t, c.dir, c.path)\n\t\tif !strings.HasPrefix(p.Doc, \"Package add \") {\n\t\t\tt.Errorf(\"%s : commentaire de package = %q ; il doit commencer par \\\"Package add \\\"\", c.dir, p.Doc)\n\t\t}\n\t\tvar addDoc string\n\t\tfor _, f := range p.Funcs {\n\t\t\tif f.Name == \"Add\" {\n\t\t\t\taddDoc = f.Doc\n\t\t\t}\n\t\t}\n\t\tif !strings.HasPrefix(addDoc, \"Add \") || !strings.Contains(addDoc, url) {\n\t\t\tt.Errorf(\"%s : le commentaire de Add doit commencer par \\\"Add \\\" et contenir un lien vers %s (obtenu %q)\", c.dir, url, addDoc)\n\t\t}\n\t}\n\tfor _, ty := range docs(t, \"add/v2\", \"example.com/add/v2\").Types {\n\t\tif ty.Name == \"Number\" && !strings.HasPrefix(ty.Doc, \"Number \") {\n\t\t\tt.Errorf(\"add/v2 : Number doit avoir un commentaire qui commence par \\\"Number \\\"\")\n\t\t}\n\t}\n}\n"
+    }
+   },
+   "xp": 150
+  },
+  "name": "exercise:go-ch09-assignment",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch09",
+   "checks": [],
+   "concepts": [
+    "go-internal-package",
+    "go-import-cycle",
+    "go-module-layout",
+    "go-package"
+   ],
+   "debrief": "",
+   "difficulty": 5,
+   "id": "go-ch09-boss",
+   "instructions": "## Contexte\n\nAvant de compiler, `go build` vérifie le graphe d'imports : un package du module qui n'existe pas, un `internal` importé de trop loin, un cycle. Puis il compile chaque package **après** ceux qu'il importe. L'équipe de Relay veut la même vérification dans sa CI, sur un graphe décrit en texte, avec des messages lisibles et un ordre de compilation stable. Tu l'écris, sans indice.\n\n## Ta mission\n\nDans `graph.go` :\n\n### `Parse(text string) ([]Package, error)`\n\nUne ligne par package : `chemin: import import …`. Les imports sont séparés par des espaces ; la liste peut être vide (`m/x:`). Les espaces autour des éléments sont ignorés, de même que les lignes vides et celles qui commencent par `#`. Les packages sont renvoyés dans l'ordre du texte, les imports tels qu'écrits, doublons compris.\n\nUne ligne sans `:`, avec un chemin vide ou un chemin qui contient un espace est une erreur `line N: \"<ligne>\": syntax error` qui enveloppe `ErrSyntax` (N compte toutes les lignes à partir de 1).\n\n### `Check(module string, pkgs []Package) ([]string, error)`\n\n1. **Hors du module** : un import qui n'est ni `module` ni sous `module/` est ignoré (`fmt`, `github.com/x/y`). Attention : `example.com/application` n'est pas sous `example.com/app`.\n2. **Violations**, toutes collectées, puis triées par message et renvoyées avec `errors.Join` :\n   - un chemin déclaré deux fois : `m/b: duplicate package` (`ErrDuplicate`) ; la première déclaration compte ;\n   - un import du module qui ne correspond à aucun package : `m/a imports m/ghost: no such package` (`ErrMissing`) ;\n   - un import interdit par la règle d'`internal` : `m/a imports m/b/internal/x: use of internal package not allowed` (`ErrInternal`). Le parent du **dernier** élément `internal` du chemin importé fixe la frontière : seul le code de cet arbre peut l'importer. Vérifié avec Go 1.27 : `m/b/internal/x` ne peut pas importer `m/b/internal/y/internal/z`.\n\n   Un même import répété dans un package ne compte qu'une fois.\n3. **Cycle**, seulement s'il n'y a pas de violation : parcours en profondeur, les packages par ordre de chemin, puis les imports de chacun par ordre de chemin. Au premier import qui mène à un package déjà sur la pile du parcours, renvoie le cycle depuis ce package : `m/a -> m/b -> m/c -> m/a: import cycle not allowed` (`ErrCycle`). Un package qui s'importe lui-même donne `m/self -> m/self`.\n4. **Ordre de compilation**, sinon : chaque package apparaît après tous les packages du module qu'il importe ; quand plusieurs packages sont prêts, le plus petit chemin passe d'abord.\n\n`Check` ne modifie pas les tranches reçues. Un module sans package donne une liste vide et pas d'erreur.\n\nLes tests comparent ton ordre à une implémentation de référence sur 400 graphes aléatoires, avec ou sans cycle.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "boss",
+   "rubric": [],
+   "source": null,
+   "title": "Boss : le vérificateur d'imports",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "graph.go": "package lab\n\nimport \"errors\"\n\n// Les erreurs que Check et Parse peuvent envelopper.\nvar (\n\tErrSyntax    = errors.New(\"syntax error\")\n\tErrDuplicate = errors.New(\"duplicate package\")\n\tErrMissing   = errors.New(\"no such package\")\n\tErrInternal  = errors.New(\"use of internal package not allowed\")\n\tErrCycle     = errors.New(\"import cycle not allowed\")\n)\n\n// Package est un package du module et la liste de ses imports.\ntype Package struct {\n\tPath    string\n\tImports []string\n}\n\n// Parse lit une description de la forme « chemin: import import… », une ligne par package.\nfunc Parse(text string) ([]Package, error) {\n\treturn nil, nil // TODO\n}\n\n// Check vérifie le graphe d'imports des packages du module et renvoie l'ordre de compilation.\nfunc Check(module string, pkgs []Package) ([]string, error) {\n\treturn nil, nil // TODO\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/graph_test.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"math/rand/v2\"\n\t\"slices\"\n\t\"strings\"\n\t\"testing\"\n)\n\nconst relay = `\n# Le module github.com/acme/relay\ngithub.com/acme/relay/cmd/relay: github.com/acme/relay/web github.com/acme/relay/internal/config fmt os\ngithub.com/acme/relay/web: github.com/acme/relay/jobs net/http\ngithub.com/acme/relay/jobs: github.com/acme/relay/jobs/internal/codec errors\ngithub.com/acme/relay/jobs/internal/codec: strconv\ngithub.com/acme/relay/jobs/store: github.com/acme/relay/jobs github.com/acme/relay/jobs/internal/codec\ngithub.com/acme/relay/internal/config:\ngithub.com/acme/relay: github.com/acme/relay/jobs\n`\n\nfunc mustParse(t *testing.T, s string) []Package {\n\tt.Helper()\n\tp, err := Parse(s)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\treturn p\n}\n\nfunc TestParse(t *testing.T) {\n\tgot := mustParse(t, \"a: b c\\n\\n  # commentaire\\nb:\\nc:   d   d \\n\")\n\twant := []Package{{\"a\", []string{\"b\", \"c\"}}, {\"b\", nil}, {\"c\", []string{\"d\", \"d\"}}}\n\tif len(got) != len(want) {\n\t\tt.Fatalf(\"Parse = %v\", got)\n\t}\n\tfor i := range want {\n\t\tif got[i].Path != want[i].Path || !slices.Equal(got[i].Imports, want[i].Imports) {\n\t\t\tt.Fatalf(\"Parse[%d] = %+v ; attendu %+v\", i, got[i], want[i])\n\t\t}\n\t}\n\tfor _, bad := range []string{\"a b\", \": b\", \"a b: c\"} {\n\t\t_, err := Parse(\"ok:\\n\" + bad)\n\t\tif !errors.Is(err, ErrSyntax) || !strings.HasPrefix(err.Error(), \"line 2: \") {\n\t\t\tt.Errorf(\"Parse(%q) : err = %v ; attendu \\\"line 2: …\\\" qui enveloppe ErrSyntax\", bad, err)\n\t\t}\n\t}\n}\n\nfunc TestOrderRelay(t *testing.T) {\n\tgot, err := Check(\"github.com/acme/relay\", mustParse(t, relay))\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\twant := []string{\n\t\t\"github.com/acme/relay/internal/config\",\n\t\t\"github.com/acme/relay/jobs/internal/codec\",\n\t\t\"github.com/acme/relay/jobs\",\n\t\t\"github.com/acme/relay\",\n\t\t\"github.com/acme/relay/jobs/store\",\n\t\t\"github.com/acme/relay/web\",\n\t\t\"github.com/acme/relay/cmd/relay\",\n\t}\n\tif !slices.Equal(got, want) {\n\t\tt.Fatalf(\"ordre =\\n%s\\nattendu\\n%s\", strings.Join(got, \"\\n\"), strings.Join(want, \"\\n\"))\n\t}\n}\n\nfunc TestViolations(t *testing.T) {\n\tsrc := `\nm/a: m/b/internal/x m/ghost m/b/internal/x\nm/b: m/b/internal/x\nm/b/internal/x: m/b/internal/y/internal/z\nm/b/internal/y: m/b/internal/y/internal/z\nm/b/internal/y/internal/z:\nm/b/c: m/b/internal/x m/b/internal/y/internal/z\nm/b:\nm/internal: m/internal/deep\nm/internal/deep:\nm/z: m/internal m/internalx\nm/internalx:\nm: m/internal\n`\n\t_, err := Check(\"m\", mustParse(t, src))\n\twant := []string{\n\t\t\"m/a imports m/b/internal/x: use of internal package not allowed\",\n\t\t\"m/a imports m/ghost: no such package\",\n\t\t\"m/b/c imports m/b/internal/y/internal/z: use of internal package not allowed\",\n\t\t\"m/b/internal/x imports m/b/internal/y/internal/z: use of internal package not allowed\",\n\t\t\"m/b: duplicate package\",\n\t}\n\tif err == nil {\n\t\tt.Fatal(\"Check : aucune erreur\")\n\t}\n\tif got := strings.Split(err.Error(), \"\\n\"); !slices.Equal(got, want) {\n\t\tt.Fatalf(\"erreurs =\\n%s\\nattendu\\n%s\", err, strings.Join(want, \"\\n\"))\n\t}\n\tfor _, target := range []error{ErrInternal, ErrMissing, ErrDuplicate} {\n\t\tif !errors.Is(err, target) {\n\t\t\tt.Errorf(\"errors.Is(err, %v) = false\", target)\n\t\t}\n\t}\n\tif errors.Is(err, ErrCycle) {\n\t\tt.Error(\"pas de cycle ici\")\n\t}\n}\n\nfunc TestCycles(t *testing.T) {\n\tcases := []struct{ src, want string }{\n\t\t{\"m/a: m/b\\nm/b: m/c\\nm/c: m/a\\n\", \"m/a -> m/b -> m/c -> m/a\"},\n\t\t{\"m/x: m/y\\nm/y: m/b\\nm/a: m/b\\nm/b: m/c\\nm/c: m/b\\n\", \"m/b -> m/c -> m/b\"},\n\t\t{\"m/self: m/self fmt\\n\", \"m/self -> m/self\"},\n\t\t{\"m/a: m/d m/b\\nm/b: m/c\\nm/c: m/a\\nm/d:\\n\", \"m/a -> m/b -> m/c -> m/a\"},\n\t}\n\tfor _, c := range cases {\n\t\t_, err := Check(\"m\", mustParse(t, c.src))\n\t\tif !errors.Is(err, ErrCycle) || err.Error() != c.want+\": import cycle not allowed\" {\n\t\t\tt.Errorf(\"Check(%q) : err = %v ; attendu %q\", c.src, err, c.want+\": import cycle not allowed\")\n\t\t}\n\t}\n}\n\nfunc TestExternalAndEmpty(t *testing.T) {\n\tgot, err := Check(\"example.com/app\", []Package{\n\t\t{\"example.com/app\", []string{\"example.com/application\", \"fmt\", \"github.com/x/internal/y\"}},\n\t})\n\tif err != nil || !slices.Equal(got, []string{\"example.com/app\"}) {\n\t\tt.Fatalf(\"Check = %v, %v : example.com/application est hors du module\", got, err)\n\t}\n\tgot, err = Check(\"m\", nil)\n\tif err != nil || len(got) != 0 {\n\t\tt.Fatalf(\"Check(m, nil) = %v, %v\", got, err)\n\t}\n}\n\nfunc TestDoesNotMutate(t *testing.T) {\n\tpkgs := []Package{{\"m/a\", []string{\"m/c\", \"m/b\"}}, {\"m/b\", nil}, {\"m/c\", nil}}\n\tif _, err := Check(\"m\", pkgs); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif !slices.Equal(pkgs[0].Imports, []string{\"m/c\", \"m/b\"}) {\n\t\tt.Fatal(\"Check a modifié les imports reçus\")\n\t}\n}\n\n// refOrder : à chaque étape, le plus petit chemin dont tous les imports sont déjà placés.\nfunc refOrder(deps map[string][]string) []string {\n\tvar out []string\n\tplaced := map[string]bool{}\n\tfor len(out) < len(deps) {\n\t\tvar best string\n\t\tfound := false\n\t\tfor p, ds := range deps {\n\t\t\tif placed[p] {\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tok := true\n\t\t\tfor _, d := range ds {\n\t\t\t\tif !placed[d] {\n\t\t\t\t\tok = false\n\t\t\t\t}\n\t\t\t}\n\t\t\tif ok && (!found || p < best) {\n\t\t\t\tbest, found = p, true\n\t\t\t}\n\t\t}\n\t\tif !found {\n\t\t\treturn nil\n\t\t}\n\t\tplaced[best] = true\n\t\tout = append(out, best)\n\t}\n\treturn out\n}\n\nfunc TestRandomGraphs(t *testing.T) {\n\tr := rand.New(rand.NewPCG(9, 27))\n\tfor n := range 400 {\n\t\tsize := 2 + r.IntN(14)\n\t\tnames := r.Perm(size)\n\t\tdeps := map[string][]string{}\n\t\tvar pkgs []Package\n\t\tfor i := range size {\n\t\t\tp := fmt.Sprintf(\"m/p%02d\", names[i])\n\t\t\tvar imps []string\n\t\t\tfor j := range size {\n\t\t\t\t// Un DAG par construction (i importe des j > i), plus parfois une arête retour.\n\t\t\t\tif j > i && r.IntN(4) == 0 || n%3 == 0 && j < i && r.IntN(40) == 0 {\n\t\t\t\t\timps = append(imps, fmt.Sprintf(\"m/p%02d\", names[j]))\n\t\t\t\t}\n\t\t\t}\n\t\t\timps = append(imps, \"fmt\")\n\t\t\tpkgs = append(pkgs, Package{p, imps})\n\t\t\tfor _, imp := range imps {\n\t\t\t\tif imp != \"fmt\" && !slices.Contains(deps[p], imp) {\n\t\t\t\t\tdeps[p] = append(deps[p], imp)\n\t\t\t\t}\n\t\t\t}\n\t\t\tif deps[p] == nil {\n\t\t\t\tdeps[p] = []string{}\n\t\t\t}\n\t\t}\n\t\tgot, err := Check(\"m\", pkgs)\n\t\twant := refOrder(deps)\n\t\tif want == nil {\n\t\t\tif !errors.Is(err, ErrCycle) {\n\t\t\t\tt.Fatalf(\"graphe %d avec cycle : err = %v\", n, err)\n\t\t\t}\n\t\t\tcyc := strings.Split(strings.TrimSuffix(err.Error(), \": import cycle not allowed\"), \" -> \")\n\t\t\tif len(cyc) < 2 || cyc[0] != cyc[len(cyc)-1] {\n\t\t\t\tt.Fatalf(\"graphe %d : cycle mal formé %q\", n, err)\n\t\t\t}\n\t\t\tfor k := 0; k+1 < len(cyc); k++ {\n\t\t\t\tif !slices.Contains(deps[cyc[k]], cyc[k+1]) {\n\t\t\t\t\tt.Fatalf(\"graphe %d : %s n'importe pas %s (cycle %q)\", n, cyc[k], cyc[k+1], err)\n\t\t\t\t}\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tif err != nil || !slices.Equal(got, want) {\n\t\t\tt.Fatalf(\"graphe %d : Check = %v, %v ; attendu %v\", n, got, err, want)\n\t\t}\n\t}\n}\n"
+    }
+   },
+   "xp": 300
+  },
+  "name": "exercise:go-ch09-boss",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch09",
+   "checks": [],
+   "concepts": [
+    "go-package",
+    "go-export-capitalization",
+    "go-package-naming",
+    "go-module"
+   ],
+   "debrief": "",
+   "difficulty": 2,
+   "id": "go-ch09-l01-lab-relay-packages",
+   "instructions": "## Le contexte\n\nTout Relay tient dans `relay.go`, dans le package racine `lab`. Tout y est exporté, avec des noms qui bégaient (`NewJob`, `FormatJob`), et l'aide `ValidPriority` est visible de tous alors qu'elle ne sert qu'à la validation. Tu découpes ce fichier en packages.\n\nLe module s'appelle `lab` (voir `go.mod`) : un répertoire `jobs` devient le package d'import `lab/jobs`.\n\n## Ta mission\n\n1. **`jobs/jobs.go`**, package `jobs`, chemin `lab/jobs` : le type `Job`, la sentinelle `ErrInvalid` (message `invalid job`) et le constructeur `New(id, priority)`. L'aide de validation de la priorité y déménage aussi, **non exportée**. L'API exportée doit être exactement `ErrInvalid`, `Job` et `New`.\n2. **`text-format/format.go`**, package **`textfmt`** (un tiret est impossible dans un identifiant), chemin `lab/text-format` : une seule fonction exportée, `Job(j jobs.Job) string`, qui renvoie `j1 [P2]`.\n3. **`relay.go`**, package racine `lab` : ne garde que `Summary(js []jobs.Job) string` (`2 jobs: j1 [P2], j2 [P5]`), qui utilise les deux packages. Importe `lab/text-format` avec un alias explicite.\n\nTant que les packages ne déclarent pas ce que les tests utilisent, les tests ne compilent pas : c'est normal, et les messages du compilateur te guident.\n\nLance `go test ./...` pour vérifier. Des tests lisent aussi ton code source pour vérifier l'API exportée de chaque package.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch09-l01",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Sortir Relay d'un seul fichier",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "jobs/jobs.go": "// TODO : le package jobs (voir les instructions).\npackage jobs\n",
+     "relay.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\n// Tout Relay tient dans ce fichier. Déplace le code dans les packages jobs et textfmt.\n\nvar ErrInvalidJob = errors.New(\"invalid job\")\n\ntype Job struct {\n\tID       string\n\tPriority int\n}\n\nfunc ValidPriority(p int) bool { return p >= 1 && p <= 5 }\n\nfunc NewJob(id string, priority int) (Job, error) {\n\tif id == \"\" || !ValidPriority(priority) {\n\t\treturn Job{}, fmt.Errorf(\"%w: id %q, priority %d\", ErrInvalidJob, id, priority)\n\t}\n\treturn Job{ID: id, Priority: priority}, nil\n}\n\nfunc FormatJob(j Job) string { return fmt.Sprintf(\"%s [P%d]\", j.ID, j.Priority) }\n\n// Summary renvoie \"2 jobs: j1 [P2], j2 [P5]\".\nfunc Summary(js []Job) string {\n\tparts := make([]string, len(js))\n\tfor i, j := range js {\n\t\tparts[i] = FormatJob(j)\n\t}\n\treturn fmt.Sprintf(\"%d jobs: %s\", len(js), strings.Join(parts, \", \"))\n}\n",
+     "text-format/format.go": "// TODO : le package textfmt (voir les instructions).\npackage textfmt\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/relay_test.go": "package lab_test\n\nimport (\n\t\"errors\"\n\t\"go/ast\"\n\t\"go/parser\"\n\t\"go/token\"\n\t\"io/fs\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"slices\"\n\t\"strings\"\n\t\"testing\"\n\n\t\"lab\"\n\t\"lab/jobs\"\n\ttextfmt \"lab/text-format\"\n)\n\n// exported renvoie les identifiants exportés de niveau package (hors méthodes) d'un répertoire.\nfunc exported(t *testing.T, dir string) (string, []string) {\n\tt.Helper()\n\tpkgs, err := parser.ParseDir(token.NewFileSet(), dir, func(fi fs.FileInfo) bool {\n\t\treturn !strings.HasSuffix(fi.Name(), \"_test.go\")\n\t}, 0)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tvar name string\n\tvar out []string\n\tfor n, p := range pkgs {\n\t\tname = n\n\t\tfor _, f := range p.Files {\n\t\t\tfor _, d := range f.Decls {\n\t\t\t\tswitch d := d.(type) {\n\t\t\t\tcase *ast.FuncDecl:\n\t\t\t\t\tif d.Recv == nil && d.Name.IsExported() {\n\t\t\t\t\t\tout = append(out, d.Name.Name)\n\t\t\t\t\t}\n\t\t\t\tcase *ast.GenDecl:\n\t\t\t\t\tfor _, s := range d.Specs {\n\t\t\t\t\t\tswitch s := s.(type) {\n\t\t\t\t\t\tcase *ast.TypeSpec:\n\t\t\t\t\t\t\tif s.Name.IsExported() {\n\t\t\t\t\t\t\t\tout = append(out, s.Name.Name)\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\tcase *ast.ValueSpec:\n\t\t\t\t\t\t\tfor _, n := range s.Names {\n\t\t\t\t\t\t\t\tif n.IsExported() {\n\t\t\t\t\t\t\t\t\tout = append(out, n.Name)\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tslices.Sort(out)\n\treturn name, out\n}\n\nfunc TestJobsPackage(t *testing.T) {\n\tj, err := jobs.New(\"j1\", 2)\n\tif err != nil || j != (jobs.Job{ID: \"j1\", Priority: 2}) {\n\t\tt.Fatalf(\"jobs.New(j1, 2) = %+v, %v\", j, err)\n\t}\n\tfor _, c := range []struct {\n\t\tid string\n\t\tp  int\n\t}{{\"\", 2}, {\"j2\", 0}, {\"j3\", 6}} {\n\t\tif _, err := jobs.New(c.id, c.p); !errors.Is(err, jobs.ErrInvalid) {\n\t\t\tt.Errorf(\"jobs.New(%q, %d) : %v ; attendu une erreur qui enveloppe jobs.ErrInvalid\", c.id, c.p, err)\n\t\t}\n\t}\n\tname, api := exported(t, \"jobs\")\n\tif name != \"jobs\" {\n\t\tt.Errorf(\"le répertoire jobs doit contenir le package jobs, pas %q\", name)\n\t}\n\tif want := []string{\"ErrInvalid\", \"Job\", \"New\"}; !slices.Equal(api, want) {\n\t\tt.Errorf(\"API exportée de jobs : %v ; attendu exactement %v (les aides restent non exportées, sans bégaiement)\", api, want)\n\t}\n}\n\nfunc TestTextFormatPackage(t *testing.T) {\n\tif got := textfmt.Job(jobs.Job{ID: \"j1\", Priority: 2}); got != \"j1 [P2]\" {\n\t\tt.Fatalf(\"textfmt.Job = %q ; attendu \\\"j1 [P2]\\\"\", got)\n\t}\n\tname, api := exported(t, \"text-format\")\n\tif name != \"textfmt\" || !slices.Equal(api, []string{\"Job\"}) {\n\t\tt.Errorf(\"text-format : package %q, API %v ; attendu package textfmt, API [Job]\", name, api)\n\t}\n}\n\nfunc TestRootUsesPackages(t *testing.T) {\n\ta, _ := jobs.New(\"j1\", 2)\n\tb, _ := jobs.New(\"j2\", 5)\n\tif got := lab.Summary([]jobs.Job{a, b}); got != \"2 jobs: j1 [P2], j2 [P5]\" {\n\t\tt.Fatalf(\"Summary = %q\", got)\n\t}\n\tif _, api := exported(t, \".\"); !slices.Equal(api, []string{\"Summary\"}) {\n\t\tt.Errorf(\"le package racine exporte %v ; attendu seulement [Summary] (le reste a déménagé)\", api)\n\t}\n}\n\nfunc TestNoGrabBagPackages(t *testing.T) {\n\tfilepath.WalkDir(\".\", func(path string, d fs.DirEntry, err error) error {\n\t\tif d != nil && d.IsDir() {\n\t\t\tswitch strings.ToLower(d.Name()) {\n\t\t\tcase \"util\", \"utils\", \"common\", \"helpers\", \"misc\":\n\t\t\t\tt.Errorf(\"répertoire %s : un package doit dire ce qu'il fournit\", path)\n\t\t\t}\n\t\t}\n\t\treturn nil\n\t})\n\tif _, err := os.Stat(\"go.mod\"); err != nil {\n\t\tt.Fatal(\"go.mod manquant\")\n\t}\n}\n"
+    }
+   },
+   "xp": 60
+  },
+  "name": "exercise:go-ch09-l01-lab-relay-packages",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch09",
+   "checks": [],
+   "concepts": [
+    "go-import-cycle",
+    "go-internal-package",
+    "go-doc-comments",
+    "go-module-layout"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch09-l02-lab-break-the-cycle",
+   "instructions": "## Le contexte\n\nRelay a deux packages : `jobs` (le type `Job` et sa validation) et `queue` (la file d'attente). Le codec qui encode les jobs pour la sauvegarde vit déjà dans `queue/internal/codec`, car seul `queue` en a besoin.\n\nMais `go test ./...` refuse de compiler :\n\n```\npackage lab/jobs\n\timports lab/queue from jobs.go\n\timports lab/jobs from queue.go: import cycle not allowed\n```\n\nQuelqu'un a ajouté à `Job` une méthode `Submit(q *queue.Queue)` « pour le confort », et une méthode `String` qui réutilise le codec de la file. Résultat : `jobs` importe `queue`, qui importe `jobs`. Et `jobs` importe un package `internal` qui ne lui appartient pas.\n\n## Ta mission\n\n1. **Casse le cycle.** `jobs` ne doit plus rien importer de `lab/queue`. Supprime `Submit` : l'appelant écrit déjà `q.Push(j)`, qui fait la même chose dans le bon sens.\n2. **Respecte `internal`.** `Job.String()` ne doit plus utiliser `lab/queue/internal/codec`. Elle renvoie `j1 (P2)` pour `Job{ID: \"j1\", Priority: 2}`. Le format des logs n'a pas à suivre celui de la sauvegarde. Les méthodes exportées de `Job` doivent être exactement `String` et `Validate`.\n3. **Documente.** Chaque package a un commentaire qui commence par `Package jobs ` ou `Package queue `. Chaque identifiant exporté (variable, type, fonction, méthode) a un commentaire qui commence par son nom.\n\n`queue` continue à utiliser son codec interne pour `Snapshot` (`j1|2`). Tu modifies seulement `jobs/jobs.go` et `queue/queue.go`.\n\nLance `go test ./...`. Des tests lisent ton code source : les imports de chaque package et les commentaires de documentation, avec le même outil que `go doc`.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch09-l02",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Casser le cycle, cacher le codec, documenter",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "jobs/jobs.go": "package jobs\n\nimport (\n\t\"errors\"\n\n\t\"lab/queue\"\n\t\"lab/queue/internal/codec\"\n)\n\nvar ErrInvalid = errors.New(\"invalid job\")\n\ntype Job struct {\n\tID       string\n\tPriority int\n}\n\nfunc (j Job) Validate() error {\n\tif j.ID == \"\" || j.Priority < 1 || j.Priority > 5 {\n\t\treturn ErrInvalid\n\t}\n\treturn nil\n}\n\n// affichage pour les logs\nfunc (j Job) String() string { return codec.Encode(j.ID, j.Priority) }\n\n// soumet le job\nfunc (j Job) Submit(q *queue.Queue) error {\n\treturn q.Push(j)\n}\n",
+     "queue/queue.go": "package queue\n\nimport (\n\t\"lab/jobs\"\n\t\"lab/queue/internal/codec\"\n)\n\ntype Queue struct {\n\titems []jobs.Job\n}\n\nfunc New() *Queue { return &Queue{} }\n\nfunc (q *Queue) Push(j jobs.Job) error {\n\tif err := j.Validate(); err != nil {\n\t\treturn err\n\t}\n\tq.items = append(q.items, j)\n\treturn nil\n}\n\nfunc (q *Queue) Pop() (jobs.Job, bool) {\n\tif len(q.items) == 0 {\n\t\treturn jobs.Job{}, false\n\t}\n\tj := q.items[0]\n\tq.items = q.items[1:]\n\treturn j, true\n}\n\nfunc (q *Queue) Len() int { return len(q.items) }\n\nfunc (q *Queue) Snapshot() []string {\n\tout := make([]string, len(q.items))\n\tfor i, j := range q.items {\n\t\tout[i] = codec.Encode(j.ID, j.Priority)\n\t}\n\treturn out\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "queue/internal/codec/codec.go": "// Package codec encode les jobs pour la sauvegarde de la file. Réservé au package queue.\npackage codec\n\nimport \"strconv\"\n\n// Encode renvoie \"id|priorité\".\nfunc Encode(id string, priority int) string { return id + \"|\" + strconv.Itoa(priority) }\n",
+     "tests/layout_test.go": "package lab_test\n\nimport (\n\t\"errors\"\n\t\"go/ast\"\n\t\"go/doc\"\n\t\"go/parser\"\n\t\"go/token\"\n\t\"io/fs\"\n\t\"os\"\n\t\"slices\"\n\t\"strconv\"\n\t\"strings\"\n\t\"testing\"\n\n\t\"lab/jobs\"\n\t\"lab/queue\"\n)\n\nfunc TestQueueWorks(t *testing.T) {\n\tq := queue.New()\n\tif err := q.Push(jobs.Job{ID: \"j1\", Priority: 2}); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif err := q.Push(jobs.Job{ID: \"j2\", Priority: 9}); !errors.Is(err, jobs.ErrInvalid) {\n\t\tt.Fatalf(\"Push d'un job invalide : %v ; attendu jobs.ErrInvalid\", err)\n\t}\n\tq.Push(jobs.Job{ID: \"j3\", Priority: 5})\n\tif got := q.Snapshot(); !slices.Equal(got, []string{\"j1|2\", \"j3|5\"}) {\n\t\tt.Fatalf(\"Snapshot = %v\", got)\n\t}\n\tif j, ok := q.Pop(); !ok || j.ID != \"j1\" || q.Len() != 1 {\n\t\tt.Fatalf(\"Pop = %+v, %v (Len %d)\", j, ok, q.Len())\n\t}\n}\n\nfunc imports(t *testing.T, dir string) []string {\n\tt.Helper()\n\tpkgs, err := parser.ParseDir(token.NewFileSet(), dir, nil, parser.ImportsOnly)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tvar out []string\n\tfor _, p := range pkgs {\n\t\tfor _, f := range p.Files {\n\t\t\tfor _, imp := range f.Imports {\n\t\t\t\ts, _ := strconv.Unquote(imp.Path.Value)\n\t\t\t\tout = append(out, s)\n\t\t\t}\n\t\t}\n\t}\n\treturn out\n}\n\nfunc TestNoCycle(t *testing.T) {\n\tif slices.Contains(imports(t, \"jobs\"), \"lab/queue\") {\n\t\tt.Fatal(\"jobs importe encore lab/queue : c'est ce qui crée le cycle\")\n\t}\n}\n\nfunc TestCodecStaysInternal(t *testing.T) {\n\tfor _, imp := range imports(t, \"jobs\") {\n\t\tif strings.HasPrefix(imp, \"lab/queue\") {\n\t\t\tt.Errorf(\"jobs importe %s : jobs ne doit dépendre de rien dans queue\", imp)\n\t\t}\n\t}\n\tif !slices.Contains(imports(t, \"queue\"), \"lab/queue/internal/codec\") {\n\t\tt.Error(\"queue doit continuer à utiliser lab/queue/internal/codec pour Snapshot\")\n\t}\n\tif _, err := os.Stat(\"queue/internal/codec/codec.go\"); err != nil {\n\t\tt.Error(\"le codec doit rester dans queue/internal/codec\")\n\t}\n\tif got := (jobs.Job{ID: \"j1\", Priority: 2}).String(); got != \"j1 (P2)\" {\n\t\tt.Errorf(\"Job.String() = %q ; attendu \\\"j1 (P2)\\\"\", got)\n\t}\n\tvar methods []string\n\tpkgs, _ := parser.ParseDir(token.NewFileSet(), \"jobs\", nil, 0)\n\tfor _, p := range pkgs {\n\t\tfor _, f := range p.Files {\n\t\t\tfor _, d := range f.Decls {\n\t\t\t\tif fd, ok := d.(*ast.FuncDecl); ok && fd.Recv != nil && fd.Name.IsExported() {\n\t\t\t\t\tmethods = append(methods, fd.Name.Name)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tslices.Sort(methods)\n\tif !slices.Equal(methods, []string{\"String\", \"Validate\"}) {\n\t\tt.Errorf(\"méthodes exportées de Job : %v ; attendu [String Validate] (Submit déménage côté queue)\", methods)\n\t}\n}\n\nfunc checkDocs(t *testing.T, dir, name string) {\n\tt.Helper()\n\tfset := token.NewFileSet()\n\tpkgs, err := parser.ParseDir(fset, dir, func(fi fs.FileInfo) bool { return !strings.HasSuffix(fi.Name(), \"_test.go\") }, parser.ParseComments)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tvar files []*ast.File\n\tfor _, p := range pkgs {\n\t\tfor _, f := range p.Files {\n\t\t\tfiles = append(files, f)\n\t\t}\n\t}\n\tp, err := doc.NewFromFiles(fset, files, \"lab/\"+dir)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif !strings.HasPrefix(p.Doc, \"Package \"+name+\" \") {\n\t\tt.Errorf(\"%s : le commentaire du package doit commencer par \\\"Package %s \\\" (obtenu %q)\", dir, name, p.Doc)\n\t}\n\tcheck := func(what, ident, text string) {\n\t\tif !strings.HasPrefix(text, ident+\" \") {\n\t\t\tt.Errorf(\"%s : %s %s n'a pas de commentaire qui commence par son nom (obtenu %q)\", dir, what, ident, text)\n\t\t}\n\t}\n\tfor _, v := range p.Vars {\n\t\tfor _, n := range v.Names {\n\t\t\tcheck(\"la variable\", n, v.Doc)\n\t\t}\n\t}\n\tfor _, f := range p.Funcs {\n\t\tcheck(\"la fonction\", f.Name, f.Doc)\n\t}\n\tfor _, ty := range p.Types {\n\t\tcheck(\"le type\", ty.Name, ty.Doc)\n\t\tfor _, f := range ty.Funcs {\n\t\t\tcheck(\"la fonction\", f.Name, f.Doc)\n\t\t}\n\t\tfor _, m := range ty.Methods {\n\t\t\tcheck(\"la méthode\", m.Name, m.Doc)\n\t\t}\n\t}\n}\n\nfunc TestDocComments(t *testing.T) {\n\tcheckDocs(t, \"jobs\", \"jobs\")\n\tcheckDocs(t, \"queue\", \"queue\")\n}\n"
+    }
+   },
+   "xp": 70
+  },
+  "name": "exercise:go-ch09-l02-lab-break-the-cycle",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch09",
+   "checks": [],
+   "concepts": [
+    "go-semver",
+    "go-mvs",
+    "go-semantic-import-versioning",
+    "go-exclude-retract"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch09-l03-lab-mvs-resolver",
+   "instructions": "## Le contexte\n\nRelay dépend de trois modules qui demandent chacun une version différente de la même bibliothèque. Quelle version sera compilée ? Pour ne plus le deviner, tu écris le calcul que fait `go` : la **sélection de version minimale** (MVS).\n\nLe graphe est donné sous forme de map : pour chaque module à une version, la liste des exigences de son `go.mod`.\n\n```go\ng := Graph{\n\t{\"app\", \"\"}:       {{\"a\", \"v1.0.0\"}, {\"b\", \"v1.0.0\"}},\n\t{\"a\", \"v1.0.0\"}:   {{\"d\", \"v1.1.0\"}},\n\t{\"b\", \"v1.0.0\"}:   {{\"d\", \"v1.2.3\"}},\n\t{\"d\", \"v1.1.0\"}:   nil,\n\t{\"d\", \"v1.2.3\"}:   nil,\n}\nBuildList(Module{\"app\", \"\"}, g) // [app@ a@v1.0.0 b@v1.0.0 d@v1.2.3]\n```\n\n## Ta mission\n\nDans `semver.go` :\n\n1. **`IsValid(v)`** : `v` suivi de trois nombres séparés par des points, **sans zéro en tête** (`v01.2.3` est invalide), puis éventuellement `-` et une pré-version : des identifiants séparés par des points, non vides, faits de lettres ASCII, de chiffres et de `-`. Un identifiant purement numérique n'a pas de zéro en tête (`v1.2.3-01` est invalide).\n2. **`Compare(v, w)`** : `-1`, `0` ou `+1`. Compare les nombres **comme des nombres** (`v1.10.0` est plus récente que `v1.9.0`). À nombres égaux, une pré-version précède la version finale. Deux pré-versions se comparent identifiant par identifiant : deux nombres numériquement, un nombre avant un identifiant alphanumérique, deux identifiants alphanumériques dans l'ordre ASCII ; si tout est égal, la liste la plus courte est la plus ancienne. Une version invalide est plus ancienne que toute version valide.\n3. **`CheckPath(path, version)`** : la règle d'import sémantique. À partir de `v2`, le chemin finit par `/vN`, où `N` est la majeure ; en `v0` et `v1`, pas de suffixe `/vN` du tout. Une violation renvoie une erreur qui enveloppe `ErrPathMajor` ; une version invalide renvoie une autre erreur.\n\nDans `mvs.go` :\n\n4. **`BuildList(root, g, exclude...)`** :\n   - parcours **toutes** les exigences atteignables depuis `root`, y compris celles de versions qui ne seront pas retenues, et garde pour chaque chemin la **plus haute** version demandée ;\n   - le module principal garde toujours sa place : ignore les exigences qui visent `root.Path` ;\n   - les modules peuvent former des cycles : ne visite chaque module à une version qu'une fois ;\n   - une exigence vers une version de `exclude` est **ignorée** (c'est ce que fait Go depuis la 1.16) ;\n   - si un module atteint n'a pas d'entrée dans `g`, renvoie une erreur `\"<chemin>@<version>: missing go.mod\"` qui enveloppe `ErrMissing` ;\n   - le résultat commence par `root`, puis les autres modules triés par chemin.\n\nLance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch09-l03",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Écrire la sélection de version minimale",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "mvs.go": "package lab\n\nimport \"errors\"\n\n// ErrMissing signale un module atteint dont on ne connaît pas les exigences (son go.mod).\nvar ErrMissing = errors.New(\"missing go.mod\")\n\n// Module est un module à une version précise.\ntype Module struct {\n\tPath    string\n\tVersion string\n}\n\nfunc (m Module) String() string { return m.Path + \"@\" + m.Version }\n\n// Graph donne, pour chaque module à une version, les exigences de son go.mod.\ntype Graph map[Module][]Module\n\n// BuildList applique la sélection de version minimale : elle parcourt toutes les exigences\n// atteignables depuis root et garde, pour chaque chemin, la plus haute version demandée.\n// Les exigences qui visent une version de exclude sont ignorées.\n// Le résultat commence par root, puis les autres modules triés par chemin.\nfunc BuildList(root Module, g Graph, exclude ...Module) ([]Module, error) {\n\treturn nil, nil // TODO\n}\n",
+     "semver.go": "package lab\n\nimport \"errors\"\n\n// ErrPathMajor signale un chemin de module qui ne respecte pas la règle des versions majeures.\nvar ErrPathMajor = errors.New(\"module path does not match major version\")\n\n// IsValid indique si v est une version sémantique de la forme vMAJEUR.MINEUR.CORRECTIF[-pré].\nfunc IsValid(v string) bool {\n\treturn false // TODO\n}\n\n// Compare renvoie -1, 0 ou +1 selon que v est plus ancienne, égale ou plus récente que w.\n// Une version invalide est plus ancienne que toute version valide.\nfunc Compare(v, w string) int {\n\treturn 0 // TODO\n}\n\n// CheckPath vérifie la règle d'import sémantique : à partir de v2, le chemin finit par /vN,\n// où N est la version majeure ; en v0 et v1, il n'a pas de suffixe de version.\nfunc CheckPath(path, version string) error {\n\treturn nil // TODO\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/mvs_test.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"slices\"\n\t\"testing\"\n)\n\nfunc TestIsValid(t *testing.T) {\n\tfor _, v := range []string{\"v0.0.0\", \"v1.2.3\", \"v10.20.30\", \"v1.4.0-beta1\", \"v1.0.0-rc.1\", \"v2.0.0-alpha.0.x\"} {\n\t\tif !IsValid(v) {\n\t\t\tt.Errorf(\"IsValid(%q) = false\", v)\n\t\t}\n\t}\n\tfor _, v := range []string{\"\", \"1.2.3\", \"v1.2\", \"v1.2.3.4\", \"v01.2.3\", \"v1.02.3\", \"v1.2.3-\", \"v1.2.3-01\", \"v1.2.3-a..b\", \"va.b.c\", \"v1.2.3-é\"} {\n\t\tif IsValid(v) {\n\t\t\tt.Errorf(\"IsValid(%q) = true\", v)\n\t\t}\n\t}\n}\n\nfunc TestCompare(t *testing.T) {\n\torder := []string{\"v0.9.9\", \"v1.0.0-alpha\", \"v1.0.0-alpha.1\", \"v1.0.0-alpha.beta\", \"v1.0.0-beta\", \"v1.0.0-beta.2\", \"v1.0.0-beta.11\", \"v1.0.0-rc.1\", \"v1.0.0\", \"v1.2.0\", \"v1.10.0\", \"v2.0.0\"}\n\tfor i := range order {\n\t\tfor j := range order {\n\t\t\twant := 0\n\t\t\tif i < j {\n\t\t\t\twant = -1\n\t\t\t} else if i > j {\n\t\t\t\twant = 1\n\t\t\t}\n\t\t\tif got := Compare(order[i], order[j]); got != want {\n\t\t\t\tt.Errorf(\"Compare(%s, %s) = %d ; attendu %d\", order[i], order[j], got, want)\n\t\t\t}\n\t\t}\n\t}\n\tif Compare(\"nope\", \"v0.0.0\") != -1 || Compare(\"v0.0.0\", \"nope\") != 1 || Compare(\"x\", \"y\") != 0 {\n\t\tt.Error(\"une version invalide doit être plus ancienne que toute version valide\")\n\t}\n}\n\nfunc TestCheckPath(t *testing.T) {\n\tok := [][2]string{{\"example.com/tax\", \"v1.4.0\"}, {\"example.com/tax\", \"v0.3.0\"}, {\"example.com/tax/v2\", \"v2.0.0\"}, {\"example.com/tax/v12\", \"v12.1.0-rc.1\"}, {\"example.com/devtools\", \"v1.0.0\"}}\n\tfor _, c := range ok {\n\t\tif err := CheckPath(c[0], c[1]); err != nil {\n\t\t\tt.Errorf(\"CheckPath(%s, %s) = %v\", c[0], c[1], err)\n\t\t}\n\t}\n\tbad := [][2]string{{\"example.com/tax\", \"v2.0.0\"}, {\"example.com/tax/v2\", \"v1.0.0\"}, {\"example.com/tax/v2\", \"v3.1.0\"}, {\"example.com/tax/v1\", \"v1.0.0\"}}\n\tfor _, c := range bad {\n\t\tif err := CheckPath(c[0], c[1]); !errors.Is(err, ErrPathMajor) {\n\t\t\tt.Errorf(\"CheckPath(%s, %s) = %v ; attendu ErrPathMajor\", c[0], c[1], err)\n\t\t}\n\t}\n\tif err := CheckPath(\"example.com/tax\", \"2.0.0\"); err == nil || errors.Is(err, ErrPathMajor) {\n\t\tt.Errorf(\"version invalide : %v\", err)\n\t}\n}\n\nfunc m(s string) Module {\n\tfor i := len(s) - 1; i >= 0; i-- {\n\t\tif s[i] == '@' {\n\t\t\treturn Module{s[:i], s[i+1:]}\n\t\t}\n\t}\n\tpanic(s)\n}\n\nfunc mods(ss ...string) []Module {\n\tvar out []Module\n\tfor _, s := range ss {\n\t\tout = append(out, m(s))\n\t}\n\treturn out\n}\n\nfunc show(l []Module) string { return fmt.Sprint(l) }\n\nfunc TestBuildListBook(t *testing.T) {\n\t// L'exemple du livre : A, B et C demandent D en v1.1.0, v1.2.0 et v1.2.3.\n\tg := Graph{\n\t\tm(\"app@\"):     mods(\"a@v1.0.0\", \"b@v1.0.0\", \"c@v1.0.0\"),\n\t\tm(\"a@v1.0.0\"): mods(\"d@v1.1.0\"),\n\t\tm(\"b@v1.0.0\"): mods(\"d@v1.2.0\"),\n\t\tm(\"c@v1.0.0\"): mods(\"d@v1.2.3\"),\n\t\tm(\"d@v1.1.0\"): nil,\n\t\tm(\"d@v1.2.0\"): nil,\n\t\tm(\"d@v1.2.3\"): nil,\n\t\tm(\"d@v1.3.0\"): nil, // existe, mais personne ne la demande\n\t}\n\tgot, err := BuildList(m(\"app@\"), g)\n\twant := mods(\"app@\", \"a@v1.0.0\", \"b@v1.0.0\", \"c@v1.0.0\", \"d@v1.2.3\")\n\tif err != nil || !slices.Equal(got, want) {\n\t\tt.Fatalf(\"BuildList = %s, %v ; attendu %s\", show(got), err, show(want))\n\t}\n}\n\nfunc TestBuildListOrdering(t *testing.T) {\n\t// Comparer des chaînes donnerait v1.9.0 > v1.10.0 ; et une pré-version précède la finale.\n\tg := Graph{\n\t\tm(\"app@\"):           mods(\"a@v1.0.0\", \"b@v1.0.0\", \"c@v1.0.0\"),\n\t\tm(\"a@v1.0.0\"):       mods(\"lib@v1.9.0\", \"rc@v1.0.0\"),\n\t\tm(\"b@v1.0.0\"):       mods(\"lib@v1.10.0\", \"rc@v1.0.0-rc.2\"),\n\t\tm(\"c@v1.0.0\"):       mods(\"lib@v1.2.0\"),\n\t\tm(\"lib@v1.9.0\"):     nil,\n\t\tm(\"lib@v1.10.0\"):    nil,\n\t\tm(\"lib@v1.2.0\"):     nil,\n\t\tm(\"rc@v1.0.0\"):      nil,\n\t\tm(\"rc@v1.0.0-rc.2\"): nil,\n\t}\n\tgot, err := BuildList(m(\"app@\"), g)\n\twant := mods(\"app@\", \"a@v1.0.0\", \"b@v1.0.0\", \"c@v1.0.0\", \"lib@v1.10.0\", \"rc@v1.0.0\")\n\tif err != nil || !slices.Equal(got, want) {\n\t\tt.Fatalf(\"BuildList = %s, %v ; attendu %s\", show(got), err, show(want))\n\t}\n}\n\nfunc TestBuildListTransitive(t *testing.T) {\n\t// Les exigences d'une version dépassée comptent aussi : x arrive par p@v1.0.0.\n\t// Les cycles entre modules sont permis ; v2 est un autre module.\n\tg := Graph{\n\t\tm(\"app@\"):          mods(\"p@v1.0.0\", \"e@v1.0.0\", \"tax@v1.1.0\", \"tax/v2@v2.0.0\"),\n\t\tm(\"p@v1.0.0\"):      mods(\"x@v1.5.0\"),\n\t\tm(\"p@v1.1.0\"):      mods(\"e@v1.0.0\"),\n\t\tm(\"e@v1.0.0\"):      mods(\"p@v1.1.0\", \"app@v0.9.0\"),\n\t\tm(\"x@v1.5.0\"):      nil,\n\t\tm(\"tax@v1.1.0\"):    nil,\n\t\tm(\"tax/v2@v2.0.0\"): mods(\"tax@v1.0.0\"),\n\t\tm(\"tax@v1.0.0\"):    nil,\n\t}\n\tgot, err := BuildList(m(\"app@\"), g)\n\twant := mods(\"app@\", \"e@v1.0.0\", \"p@v1.1.0\", \"tax@v1.1.0\", \"tax/v2@v2.0.0\", \"x@v1.5.0\")\n\tif err != nil || !slices.Equal(got, want) {\n\t\tt.Fatalf(\"BuildList = %s, %v ; attendu %s\", show(got), err, show(want))\n\t}\n}\n\nfunc TestBuildListExclude(t *testing.T) {\n\t// Depuis Go 1.16, une exigence vers une version exclue est ignorée (vérifié avec Go 1.27).\n\tg := Graph{\n\t\tm(\"app@\"):     mods(\"a@v1.0.0\", \"b@v1.0.0\", \"c@v1.0.0\"),\n\t\tm(\"a@v1.0.0\"): mods(\"d@v1.1.0\"),\n\t\tm(\"b@v1.0.0\"): mods(\"d@v1.2.3\"),\n\t\tm(\"c@v1.0.0\"): mods(\"d@v1.2.0\"),\n\t\tm(\"d@v1.1.0\"): nil,\n\t\tm(\"d@v1.2.0\"): nil,\n\t\tm(\"d@v1.2.3\"): mods(\"boom@v1.0.0\"),\n\t}\n\tgot, err := BuildList(m(\"app@\"), g, m(\"d@v1.2.3\"))\n\twant := mods(\"app@\", \"a@v1.0.0\", \"b@v1.0.0\", \"c@v1.0.0\", \"d@v1.2.0\")\n\tif err != nil || !slices.Equal(got, want) {\n\t\tt.Fatalf(\"BuildList(exclude d@v1.2.3) = %s, %v ; attendu %s\", show(got), err, show(want))\n\t}\n}\n\nfunc TestBuildListMissing(t *testing.T) {\n\tg := Graph{\n\t\tm(\"app@\"):     mods(\"a@v1.0.0\"),\n\t\tm(\"a@v1.0.0\"): mods(\"ghost@v0.1.0\"),\n\t}\n\t_, err := BuildList(m(\"app@\"), g)\n\tif !errors.Is(err, ErrMissing) {\n\t\tt.Fatalf(\"err = %v ; attendu ErrMissing\", err)\n\t}\n\tif err != nil && err.Error() != \"ghost@v0.1.0: missing go.mod\" {\n\t\tt.Errorf(\"message = %q ; attendu \\\"ghost@v0.1.0: missing go.mod\\\"\", err.Error())\n\t}\n}\n"
+    }
+   },
+   "xp": 80
+  },
+  "name": "exercise:go-ch09-l03-lab-mvs-resolver",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch09",
+   "checks": [],
+   "concepts": [
+    "go-embed",
+    "go-build-tags",
+    "go-vet-linters"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch09-l04-lab-help-system",
+   "instructions": "## Le contexte\n\nRelay est livré en un seul binaire. Son aide en ligne est donc **embarquée** dans le programme avec `//go:embed` : la bannière vient de `banner.txt`, les sujets du répertoire `help/`, et `help/_order.txt` donne l'ordre des sujets. Une commande `relay help --open` ouvre aussi la documentation dans le navigateur, avec une commande différente selon le système.\n\nCe code compile sans erreur sous Linux, et `go vet` ne dit rien. Pourtant :\n\n- la bannière est vide ;\n- `Topics()` répond `open help/_order.txt: file does not exist` ;\n- `Show(\"jobs\")` répond `open jobs.txt: file does not exist` ;\n- le binaire macOS et le binaire Windows ne compilent pas : `OpenCommand redeclared in this block`.\n\n## Ta mission\n\nTrouve et corrige les **quatre** bugs, en modifiant seulement `help.go` et `opener_unix.go`. Ne renomme et ne déplace aucun fichier.\n\nLes tests vérifient :\n\n- `Banner()` renvoie `Relay — aide` ;\n- `Topics()` renvoie `[intro jobs queues]` ;\n- `Show(\"jobs\")` renvoie le texte de `help/jobs.txt`, et `Show(\"billing\")` une erreur qui correspond à `fs.ErrNotExist` ;\n- pour `GOOS=linux`, `freebsd`, `darwin` et `windows`, **exactement un** fichier `opener_*.go` est compilé : `opener_unix.go` pour Linux et FreeBSD, `opener_darwin.go` pour macOS, `opener_windows.go` pour Windows. Le test interroge le package `go/build`, qui applique les mêmes règles que `go build`.\n\nLance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch09-l04",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Débogage : l'aide embarquée qui ne trouve rien",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "help.go": "package lab\n\nimport (\n\t\"embed\"\n\t\"strings\"\n)\n\n// go:embed banner.txt\nvar banner string\n\n//go:embed help\nvar helpFS embed.FS\n\n// Banner renvoie le titre affiché en haut de l'aide.\nfunc Banner() string { return strings.TrimSpace(banner) }\n\n// Topics renvoie les sujets dans l'ordre de help/_order.txt (un nom par ligne).\nfunc Topics() ([]string, error) {\n\tdata, err := helpFS.ReadFile(\"help/_order.txt\")\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn strings.Fields(string(data)), nil\n}\n\n// Show renvoie le texte du sujet topic, lu dans help/<topic>.txt.\nfunc Show(topic string) (string, error) {\n\tdata, err := helpFS.ReadFile(topic + \".txt\")\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\treturn strings.TrimSpace(string(data)), nil\n}\n",
+     "opener_unix.go": "package lab\n\n// OpenCommand renvoie la commande qui ouvre url dans le navigateur.\nfunc OpenCommand(url string) []string { return []string{\"xdg-open\", url} }\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "banner.txt": "Relay — aide\n",
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "help/_order.txt": "intro\njobs\nqueues\n",
+     "help/intro.txt": "Relay exécute des jobs en arrière-plan.\n",
+     "help/jobs.txt": "Un job a un identifiant et une priorité de 1 à 5.\n",
+     "help/queues.txt": "Une file range les jobs dans leur ordre d'arrivée.\n",
+     "opener_darwin.go": "package lab\n\n// OpenCommand renvoie la commande qui ouvre url dans le navigateur.\nfunc OpenCommand(url string) []string { return []string{\"open\", url} }\n",
+     "opener_windows.go": "package lab\n\n// OpenCommand renvoie la commande qui ouvre url dans le navigateur.\nfunc OpenCommand(url string) []string { return []string{\"rundll32\", \"url.dll,FileProtocolHandler\", url} }\n",
+     "tests/help_test.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"go/build\"\n\t\"io/fs\"\n\t\"slices\"\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc TestBanner(t *testing.T) {\n\tif got := Banner(); got != \"Relay — aide\" {\n\t\tt.Fatalf(\"Banner() = %q ; attendu \\\"Relay — aide\\\" (le contenu de banner.txt)\", got)\n\t}\n}\n\nfunc TestTopics(t *testing.T) {\n\tgot, err := Topics()\n\tif err != nil {\n\t\tt.Fatalf(\"Topics() : %v\", err)\n\t}\n\tif want := []string{\"intro\", \"jobs\", \"queues\"}; !slices.Equal(got, want) {\n\t\tt.Fatalf(\"Topics() = %v ; attendu %v\", got, want)\n\t}\n}\n\nfunc TestShow(t *testing.T) {\n\tgot, err := Show(\"jobs\")\n\tif err != nil {\n\t\tt.Fatalf(\"Show(\\\"jobs\\\") : %v\", err)\n\t}\n\tif !strings.HasPrefix(got, \"Un job a un identifiant\") {\n\t\tt.Fatalf(\"Show(\\\"jobs\\\") = %q\", got)\n\t}\n\tif _, err := Show(\"billing\"); !errors.Is(err, fs.ErrNotExist) {\n\t\tt.Fatalf(\"Show(\\\"billing\\\") : err = %v ; attendu une erreur fs.ErrNotExist\", err)\n\t}\n}\n\nfunc TestOpenerPerPlatform(t *testing.T) {\n\twant := map[string]string{\n\t\t\"linux\":   \"opener_unix.go\",\n\t\t\"freebsd\": \"opener_unix.go\",\n\t\t\"darwin\":  \"opener_darwin.go\",\n\t\t\"windows\": \"opener_windows.go\",\n\t}\n\tfor goos, file := range want {\n\t\tctx := build.Default\n\t\tctx.GOOS, ctx.GOARCH, ctx.CgoEnabled = goos, \"amd64\", false\n\t\tp, err := ctx.ImportDir(\".\", 0)\n\t\tif err != nil {\n\t\t\tt.Fatalf(\"GOOS=%s : %v\", goos, err)\n\t\t}\n\t\tvar openers []string\n\t\tfor _, f := range p.GoFiles {\n\t\t\tif strings.HasPrefix(f, \"opener_\") {\n\t\t\t\topeners = append(openers, f)\n\t\t\t}\n\t\t}\n\t\tif !slices.Equal(openers, []string{file}) {\n\t\t\tt.Errorf(\"GOOS=%s compile %v ; attendu seulement %s (sinon OpenCommand est déclarée deux fois)\", goos, openers, file)\n\t\t}\n\t}\n}\n"
+    }
+   },
+   "xp": 80
+  },
+  "name": "exercise:go-ch09-l04-lab-help-system",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch09",
+   "checks": [],
+   "concepts": [
+    "go-embed",
+    "go-init",
+    "go-module-layout",
+    "go-buildinfo",
+    "go-doc-comments"
+   ],
+   "debrief": "",
+   "difficulty": 4,
+   "id": "go-ch09-project",
+   "instructions": "## Contexte\n\nRelay part en production, et trois problèmes apparaissent :\n\n- lancé depuis `/usr/local/bin`, il s'arrête aussitôt : `open config/defaults/relay.json: no such file or directory`. Il lit ses valeurs par défaut sur le disque, avec un chemin relatif ;\n- les drivers de file vivent dans une map globale remplie par `init`. Les tests ne peuvent pas en avoir deux versions, et un doublon fait paniquer le programme au démarrage ;\n- l'équipe sécurité demande quelle version tourne, et avec quelles dépendances. Personne ne sait répondre.\n\nLe module est découpé en trois packages : `lab/config`, `lab/drivers` et le package racine `lab`.\n\n## Jalon 1 : une configuration embarquée (`config/config.go`)\n\n- **`Defaults()`** renvoie le contenu de `config/defaults/relay.json`, **embarqué** dans le binaire avec `//go:embed`. Les tests l'appellent depuis un autre répertoire.\n- **`Load(fsys fs.FS)`** part de `Defaults()` et applique chaque fichier `conf.d/*.json` de `fsys`, **dans l'ordre alphabétique** :\n  - un fichier ne remplace que les champs qu'il contient : `{\"workers\": 8}` garde `queue` et `retries` ;\n  - un fichier dont le nom commence par `_` est désactivé ;\n  - un champ inconnu (`{\"worker\": 8}`) est une erreur. Toute erreur d'un fichier commence par son chemin : `conf.d/50-bad.json: json: unknown field \"worker\"` ;\n  - un `fsys` sans `conf.d` donne les valeurs par défaut ;\n  - si `Workers` vaut moins de 1 à la fin, renvoie une erreur qui enveloppe `ErrInvalid`.\n\n## Jalon 2 : un registre explicite, sans init (`drivers/drivers.go`)\n\nSupprime la map globale et la fonction `init`. À la place :\n\n- **`Registry`**, dont la **valeur zéro** fonctionne et qui supporte des appels concurrents ;\n- **`(*Registry).Register(name, f)`** : un nom déjà pris renvoie `a: driver already registered`, qui enveloppe **`ErrDuplicate`**, au lieu de paniquer ;\n- **`(*Registry).Names()`** : les noms, triés ;\n- **`(*Registry).Open(name, cfg)`** : un nom inconnu renvoie une erreur qui enveloppe **`ErrUnknown`** et liste les drivers disponibles : `\"redis\" (available: log, memory)` ;\n- **`Builtin()`** renvoie un **nouveau** registre qui contient `memory` et `log`.\n\nUn test parcourt tout le module : aucun fichier ne doit plus déclarer de fonction `init`.\n\n## Jalon 3 : un binaire qui dit ce qu'il est (`version.go`, `relay.go`)\n\n- **`Version(bi *debug.BuildInfo)`**, dans cet ordre de priorité :\n  1. la variable `version` si elle n'est pas vide (remplie par `go build -ldflags \"-X lab.version=v1.4.2\"`) ;\n  2. `bi.Main.Version` si elle n'est ni vide ni `(devel)` (cas d'un `go install module@v1.3.0`) ;\n  3. sinon `dev`, suivi de `+` et des 7 premiers caractères du réglage `vcs.revision` s'il existe, puis de `-dirty` si `vcs.modified` vaut `true`. Un `bi` nil donne `dev`.\n- **`About(bi)`** renvoie le rapport de `relay version -m` :\n  ```\n  relay v2.1.0\n  go 1.27.2\n  dep example.com/add v1.0.1 => ./add\n  dep github.com/acme/tax v1.2.0 => github.com/me/tax v1.2.1\n  dep github.com/zeta/log v1.0.0\n  ```\n  Les dépendances sont triées par chemin, **sans modifier** `bi.Deps`. Un remplacement s'affiche après `=>`, avec sa version s'il en a une.\n- **`New(fsys, reg)`** reçoit le registre au lieu d'utiliser un état global.\n\nLance `go test ./... -run TestM1` (puis `TestM2`, `TestM3`) pour valider jalon par jalon.\n\n### Pour réfléchir\n\n1. Pourquoi `Builtin()` crée-t-elle un nouveau registre à chaque appel, plutôt que de renvoyer une variable de package ?\n2. Le livre déconseille `init`. Qu'est-ce que `New(fsys, reg)` rend visible, que `init` cachait ?\n3. Laravel Go exige que chaque package soit listé dans `bootstrap/app.go` pour « garder le démarrage transparent ». En quoi est-ce le même choix que ton registre ?\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [
+    {
+     "goal": "Embarquer defaults/relay.json avec //go:embed, puis appliquer les fichiers conf.d/*.json d'un fs.FS dans l'ordre de leurs noms, en ignorant ceux qui commencent par _, en refusant les champs inconnus et en citant le fichier fautif.",
+     "id": "m1",
+     "review": false,
+     "tests": "go test ./... -run TestM1",
+     "title": "Une configuration embarquée"
+    },
+    {
+     "goal": "Remplacer la map globale remplie par init par un type Registry dont la valeur zéro fonctionne, sûr en concurrence, avec des erreurs ErrDuplicate et ErrUnknown, et une fonction Builtin qui crée un registre neuf à chaque appel.",
+     "id": "m2",
+     "review": false,
+     "tests": "go test ./... -run TestM2",
+     "title": "Un registre explicite, sans init"
+    },
+    {
+     "goal": "Écrire Version et About à partir de runtime/debug.BuildInfo (ldflags, version du module, révision Git), et faire recevoir le registre à New.",
+     "id": "m3",
+     "review": true,
+     "tests": "go test ./... -run TestM3",
+     "title": "Un binaire qui dit ce qu'il est"
+    }
+   ],
+   "palette": [],
+   "role": "project",
+   "rubric": [],
+   "source": null,
+   "title": "Relay : un binaire qui se suffit à lui-même",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "config/config.go": "// Package config charge la configuration de Relay.\npackage config\n\nimport (\n\t\"encoding/json\"\n\t\"errors\"\n\t\"io/fs\"\n\t\"os\"\n)\n\n// Config est la configuration de Relay.\ntype Config struct {\n\tWorkers int    `json:\"workers\"`\n\tQueue   string `json:\"queue\"`\n\tRetries int    `json:\"retries\"`\n}\n\n// ErrInvalid signale une configuration finale incohérente.\nvar ErrInvalid = errors.New(\"invalid config\")\n\n// Defaults lit les valeurs par défaut.\n// TODO (M1) : ce chemin n'existe que si le programme est lancé depuis la racine du dépôt.\nfunc Defaults() (Config, error) {\n\tdata, err := os.ReadFile(\"config/defaults/relay.json\")\n\tif err != nil {\n\t\treturn Config{}, err\n\t}\n\tvar c Config\n\terr = json.Unmarshal(data, &c)\n\treturn c, err\n}\n\n// Load applique les fichiers conf.d/*.json de fsys aux valeurs par défaut.\n// TODO (M1)\nfunc Load(fsys fs.FS) (Config, error) {\n\treturn Defaults()\n}\n",
+     "drivers/drivers.go": "// Package drivers fournit les files de Relay.\npackage drivers\n\nimport (\n\t\"errors\"\n\t\"sync\"\n\n\t\"lab/config\"\n)\n\n// Driver est une file de jobs.\ntype Driver interface {\n\tName() string\n\tPush(job string) error\n}\n\n// Factory crée un driver à partir de la configuration.\ntype Factory func(cfg config.Config) (Driver, error)\n\n// TODO (M2) : un état global rempli par init, partagé par tout le programme.\nvar factories = map[string]Factory{}\n\nfunc init() {\n\tRegister(\"memory\", func(config.Config) (Driver, error) { return &Memory{}, nil })\n\tRegister(\"log\", func(config.Config) (Driver, error) { return &Log{}, nil })\n}\n\n// Register ajoute un driver.\nfunc Register(name string, f Factory) {\n\tif _, ok := factories[name]; ok {\n\t\tpanic(\"driver already registered: \" + name)\n\t}\n\tfactories[name] = f\n}\n\n// Open crée le driver name.\nfunc Open(name string, cfg config.Config) (Driver, error) {\n\tf, ok := factories[name]\n\tif !ok {\n\t\treturn nil, errors.New(\"unknown driver\")\n\t}\n\treturn f(cfg)\n}\n\n// Memory garde les jobs en mémoire.\ntype Memory struct {\n\tmu   sync.Mutex\n\tJobs []string\n}\n\n// Name renvoie \"memory\".\nfunc (m *Memory) Name() string { return \"memory\" }\n\n// Push ajoute job à la file.\nfunc (m *Memory) Push(job string) error {\n\tm.mu.Lock()\n\tdefer m.mu.Unlock()\n\tm.Jobs = append(m.Jobs, job)\n\treturn nil\n}\n\n// Log écrit chaque job dans Lines au lieu de l'exécuter.\ntype Log struct {\n\tLines []string\n}\n\n// Name renvoie \"log\".\nfunc (l *Log) Name() string { return \"log\" }\n\n// Push enregistre une ligne pour job.\nfunc (l *Log) Push(job string) error {\n\tl.Lines = append(l.Lines, \"push \"+job)\n\treturn nil\n}\n",
+     "relay.go": "// Package lab assemble Relay : configuration, registre de drivers et informations de version.\npackage lab\n\nimport (\n\t\"io/fs\"\n\n\t\"lab/config\"\n\t\"lab/drivers\"\n)\n\n// App est une instance de Relay prête à recevoir des jobs.\ntype App struct {\n\tConfig config.Config\n\tQueue  drivers.Driver\n}\n\n// New charge la configuration depuis fsys et ouvre le driver qu'elle demande.\n// TODO (M3) : recevoir le registre en paramètre.\nfunc New(fsys fs.FS) (*App, error) {\n\tcfg, err := config.Load(fsys)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tq, err := drivers.Open(cfg.Queue, cfg)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn &App{Config: cfg, Queue: q}, nil\n}\n",
+     "version.go": "package lab\n\nimport \"runtime/debug\"\n\n// version est remplie à la construction : go build -ldflags \"-X lab.version=v1.4.2\".\nvar version = \"\"\n\n// Version renvoie la version de Relay.\n// TODO (M3)\nfunc Version(bi *debug.BuildInfo) string {\n\treturn \"dev\"\n}\n\n// About renvoie le rapport de `relay version -m`.\n// TODO (M3)\nfunc About(bi *debug.BuildInfo) string {\n\treturn \"\"\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "config/defaults/relay.json": "{\n  \"workers\": 4,\n  \"queue\": \"memory\",\n  \"retries\": 3\n}\n",
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/config/config_test.go": "package config\n\nimport (\n\t\"errors\"\n\t\"os\"\n\t\"strings\"\n\t\"testing\"\n\t\"testing/fstest\"\n)\n\nfunc TestM1Defaults(t *testing.T) {\n\t// Depuis un autre répertoire : seules des valeurs embarquées dans le binaire sont encore lisibles.\n\twd, _ := os.Getwd()\n\tif err := os.Chdir(t.TempDir()); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tdefer os.Chdir(wd)\n\tc, err := Defaults()\n\tif err != nil {\n\t\tt.Fatalf(\"Defaults() depuis un autre répertoire : %v (les valeurs par défaut doivent être embarquées)\", err)\n\t}\n\tif want := (Config{Workers: 4, Queue: \"memory\", Retries: 3}); c != want {\n\t\tt.Fatalf(\"Defaults() = %+v ; attendu %+v\", c, want)\n\t}\n}\n\nfunc TestM1Load(t *testing.T) {\n\tfsys := fstest.MapFS{\n\t\t\"conf.d/10-workers.json\": {Data: []byte(`{\"workers\": 8}`)},\n\t\t\"conf.d/20-queue.json\":   {Data: []byte(`{\"queue\": \"log\", \"retries\": 1}`)},\n\t\t\"conf.d/30-retries.json\": {Data: []byte(`{\"retries\": 5}`)},\n\t\t\"conf.d/_40-off.json\":    {Data: []byte(`{\"workers\": 99}`)},\n\t\t\"conf.d/notes.txt\":       {Data: []byte(`pas du JSON`)},\n\t\t\"other/ignored.json\":     {Data: []byte(`{\"workers\": 77}`)},\n\t}\n\tc, err := Load(fsys)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif want := (Config{Workers: 8, Queue: \"log\", Retries: 5}); c != want {\n\t\tt.Fatalf(\"Load = %+v ; attendu %+v (ordre des noms, champs absents conservés, fichiers _ ignorés)\", c, want)\n\t}\n}\n\nfunc TestM1LoadNoOverrides(t *testing.T) {\n\tc, err := Load(fstest.MapFS{})\n\tif err != nil {\n\t\tt.Fatalf(\"Load sans conf.d : %v\", err)\n\t}\n\tif c != (Config{Workers: 4, Queue: \"memory\", Retries: 3}) {\n\t\tt.Fatalf(\"Load sans conf.d = %+v\", c)\n\t}\n}\n\nfunc TestM1Errors(t *testing.T) {\n\tcases := map[string]string{\n\t\t`{\"worker\": 8}`: \"unknown field\",\n\t\t`{\"workers\": 8`: \"unexpected EOF\",\n\t\t`{\"queue\": 12}`: \"cannot unmarshal\",\n\t}\n\tfor data, msg := range cases {\n\t\t_, err := Load(fstest.MapFS{\"conf.d/50-bad.json\": {Data: []byte(data)}})\n\t\tif err == nil || !strings.HasPrefix(err.Error(), \"conf.d/50-bad.json: \") || !strings.Contains(err.Error(), msg) {\n\t\t\tt.Errorf(\"Load(%s) : err = %v ; attendu \\\"conf.d/50-bad.json: …%s…\\\"\", data, err, msg)\n\t\t}\n\t}\n\t_, err := Load(fstest.MapFS{\"conf.d/z.json\": {Data: []byte(`{\"workers\": 0}`)}})\n\tif !errors.Is(err, ErrInvalid) {\n\t\tt.Errorf(\"workers = 0 : err = %v ; attendu ErrInvalid\", err)\n\t}\n}\n",
+     "tests/drivers/drivers_test.go": "package drivers\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"go/ast\"\n\t\"go/parser\"\n\t\"go/token\"\n\t\"io/fs\"\n\t\"path/filepath\"\n\t\"slices\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\n\t\"lab/config\"\n)\n\nfunc TestM2Registry(t *testing.T) {\n\tvar r Registry // la valeur zéro doit être utilisable\n\tf := func(config.Config) (Driver, error) { return &Memory{}, nil }\n\tif err := r.Register(\"b\", f); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif err := r.Register(\"a\", f); err != nil {\n\t\tt.Fatal(err)\n\t}\n\terr := r.Register(\"a\", f)\n\tif !errors.Is(err, ErrDuplicate) || err.Error() != \"a: driver already registered\" {\n\t\tt.Fatalf(\"doublon : err = %v ; attendu \\\"a: driver already registered\\\" qui enveloppe ErrDuplicate\", err)\n\t}\n\tif got := r.Names(); !slices.Equal(got, []string{\"a\", \"b\"}) {\n\t\tt.Fatalf(\"Names() = %v\", got)\n\t}\n}\n\nfunc TestM2Open(t *testing.T) {\n\tr := Builtin()\n\td, err := r.Open(\"memory\", config.Config{})\n\tif err != nil || d.Name() != \"memory\" {\n\t\tt.Fatalf(\"Open(memory) = %v, %v\", d, err)\n\t}\n\t_, err = r.Open(\"redis\", config.Config{})\n\tif !errors.Is(err, ErrUnknown) || !strings.Contains(err.Error(), `\"redis\" (available: log, memory)`) {\n\t\tt.Fatalf(\"Open(redis) : err = %v ; attendu ErrUnknown et la liste des drivers\", err)\n\t}\n}\n\nfunc TestM2Independent(t *testing.T) {\n\ta, b := Builtin(), Builtin()\n\tif err := a.Register(\"redis\", func(config.Config) (Driver, error) { return nil, nil }); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif slices.Contains(b.Names(), \"redis\") {\n\t\tt.Fatal(\"deux registres partagent leurs drivers : pas d'état global\")\n\t}\n}\n\nfunc TestM2Concurrent(t *testing.T) {\n\tr := Builtin()\n\tvar wg sync.WaitGroup\n\tfor i := range 50 {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tr.Register(fmt.Sprint(\"d\", i), func(config.Config) (Driver, error) { return &Memory{}, nil })\n\t\t\tr.Names()\n\t\t}()\n\t}\n\twg.Wait()\n\tif n := len(r.Names()); n != 52 {\n\t\tt.Fatalf(\"%d drivers après 50 Register concurrents ; attendu 52\", n)\n\t}\n}\n\nfunc TestM2NoInit(t *testing.T) {\n\terr := filepath.WalkDir(\"..\", func(p string, d fs.DirEntry, err error) error {\n\t\tif err != nil || d.IsDir() || !strings.HasSuffix(p, \".go\") || strings.HasSuffix(p, \"_test.go\") {\n\t\t\treturn err\n\t\t}\n\t\tf, err := parser.ParseFile(token.NewFileSet(), p, nil, 0)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tfor _, decl := range f.Decls {\n\t\t\tif fd, ok := decl.(*ast.FuncDecl); ok && fd.Recv == nil && fd.Name.Name == \"init\" {\n\t\t\t\tt.Errorf(\"%s déclare une fonction init : construis le registre explicitement\", p)\n\t\t\t}\n\t\t}\n\t\treturn nil\n\t})\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n}\n",
+     "tests/relay_test.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"runtime/debug\"\n\t\"strings\"\n\t\"testing\"\n\t\"testing/fstest\"\n\n\t\"lab/drivers\"\n)\n\nfunc TestM3Version(t *testing.T) {\n\trev := []debug.BuildSetting{{Key: \"vcs.revision\", Value: \"0123456789abcdef\"}, {Key: \"vcs.modified\", Value: \"true\"}}\n\tcases := []struct {\n\t\tname, ldflags string\n\t\tbi            *debug.BuildInfo\n\t\twant          string\n\t}{\n\t\t{\"ldflags\", \"v1.4.2\", &debug.BuildInfo{Main: debug.Module{Version: \"v1.0.0\"}}, \"v1.4.2\"},\n\t\t{\"module\", \"\", &debug.BuildInfo{Main: debug.Module{Version: \"v1.3.0\"}}, \"v1.3.0\"},\n\t\t{\"devel+git\", \"\", &debug.BuildInfo{Main: debug.Module{Version: \"(devel)\"}, Settings: rev}, \"dev+0123456-dirty\"},\n\t\t{\"clean\", \"\", &debug.BuildInfo{Main: debug.Module{Version: \"(devel)\"}, Settings: rev[:1]}, \"dev+0123456\"},\n\t\t{\"short rev\", \"\", &debug.BuildInfo{Settings: []debug.BuildSetting{{Key: \"vcs.revision\", Value: \"abc\"}}}, \"dev+abc\"},\n\t\t{\"nothing\", \"\", &debug.BuildInfo{}, \"dev\"},\n\t\t{\"nil\", \"\", nil, \"dev\"},\n\t}\n\tdefer func(v string) { version = v }(version)\n\tfor _, c := range cases {\n\t\tversion = c.ldflags\n\t\tif got := Version(c.bi); got != c.want {\n\t\t\tt.Errorf(\"%s : Version = %q ; attendu %q\", c.name, got, c.want)\n\t\t}\n\t}\n}\n\nfunc TestM3About(t *testing.T) {\n\tbi := &debug.BuildInfo{\n\t\tGoVersion: \"go1.27.2\",\n\t\tMain:      debug.Module{Path: \"lab\", Version: \"v2.1.0\"},\n\t\tDeps: []*debug.Module{\n\t\t\t{Path: \"github.com/zeta/log\", Version: \"v1.0.0\"},\n\t\t\t{Path: \"example.com/add\", Version: \"v1.0.1\", Replace: &debug.Module{Path: \"./add\"}},\n\t\t\t{Path: \"github.com/acme/tax\", Version: \"v1.2.0\", Replace: &debug.Module{Path: \"github.com/me/tax\", Version: \"v1.2.1\"}},\n\t\t},\n\t}\n\twant := \"relay v2.1.0\\ngo 1.27.2\\n\" +\n\t\t\"dep example.com/add v1.0.1 => ./add\\n\" +\n\t\t\"dep github.com/acme/tax v1.2.0 => github.com/me/tax v1.2.1\\n\" +\n\t\t\"dep github.com/zeta/log v1.0.0\\n\"\n\tdefer func(v string) { version = v }(version)\n\tversion = \"\"\n\tif got := About(bi); got != want {\n\t\tt.Fatalf(\"About =\\n%s\\nattendu\\n%s\", got, want)\n\t}\n\tif bi.Deps[0].Path != \"github.com/zeta/log\" {\n\t\tt.Fatal(\"About ne doit pas trier bi.Deps sur place\")\n\t}\n\tif real, ok := debug.ReadBuildInfo(); ok && !strings.HasPrefix(About(real), \"relay \") {\n\t\tt.Fatal(\"About(debug.ReadBuildInfo()) doit commencer par \\\"relay \\\"\")\n\t}\n}\n\nfunc TestM3New(t *testing.T) {\n\tapp, err := New(fstest.MapFS{\"conf.d/a.json\": {Data: []byte(`{\"queue\": \"log\"}`)}}, drivers.Builtin())\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif app.Queue.Name() != \"log\" || app.Config.Workers != 4 {\n\t\tt.Fatalf(\"New = %+v\", app)\n\t}\n\t_, err = New(fstest.MapFS{\"conf.d/a.json\": {Data: []byte(`{\"queue\": \"redis\"}`)}}, drivers.Builtin())\n\tif !errors.Is(err, drivers.ErrUnknown) {\n\t\tt.Fatalf(\"queue redis : err = %v ; attendu drivers.ErrUnknown\", err)\n\t}\n}\n"
+    }
+   },
+   "xp": 260
+  },
+  "name": "exercise:go-ch09-project",
+  "status": 200
+ },
+ {
+  "body": {
    "chapter_id": "go-ch10",
    "checks": [],
    "concepts": [
@@ -131505,9 +133202,26 @@
         "title": "Les erreurs"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch09",
+        "lesson_count": 4,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "go-ch09",
+         "labs_passed": 0,
+         "labs_total": 4,
+         "lessons_done": 0,
+         "lessons_total": 4,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 22,
+         "score": 0,
+         "unlocked": false
+        },
         "slug": "09-modules-tooling",
-        "title": "Modules et outillage"
+        "subtitle": "Découper un module en packages, choisir et publier des versions, et se servir de la chaîne d'outils de Go comme d'une équipe de relecteurs",
+        "title": "Modules, packages et outillage"
        }
       ],
       "id": "go-idiomatic",
@@ -132381,6 +134095,20 @@
      "mastered": false,
      "quiz_correct": 0,
      "quiz_total": 20,
+     "score": 0,
+     "unlocked": false
+    },
+    "go-ch09": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "go-ch09",
+     "labs_passed": 0,
+     "labs_total": 4,
+     "lessons_done": 0,
+     "lessons_total": 4,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 22,
      "score": 0,
      "unlocked": false
     },

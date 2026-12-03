@@ -1,0 +1,12 @@
+id: go-ch09-l04-lab-help-system
+title: "Débogage : l'aide embarquée qui ne trouve rien"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["help.go", "opener_unix.go"]
+concepts: [go-embed, go-build-tags, go-vet-linters]
+verified: { at: 2026-12-03, solution: pass, starter: fail }
