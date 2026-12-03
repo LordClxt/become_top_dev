@@ -1,0 +1,80 @@
+id: go-ch11-l03-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quelle étiquette écrit le champ sous le nom customer_id et l'omet quand il vaut \"\" ?"
+    choices:
+      - "`json:customer_id,omitempty`"
+      - "`json:\"customer_id,omitempty\"`"
+      - "`json:\"customer_id\" omitempty`"
+      - "`json:\"customer_id\",omitempty`"
+    answer: 1
+    explanation: "Les options suivent le nom, dans les mêmes guillemets, séparées par des virgules. Les autres formes sont mal écrites : go vet les signale."
+    concept: go-json-struct-tags
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"encoding/json"
+      	"fmt"
+      	"strings"
+      )
+
+      type P struct {
+      	Name string `json:"name"`
+      	Age  int    `json:"age"`
+      }
+
+      func main() {
+      	dec := json.NewDecoder(strings.NewReader(`{"name":"Fred","age":40} {"name":"Mary"}`))
+      	var p P
+      	for dec.Decode(&p) == nil {
+      		fmt.Println(p.Name, p.Age)
+      	}
+      }
+    answer: |
+      Fred 40
+      Mary 40
+    explanation: "Decode ne touche que les champs présents : réutiliser la même variable garde l'âge de Fred pour Mary. Déclare une nouvelle variable à chaque tour, comme dans le lab."
+    concept: go-json-streams
+    difficulty: 3
+  - id: q3
+    type: single
+    prompt: "Pourquoi `type dup Order` évite-t-il la récursion dans MarshalJSON ?"
+    choices:
+      - "dup est un alias, il partage tout avec Order"
+      - "Un type défini à partir d'Order a les mêmes champs mais aucune de ses méthodes, donc pas de MarshalJSON"
+      - "dup est privé, json.Marshal ne le voit pas"
+      - "Go détecte la récursion grâce au nom"
+    answer: 1
+    explanation: "type dup Order crée un nouveau type (pas un alias, qui s'écrirait type dup = Order) : mêmes champs, méthodes non héritées."
+    concept: go-json-custom-marshal
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Quelles affirmations sur encoding/json sont vraies ?"
+    choices:
+      - "Unmarshal ignore les champs inconnus par défaut"
+      - "Un champ non exporté est ignoré, même avec une étiquette"
+      - "omitempty omet un time.Time à zéro"
+      - "Un nombre JSON lu dans un any devient un float64"
+    answer: [0, 1, 3]
+    explanation: "omitempty n'omet pas une struct à zéro ; omitzero (Go 1.24) le fait."
+    concept: go-json-marshal
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Quand utiliser map[string]any pour lire du JSON ?"
+    choices:
+      - "Toujours, pour être indépendant du format"
+      - "Pour explorer un format inconnu, avant d'écrire une struct"
+      - "Pour les gros flux, car c'est plus rapide"
+      - "Jamais : Go l'interdit"
+    answer: 1
+    explanation: "Les types documentent les données attendues. Une map oblige à des assertions de type partout et perd les vérifications."
+    concept: go-json-wire-types
+    difficulty: 1

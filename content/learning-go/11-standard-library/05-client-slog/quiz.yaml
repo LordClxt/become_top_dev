@@ -1,0 +1,78 @@
+id: go-ch11-l05-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Combien de `*http.Client` un service devrait-il créer pour appeler la même API depuis 50 goroutines ?"
+    choices:
+      - "Un par goroutine, car un client n'est pas sûr en concurrence"
+      - "Un seul, partagé : il gère plusieurs requêtes simultanées et réutilise ses connexions"
+      - "Un par requête, pour isoler les délais"
+      - "Aucun : http.DefaultClient suffit"
+    answer: 1
+    explanation: "Le livre : « You need to create only a single http.Client for your entire program, as it properly handles multiple simultaneous requests across goroutines ». Un client par requête perd le pool de connexions."
+    concept: go-http-client
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Où placer `defer res.Body.Close()` ?"
+    choices:
+      - "À la fin de la fonction, après le décodage"
+      - "Juste après avoir vérifié que l'erreur de client.Do est nil, avant de tester le statut"
+      - "Avant client.Do"
+      - "Seulement si res.StatusCode vaut 200"
+    answer: 1
+    explanation: "Avant l'erreur, res est nil. Après le test du statut, les retours anticipés ne fermeraient pas le corps, et la connexion resterait bloquée."
+    concept: go-http-body-close
+    difficulty: 2
+  - id: q3
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"log/slog"
+      	"os"
+      )
+
+      func main() {
+      	log := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+      		ReplaceAttr: func(groups []string, a slog.Attr) slog.Attr {
+      			if a.Key == slog.TimeKey {
+      				return slog.Attr{}
+      			}
+      			return a
+      		},
+      	}))
+      	log = log.With("request_id", "r7")
+      	log.Warn("retry", slog.Group("job", slog.String("id", "j1"), slog.Int("tries", 2)))
+      }
+    answer: |
+      {"level":"WARN","msg":"retry","request_id":"r7","job":{"id":"j1","tries":2}}
+    explanation: "With ajoute request_id à chaque ligne. En JSON, un groupe devient un objet imbriqué ; en texte, il donnerait job.id=j1 job.tries=2."
+    concept: go-slog-attrs
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Lesquelles de ces situations font renvoyer une erreur non nil par `client.Do` ?"
+    choices:
+      - "Le serveur répond 500"
+      - "Le délai du client expire avant les en-têtes"
+      - "Le serveur répond 404"
+      - "Le serveur redirige 11 fois de suite"
+    answer: [1, 3]
+    explanation: "Do échoue quand aucune réponse finale n'arrive : délai, réseau, annulation, ou plus de 10 redirections (stopped after 10 redirects). Un 404 ou un 500 est une réponse : teste res.StatusCode."
+    concept: go-http-client
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Tu veux activer les messages Debug d'un service en production, sans le redémarrer. Que prévois-tu au démarrage ?"
+    choices:
+      - "Un `slog.LevelVar` passé dans `HandlerOptions.Level`, que l'on modifie ensuite avec Set"
+      - "Deux loggers, et une variable globale pour choisir"
+      - "`slog.SetDefault` à chaque requête"
+      - "Rien : slog lit la variable d'environnement LOG_LEVEL"
+    answer: 0
+    explanation: "Le handler consulte le LevelVar à chaque message. Vérifié avec Go 1.27 : un Debug écrit avant Set est filtré, celui écrit après apparaît. slog ne lit aucune variable d'environnement : ce sont des frameworks comme Laravel Go qui le font."
+    concept: go-slog-handler
+    difficulty: 3

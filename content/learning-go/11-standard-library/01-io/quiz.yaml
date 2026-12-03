@@ -1,0 +1,74 @@
+id: go-ch11-l01-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Un Read renvoie `n = 5` et `err = io.EOF`. Que fais-tu ?"
+    choices:
+      - "J'ignore les 5 octets : il y a une erreur"
+      - "Je traite les 5 octets, puis je termine la lecture normalement"
+      - "Je relance Read jusqu'à obtenir une erreur nil"
+      - "Je renvoie io.EOF à l'appelant comme un échec"
+    answer: 1
+    explanation: "Les octets reçus avec une erreur sont valides. io.EOF signale la fin normale du flux."
+    concept: go-io-reader-writer
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"bytes"
+      	"fmt"
+      	"io"
+      	"strings"
+      )
+
+      func main() {
+      	var log bytes.Buffer
+      	r := io.TeeReader(strings.NewReader("relay"), &log)
+      	buf := make([]byte, 3)
+      	n, _ := r.Read(buf)
+      	fmt.Println(n, string(buf[:n]), log.String())
+      }
+    answer: "3 rel rel"
+    explanation: "TeeReader écrit dans log exactement ce qui a été lu, au fil des appels : après un Read de 3 octets, le journal contient « rel »."
+    concept: go-io-helpers
+    difficulty: 2
+  - id: q3
+    type: multiple
+    prompt: "Quelles signatures acceptent un fichier, une chaîne, un corps de requête HTTP et un flux gzip ?"
+    choices:
+      - "func Import(r io.Reader) error"
+      - "func Import(f *os.File) error"
+      - "func Import(data []byte) error (avec io.ReadAll avant l'appel)"
+      - "func Import(rc io.ReadCloser) error"
+    answer: [0, 2]
+    explanation: "io.Reader accepte toutes ces sources directement. Un []byte aussi, mais au prix de tout charger en mémoire. *os.File exclut les autres sources, et io.ReadCloser exclut un strings.Reader sans io.NopCloser."
+    concept: go-io-reader-writer
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Ta boucle `for sc.Scan() { … }` s'arrête après 3 lignes sur 10. Que vérifies-tu d'abord ?"
+    choices:
+      - "sc.Err() : une ligne trop longue (plus de 64 Kio par défaut) ou une erreur de lecture arrête Scan"
+      - "Le nombre de goroutines"
+      - "Rien : Scan s'arrête toujours à la troisième ligne vide"
+      - "La taille du fichier avec os.Stat"
+    answer: 0
+    explanation: "Scan renvoie false à la fin du flux comme en cas d'erreur. Seul sc.Err() les distingue ; une ligne trop longue donne « bufio.Scanner: token too long »."
+    concept: go-bufio
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Quelle est la place idiomatique de `defer f.Close()` ?"
+    choices:
+      - "Avant os.Open, pour ne pas l'oublier"
+      - "Juste après la vérification de l'erreur d'os.Open"
+      - "À la fin de la fonction"
+      - "Dans un init"
+    answer: 1
+    explanation: "Avant la vérification, f peut être nil. Juste après, la fermeture est garantie quel que soit le chemin de sortie."
+    concept: go-io-closer
+    difficulty: 1

@@ -1,0 +1,12 @@
+id: go-ch11-assignment
+title: "Les exercices du livre : un serveur qui donne l'heure"
+kind: code
+language: go
+difficulty: 3
+xp: 150
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["timeserver.go"]
+concepts: [go-http-servemux, go-http-middleware, go-time-layout, go-json-struct-tags, go-slog]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

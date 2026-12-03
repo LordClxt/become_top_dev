@@ -1,0 +1,6 @@
+id: go-ch11-connection-pool
+concept: go-http-body-close
+format: interactive
+justification: "L'effet d'un corps non fermé est invisible dans le code : la requête réussit, et ce sont les connexions et les goroutines qui s'accumulent ailleurs. Choisir ce que l'on fait du corps et sa taille, puis voir dix requêtes réutiliser ou ouvrir des connexions, rend visible la fuite et la limite de 256 Kio que Close lit lui-même."
+entry: ConnectionPool.tsx
+status: built

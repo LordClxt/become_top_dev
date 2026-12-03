@@ -1,0 +1,12 @@
+id: go-ch11-l03-lab-order-json
+title: "Le format JSON d'un partenaire, sans salir le modèle"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["order.go"]
+concepts: [go-json-struct-tags, go-json-custom-marshal, go-json-streams]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

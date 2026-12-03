@@ -1,0 +1,6 @@
+id: go-ch11-middleware-onion
+concept: go-http-middleware
+format: interactive
+justification: "L'ordre des middlewares change ce qui est journalisé, protégé ou rattrapé, et cet ordre est difficile à suivre dans des appels imbriqués. Réordonner quatre middlewares, envoyer une requête sans jeton ou un handler qui panique, et voir la trace aller-retour avec la réponse finale montre l'oignon couche par couche."
+entry: MiddlewareOnion.tsx
+status: built

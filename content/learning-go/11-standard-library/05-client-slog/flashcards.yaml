@@ -1,0 +1,33 @@
+cards:
+  - id: fc1
+    front: "Pourquoi éviter http.Get et http.DefaultClient en production ?"
+    back: "DefaultClient a Timeout = 0 : aucun délai. Un serveur qui ne répond plus bloque l'appel indéfiniment."
+    concept: go-http-client-timeout
+  - id: fc2
+    front: "Les trois étapes d'un appel HTTP en Go ?"
+    back: "http.NewRequestWithContext(ctx, méthode, url, corps), puis client.Do(req), puis defer res.Body.Close() juste après le test de l'erreur."
+    concept: go-http-client
+  - id: fc3
+    front: "client.Do renvoie err == nil. La requête a-t-elle réussi ?"
+    back: "Pas forcément : une réponse est arrivée. 404 et 500 ne sont pas des erreurs de Do ; teste res.StatusCode."
+    concept: go-http-client
+  - id: fc4
+    front: "Que couvre Client.Timeout ?"
+    back: "Toute la requête : connexion, redirections, en-têtes et lecture du corps. Le chronomètre continue après le retour de Do."
+    concept: go-http-client-timeout
+  - id: fc5
+    front: "Que coûte un res.Body jamais fermé ?"
+    back: "Une connexion qui ne retourne pas au pool, et ses goroutines, jusqu'à la fin du programme. Mesuré : 100 requêtes, 300 goroutines de plus."
+    concept: go-http-body-close
+  - id: fc6
+    front: "slog : handler ou logger ?"
+    back: "Le handler (TextHandler, JSONHandler) formate et filtre par niveau ; le logger (slog.New(handler)) est ce que le code appelle."
+    concept: go-slog-handler
+  - id: fc7
+    front: "Que signifie !BADKEY dans un journal ?"
+    back: "Une paire clé/valeur incomplète dans slog.Info(…). LogAttrs avec slog.String, slog.Int… rend l'erreur impossible."
+    concept: go-slog-attrs
+  - id: fc8
+    front: "Ajouter request_id à toutes les lignes d'une requête ?"
+    back: "reqLog := log.With(\"request_id\", id), puis utiliser reqLog dans toute la requête."
+    concept: go-slog-attrs

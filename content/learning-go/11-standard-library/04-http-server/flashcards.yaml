@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Les trois délais à fixer sur http.Server ?"
+    back: "ReadTimeout, WriteTimeout, IdleTimeout. Par défaut, ils valent 0 : aucun délai."
+    concept: go-http-server
+  - id: fc2
+    front: "Ordre d'écriture d'une réponse ?"
+    back: "w.Header().Set(...), puis w.WriteHeader(code), puis w.Write(...). Après WriteHeader, les en-têtes sont figés."
+    concept: go-http-responsewriter
+  - id: fc3
+    front: "Lire {id} dans GET /jobs/{id} ?"
+    back: "r.PathValue(\"id\"), avec exactement le même nom ; un nom inconnu donne \"\"."
+    concept: go-http-servemux
+  - id: fc4
+    front: "Deux motifs ambigus dans un ServeMux ?"
+    back: "Panique à l'enregistrement, avec une explication et un exemple de chemin concerné."
+    concept: go-http-servemux
+  - id: fc5
+    front: "La forme d'un middleware configurable ?"
+    back: "func Config(...) func(http.Handler) http.Handler : une fonction qui renvoie le middleware."
+    concept: go-http-middleware
+  - id: fc6
+    front: "Envelopper un ResponseWriter sans perdre Flush ?"
+    back: "Ajouter Unwrap() http.ResponseWriter, puis passer par http.NewResponseController(w).Flush()."
+    concept: go-http-responsecontroller

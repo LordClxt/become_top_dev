@@ -1,0 +1,6 @@
+id: go-ch11-time-layout
+concept: go-time-layout
+format: interactive
+justification: "Le format des dates de Go est un exemple écrit avec une date de référence, et une seule faute (2006-02-01, 03 au lieu de 15) donne une date fausse sans erreur. Taper un format, voir chaque morceau reconnu ou pris tel quel, et le résultat sur une date réelle permet de comprendre le mécanisme et de repérer les pièges."
+entry: TimeLayout.tsx
+status: built

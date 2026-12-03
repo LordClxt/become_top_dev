@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Ordre de traitement dans une boucle Read ?"
+    back: "D'abord buf[:n], ensuite l'erreur : io.EOF = fin normale, autre erreur = échec."
+    concept: go-io-reader-writer
+  - id: fc2
+    front: "Pourquoi Read(p []byte) plutôt que Read() []byte ?"
+    back: "L'appelant fournit et réutilise le tampon : une allocation au lieu d'une par appel."
+    concept: go-io-reader-writer
+  - id: fc3
+    front: "LimitReader, MultiReader, TeeReader, MultiWriter ?"
+    back: "S'arrêter après n octets ; enchaîner des sources ; copier ce qui est lu dans un Writer ; écrire dans plusieurs Writers à la fois."
+    concept: go-io-helpers
+  - id: fc4
+    front: "Ajouter une méthode Close vide à un io.Reader ?"
+    back: "io.NopCloser(r) : une struct qui intègre io.Reader et définit Close() error { return nil }."
+    concept: go-io-helpers
+  - id: fc5
+    front: "Regarder les premiers octets sans les consommer ?"
+    back: "br := bufio.NewReader(r) ; br.Peek(n) ; puis continuer à lire depuis br."
+    concept: go-bufio
+  - id: fc6
+    front: "defer Close dans une boucle ?"
+    back: "À éviter : il s'exécute à la fin de la fonction. Ferme à chaque tour, ou extrais le corps dans une fonction."
+    concept: go-io-closer

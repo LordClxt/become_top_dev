@@ -1,0 +1,6 @@
+id: go-ch11-reader-pipeline
+concept: go-io-decorator
+format: interactive
+justification: "Les décorateurs d'io.Reader s'empilent et se comportent appel par appel : activer MultiReader, LimitReader ou TeeReader, changer la taille du tampon, et voir la suite exacte des appels Read (n, err) et ce qui arrive au bout de la chaîne rend concret ce que le texte décrit en une phrase."
+entry: ReaderPipeline.tsx
+status: built

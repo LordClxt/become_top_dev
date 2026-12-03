@@ -1,0 +1,22 @@
+id: go-ch11
+title: "La bibliothèque standard"
+subtitle: "io, time, encoding/json, net/http et log/slog : les briques de tout service Go, et ce que leur conception enseigne"
+source: { chapter: 13, pages: "343-372" }
+objectives:
+  - "Composer des io.Reader et io.Writer pour traiter des flux sans tout charger en mémoire, et fermer chaque ressource"
+  - "Manipuler durées, instants et fuseaux avec time, et écrire des formats de date avec la date de référence"
+  - "Encoder et décoder du JSON avec des tags, des flux et des méthodes MarshalJSON et UnmarshalJSON"
+  - "Écrire un serveur net/http avec des délais, un ServeMux, des middlewares et des réponses dans le bon ordre"
+  - "Appeler d'autres services avec un http.Client réglé, et écrire des journaux structurés avec log/slog"
+mastery_threshold: 0.8
+prerequisites: [go-ch10]
+lessons:
+  - "01-io"
+  - "02-time"
+  - "03-json"
+  - "04-http-server"
+  - "05-client-slog"
+xp: { assignment: 150, project: 260, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

@@ -1,0 +1,75 @@
+id: go-ch11-l04-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quel motif ne correspond qu'à la racine `/`, et pas à tout le site ?"
+    choices:
+      - "`GET /`"
+      - "`GET /{$}`"
+      - "`GET /*`"
+      - "`GET /{root}`"
+    answer: 1
+    explanation: "Un motif qui finit par / désigne un sous-arbre : `/` attrape tout ce qui n'a pas d'autre motif. {$} impose la fin du chemin."
+    concept: go-http-servemux
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "Ton handler ne fait que `w.Write([]byte(\"ok\"))`. Quel statut reçoit le client ?"
+    choices:
+      - "200 : le premier Write envoie un 200 implicite"
+      - "204 No Content"
+      - "500 : WriteHeader manque"
+      - "Aucun : la réponse n'est jamais envoyée"
+    answer: 0
+    explanation: "WriteHeader n'est nécessaire que pour un autre statut que 200."
+    concept: go-http-responsewriter
+    difficulty: 1
+  - id: q3
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"net/http"
+      	"net/http/httptest"
+      )
+
+      func main() {
+      	mux := http.NewServeMux()
+      	mux.HandleFunc("GET /files/{path...}", func(w http.ResponseWriter, r *http.Request) {
+      		fmt.Fprint(w, r.PathValue("path"))
+      	})
+      	rec := httptest.NewRecorder()
+      	mux.ServeHTTP(rec, httptest.NewRequest("HEAD", "/files/a/b.txt", nil))
+      	fmt.Println(rec.Code, rec.Body.String())
+      }
+    answer: "200 a/b.txt"
+    explanation: "Un motif GET accepte aussi HEAD, et {path...} capture le reste du chemin, barres obliques comprises. Le ResponseRecorder garde le corps écrit ; un vrai serveur ne l'envoie pas pour HEAD."
+    concept: go-http-servemux
+    difficulty: 3
+  - id: q4
+    type: multiple
+    prompt: "Un middleware d'authentification refuse une requête. Que doit-il faire ?"
+    choices:
+      - "Écrire la réponse 401"
+      - "return, sans appeler next.ServeHTTP"
+      - "Appeler next.ServeHTTP pour que le handler journalise"
+      - "Paniquer pour arrêter la chaîne"
+    answer: [0, 1]
+    explanation: "Répondre, puis s'arrêter. Appeler next exécuterait le handler malgré le refus : c'est un des bugs du lab de débogage."
+    concept: go-http-middleware
+    difficulty: 1
+  - id: q5
+    type: single
+    prompt: "Pourquoi http.ResponseController est-il un type concret et non une interface ?"
+    choices:
+      - "Pour être plus rapide"
+      - "Pour pouvoir lui ajouter des méthodes dans les versions futures sans casser le code existant, et signaler une fonction absente par http.ErrNotSupported"
+      - "Parce que Go interdit les interfaces dans net/http"
+      - "Pour remplacer ResponseWriter"
+    answer: 1
+    explanation: "Ajouter une méthode à une interface casse toutes ses implémentations ; ajouter une méthode à un type concret ne casse rien. C'est la leçon de conception que le livre tire de ResponseController."
+    concept: go-http-responsecontroller
+    difficulty: 2

@@ -1,0 +1,12 @@
+id: go-ch11-l04-lab-middleware-chain
+title: "Les middlewares de Relay : identifiant, journal d'accès, panique"
+kind: code
+language: go
+difficulty: 4
+xp: 90
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["middleware.go"]
+concepts: [go-http-middleware, go-http-handler, go-http-responsewriter, go-http-responsecontroller]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

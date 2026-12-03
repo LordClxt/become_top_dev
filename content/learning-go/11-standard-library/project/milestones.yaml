@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Des routes qui valident ce qu'elles reçoivent"
+    goal: "POST /jobs n'accepte qu'un objet JSON (application/json) d'au plus 1 Mio, sans champ inconnu ni données en trop, valide kind et priority, et répond 201 avec l'en-tête Location ; GET /jobs/{id} répond 404 en JSON pour un job inconnu. Chaque erreur a son statut : 400, 413, 415 ou 422."
+    tests: "go test ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Tracer chaque requête"
+    goal: "RequestID garde un X-Request-Id valide reçu ou en crée un ; AccessLog écrit une ligne par requête dont le niveau dépend du statut ; Recover change une panique en 500 sans détail pour le client et la journalise ; NewServer fixe tous les délais et relie ErrorLog à slog."
+    tests: "go test ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "Exporter et importer en flux"
+    goal: "GET /jobs/export écrit les jobs en NDJSON avec un Flush par ligne, filtrables par ?kind= ; POST /jobs/import lit du NDJSON limité à 1 Mio, et ajoute tous les jobs ou aucun, avec le numéro de la ligne fautive."
+    tests: "go test ./... -run TestM3"
+    review: true

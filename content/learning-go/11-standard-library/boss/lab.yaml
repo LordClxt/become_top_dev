@@ -1,0 +1,13 @@
+id: go-ch11-boss
+title: "Boss : réécrire le routeur de net/http"
+kind: code
+language: go
+difficulty: 5
+xp: 300
+timeout_s: 90
+time_limit_min: 120
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["router.go"]
+concepts: [go-http-servemux, go-http-handler, go-http-responsewriter]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

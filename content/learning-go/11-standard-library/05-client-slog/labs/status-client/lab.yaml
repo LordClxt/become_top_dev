@@ -1,0 +1,12 @@
+id: go-ch11-l05-lab-status-client
+title: "Un client HTTP qui ne bloque jamais Relay"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["client.go"]
+concepts: [go-http-client, go-http-client-timeout, go-http-body-close, go-slog]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

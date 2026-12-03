@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "La date de référence des formats Go ?"
+    back: "Mon Jan 2 15:04:05 MST 2006, soit 01/02 03:04:05PM '06 -0700 : les chiffres de 1 à 7."
+    concept: go-time-layout
+  - id: fc2
+    front: "Comparer deux time.Time ?"
+    back: "Equal, Before, After. == compare aussi le fuseau et la lecture monotone."
+    concept: go-time-time
+  - id: fc3
+    front: "31 janvier + AddDate(0, 1, 0) ?"
+    back: "Le 3 mars (ou le 2 en année bissextile) : AddDate normalise le « 31 février »."
+    concept: go-time-time
+  - id: fc4
+    front: "n est un int : comment dormir n secondes ?"
+    back: "time.Sleep(time.Duration(n) * time.Second)."
+    concept: go-time-duration
+  - id: fc5
+    front: "À quoi sert import _ \"time/tzdata\" ?"
+    back: "Embarquer la base des fuseaux IANA dans le binaire (environ 450 Ko), pour que LoadLocation marche dans un conteneur minimal."
+    concept: go-time-zones
+  - id: fc6
+    front: "Horloge murale ou monotone ?"
+    back: "Murale pour dire l'heure, monotone pour mesurer une durée. time.Now lit les deux ; Since et Sub utilisent la monotone."
+    concept: go-time-monotonic

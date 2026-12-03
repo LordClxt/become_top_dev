@@ -1,0 +1,29 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.5
+    source: tests
+  - id: design
+    label: "Conception du serveur"
+    weight: 0.25
+    source: ai
+    levels:
+      4: "L'heure vient toujours de s.Now (jamais time.Now dans le handler) ; un ServeMux propre avec le motif GET /time ; LogIP est un middleware générique func(http.Handler) http.Handler appliqué une fois dans Routes ; la négociation lit chaque type de l'en-tête Accept au lieu d'une simple recherche de sous-chaîne"
+      2: "Les tests passent, mais time.Now appelé directement quelque part, ou une négociation fragile (Contains sur tout l'en-tête)"
+      0: "Logique de journal recopiée dans le handler, ou DefaultServeMux"
+  - id: logging
+    label: "Journalisation"
+    weight: 0.15
+    source: ai
+    levels:
+      4: "Message constant, données en attributs typés (LogAttrs ou slog.String), IP extraite avec net.SplitHostPort avec un repli si le port manque"
+      2: "Paires clé/valeur correctes mais message variable, ou IP découpée à la main sur « : » (casse IPv6)"
+      0: "fmt.Printf ou log.Println au lieu de slog"
+  - id: readability
+    label: "Lisibilité"
+    weight: 0.1
+    source: ai
+    levels:
+      4: "Une struct dédiée avec des tags json pour la réponse, fonctions courtes, commentaires de doc qui commencent par le nom"
+      2: "Une map[string]any construite à la main, ou des fonctions longues"
+      0: "Difficile à suivre"

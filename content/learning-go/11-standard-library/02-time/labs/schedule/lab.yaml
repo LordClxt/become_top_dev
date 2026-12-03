@@ -1,0 +1,12 @@
+id: go-ch11-l02-lab-schedule
+title: "Planifier les jobs de Relay sans se tromper d'heure"
+kind: code
+language: go
+difficulty: 3
+xp: 70
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["schedule.go"]
+concepts: [go-time-duration, go-time-time, go-time-layout, go-time-zones]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "omitempty ou omitzero ?"
+    back: "omitempty : chaîne vide, 0, false, tranche ou map vide, pointeur nil — pas une struct. omitzero (Go 1.24) : la valeur zéro du type, ou IsZero() vrai."
+    concept: go-json-struct-tags
+  - id: fc2
+    front: "Qui vérifie les étiquettes de struct ?"
+    back: "go vet (vérification structtag). Le compilateur n'y voit qu'une chaîne."
+    concept: go-json-struct-tags
+  - id: fc3
+    front: "Lire un flux NDJSON ?"
+    back: "dec := json.NewDecoder(r), puis Decode(&v) dans une boucle jusqu'à io.EOF, avec une nouvelle variable à chaque tour."
+    concept: go-json-streams
+  - id: fc4
+    front: "Changer le format d'un seul champ sans réécrire les autres ?"
+    back: "type dup T, puis une struct anonyme qui intègre dup et redéclare seulement ce champ : le moins profond gagne."
+    concept: go-json-custom-marshal
+  - id: fc5
+    front: "Refuser les champs JSON inconnus ?"
+    back: "dec := json.NewDecoder(r) ; dec.DisallowUnknownFields() ; dec.Decode(&v)."
+    concept: go-json-marshal
+  - id: fc6
+    front: "Isoler le métier du format d'échange ?"
+    back: "Deux structs : une pour le JSON (étiquettes, chaînes), une pour le domaine, et une fonction de conversion."
+    concept: go-json-wire-types

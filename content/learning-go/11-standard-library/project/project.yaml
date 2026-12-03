@@ -1,0 +1,14 @@
+id: go-ch11-project
+title: "Relay : une API HTTP prête pour la production"
+pitch: "Relay reçoit désormais ses jobs par HTTP. La première version accepte n'importe quoi, répond 200 à tout, ne journalise rien et meurt au premier corps de 2 Go. Tu en fais une API qui valide ce qu'elle reçoit, trace chaque requête avec un identifiant, survit aux paniques, et sait exporter et importer des milliers de jobs en flux."
+running_project: go-relay
+kind: code
+language: go
+difficulty: 4
+xp: 260
+timeout_s: 90
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["api.go", "middleware.go", "stream.go"]
+concepts: [go-http-servemux, go-http-responsewriter, go-http-middleware, go-http-responsecontroller, go-http-server, go-slog-handler, go-json-streams]
+verified: { at: 2026-12-03, solution: pass, starter: fail }
