@@ -1,0 +1,12 @@
+id: go-ch00-l03-lab-lying-version
+title: "Débogage : la version qui ment"
+kind: code
+language: go
+difficulty: 3
+xp: 70
+timeout_s: 90
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["Makefile", "cmd/relay/main.go", "internal/cli/cli.go", "internal/buildinfo/buildinfo.go"]
+concepts: [go-ldflags-x, go-binary-internals, go-fmt-print-spacing, go-makefile-targets]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

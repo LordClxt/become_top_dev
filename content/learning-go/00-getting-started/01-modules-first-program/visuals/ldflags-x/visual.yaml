@@ -1,0 +1,7 @@
+id: go-ch00-ldflags-x
+concept: go-ldflags-x
+format: hyperframes
+justification: "Suivre la valeur v1.4.2 du Makefile jusqu'au binaire, puis la voir rebondir sans bruit sur une constante déjà effacée par le compilateur et sur un mauvais chemin, montre pourquoi -X échoue en silence."
+entry: scene.html
+duration_s: 12
+status: idea

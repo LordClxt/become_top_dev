@@ -1,0 +1,125 @@
+id: go-ch00-l01-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Que fait `go mod init example.com/shop` ?"
+    choices:
+      - "Télécharge toutes les dépendances du projet"
+      - "Crée un fichier go.mod qui déclare le module example.com/shop"
+      - "Crée un dossier example.com/shop dans GOPATH"
+      - "Compile le projet en un binaire nommé shop"
+    answer: 1
+    explanation: "go mod init marque le dossier courant comme module en écrivant go.mod. Il ne télécharge ni ne compile rien."
+    concept: go-module-gomod
+    difficulty: 1
+  - id: q2
+    type: multiple
+    prompt: "Que peut contenir un fichier go.mod ?"
+    choices:
+      - "Le chemin du module"
+      - "La version minimale de Go"
+      - "Les dépendances et leur version exacte"
+      - "Le code source du package main"
+    answer: [0, 1, 2]
+    explanation: "go.mod décrit le module (chemin, version de Go, dépendances). Le code vit dans les fichiers .go."
+    concept: go-module-gomod
+    difficulty: 1
+  - id: q3
+    type: single
+    prompt: "Un fichier commence par `package stats` et contient `func main()`. Que produit `go build` ?"
+    choices:
+      - "Un exécutable nommé stats"
+      - "Aucun exécutable : seul le package main produit un programme"
+      - "Une erreur : main est un mot réservé"
+      - "Un exécutable nommé main"
+    answer: 1
+    explanation: "Seul le package main devient un exécutable. Ailleurs, func main est une fonction ordinaire, et go build vérifie juste que le package compile."
+    concept: go-program-structure
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Que se passe-t-il si un fichier importe \"strings\" sans l'utiliser ?"
+    choices:
+      - "Un avertissement, le programme compile"
+      - "Rien : l'import est ignoré"
+      - "Une erreur de compilation"
+      - "Une panic au démarrage"
+    answer: 2
+    explanation: "En Go, un import inutilisé est une erreur de compilation. Le langage refuse le code mort."
+    concept: go-program-structure
+    difficulty: 1
+  - id: q5
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      fmt.Println("Relay", 2, true)
+    answer: "Relay 2 true"
+    explanation: "Println sépare toujours ses arguments par un espace et termine par un retour à la ligne."
+    concept: go-program-structure
+    difficulty: 1
+  - id: q6
+    type: code-output
+    prompt: "Qu'affiche ce programme ? (attention, c'est Print, pas Println)"
+    code: |
+      fmt.Print("a", "b", 1, 2, "c")
+      fmt.Print("\n")
+    answer: "ab1 2c"
+    explanation: "Print n'ajoute un espace qu'entre deux arguments qui ne sont pas des strings : seulement entre 1 et 2."
+    concept: go-program-structure
+    difficulty: 3
+  - id: q7
+    type: single
+    prompt: "Pourquoi un programme Go se déploie-t-il facilement ?"
+    choices:
+      - "Il tourne dans une machine virtuelle installée partout"
+      - "go build produit un seul binaire natif qui n'a besoin d'aucun runtime installé"
+      - "Le code source est envoyé et interprété sur le serveur"
+      - "Il faut installer Go sur chaque serveur, mais c'est rapide"
+    answer: 1
+    explanation: "Le binaire embarque tout ce qu'il faut. On copie un fichier, sans JVM ni interpréteur."
+    concept: go-build-binary
+    difficulty: 1
+  - id: q8
+    type: single
+    prompt: "Quelle commande produit un exécutable nommé `relay` dans le dossier bin ?"
+    choices: ["go run -o bin/relay", "go build -o bin/relay", "go install bin/relay", "go mod build relay"]
+    answer: 1
+    explanation: "Le drapeau -o de go build choisit le nom et l'emplacement du binaire."
+    concept: go-build-binary
+    difficulty: 1
+  - id: q9
+    type: single
+    prompt: "La CI lance `go build -ldflags \"-X main.Version=v2.0.0\"`. Dans le code, on trouve `const Version = \"dev\"` dans le package main. Que se passe-t-il ?"
+    choices:
+      - "Le build échoue : -X ne peut pas modifier une constante"
+      - "Le build réussit et le binaire affiche v2.0.0"
+      - "Le build réussit, mais le binaire affiche toujours dev"
+      - "Le build réussit avec un avertissement du linker"
+    answer: 2
+    explanation: "Une constante n'existe plus au moment du link : le compilateur a déjà remplacé chaque usage par \"dev\". -X ne trouve aucune variable à modifier et ne signale rien. Il faut `var Version = \"dev\"`."
+    concept: go-ldflags-x
+    difficulty: 3
+  - id: q10
+    type: multiple
+    prompt: "Que peux-tu apprendre d'un binaire Go avec `go version -m`, sans le lancer ni avoir le code source ?"
+    choices:
+      - "La version de Go qui l'a compilé"
+      - "Ses dépendances et leurs versions exactes"
+      - "Le code source de sa fonction main"
+      - "Les options de compilation (GOOS, GOARCH, CGO_ENABLED…)"
+    answer: [0, 1, 3]
+    explanation: "go build écrit ces infos de build dans le binaire. govulncheck s'en sert pour trouver des dépendances vulnérables dans un binaire. Le code source, lui, n'y est pas."
+    concept: go-binary-internals
+    difficulty: 2
+  - id: q11
+    type: single
+    prompt: "Pourquoi un « Bonjour » en Go pèse-t-il environ 2 Mo, contre quelques Ko en C ?"
+    choices:
+      - "Le compilateur Go n'optimise pas le code"
+      - "Le binaire embarque le runtime Go : ordonnanceur, ramasse-miettes, gestion des piles"
+      - "Le code source est inclus dans le binaire"
+      - "go build inclut toute la bibliothèque standard"
+    answer: 1
+    explanation: "Le linker ajoute le runtime dans chaque exécutable, et seulement les packages réellement utilisés. C'est le prix du « rien à installer »."
+    concept: go-binary-internals
+    difficulty: 2
