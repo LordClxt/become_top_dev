@@ -1,0 +1,116 @@
+id: go-ch08-l03-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"errors"
+      	"fmt"
+      	"io/fs"
+      	"os"
+      )
+
+      func main() {
+      	_, err := os.Open("missing.conf")
+      	err = fmt.Errorf("load config: %w", err)
+      	var pe *fs.PathError
+      	fmt.Println(errors.Is(err, fs.ErrNotExist), errors.As(err, &pe), pe.Op)
+      }
+    answer: "true true open"
+    explanation: "os.Open renvoie un *fs.PathError qui enveloppe une erreur système reconnue comme fs.ErrNotExist. errors.Is trouve la sentinelle, errors.As range le *fs.PathError dans pe."
+    concept: go-errors-as
+    difficulty: 2
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"errors"
+      	"fmt"
+      )
+
+      type NotFound struct{ What string }
+
+      func (n *NotFound) Error() string { return n.What + " not found" }
+
+      func main() {
+      	err := fmt.Errorf("handler: %w", fmt.Errorf("load: %w", &NotFound{"post"}))
+      	nf, ok := errors.AsType[*NotFound](err)
+      	fmt.Println(ok, nf.What)
+      	_, ok = err.(*NotFound)
+      	fmt.Println(ok)
+      }
+    answer: |
+      true post
+      false
+    explanation: "AsType parcourt l'arbre ; l'assertion de type ne regarde que l'erreur du dessus, qui est un *fmt.wrapError."
+    concept: go-errors-astype
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "`errors.Is(err, MyErr{Codes: []int{1, 2}})`, où MyErr contient une slice et n'a pas de méthode Is. Que se passe-t-il ?"
+    choices:
+      - "Panique : comparing uncomparable type"
+      - "Renvoie false : errors.Is ne compare avec == que si le type de la cible est comparable ; sans méthode Is, aucune correspondance possible"
+      - "Renvoie true si les slices ont le même contenu"
+      - "Ne compile pas"
+    answer: 1
+    explanation: "errors.Is vérifie d'abord que le type de la cible est comparable, justement pour ne pas paniquer. Pour comparer ce type, il faut lui écrire une méthode Is (avec slices.Equal, par exemple)."
+    concept: go-custom-is
+    difficulty: 3
+  - id: q4
+    type: multiple
+    prompt: "Quels appels sont corrects pour retrouver un *SyntaxError dans err ?"
+    choices:
+      - "var se *SyntaxError; errors.As(err, &se)"
+      - "var se *SyntaxError; errors.As(err, se)"
+      - "se, ok := errors.AsType[*SyntaxError](err)"
+      - "errors.Is(err, &SyntaxError{})"
+    answer: [0, 2]
+    explanation: "errors.As veut l'adresse de la variable (sinon panique, et go vet le signale). AsType prend le type entre crochets. errors.Is compare des valeurs : un nouveau &SyntaxError{} n'est égal à aucune erreur existante."
+    concept: go-errors-as
+    difficulty: 2
+  - id: q5
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"errors"
+      	"fmt"
+      )
+
+      func step(n int) error {
+      	if n == 2 {
+      		return errors.New("disk full")
+      	}
+      	return nil
+      }
+
+      func Run() (err error) {
+      	defer func() {
+      		if err != nil {
+      			err = fmt.Errorf("run: %w", err)
+      		}
+      	}()
+      	for i := range 3 {
+      		if err := step(i); err != nil {
+      			return err
+      		}
+      	}
+      	return nil
+      }
+
+      func main() {
+      	fmt.Println(Run())
+      }
+    answer: "run: disk full"
+    explanation: "return err affecte la valeur de retour nommée err, même si la variable du if la masque ; le defer s'exécute ensuite et enveloppe l'erreur."
+    concept: go-defer-wrap
+    difficulty: 3

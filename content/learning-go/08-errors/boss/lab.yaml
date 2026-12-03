@@ -1,0 +1,13 @@
+id: go-ch08-boss
+title: "Boss : réécrire le package errors"
+kind: code
+language: go
+difficulty: 5
+xp: 300
+timeout_s: 90
+time_limit_min: 120
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["xerr.go"]
+concepts: [go-error-tree, go-errors-is, go-custom-is, go-errors-astype, go-errors-join, go-unwrap-method]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Que contient l'interface error ?"
+    back: "Une seule méthode : Error() string. nil, sa valeur zéro, signifie « pas d'erreur »."
+    concept: go-error-interface
+  - id: fc2
+    front: "Qu'est-ce que le chemin doré ?"
+    back: "Le scénario normal, qui reste à gauche ; chaque erreur est traitée dans un if indenté qui sort tôt."
+    concept: go-golden-path
+  - id: fc3
+    front: "Pourquoi errors.New(\"x\") == errors.New(\"x\") est-il faux ?"
+    back: "errors.New renvoie à chaque appel un nouveau pointeur (&errorString{text}). D'où les sentinelles, créées une seule fois."
+    concept: go-sentinel-error
+  - id: fc4
+    front: "Sentinelle ou type d'erreur ?"
+    back: "Sentinelle : un état précis, sans détail (io.EOF). Type d'erreur : l'appelant a besoin de champs (ligne, champ, statut)."
+    concept: go-custom-error-type
+  - id: fc5
+    front: "Quel type de retour pour une fonction qui renvoie un *SyntaxError ?"
+    back: "error, toujours ; et nil littéralement en cas de succès."
+    concept: go-custom-error-type
+  - id: fc6
+    front: "Conventions d'un message d'erreur ?"
+    back: "Minuscule, sans ponctuation finale ni retour à la ligne, et qui dit quelle opération a échoué sur quelle donnée."
+    concept: go-error-messages

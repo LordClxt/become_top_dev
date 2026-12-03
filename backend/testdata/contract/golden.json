@@ -804,9 +804,12 @@
         "title": "Generics et itérateurs"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch08",
+        "lesson_count": 4,
         "slug": "08-errors",
-        "title": "Erreurs"
+        "subtitle": "Des erreurs qu'on peut reconnaître, enrichir sans rien perdre, interroger en profondeur, et des paniques réservées aux bugs",
+        "title": "Les erreurs"
        },
        {
         "available": false,
@@ -2157,9 +2160,26 @@
         "title": "Generics et itérateurs"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch08",
+        "lesson_count": 4,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "go-ch08",
+         "labs_passed": 0,
+         "labs_total": 4,
+         "lessons_done": 0,
+         "lessons_total": 4,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 20,
+         "score": 0,
+         "unlocked": false
+        },
         "slug": "08-errors",
-        "title": "Erreurs"
+        "subtitle": "Des erreurs qu'on peut reconnaître, enrichir sans rien perdre, interroger en profondeur, et des paniques réservées aux bugs",
+        "title": "Les erreurs"
        },
        {
         "available": false,
@@ -2654,6 +2674,20 @@
      "mastered": false,
      "quiz_correct": 0,
      "quiz_total": 26,
+     "score": 0,
+     "unlocked": false
+    },
+    "go-ch08": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "go-ch08",
+     "labs_passed": 0,
+     "labs_total": 4,
+     "lessons_done": 0,
+     "lessons_total": 4,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 20,
      "score": 0,
      "unlocked": false
     },
@@ -7677,6 +7711,138 @@
    "title": "Generics et itérateurs"
   },
   "name": "chapter:go-ch07",
+  "status": 200
+ },
+ {
+  "body": {
+   "assignment": {
+    "difficulty": 3,
+    "id": "go-ch08-assignment",
+    "passed": false,
+    "role": "assignment",
+    "title": "Les exercices du livre : valider les salariés",
+    "xp": 150
+   },
+   "boss": {
+    "difficulty": 5,
+    "id": "go-ch08-boss",
+    "passed": false,
+    "role": "boss",
+    "title": "Boss : réécrire le package errors",
+    "xp": 300
+   },
+   "course": {
+    "id": "go",
+    "title": "Go idiomatique"
+   },
+   "id": "go-ch08",
+   "lessons": [
+    {
+     "completed": false,
+     "duration_min": 40,
+     "id": "go-ch08-l01",
+     "labs": [
+      {
+       "difficulty": 2,
+       "id": "go-ch08-l01-lab-config-loader",
+       "passed": false,
+       "role": "lab",
+       "title": "Des erreurs qu'on peut reconnaître",
+       "xp": 60
+      }
+     ],
+     "title": "Les erreurs sont des valeurs",
+     "xp": 40
+    },
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "go-ch08-l02",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch08-l02-lab-import-report",
+       "passed": false,
+       "role": "lab",
+       "title": "Un rapport d'import qui ne perd rien",
+       "xp": 70
+      }
+     ],
+     "title": "Envelopper les erreurs : %w, Unwrap et errors.Join",
+     "xp": 45
+    },
+    {
+     "completed": false,
+     "duration_min": 50,
+     "id": "go-ch08-l03",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch08-l03-lab-http-status",
+       "passed": false,
+       "role": "lab",
+       "title": "Le bon statut HTTP pour chaque erreur",
+       "xp": 75
+      }
+     ],
+     "title": "Interroger l'arbre : errors.Is, errors.As et AsType",
+     "xp": 50
+    },
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "go-ch08-l04",
+     "labs": [
+      {
+       "difficulty": 4,
+       "id": "go-ch08-l04-lab-lying-importer",
+       "passed": false,
+       "role": "lab",
+       "title": "Débogage : l'import qui ment",
+       "xp": 85
+      }
+     ],
+     "title": "panic et recover : pour les bugs, pas pour le contrôle",
+     "xp": 50
+    }
+   ],
+   "mastery": {
+    "boss_passed": false,
+    "boss_total": 1,
+    "chapter_id": "go-ch08",
+    "labs_passed": 0,
+    "labs_total": 4,
+    "lessons_done": 0,
+    "lessons_total": 4,
+    "mastered": false,
+    "quiz_correct": 0,
+    "quiz_total": 20,
+    "score": 0,
+    "unlocked": false
+   },
+   "mastery_threshold": 0.8,
+   "objectives": [
+    "Signaler un échec par une valeur d'erreur, choisir entre sentinelle et type d'erreur, et garder le chemin doré à gauche",
+    "Ajouter du contexte avec %w sans perdre l'erreur d'origine, et regrouper plusieurs erreurs avec errors.Join",
+    "Interroger l'arbre d'erreurs avec errors.Is, errors.As et errors.AsType, et écrire une méthode Is pour une famille d'erreurs",
+    "Réserver panic aux bugs, placer recover au bon endroit, et transformer une panique en erreur à la frontière d'une API"
+   ],
+   "project": {
+    "difficulty": 4,
+    "id": "go-ch08-project",
+    "passed": false,
+    "role": "project",
+    "title": "Relay : des erreurs de job exploitables",
+    "xp": 260
+   },
+   "source": {
+    "chapter": 9,
+    "pages": "227-246"
+   },
+   "subtitle": "Des erreurs qu'on peut reconnaître, enrichir sans rien perdre, interroger en profondeur, et des paniques réservées aux bugs",
+   "title": "Les erreurs"
+  },
+  "name": "chapter:go-ch08",
   "status": 200
  },
  {
@@ -31316,6 +31482,662 @@
    "xp": 50
   },
   "name": "lesson:go-ch07-l05",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nLe planificateur de Relay lit un fichier de configuration au démarrage. Un matin, il refuse de démarrer, et le log dit seulement : `Error!`. Quelle ligne ? Quel champ ? Le fichier est-il vide, mal formé, ou illisible ? Personne ne peut le dire sans relancer le programme dans un débogueur.\n\nÀ l'inverse, un autre programme compare le texte des erreurs : `if err.Error() == \"config is empty\"`. Un collègue corrige une faute d'orthographe dans le message, et le cas « fichier vide » n'est plus reconnu.\n\nEn Go, une erreur est une **valeur ordinaire**. On peut lui donner un message utile, la reconnaître sans lire son texte, et y ranger les détails dont l'appelant a besoin. Ce module explique comment, à commencer par les bases.\n\n## Le type error\n\n`error` est une interface prédéclarée, avec une seule méthode :\n\n```go\ntype error interface {\n\tError() string\n}\n```\n\nTout type qui a cette méthode est une erreur. Par convention, une fonction qui peut échouer renvoie une `error` en **dernière** valeur : `nil` si tout s'est bien passé (c'est la valeur zéro d'une interface), une erreur sinon. Les autres valeurs renvoyées sont alors en général leur valeur zéro :\n\n```go\nfunc Load(path string) (Config, error) {\n\tdata, err := os.ReadFile(path)\n\tif err != nil {\n\t\treturn Config{}, err\n\t}\n\treturn Parse(string(data))\n}\n```\n\nLe livre donne deux raisons de préférer des valeurs aux exceptions. Une exception ajoute des chemins d'exécution invisibles dans la signature. Et comme le compilateur exige que chaque variable soit lue, une erreur renvoyée doit être traitée, ou ignorée explicitement avec `_`.\n\n## Le chemin doré\n\nRegarde la marge gauche de `Load` : elle se lit de haut en bas comme le scénario normal (lire le fichier, l'analyser). Chaque cas d'erreur est un `if` indenté qui **sort tout de suite**. On n'écrit pas de `else` après un `return` :\n\n```go\ndata, err := os.ReadFile(path)\nif err != nil {\n\treturn Config{}, err // cas d'erreur : indenté, sort tôt\n}\n// chemin doré : continue à gauche\n```\n\n## Créer une erreur simple\n\n- `errors.New(\"queue is full\")` crée une erreur dont le message est fixe ;\n- `fmt.Errorf(\"job %s: priority %d out of range\", id, p)` construit le message avec les verbes de `Printf`.\n\nLe message commence par une **minuscule**, sans point final ni retour à la ligne : il sera souvent placé derrière un autre (`start scheduler: load config: …`).\n\n::checkpoint{id=\"c1\"}\n\n::checkpoint{id=\"c2\"}\n\n## Les erreurs sentinelles\n\nCertaines erreurs désignent un **état précis** que l'appelant doit pouvoir reconnaître : `io.EOF` (plus rien à lire), `sql.ErrNoRows` (aucune ligne), `zip.ErrFormat` (ce n'est pas un ZIP). On les déclare une fois, au niveau du package, avec un nom qui commence par `Err` (sauf `io.EOF`, exception historique) :\n\n```go\nvar ErrEmpty = errors.New(\"config: no settings\")\n\nif err == config.ErrEmpty {\n\t// démarrer avec la configuration par défaut\n}\n```\n\nDeux règles :\n\n- on la reconnaît **par identité** (la variable), jamais par son texte ;\n- elle fait partie de ton **API publique** : une fois publiée, tu dois la garder dans toutes les versions compatibles. N'en crée une que si l'appelant doit vraiment distinguer ce cas, et si aucun détail n'est nécessaire.\n\n::checkpoint{id=\"c4\"}\n\n## Les types d'erreur\n\nQuand l'appelant a besoin de **détails**, une sentinelle ne suffit pas. On déclare un type :\n\n```go\ntype SyntaxError struct {\n\tLine int\n\tText string\n}\n\nfunc (e *SyntaxError) Error() string {\n\treturn fmt.Sprintf(\"line %d: expected key=value, got %q\", e.Line, e.Text)\n}\n\nfunc Parse(text string) (Config, error) { // error, pas *SyntaxError\n\t// …\n\treturn Config{}, &SyntaxError{Line: i + 1, Text: line}\n}\n```\n\nL'appelant lira `Line` grâce à `errors.As` (leçon 3). Deux règles, déjà vues au module 6 :\n\n- la fonction déclare le type de retour **`error`**, pas `*SyntaxError`, pour pouvoir renvoyer d'autres erreurs et ne pas lier l'appelant à ton type ;\n- en cas de succès, elle renvoie **`nil` littéralement**, jamais une variable `*SyntaxError` qui vaut nil : l'interface ne serait pas nil.\n\nChoisis un récepteur pointeur pour `Error` et renvoie toujours des pointeurs (`&SyntaxError{…}`) : chaque erreur est une valeur distincte, et l'appelant cherchera toujours le même type, `*SyntaxError`.\n\n::checkpoint{id=\"c3\"}\n\n> **Sous le capot :** le code de `errors.New` tient en une ligne, `return &errorString{text}`, et son commentaire précise : « Each call to New returns a distinct error value even if the text is identical ». C'est ce pointeur qui rend chaque erreur unique. Dans le bac à sable du cours (Go 1.27), `testing.AllocsPerRun` mesure 1 allocation pour `errors.New(…)`, 0 pour renvoyer une sentinelle déjà créée, et 2 pour `fmt.Errorf(\"job %d: queue full\", 42)`. Pour une erreur renvoyée des milliers de fois par seconde (un `io.EOF` à chaque fin de lecture), la sentinelle est donc aussi la solution la plus économe.\n\n> **Si tu viens de Java/Groovy :** pas de `throw`, pas de `try/catch`, pas d'exceptions vérifiées : une erreur est une valeur de retour, et le `if err != nil` remplace le `catch`. Une sentinelle joue le rôle d'une exception sans champ que l'on attrape par sa classe (`catch (EOFException e)`), un type d'erreur celui d'une exception avec des champs. Deux différences de taille : rien ne remonte tout seul (chaque fonction décide de renvoyer, d'envelopper ou de traiter l'erreur), et une erreur n'a **pas de pile d'appels** par défaut. Le contexte, on l'ajoute soi-même en enveloppant (leçon 2).\n\n> **Dans Laravel Go :** la documentation reprend exactement ce choix : « For a failure that needs no details, declare a sentinel error with errors.New. For a failure that carries details, like the reason a card was declined, define a type with an Error method. » Elle montre `var ErrBelowMinimum = errors.New(…)` et un `*DeclinedError` avec un champ `Reason`. Un détail montre ce que le framework ajoute : ses messages d'exemple commencent par une majuscule et finissent par un point (« The amount is below the minimum. »), parce que le message de l'erreur qui choisit le statut HTTP est affiché à l'utilisateur ; le contexte ajouté autour reste dans les logs ([Error Handling](https://laravel.com/go/docs/errors)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Comparer le texte d'une erreur** : il change au premier correctif de message.\n- **Recréer la sentinelle à chaque appel** (`return errors.New(\"not found\")` puis `err == ErrNotFound`) : jamais égal.\n- **Ignorer une erreur sans le dire** : écris `_ =` explicitement si c'est voulu, et commente pourquoi.\n- **Renvoyer un `*MonErreur` nil dans un `error`** : l'erreur n'est pas nil (module 6).\n- **Un message vague** (`\"error\"`, `\"failed\"`) : dis quelle opération a échoué et sur quelle donnée.\n\n## À retenir\n\n- `error` est une interface à une méthode ; `nil` signifie « pas d'erreur ».\n- Le chemin doré reste à gauche, les erreurs sortent tôt.\n- Messages en minuscules, sans ponctuation finale.\n- Sentinelle pour un état précis sans détail, type d'erreur pour des détails.\n- La fonction renvoie toujours `error`, et `nil` littéralement en cas de succès.\n\n## Pour aller plus loin\n\n- [Le blog Go : Error handling and Go](https://go.dev/blog/error-handling-and-go)\n- [Le blog Go : Errors are values](https://go.dev/blog/errors-are-values)\n- [Go Code Review Comments : Error Strings](https://go.dev/wiki/CodeReviewComments#error-strings)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 9, pages 227 à 234.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch08",
+    "title": "Les erreurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "e1 := errors.New(\"queue full\")\ne2 := errors.New(\"queue full\")\nfmt.Println(e1 == e2, e1.Error() == e2.Error())\n",
+     "id": "c1",
+     "prompt": "Deux erreurs créées avec le même texte. Qu'affiche ce code ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "\"Failed to open the configuration file.\"",
+      "\"open relay.conf: permission denied\"",
+      "\"ERROR: could not open file\\n\"",
+      "\"Error opening file!\""
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Quel message d'erreur respecte les conventions de Go ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Une sentinelle ErrSyntax : l'éditeur lira le numéro de ligne dans le message",
+      "Un type d'erreur SyntaxError avec un champ Line, renvoyé comme error",
+      "Une fonction qui renvoie *SyntaxError plutôt que error, pour que l'appelant ait les champs directement",
+      "Une panique, puisque le fichier est invalide"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Le parseur de configuration de Relay doit signaler une ligne mal formée, et l'éditeur veut surligner la ligne fautive. Que renvoyer ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "r := strings.NewReader(\"go\")\nbuf := make([]byte, 4)\nn, err := r.Read(buf)\nfmt.Println(n, err)\nn, err = r.Read(buf)\nfmt.Println(n, err == io.EOF)\n",
+     "id": "c4",
+     "prompt": "io.EOF est une sentinelle qui ne signale pas un échec. Qu'affiche ce code ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-error-interface",
+     "label": "error est une interface à une méthode, Error() string ; une fonction signale un échec en renvoyant une erreur non nil en dernière valeur, et des valeurs zéro pour le reste"
+    },
+    {
+     "id": "go-golden-path",
+     "label": "Le traitement d'erreur est indenté dans un if, le chemin normal ne l'est pas : on lit le « chemin doré » en descendant la marge gauche"
+    },
+    {
+     "id": "go-error-messages",
+     "label": "Un message d'erreur commence par une minuscule, sans ponctuation finale ni retour à la ligne, parce qu'il sera souvent préfixé par un autre"
+    },
+    {
+     "id": "go-sentinel-error",
+     "label": "Une erreur sentinelle (var ErrX = errors.New(...), au niveau du package) signale un état précis sans détail ; elle fait partie de l'API publique, et on la compare à la variable, jamais au texte"
+    },
+    {
+     "id": "go-custom-error-type",
+     "label": "Un type d'erreur (struct avec une méthode Error) transporte des détails exploitables par l'appelant (ligne, champ, statut) ; la fonction renvoie quand même le type error"
+    }
+   ],
+   "duration_min": 40,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Une seule méthode : Error() string. nil, sa valeur zéro, signifie « pas d'erreur ».",
+     "concept": "go-error-interface",
+     "front": "Que contient l'interface error ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Le scénario normal, qui reste à gauche ; chaque erreur est traitée dans un if indenté qui sort tôt.",
+     "concept": "go-golden-path",
+     "front": "Qu'est-ce que le chemin doré ?",
+     "id": "fc2"
+    },
+    {
+     "back": "errors.New renvoie à chaque appel un nouveau pointeur (&errorString{text}). D'où les sentinelles, créées une seule fois.",
+     "concept": "go-sentinel-error",
+     "front": "Pourquoi errors.New(\"x\") == errors.New(\"x\") est-il faux ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Sentinelle : un état précis, sans détail (io.EOF). Type d'erreur : l'appelant a besoin de champs (ligne, champ, statut).",
+     "concept": "go-custom-error-type",
+     "front": "Sentinelle ou type d'erreur ?",
+     "id": "fc4"
+    },
+    {
+     "back": "error, toujours ; et nil littéralement en cas de succès.",
+     "concept": "go-custom-error-type",
+     "front": "Quel type de retour pour une fonction qui renvoie un *SyntaxError ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Minuscule, sans ponctuation finale ni retour à la ligne, et qui dit quelle opération a échoué sur quelle donnée.",
+     "concept": "go-error-messages",
+     "front": "Conventions d'un message d'erreur ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Variable de package, créée une seule fois, qui désigne un état précis (io.EOF, sql.ErrNoRows). L'appelant la reconnaît par identité.",
+     "term": "erreur sentinelle"
+    },
+    {
+     "definition": "La suite d'instructions exécutée quand tout se passe bien. En Go, elle reste à gauche ; les cas d'erreur sont dans des if indentés qui sortent tôt.",
+     "term": "chemin doré"
+    },
+    {
+     "definition": "Type à soi qui satisfait error et porte des champs (ligne, champ, statut) que l'appelant peut lire.",
+     "term": "type d'erreur"
+    }
+   ],
+   "id": "go-ch08-l01",
+   "labs": [
+    {
+     "difficulty": 2,
+     "id": "go-ch08-l01-lab-config-loader",
+     "passed": false,
+     "role": "lab",
+     "title": "Des erreurs qu'on peut reconnaître",
+     "xp": 60
+    }
+   ],
+   "next_id": "go-ch08-l02",
+   "previous_id": null,
+   "quiz_id": "go-ch08-l01-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 9,
+    "pages": "227-234"
+   },
+   "title": "Les erreurs sont des valeurs",
+   "visuals": {},
+   "xp": 40
+  },
+  "name": "lesson:go-ch08-l01",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nLa nuit, Relay importe un fichier de jobs. Un matin, le log affiche : `connection refused`. Quelle connexion ? La base, la file, le service d'e-mails ? Lors de quel import, à quelle ligne ? L'erreur a remonté cinq fonctions, et aucune n'a dit ce qu'elle faisait.\n\nL'équipe ajoute donc du contexte à chaque niveau, avec `fmt.Errorf(\"import %s: %v\", file, err)`. Le log devient lisible, mais le code qui relançait l'import en cas de timeout (`err == ErrTimeout`) ne déclenche plus jamais : l'erreur d'origine a disparu, remplacée par un texte.\n\nIl faut les deux : **ajouter du contexte** et **garder l'erreur d'origine**. C'est ce qu'on appelle envelopper une erreur.\n\n## Envelopper avec %w\n\nLe verbe `%w` de `fmt.Errorf` fait les deux à la fois :\n\n```go\ndata, err := os.ReadFile(path)\nif err != nil {\n\treturn Config{}, fmt.Errorf(\"load config %s: %w\", path, err)\n}\n```\n\n- le **message** est `load config relay.conf: open relay.conf: no such file or directory` ;\n- l'erreur d'origine reste **à l'intérieur** : `errors.Unwrap(err)` la renvoie, et `errors.Is` la retrouve.\n\nPar convention, on écrit `: %w` à la fin du format, et on place l'erreur en dernier argument. Chaque niveau ajoute ainsi son préfixe, et le message final se lit comme un chemin : `dispatch: load job 42: connection refused`.\n\n::checkpoint{id=\"c1\"}\n\n## Ne pas envelopper : %v\n\nEnvelopper n'est pas toujours souhaitable. Une fois enveloppée, l'erreur d'une bibliothèque devient une partie de **ton** API : l'appelant peut la tester, et tu ne pourras plus changer de bibliothèque sans le casser. Si le détail est interne, crée une nouvelle erreur qui reprend seulement le texte, avec `%v` :\n\n```go\nif err != nil {\n\treturn fmt.Errorf(\"internal failure: %v\", err) // le texte, sans l'erreur\n}\n```\n\nLe message est le même ; ce qui change, c'est ce que l'appelant peut retrouver.\n\n::checkpoint{id=\"c2\"}\n\n## Envelopper avec son propre type\n\nUn type d'erreur peut lui aussi envelopper une erreur : il lui suffit d'une méthode `Unwrap` :\n\n```go\ntype JobError struct {\n\tJobID string\n\tErr   error\n}\n\nfunc (e *JobError) Error() string { return \"job \" + e.JobID + \": \" + e.Err.Error() }\nfunc (e *JobError) Unwrap() error { return e.Err }\n```\n\nL'appelant peut alors lire `JobID` **et** retrouver l'erreur d'origine.\n\n## Plusieurs erreurs à la fois : errors.Join\n\nValider un job, c'est vérifier plusieurs champs : mieux vaut signaler **toutes** les erreurs d'un coup que la première seulement. Comme le type de retour reste `error`, on les regroupe avec `errors.Join` :\n\n```go\nvar errs []error\nif j.Name == \"\" {\n\terrs = append(errs, errors.New(\"name: required\"))\n}\nif j.Priority < 1 || j.Priority > 5 {\n\terrs = append(errs, errors.New(\"priority: out of range\"))\n}\nreturn errors.Join(errs...) // nil si errs est vide\n```\n\n`errors.Join` ignore les `nil`, renvoie `nil` si toutes les erreurs le sont, et sépare les messages par des retours à la ligne. On peut aussi écrire plusieurs `%w` dans un même `fmt.Errorf`.\n\nUne erreur qui en enveloppe plusieurs a une méthode `Unwrap() []error` (et non `Unwrap() error`). Go n'ayant pas de surcharge, un type a l'une **ou** l'autre. Attention : `errors.Unwrap` ne connaît que la première forme, et renvoie `nil` pour la seconde. C'est une raison de plus pour ne pas l'appeler directement, et d'utiliser `errors.Is` et `errors.As` (leçon 3).\n\n::checkpoint{id=\"c3\"}\n\n::checkpoint{id=\"c4\"}\n\n## L'arbre d'erreurs\n\nAvec `%w`, `Unwrap() error`, `errors.Join` et `Unwrap() []error`, les erreurs ne forment plus une chaîne, mais un **arbre**. `errors.Is` et `errors.As` le parcourent **en profondeur** : le nœud, puis ses enfants dans l'ordre, et s'arrêtent au premier qui correspond. Choisis une question dans le visuel, et suis le parcours nœud par nœud ; coche ensuite la case `%v` pour voir une branche disparaître.\n\n::visual{id=\"go-ch08-error-tree\"}\n\nPour parcourir l'arbre soi-même (afficher toutes les erreurs d'un import, par exemple), le livre propose un type switch sur deux **interfaces anonymes**, puisque la bibliothèque standard ne nomme pas ces interfaces :\n\n```go\nswitch x := err.(type) {\ncase interface{ Unwrap() error }:\n\t// un seul enfant : x.Unwrap()\ncase interface{ Unwrap() []error }:\n\t// plusieurs enfants : for _, e := range x.Unwrap()\ndefault:\n\t// une feuille\n}\n```\n\n> **Sous le capot :** le code de `errors.Is` (fichier `errors/wrap.go`, Go 1.27) fait exactement ce switch. Une boucle descend le long des `Unwrap() error` ; sur un `Unwrap() []error`, la fonction s'appelle récursivement sur chaque enfant, dans l'ordre. Avant chaque descente, elle compare le nœud à la cible avec `==`, mais seulement si le type de la cible est comparable (`reflectlite.TypeOf(target).Comparable()`), pour ne jamais paniquer, puis essaie une éventuelle méthode `Is` du nœud (leçon 3). Côté `errors.Join`, le code compte d'abord les erreurs non nil et renvoie `nil` s'il n'y en a aucune : c'est ce qui permet d'écrire `return errors.Join(errs...)` sans test. Les types concrets, vérifiés avec `%T` : `*fmt.wrapError` pour un `%w`, `*fmt.wrapErrors` pour plusieurs, `*errors.joinError` pour `Join`, et `*errors.errorString` pour `%v` : une simple chaîne.\n\n> **Si tu viens de Java/Groovy :** envelopper, c'est `new ServiceException(\"load job 42\", cause)`, et `Unwrap` joue le rôle de `getCause()`. `errors.Is` remplace la boucle qu'on écrit parfois pour chercher une cause précise dans `getCause().getCause()…`. Java n'a pas d'équivalent direct de `errors.Join` : les exceptions « supprimées » (`addSuppressed`, utilisées par `try-with-resources`) sont ce qui s'en rapproche le plus. Différence importante : en Java, la cause est toujours gardée. En Go, c'est **toi** qui choisis, avec `%w` ou `%v`, ce que l'appelant pourra voir.\n\n> **Dans Laravel Go :** la page sur les erreurs recommande d'ajouter du contexte avec `fmt.Errorf(\"loading post %s for editing: %w\", …)` et précise que l'erreur enveloppée garde son statut HTTP : « a 404 with context is still a 404, and errors.Is and errors.As still find the original error ». Le contexte va dans les logs, et la réponse n'affiche que le message de l'erreur qui a choisi le statut ([Error Handling](https://laravel.com/go/docs/errors)). Dans la page sur la base de données, une fonction réserve le stock de chaque article dans des goroutines, range chaque résultat dans `errs[i]`, puis renvoie `errors.Join(errs...)` : `nil` si toutes ont réussi, sinon toutes les erreurs ([Database](https://laravel.com/go/docs/database)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **`%v` là où il fallait `%w`** : le message est identique, mais `errors.Is` ne trouve plus rien.\n- **Envelopper un détail interne** : il devient une partie de ton API.\n- **Appeler `errors.Unwrap` sur un `Join`** : `nil`, alors qu'il y a des erreurs dedans.\n- **Un `Unwrap` qui renvoie `nil` par erreur** : la branche s'arrête là.\n- **Des préfixes répétés** (`load: load: load:`) : chaque niveau dit ce que **lui** faisait, pas ce que faisait l'appelé.\n\n## À retenir\n\n- `%w` ajoute du contexte et garde l'erreur ; `%v` ne garde que le texte.\n- Un type enveloppe avec `Unwrap() error`, ou `Unwrap() []error` pour plusieurs.\n- `errors.Join` regroupe, ignore les `nil`, et renvoie `nil` s'il n'y a rien.\n- Les erreurs forment un arbre, parcouru en profondeur par `errors.Is` et `errors.As`.\n\n## Pour aller plus loin\n\n- [Le blog Go : Working with Errors in Go 1.13](https://go.dev/blog/go1.13-errors)\n- [La documentation du package errors](https://pkg.go.dev/errors)\n- [Les notes de version de Go 1.20 : erreurs multiples](https://go.dev/doc/go1.20#errors)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 9, pages 234 à 238.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch08",
+    "title": "Les erreurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "base := errors.New(\"connection refused\")\nerr := fmt.Errorf(\"load job %d: %w\", 42, base)\nerr = fmt.Errorf(\"dispatch: %w\", err)\nfmt.Println(err)\nfmt.Println(errors.Unwrap(err) != nil, errors.Is(err, base))\n",
+     "id": "c1",
+     "prompt": "Deux niveaux d'enveloppe. Qu'affiche ce code ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "base := errors.New(\"connection refused\")\nerr := fmt.Errorf(\"dispatch: %v\", fmt.Errorf(\"load: %w\", base))\nfmt.Println(err)\nfmt.Println(errors.Is(err, base), errors.Unwrap(err) == nil)\n",
+     "id": "c2",
+     "prompt": "Le même message, mais avec %v au deuxième niveau. Qu'affiche ce code ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "err := errors.Join(errors.New(\"name: required\"), nil, errors.New(\"priority: out of range\"))\nfmt.Println(err)\nfmt.Println(errors.Unwrap(err) == nil, errors.Join(nil, nil) == nil)\n",
+     "id": "c3",
+     "prompt": "errors.Join et les nil. Qu'affiche ce code ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Rien : errors.Is lit le message",
+      "Une méthode Unwrap() []error qui renvoie les erreurs des lignes",
+      "Une méthode Unwrap() error qui renvoie la première erreur",
+      "Deux méthodes, Unwrap() error et Unwrap() []error"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Ton type `*ImportError` regroupe les erreurs de chaque ligne d'un fichier. Que faut-il pour que `errors.Is(err, ErrTimeout)` trouve un timeout survenu à la ligne 2 ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-error-wrapping",
+     "label": "fmt.Errorf avec %w crée une erreur dont le message préfixe celui de l'erreur d'origine et qui la garde à l'intérieur ; %v copie seulement le texte"
+    },
+    {
+     "id": "go-unwrap-method",
+     "label": "Un type d'erreur enveloppe une autre erreur en exposant une méthode Unwrap() error ; errors.Unwrap appelle cette méthode, et renvoie nil pour une erreur qui en enveloppe plusieurs"
+    },
+    {
+     "id": "go-errors-join",
+     "label": "errors.Join regroupe plusieurs erreurs en une seule (messages séparés par des retours à la ligne), ignore les nil, et renvoie nil si toutes le sont ; plusieurs %w dans un même fmt.Errorf font de même"
+    },
+    {
+     "id": "go-error-tree",
+     "label": "Les erreurs enveloppées forment un arbre (Unwrap() error : un enfant ; Unwrap() []error : plusieurs) que errors.Is et errors.As parcourent en profondeur, nœud puis enfants"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Même message ; %w garde l'erreur d'origine dans l'arbre (errors.Is la trouve), %v ne garde que son texte.",
+     "concept": "go-error-wrapping",
+     "front": "Différence entre %w et %v dans fmt.Errorf ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Avec une méthode Unwrap() error ; pour plusieurs erreurs, Unwrap() []error (l'une ou l'autre, pas les deux).",
+     "concept": "go-unwrap-method",
+     "front": "Comment un type d'erreur à soi enveloppe-t-il une erreur ?",
+     "id": "fc2"
+    },
+    {
+     "back": "nil. Join ignore les nil : on peut écrire return errors.Join(errs...) sans tester la longueur.",
+     "concept": "go-errors-join",
+     "front": "Que renvoie errors.Join(nil, nil) ?",
+     "id": "fc3"
+    },
+    {
+     "back": "nil : errors.Unwrap ne suit que Unwrap() error. Utilise errors.Is et errors.As.",
+     "concept": "go-unwrap-method",
+     "front": "Que renvoie errors.Unwrap sur une erreur créée par errors.Join ?",
+     "id": "fc4"
+    },
+    {
+     "back": "En profondeur : le nœud, puis chacun de ses enfants dans l'ordre ; arrêt au premier qui correspond.",
+     "concept": "go-error-tree",
+     "front": "Dans quel ordre errors.Is parcourt-il l'arbre ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Quand l'erreur d'origine est un détail interne : enveloppée, elle devient une partie de ton API.",
+     "concept": "go-error-wrapping",
+     "front": "Quand ne pas envelopper avec %w ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Créer une nouvelle erreur qui ajoute du contexte à une erreur existante tout en la gardant accessible.",
+     "term": "envelopper (wrap)"
+    },
+    {
+     "definition": "L'erreur renvoyée et toutes celles qu'elle enveloppe, directement ou non. Une erreur qui en enveloppe plusieurs crée des branches.",
+     "term": "arbre d'erreurs"
+    }
+   ],
+   "id": "go-ch08-l02",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch08-l02-lab-import-report",
+     "passed": false,
+     "role": "lab",
+     "title": "Un rapport d'import qui ne perd rien",
+     "xp": 70
+    }
+   ],
+   "next_id": "go-ch08-l03",
+   "previous_id": "go-ch08-l01",
+   "quiz_id": "go-ch08-l02-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 9,
+    "pages": "234-238"
+   },
+   "title": "Envelopper les erreurs : %w, Unwrap et errors.Join",
+   "visuals": {
+    "go-ch08-error-tree": {
+     "concept": "go-error-tree",
+     "entry": "ErrorTree.tsx",
+     "format": "interactive",
+     "id": "go-ch08-error-tree",
+     "justification": "errors.Is et errors.As parcourent un arbre que l'on ne voit jamais : afficher l'arbre construit par %w, errors.Join et Unwrap() []error, puis suivre nœud par nœud l'ordre de parcours et l'effet d'un %v à la place d'un %w, rend concret ce que le texte décrit.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 45
+  },
+  "name": "lesson:go-ch08-l02",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nÀ la leçon précédente, Relay a appris à envelopper ses erreurs. Mais le code qui les traite date d'avant :\n\n```go\nif err == ErrTimeout { /* relancer */ }\nif se, ok := err.(*SyntaxError); ok { /* surligner se.Line */ }\n```\n\nDepuis que chaque niveau ajoute son contexte, aucune de ces deux conditions n'est plus jamais vraie : l'erreur du dessus est un `*fmt.wrapError`, et le timeout ou l'erreur de syntaxe sont **dedans**. Les relances automatiques ont cessé, les lignes ne sont plus surlignées, et rien ne l'a signalé.\n\n`==` et les assertions de type ne regardent que le haut de l'arbre. Pour chercher dedans, Go fournit `errors.Is`, `errors.As` et, depuis Go 1.26, `errors.AsType`.\n\n## errors.Is : chercher une valeur\n\n```go\nif errors.Is(err, ErrTimeout) {\n\t// relancer\n}\n```\n\n`errors.Is` parcourt l'arbre et renvoie `true` dès qu'un nœud est **égal** à la cible. C'est l'outil pour les sentinelles : `io.EOF`, `fs.ErrNotExist`, `context.DeadlineExceeded`, les tiennes.\n\n### Une méthode Is pour comparer autrement\n\nPar défaut, l'égalité est `==`. Deux cas demandent mieux :\n\n- ton type d'erreur **n'est pas comparable** (il contient une slice) : `errors.Is` ne panique pas, mais ne le trouvera jamais par `==` ;\n- tu veux reconnaître une **famille** d'erreurs : toutes les erreurs de la base, quel que soit leur code.\n\nDans les deux cas, ajoute une méthode `Is(target error) bool` à ton type : `errors.Is` l'appelle sur chaque nœud.\n\n::checkpoint{id=\"c2\"}\n\n## errors.As : chercher un type\n\nPour lire les **champs** d'une erreur (la ligne d'un `*SyntaxError`, le statut d'une erreur HTTP), il faut la récupérer avec son type. On déclare une variable du type cherché, et on passe **son adresse** :\n\n```go\nvar se *SyntaxError\nif errors.As(err, &se) {\n\thighlight(se.Line)\n}\n```\n\nSi une erreur de l'arbre est assignable au type de `se`, `errors.As` la range dans `se` et renvoie `true`.\n\nDeux pièges :\n\n- **le type exact compte** : si le code renvoie des `*SyntaxError`, une variable `SyntaxError` (sans étoile) ne trouvera rien. D'où la règle de la leçon 1 : un seul style, des pointeurs partout ;\n- **la cible doit être un pointeur** vers un type d'erreur ou vers une interface, sinon `errors.As` panique (`errors: target must be a non-nil pointer`). `go vet`, lancé automatiquement par `go test`, le détecte avant.\n\n::checkpoint{id=\"c1\"}\n\n### Chercher un comportement\n\nLa cible peut être un pointeur vers une **interface**. `errors.As` trouve alors la première erreur qui a les méthodes voulues, quel que soit son type :\n\n```go\nvar sc interface{ StatusCode() int }\nif errors.As(err, &sc) {\n\tstatus = sc.StatusCode()\n}\n```\n\n::checkpoint{id=\"c4\"}\n\n## errors.AsType : la version générique\n\nDepuis Go 1.26, `errors.AsType` fait la même recherche avec un paramètre de type (module 7) :\n\n```go\nif se, ok := errors.AsType[*SyntaxError](err); ok {\n\thighlight(se.Line)\n}\n```\n\nPas de variable à déclarer avant, pas de pointeur à passer, et le type est vérifié **à la compilation** : `errors.AsType[SyntaxError]` est refusé si `SyntaxError` (sans étoile) n'est pas une erreur. C'est la forme à préférer dans du code neuf ; `errors.As` reste utile pour chercher une interface déclarée sur place, comme ci-dessus.\n\nLa règle du livre reste valable pour les deux : **`errors.Is` pour une valeur précise, `errors.As` (ou `AsType`) pour un type.**\n\n## Envelopper avec defer\n\nQuand une fonction ajoute le même contexte à toutes ses erreurs, on peut le faire une seule fois avec `defer`, grâce aux valeurs de retour **nommées** (module 4) :\n\n```go\nfunc DoSomeThings(id int) (_ string, err error) {\n\tdefer func() {\n\t\tif err != nil {\n\t\t\terr = fmt.Errorf(\"do things %d: %w\", id, err)\n\t\t}\n\t}()\n\t// … chaque return err est enveloppé à la sortie\n}\n```\n\nLe test `if err != nil` est indispensable : le `defer` s'exécute aussi en cas de succès.\n\n::checkpoint{id=\"c3\"}\n\n> **Sous le capot :** dans le code de Go 1.27 (`errors/wrap.go`), `errors.As` vérifie la cible avec `reflectlite` (pointeur non nil vers une interface ou un type d'erreur, sinon panique), puis, à chaque nœud, teste `reflectlite.TypeOf(err).AssignableTo(targetType)` et copie l'erreur avec `targetVal.Elem().Set(…)`. `errors.AsType` remplace tout cela par une simple assertion de type, `err.(E)`. La différence se mesure : dans le bac à sable du cours, chercher un `*NotFound` trois niveaux plus bas prend 78 ns et 1 allocation avec `errors.As`, 12 ns et 0 allocation avec `errors.AsType`. Autre outil vérifié : `go vet` signale une cible qui n'est pas un pointeur, et, depuis Go 1.27, un `%w` qui reçoit un `*T` alors que c'est `T` qui a la méthode `Error` (« %w wants operand of error type VE, not pointer type *VE (defeats errors.Is) »).\n\n> **Si tu viens de Java/Groovy :** `errors.As` et `AsType` jouent le rôle de `catch (SyntaxException e)`, sauf qu'ils regardent aussi toutes les causes, pas seulement l'exception du dessus. `errors.Is` n'a pas d'équivalent direct en Java, où l'on compare rarement des instances d'exception ; la sentinelle Go est plus proche d'une constante. Et la méthode `Is` personnalisée ressemble à un `equals()` que seule la recherche d'erreur utilise.\n\n> **Dans Laravel Go :** la documentation utilise `errors.AsType[*billing.DeclinedError](err)` pour lire la raison d'un refus de paiement, et précise que `errors.Is` et `errors.As` « look through every error wrapped around the error they're looking for ». Pour le statut HTTP, elle applique exactement la recherche par comportement : une erreur avec une méthode `StatusCode()` choisit le statut de la réponse, même enveloppée dans du contexte. Une sentinelle qui a besoin d'un statut ne peut pas être créée avec `errors.New` (pas de méthode à ajouter) : la documentation en fait une valeur d'un type non exporté, `var ErrBelowMinimum = belowMinimum{}`. Et pour l'erreur d'une bibliothèque, à laquelle on ne peut pas ajouter de méthode, on l'enveloppe dans un `&web.Error{Status: http.StatusServiceUnavailable, Err: err}` ([Error Handling](https://laravel.com/go/docs/errors)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **`err == ErrX` ou `err.(*T)` sur une erreur enveloppée** : toujours faux. Utilise `errors.Is` et `errors.As`.\n- **`T` au lieu de `*T` dans `errors.As`** : pas de correspondance, sans aucun message.\n- **Passer la variable au lieu de son adresse** : panique (et alerte de `go vet`).\n- **Un defer qui enveloppe sans tester `err != nil`** : chaque succès devient un échec.\n- **Une méthode `Is` qui compare tout** : elle doit renvoyer `false` pour une cible d'un autre type.\n\n## À retenir\n\n- `errors.Is` cherche une valeur, `errors.As` et `errors.AsType` cherchent un type.\n- `errors.As` prend l'adresse d'une variable du type exact, ou d'une interface.\n- Préfère `errors.AsType[*T](err)` dans du code neuf.\n- Une méthode `Is` compare un type non comparable ou une famille d'erreurs.\n- Un defer peut envelopper toutes les erreurs d'une fonction, si `err != nil`.\n\n## Pour aller plus loin\n\n- [La documentation de errors.Is, As et AsType](https://pkg.go.dev/errors)\n- [Le blog Go : Working with Errors in Go 1.13](https://go.dev/blog/go1.13-errors)\n- [Les notes de version de Go 1.26](https://go.dev/doc/go1.26)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 9, pages 238 à 242.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch08",
+    "title": "Les erreurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype ValidationError struct{ Field string }\n\nfunc (v ValidationError) Error() string { return v.Field + \": invalid\" }\n\nfunc validate() error { return &ValidationError{Field: \"email\"} }\n\nfunc main() {\n\terr := fmt.Errorf(\"import: %w\", validate())\n\tvar ve ValidationError\n\tvar vp *ValidationError\n\tfmt.Println(errors.As(err, &ve), errors.As(err, &vp))\n}\n",
+     "id": "c1",
+     "prompt": "Le type ValidationError a une méthode Error à récepteur valeur, mais le code en renvoie un pointeur. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype ResourceErr struct {\n\tResource string\n\tCode     int\n}\n\nfunc (re ResourceErr) Error() string { return fmt.Sprintf(\"%s: %d\", re.Resource, re.Code) }\n\nfunc (re ResourceErr) Is(target error) bool {\n\tother, ok := target.(ResourceErr)\n\tif !ok {\n\t\treturn false\n\t}\n\tsameResource := other.Resource == \"\" || other.Resource == re.Resource\n\tsameCode := other.Code == 0 || other.Code == re.Code\n\treturn sameResource && sameCode\n}\n\nfunc main() {\n\terr := fmt.Errorf(\"load: %w\", ResourceErr{\"Database\", 503})\n\tfmt.Println(\n\t\terrors.Is(err, ResourceErr{Resource: \"Database\"}),\n\t\terrors.Is(err, ResourceErr{Code: 503}),\n\t\terrors.Is(err, ResourceErr{\"Cache\", 503}),\n\t)\n}\n",
+     "id": "c2",
+     "prompt": "Une méthode Is qui reconnaît une famille d'erreurs (exemple du livre). Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\nfunc Save() (_ string, err error) {\n\tdefer func() {\n\t\terr = fmt.Errorf(\"in Save: %w\", err)\n\t}()\n\treturn \"done\", nil\n}\n\nfunc main() {\n\ts, err := Save()\n\tfmt.Println(s, err != nil)\n\tfmt.Println(err)\n}\n",
+     "id": "c3",
+     "prompt": "Un defer qui enveloppe l'erreur, sans test. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Un type switch sur err",
+      "errors.Is(err, StatusCoder)",
+      "Déclarer `var sc interface{ StatusCode() int }` et appeler errors.As(err, &sc)",
+      "Lire le code dans le message avec strconv.Atoi"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Un serveur HTTP veut choisir le statut de la réponse à partir de n'importe quelle erreur qui a une méthode `StatusCode() int`, même enveloppée dans du contexte. Que faire ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-errors-is",
+     "label": "errors.Is(err, target) cherche dans l'arbre une erreur égale à target (==, si son type est comparable) ou dont la méthode Is(target) renvoie true ; on l'utilise pour une valeur précise, comme une sentinelle"
+    },
+    {
+     "id": "go-custom-is",
+     "label": "Une méthode Is(target error) bool permet de comparer un type non comparable ou de reconnaître une famille d'erreurs (même ressource, quel que soit le code)"
+    },
+    {
+     "id": "go-errors-as",
+     "label": "errors.As(err, &target) cherche une erreur d'un type donné et la range dans target ; target est un pointeur vers une variable du type cherché (attention : *T et T sont deux types différents) ou vers une interface"
+    },
+    {
+     "id": "go-errors-astype",
+     "label": "errors.AsType[E](err), depuis Go 1.26, fait la même recherche sans pointeur ni réflexion : le type est vérifié à la compilation et l'appel est plusieurs fois plus rapide"
+    },
+    {
+     "id": "go-defer-wrap",
+     "label": "Avec des valeurs de retour nommées, un defer peut envelopper toutes les erreurs d'une fonction avec le même contexte, à condition de tester err != nil"
+    }
+   ],
+   "duration_min": 50,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Is pour une valeur précise (une sentinelle), As ou AsType pour un type dont on veut lire les champs.",
+     "concept": "go-errors-is",
+     "front": "errors.Is ou errors.As ?",
+     "id": "fc1"
+    },
+    {
+     "back": "L'adresse d'une variable du type exact (*T si le code renvoie des *T) ou d'une interface. Sinon, pas de correspondance ou panique.",
+     "concept": "go-errors-as",
+     "front": "Que passer à errors.As ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Pas de variable ni de pointeur, type vérifié à la compilation, pas de réflexion : environ 6 fois plus rapide que As dans le bac à sable.",
+     "concept": "go-errors-astype",
+     "front": "Avantage de errors.AsType[*T](err) ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Comparer un type non comparable, ou reconnaître une famille (même ressource, n'importe quel code).",
+     "concept": "go-custom-is",
+     "front": "À quoi sert une méthode Is sur un type d'erreur ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Il s'exécute aussi en cas de succès : sans if err != nil, il transforme nil en « …: %!w(<nil>) ».",
+     "concept": "go-defer-wrap",
+     "front": "Le piège du defer qui enveloppe l'erreur ?",
+     "id": "fc5"
+    },
+    {
+     "back": "var sc interface{ StatusCode() int }; errors.As(err, &sc) — ou AsType avec une interface nommée.",
+     "concept": "go-errors-as",
+     "front": "Comment chercher une erreur qui a une méthode StatusCode(), quel que soit son type ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Cherche une valeur d'erreur précise dans l'arbre (« est-ce un timeout ? »).",
+     "term": "errors.Is"
+    },
+    {
+     "definition": "Cherche une erreur d'un type précis dans l'arbre et la renvoie, pour lire ses champs (« quelle ligne ? »).",
+     "term": "errors.As / AsType"
+    }
+   ],
+   "id": "go-ch08-l03",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch08-l03-lab-http-status",
+     "passed": false,
+     "role": "lab",
+     "title": "Le bon statut HTTP pour chaque erreur",
+     "xp": 75
+    }
+   ],
+   "next_id": "go-ch08-l04",
+   "previous_id": "go-ch08-l02",
+   "quiz_id": "go-ch08-l03-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 9,
+    "pages": "238-242"
+   },
+   "title": "Interroger l'arbre : errors.Is, errors.As et AsType",
+   "visuals": {},
+   "xp": 50
+  },
+  "name": "lesson:go-ch08-l03",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nUn soir, une ligne mal formée dans un fichier d'import fait paniquer le code d'enregistrement de Relay : `assignment to entry in nil map`. La panique remonte, personne ne la rattrape, et **tout le service s'arrête**, avec les cinquante imports en cours des autres clients.\n\nLe lendemain, quelqu'un propose de mettre un `recover` partout « pour ne plus jamais planter ». Mais un programme qui continue après un bug peut écrire des données incohérentes, et le bug n'est jamais corrigé.\n\n`panic` et `recover` ressemblent aux exceptions, mais ne s'utilisent pas comme elles. Cette leçon explique ce qu'ils font, ce qu'ils ne font pas, et où les placer.\n\n## Ce que fait une panique\n\nUne panique est déclenchée par le runtime quand il ne sait pas quoi faire : index hors limites, déréférencement d'un pointeur nil, écriture dans une map nil, division entière par zéro. On peut aussi en déclencher une avec `panic(v)`, où `v` est de n'importe quel type.\n\nDès qu'une panique survient :\n\n1. la fonction en cours s'arrête ;\n2. ses `defer` s'exécutent, du dernier au premier ;\n3. puis ceux de la fonction appelante, et ainsi de suite jusqu'en haut de la goroutine ;\n4. si personne ne l'a arrêtée, le programme affiche la valeur et la pile d'appels, et s'arrête avec le code de sortie 2.\n\n## recover : arrêter une panique\n\n`recover` renvoie la valeur de la panique en cours et l'arrête. La fonction dont le `defer` a appelé `recover` se termine alors normalement, et son appelant continue :\n\n::checkpoint{id=\"c1\"}\n\nTrois règles, toutes vérifiées avec Go 1.27 :\n\n- `recover` n'a d'effet que **dans une fonction différée**, et **appelé directement par elle**. Dans une fonction utilitaire appelée par le `defer`, il renvoie `nil` et la panique continue ;\n- hors panique, `recover` renvoie `nil` ;\n- depuis Go 1.21, `panic(nil)` devient une `*runtime.PanicNilError` : `recover() != nil` détecte bien toutes les paniques.\n\n::checkpoint{id=\"c2\"}\n\n::checkpoint{id=\"c4\"}\n\n## Une panique dans une goroutine\n\nChaque goroutine a sa propre pile, et ses propres `defer`. Une panique remonte seulement la goroutine où elle a lieu. Si personne ne la rattrape **dans cette goroutine**, tout le programme s'arrête, quoi que fasse `main`.\n\n::checkpoint{id=\"c3\"}\n\nConséquence : toute goroutine qui exécute du code dont tu n'es pas sûr (un job d'un client, un plugin) doit avoir son propre `recover`.\n\n## Quand utiliser panic et recover\n\nLe livre est net : **réserve les paniques aux situations fatales**, et renvoie des erreurs pour tout le reste. Un fichier absent, une entrée invalide, un service indisponible sont des échecs **prévisibles** : ils méritent une `error`, que l'appelant peut traiter. `recover` ne dit pas ce qui a échoué ; il permet seulement de continuer, souvent sur le même bug.\n\nIl y a un cas où `recover` est recommandé : **la frontière**. Une bibliothèque ne laisse pas une panique sortir de son API publique ; un exécuteur de tâches ne laisse pas un job planter tout le service. On rattrape la panique, on la **transforme en erreur** (avec la pile, pour pouvoir corriger le bug), et on laisse l'appelant décider :\n\n```go\nfunc SafeRun(job func() error) (err error) {\n\tdefer func() {\n\t\tif p := recover(); p != nil {\n\t\t\terr = fmt.Errorf(\"job panicked: %v\\n%s\", p, debug.Stack())\n\t\t}\n\t}()\n\treturn job()\n}\n```\n\nSi la panique vient d'un manque de ressources (mémoire, disque), le plus sûr reste souvent de journaliser et d'arrêter le programme avec `os.Exit(1)`.\n\n## Et les piles d'appels ?\n\nUne erreur Go n'a pas de pile d'appels. Le contexte ajouté avec `%w` à chaque niveau en tient lieu, et c'est souvent plus lisible. Certaines bibliothèques tierces ajoutent une pile aux erreurs (le livre cite `cockroachdb/errors`, affichée avec `%+v`). Le chemin complet des fichiers apparaît alors dans la pile ; l'option `-trimpath` de `go build` le remplace par le nom du package.\n\n> **Sous le capot :** quelques mesures dans le bac à sable du cours (Go 1.27). Une fonction avec `defer` et `recover` qui ne panique pas coûte environ 1,4 ns de plus qu'une fonction sans (3,5 ns contre 2,1 ns), grâce aux « defers en ligne » ajoutés en Go 1.14. Une panique rattrapée coûte environ 225 ns : soixante fois plus qu'un retour d'erreur, ce qui confirme qu'on ne s'en sert pas pour le contrôle. Une panique dans un handler `net/http` est rattrapée par le serveur, qui journalise `http: panic serving 127.0.0.1:…: assignment to entry in nil map` et ferme la connexion : le client ne reçoit **aucune réponse**, pas même un 500. Le livre rapporte qu'en 2015 un membre de l'équipe Go a écrit que l'équipe considère désormais ce `recover` intégré comme une erreur. Enfin, une panique non rattrapée dans une goroutine affiche `panic: …`, la pile de la goroutine avec « created by main.main », et le programme sort avec le code 2.\n\n> **Si tu viens de Java/Groovy :** une panique ressemble à une `RuntimeException` non vérifiée, ou plutôt à une `Error` (le livre fait la comparaison), et `recover` à un `catch (Throwable t)` placé dans un `finally`. Mais il n'y a pas de `catch` ciblé : `recover` attrape **tout**, sans type. En Java, une exception non attrapée dans un thread arrête ce thread seulement ; en Go, une panique non rattrapée dans une goroutine arrête **tout le programme**. Et le réflexe Java « attraper pour continuer » n'a pas cours : en Go, un échec prévisible est une `error`, pas une panique.\n\n> **Dans Laravel Go :** le framework applique la règle de la frontière. Si un handler ou un middleware panique, il rattrape la panique, rapporte une `*web.PanicError` qui garde la valeur et la pile, et répond 500 en continuant à servir les autres requêtes ; la documentation ajoute : « return errors for failures you anticipate and reserve panics for bugs ». Il ne rattrape **pas** une panique dans une goroutine que tu lances toi-même : elle arrête le processus. D'où le package `task` : « A panic in the function comes back to you as an error that responds with a 500, where a panic in a goroutine of your own ends the whole process » ([Error Handling](https://laravel.com/go/docs/errors), [Tasks](https://laravel.com/go/docs/tasks)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Paniquer pour un échec prévisible** (fichier absent, entrée invalide) : renvoie une erreur.\n- **Appeler `recover` dans une fonction utilitaire** : il renvoie `nil`, la panique continue.\n- **Compter sur le `recover` de `main` pour les goroutines** : il ne les protège pas.\n- **Avaler une panique sans trace** : garde la valeur et la pile (`debug.Stack()`), sinon le bug restera.\n- **Continuer après une panique due à un manque de ressources** : journalise et arrête.\n\n## À retenir\n\n- Une panique remonte les `defer` de sa goroutine, puis arrête le programme.\n- `recover` ne fonctionne que dans une fonction différée, appelé directement.\n- Une panique non rattrapée dans n'importe quelle goroutine arrête tout.\n- Panique pour les bugs, erreur pour les échecs prévisibles.\n- À la frontière (API, exécuteur de tâches), transforme la panique en erreur avec sa pile.\n\n## Pour aller plus loin\n\n- [Le blog Go : Defer, Panic, and Recover](https://go.dev/blog/defer-panic-and-recover)\n- [La spécification : gestion des paniques](https://go.dev/ref/spec#Handling_panics)\n- [La documentation de runtime/debug.Stack](https://pkg.go.dev/runtime/debug#Stack)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 9, pages 242 à 245.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch08",
+    "title": "Les erreurs"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\nfunc div60(i int) {\n\tdefer func() {\n\t\tif v := recover(); v != nil {\n\t\t\tfmt.Println(v)\n\t\t}\n\t}()\n\tfmt.Println(60 / i)\n}\n\nfunc main() {\n\tfor _, val := range []int{1, 2, 0, 6} {\n\t\tdiv60(val)\n\t}\n}\n",
+     "id": "c1",
+     "prompt": "L'exemple du livre : chaque appel a son propre defer avec recover. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "La panique est rattrapée et journalisée, comme avec recover directement",
+      "capture renvoie nil : recover n'arrête une panique que s'il est appelé directement par la fonction différée. La panique continue et arrête le programme",
+      "Le compilateur refuse d'appeler recover hors d'un defer",
+      "La panique est rattrapée, mais sa valeur est perdue"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Pour ne pas répéter le code, un collègue écrit `func capture() any { return recover() }` et, dans chaque handler, `defer func() { if p := capture(); p != nil { log(p) } }()`. Que se passe-t-il lors d'une panique ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Le recover de main rattrape la panique du worker",
+      "Seule la goroutine worker s'arrête, le reste continue",
+      "Tout le programme s'arrête : la panique remonte les defers de la goroutine worker seulement, et personne ne la rattrape",
+      "La panique est mise en attente jusqu'à la fin de main"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "main contient `defer func() { recover() }()`, puis lance `go worker()`, et worker panique. Que se passe-t-il ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "defer func() {\n\tr := recover()\n\tfmt.Printf(\"%T\\n\", r)\n}()\npanic(nil)\n",
+     "id": "c4",
+     "prompt": "Depuis Go 1.21, que renvoie recover après `panic(nil)` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-panic",
+     "label": "Une panique signale une situation que le programme ne sait pas traiter (presque toujours un bug) : la fonction s'arrête, ses defers s'exécutent, puis ceux de l'appelant, jusqu'en haut de la goroutine, et le programme s'arrête avec la pile d'appels"
+    },
+    {
+     "id": "go-recover",
+     "label": "recover, appelé directement par une fonction différée, arrête la panique et renvoie sa valeur ; appelé ailleurs (dans une fonction utilitaire, hors panique), il renvoie nil"
+    },
+    {
+     "id": "go-goroutine-panic",
+     "label": "Une panique non rattrapée dans n'importe quelle goroutine arrête tout le programme : un recover de main ne protège pas les autres goroutines"
+    },
+    {
+     "id": "go-panic-boundary",
+     "label": "On transforme une panique en erreur à la frontière d'une API ou d'un exécuteur de tâches (avec la pile, via runtime/debug.Stack), et on renvoie des erreurs pour tout échec prévisible"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "La fonction s'arrête, ses defers s'exécutent, puis ceux des appelants, jusqu'en haut de la goroutine ; sans recover, le programme s'arrête (code 2) avec la pile.",
+     "concept": "go-panic",
+     "front": "Que se passe-t-il pendant une panique ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Seulement dans une fonction différée, appelé directement par elle. Ailleurs, il renvoie nil.",
+     "concept": "go-recover",
+     "front": "Où recover fonctionne-t-il ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Non : une panique non rattrapée dans n'importe quelle goroutine arrête tout le programme.",
+     "concept": "go-goroutine-panic",
+     "front": "Un recover dans main protège-t-il les goroutines ?",
+     "id": "fc3"
+    },
+    {
+     "back": "À une frontière (API publique, exécuteur de jobs, serveur) : transformer la panique en erreur, avec la pile (debug.Stack()).",
+     "concept": "go-panic-boundary",
+     "front": "Quand utiliser recover ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Une *runtime.PanicNilError (avant : nil, panique invisible).",
+     "concept": "go-panic",
+     "front": "Que donne recover après panic(nil) depuis Go 1.21 ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Environ 1,4 ns de plus ; une panique rattrapée environ 225 ns (bac à sable Go 1.27). On ne s'en sert pas pour le contrôle.",
+     "concept": "go-recover",
+     "front": "Coût d'un defer + recover sans panique ? Et d'une panique rattrapée ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Arrêt brutal de la fonction en cours, qui remonte la pile en exécutant les defers. Déclenchée par le runtime (index hors limites, map nil) ou par panic(v).",
+     "term": "panique"
+    },
+    {
+     "definition": "Fonction prédéfinie qui, dans un defer, arrête une panique en cours et renvoie la valeur passée à panic.",
+     "term": "recover"
+    }
+   ],
+   "id": "go-ch08-l04",
+   "labs": [
+    {
+     "difficulty": 4,
+     "id": "go-ch08-l04-lab-lying-importer",
+     "passed": false,
+     "role": "lab",
+     "title": "Débogage : l'import qui ment",
+     "xp": 85
+    }
+   ],
+   "next_id": null,
+   "previous_id": "go-ch08-l03",
+   "quiz_id": "go-ch08-l04-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "chapter": 9,
+    "pages": "242-245"
+   },
+   "title": "panic et recover : pour les bugs, pas pour le contrôle",
+   "visuals": {},
+   "xp": 50
+  },
+  "name": "lesson:go-ch08-l04",
   "status": 200
  },
  {
@@ -66697,6 +67519,280 @@
    ]
   },
   "name": "quiz:go-ch07-l05-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch08-l01-quiz",
+   "language": "go",
+   "lesson_id": "go-ch08-l01",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nvar ErrFull = errors.New(\"queue full\")\n\nfunc push(n int) error {\n\tif n >= 2 {\n\t\treturn ErrFull\n\t}\n\treturn nil\n}\n\nfunc pushCopy(n int) error {\n\tif n >= 2 {\n\t\treturn errors.New(\"queue full\")\n\t}\n\treturn nil\n}\n\nfunc main() {\n\tfmt.Println(push(3) == ErrFull, pushCopy(3) == ErrFull, push(1) == nil)\n}\n",
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Pour toute erreur, afin que l'appelant puisse la comparer",
+      "Pour un état précis que l'appelant doit reconnaître, qui n'a besoin d'aucun détail, et qu'on accepte de garder dans l'API publique",
+      "Quand le message doit contenir l'identifiant du job",
+      "Seulement dans la bibliothèque standard"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Quand une erreur sentinelle est-elle le bon choix ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\ntype SyntaxError struct{ Line int }\n\nfunc (e *SyntaxError) Error() string { return fmt.Sprintf(\"line %d: bad syntax\", e.Line) }\n\nfunc check(line int) error {\n\tif line > 0 {\n\t\treturn &SyntaxError{Line: line}\n\t}\n\treturn nil\n}\n\nfunc main() {\n\terr := check(7)\n\tfmt.Println(err)\n\tfmt.Println(check(0) == nil)\n}\n",
+     "difficulty": 1,
+     "id": "q3",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Renvoyer Config{} et l'erreur quand le chargement échoue",
+      "Déclarer func Parse(s string) (Config, *SyntaxError)",
+      "Écrire les cas d'erreur dans des if qui sortent tôt, sans else",
+      "Tester if err.Error() == \"config: no settings\""
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Quelles pratiques sont idiomatiques ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Le compilateur l'interdit",
+      "Il sera souvent intégré au milieu d'un autre message : « start: load config: open relay.conf: permission denied »",
+      "Pour économiser de la mémoire",
+      "Parce que fmt ne sait pas afficher les majuscules"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q5",
+     "prompt": "Pourquoi un message d'erreur ne commence-t-il pas par une majuscule en Go ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch08-l01-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch08-l02-quiz",
+   "language": "go",
+   "lesson_id": "go-ch08-l02",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype JobError struct {\n\tJobID string\n\tErr   error\n}\n\nfunc (e *JobError) Error() string { return \"job \" + e.JobID + \": \" + e.Err.Error() }\nfunc (e *JobError) Unwrap() error { return e.Err }\n\nvar ErrTimeout = errors.New(\"timeout\")\n\nfunc main() {\n\terr := fmt.Errorf(\"worker 3: %w\", &JobError{JobID: \"j42\", Err: ErrTimeout})\n\tfmt.Println(err)\n\tfmt.Println(errors.Is(err, ErrTimeout))\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "a := errors.New(\"disk full\")\nb := errors.New(\"quota exceeded\")\nerr := fmt.Errorf(\"save: %w; cleanup: %w\", a, b)\nfmt.Println(err)\nfmt.Println(errors.Is(err, b), errors.Unwrap(err) == nil)\n",
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Qu'affiche ce code ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Toujours, pour ne rien perdre",
+      "Seulement si tu acceptes que tes appelants testent cette erreur : elle devient une partie de ton API. Sinon %v, ou ta propre erreur",
+      "Jamais, %w est déconseillé",
+      "Oui, mais seulement avec errors.Join"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q3",
+     "prompt": "Ton package utilise une bibliothèque de cache. Une erreur de connexion au cache doit-elle être enveloppée avec %w dans l'erreur que tu renvoies ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "errs := make([]error, 3)\nerrs[1] = errors.New(\"item 2: out of stock\")\nfmt.Println(errors.Join(errs...))\nfmt.Println(errors.Join(make([]error, 3)...) == nil)\n",
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Qu'affiche ce code ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "top, puis le Join, puis A, puis « b: … », puis B, puis C",
+      "Il examine C en premier, car c'est la cible",
+      "Il s'arrête à C, qui est le dernier nœud visité",
+      "Il visite tous les nœuds, mais dans un ordre aléatoire"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q5",
+     "prompt": "Dans quel ordre errors.Is examine-t-il `fmt.Errorf(\"top: %w\", errors.Join(A, fmt.Errorf(\"b: %w\", B), C))` en cherchant C ?",
+     "type": "multiple"
+    }
+   ]
+  },
+  "name": "quiz:go-ch08-l02-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch08-l03-quiz",
+   "language": "go",
+   "lesson_id": "go-ch08-l03",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"io/fs\"\n\t\"os\"\n)\n\nfunc main() {\n\t_, err := os.Open(\"missing.conf\")\n\terr = fmt.Errorf(\"load config: %w\", err)\n\tvar pe *fs.PathError\n\tfmt.Println(errors.Is(err, fs.ErrNotExist), errors.As(err, &pe), pe.Op)\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype NotFound struct{ What string }\n\nfunc (n *NotFound) Error() string { return n.What + \" not found\" }\n\nfunc main() {\n\terr := fmt.Errorf(\"handler: %w\", fmt.Errorf(\"load: %w\", &NotFound{\"post\"}))\n\tnf, ok := errors.AsType[*NotFound](err)\n\tfmt.Println(ok, nf.What)\n\t_, ok = err.(*NotFound)\n\tfmt.Println(ok)\n}\n",
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Panique : comparing uncomparable type",
+      "Renvoie false : errors.Is ne compare avec == que si le type de la cible est comparable ; sans méthode Is, aucune correspondance possible",
+      "Renvoie true si les slices ont le même contenu",
+      "Ne compile pas"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q3",
+     "prompt": "`errors.Is(err, MyErr{Codes: []int{1, 2}})`, où MyErr contient une slice et n'a pas de méthode Is. Que se passe-t-il ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "var se *SyntaxError; errors.As(err, &se)",
+      "var se *SyntaxError; errors.As(err, se)",
+      "se, ok := errors.AsType[*SyntaxError](err)",
+      "errors.Is(err, &SyntaxError{})"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Quels appels sont corrects pour retrouver un *SyntaxError dans err ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc step(n int) error {\n\tif n == 2 {\n\t\treturn errors.New(\"disk full\")\n\t}\n\treturn nil\n}\n\nfunc Run() (err error) {\n\tdefer func() {\n\t\tif err != nil {\n\t\t\terr = fmt.Errorf(\"run: %w\", err)\n\t\t}\n\t}()\n\tfor i := range 3 {\n\t\tif err := step(i); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\treturn nil\n}\n\nfunc main() {\n\tfmt.Println(Run())\n}\n",
+     "difficulty": 3,
+     "id": "q5",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    }
+   ]
+  },
+  "name": "quiz:go-ch08-l03-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch08-l04-quiz",
+   "language": "go",
+   "lesson_id": "go-ch08-l04",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport \"fmt\"\n\nfunc inner() {\n\tdefer fmt.Println(\"defer inner\")\n\tvar m map[string]int\n\tm[\"x\"] = 1\n\tfmt.Println(\"jamais affiché\")\n}\n\nfunc outer() {\n\tdefer func() {\n\t\tfmt.Println(\"recover:\", recover())\n\t}()\n\tdefer fmt.Println(\"defer outer\")\n\tinner()\n}\n\nfunc main() {\n\touter()\n\tfmt.Println(\"main continue\")\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Dans quel ordre s'exécutent les defers pendant une panique ? Qu'affiche le programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc SafeRun(job func() error) (err error) {\n\tdefer func() {\n\t\tif p := recover(); p != nil {\n\t\t\terr = fmt.Errorf(\"job panicked: %v\", p)\n\t\t}\n\t}()\n\treturn job()\n}\n\nfunc main() {\n\tfmt.Println(SafeRun(func() error { return nil }))\n\tfmt.Println(SafeRun(func() error { return errors.New(\"disk full\") }))\n\tfmt.Println(SafeRun(func() error { var s []int; return fmt.Errorf(\"%d\", s[2]) }))\n}\n",
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Laisser la panique remonter : c'est à l'appelant de mettre un recover",
+      "Rattraper la panique avec recover et la renvoyer comme une erreur : une panique ne doit pas sortir d'une API publique",
+      "Appeler os.Exit(1)",
+      "Mettre un recover dans main de l'application cliente"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Ta bibliothèque de parsing peut paniquer sur une entrée très corrompue. Que faire dans sa fonction publique Parse ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Le fichier de configuration n'existe pas",
+      "Un client envoie un JSON invalide",
+      "Un invariant interne est violé : un état « impossible » d'après ton propre code",
+      "Le service de paiement ne répond pas"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Quelles situations justifient une erreur plutôt qu'une panique ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Une réponse 500 Internal Server Error",
+      "Rien : le serveur rattrape la panique, la journalise (« http: panic serving … ») et ferme la connexion ; le client obtient une erreur réseau",
+      "Le serveur entier s'arrête",
+      "Une réponse 200 vide"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q5",
+     "prompt": "Un handler net/http panique (écriture dans une map nil). Que reçoit le client, vérifié avec Go 1.27 ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch08-l04-quiz",
   "status": 200
  },
  {
@@ -116329,6 +117425,374 @@
  },
  {
   "body": {
+   "chapter_id": "go-ch08",
+   "checks": [],
+   "concepts": [
+    "go-sentinel-error",
+    "go-custom-error-type",
+    "go-errors-join",
+    "go-errors-is",
+    "go-errors-as",
+    "go-error-wrapping"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch08-assignment",
+   "instructions": "## Contexte\n\nLe chapitre 9 de *Learning Go* se termine par trois exercices sur un programme qui lit des salariés dans un fichier CSV et les valide. Le code fonctionne, mais sa gestion d'erreurs est à refaire : il s'arrête à la première erreur, et rien ne permet de la reconnaître sans lire son texte. Tu fais les trois exercices, avec des tests, et tu répares aussi la lecture du CSV, qui avale les erreurs.\n\n## Ta mission\n\nDans `employees.go` :\n\n| Élément | Rôle |\n|---|---|\n| `ErrInvalidID` (exercice 1) | une sentinelle, message `invalid ID`, pour un ID qui ne respecte pas le format (`validID`) |\n| `EmptyFieldError` (exercice 2) | un type d'erreur avec le nom du champ vide ; `Error()` renvoie `empty field Title` |\n| `ValidateEmployee(e)` (exercice 3) | renvoie **toutes** les erreurs du salarié, regroupées, ou `nil` |\n| `Report(e)` | une ligne par problème, pour le rapport de fin d'import |\n| `LoadCSV(r)` | lit les salariés après l'en-tête, sans avaler les erreurs |\n\n### Règles de validation\n\n- `ID` vide : `*EmptyFieldError{Field: \"ID\"}` (et **pas** `ErrInvalidID`) ; `ID` mal formé : une erreur qui enveloppe `ErrInvalidID` et cite l'ID, par exemple `invalid ID: \"nope\"`.\n- `FirstName`, `LastName`, `Title` vides : un `*EmptyFieldError` chacun.\n- Les erreurs sont dans cet ordre : ID, FirstName, LastName, Title.\n\n### Report\n\n- aucun problème : `[\"ab12-345: ok\"]` ;\n- sinon une ligne par erreur, dans l'ordre : `x-1: invalid ID` si l'erreur est (ou enveloppe) `ErrInvalidID`, `x-1: missing Title` pour un `*EmptyFieldError`. Utilise `errors.Is` et `errors.As` (ou `AsType`), jamais le texte des messages.\n\n### LoadCSV\n\n- un fichier vide renvoie aucun salarié et `nil` ;\n- une erreur de lecture renvoie `nil` et l'erreur enveloppée avec le numéro de l'enregistrement : `record 3: …` (l'en-tête est l'enregistrement 1). L'appelant doit pouvoir tester `errors.Is(err, csv.ErrFieldCount)`.\n\nLance `go test ./...` pour vérifier.\n\n### Pour réfléchir\n\n1. Pourquoi `ErrInvalidID` est-il une sentinelle, et le champ vide un type d'erreur ?\n2. Comment `Report` parcourt-il les erreurs regroupées par `errors.Join` ? Pourquoi pas avec `errors.Unwrap` ?\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "assignment",
+   "rubric": [
+    {
+     "id": "correctness",
+     "label": "Correction (tests)",
+     "source": "tests",
+     "weight": 0.5
+    },
+    {
+     "id": "design",
+     "label": "Modèle d'erreurs",
+     "levels": {
+      "0": "Erreurs reconnues par leur texte, ou erreurs de lecture avalées",
+      "2": "Correct, mais une comparaison de texte, un style valeur/pointeur mélangé, ou un contexte manquant",
+      "4": "Sentinelle créée une fois et enveloppée avec %w pour citer l'ID ; EmptyFieldError à récepteur pointeur, renvoyé en *EmptyFieldError partout ; ValidateEmployee renvoie errors.Join(errs...) ; Report reconnaît les erreurs avec errors.Is et errors.As/AsType, sans comparer de texte ; LoadCSV enveloppe avec %w et un contexte utile"
+     },
+     "source": "ai",
+     "weight": 0.25
+    },
+    {
+     "id": "robustness",
+     "label": "Robustesse",
+     "levels": {
+      "0": "Panique sur un enregistrement incomplet",
+      "2": "Les cas courants marchent, un cas limite renvoie des données partielles ou une erreur non nil inattendue",
+      "4": "nil littéral en cas de succès ; fichier vide, en-tête seul et enregistrement incomplet gérés sans panique ; aucun salarié partiel renvoyé avec une erreur"
+     },
+     "source": "ai",
+     "weight": 0.1
+    },
+    {
+     "id": "readability",
+     "label": "Lisibilité",
+     "levels": {
+      "0": "Difficile à suivre",
+      "2": "Lisible mais répétitif",
+      "4": "Chemin doré à gauche, validation des champs sans répétition (table ou boucle), messages en minuscules"
+     },
+     "source": "ai",
+     "weight": 0.15
+    }
+   ],
+   "source": null,
+   "title": "Les exercices du livre : valider les salariés",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "employees.go": "package lab\n\nimport (\n\t\"encoding/csv\"\n\t\"errors\"\n\t\"io\"\n\t\"regexp\"\n)\n\n// Employee est un salarié lu dans le fichier RH.\ntype Employee struct {\n\tID        string\n\tFirstName string\n\tLastName  string\n\tTitle     string\n}\n\n// TODO (exercice 1) : la sentinelle ErrInvalidID, message \"invalid ID\".\nvar ErrInvalidID error\n\n// TODO (exercice 2) : EmptyFieldError, avec le nom du champ vide.\ntype EmptyFieldError struct {\n\tField string\n}\n\n// Error renvoie \"empty field Title\". TODO\nfunc (e *EmptyFieldError) Error() string { return \"\" }\n\nvar validID = regexp.MustCompile(`^\\w{4}-\\d{3}$`)\n\n// ValidateEmployee renvoie toutes les erreurs de e, regroupées, ou nil.\n// La version actuelle s'arrête à la première et ne permet pas de les reconnaître.\nfunc ValidateEmployee(e Employee) error {\n\tif e.ID == \"\" {\n\t\treturn errors.New(\"missing ID\")\n\t}\n\tif !validID.MatchString(e.ID) {\n\t\treturn errors.New(\"invalid ID: \" + e.ID)\n\t}\n\tif e.FirstName == \"\" {\n\t\treturn errors.New(\"missing FirstName\")\n\t}\n\tif e.LastName == \"\" {\n\t\treturn errors.New(\"missing LastName\")\n\t}\n\tif e.Title == \"\" {\n\t\treturn errors.New(\"missing Title\")\n\t}\n\treturn nil\n}\n\n// LoadCSV lit les salariés (après la ligne d'en-tête). Une erreur de lecture est enveloppée\n// avec le numéro de l'enregistrement (en comptant l'en-tête comme 1).\nfunc LoadCSV(r io.Reader) ([]Employee, error) {\n\tcr := csv.NewReader(r)\n\tcr.Read()\n\tvar out []Employee\n\tfor {\n\t\trec, err := cr.Read()\n\t\tif err != nil {\n\t\t\treturn out, nil\n\t\t}\n\t\tout = append(out, Employee{ID: rec[0], FirstName: rec[1], LastName: rec[2], Title: rec[3]})\n\t}\n}\n\n// Report renvoie une ligne par problème de e, ou « <id>: ok ».\nfunc Report(e Employee) []string {\n\tif err := ValidateEmployee(e); err != nil {\n\t\treturn []string{e.ID + \": \" + err.Error()}\n\t}\n\treturn []string{e.ID + \": ok\"}\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.26\n",
+     "tests/employees_test.go": "package lab\n\nimport (\n\t\"encoding/csv\"\n\t\"errors\"\n\t\"slices\"\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc TestSentinelAndType(t *testing.T) {\n\tif ErrInvalidID == nil || ErrInvalidID.Error() != \"invalid ID\" {\n\t\tt.Fatalf(\"ErrInvalidID = %v ; attendu une sentinelle de message \\\"invalid ID\\\"\", ErrInvalidID)\n\t}\n\tvar err error = &EmptyFieldError{Field: \"Title\"}\n\tif err.Error() != \"empty field Title\" {\n\t\tt.Fatalf(\"EmptyFieldError.Error() = %q ; attendu \\\"empty field Title\\\"\", err.Error())\n\t}\n}\n\nfunc TestValidateAll(t *testing.T) {\n\tif err := ValidateEmployee(Employee{\"ab12-345\", \"Ana\", \"Lopez\", \"Dev\"}); err != nil {\n\t\tt.Fatalf(\"salarié valide : %v (%T) ; attendu nil\", err, err)\n\t}\n\terr := ValidateEmployee(Employee{ID: \"nope\", LastName: \"Lopez\"})\n\tif err == nil {\n\t\tt.Fatal(\"salarié invalide : nil\")\n\t}\n\tif !errors.Is(err, ErrInvalidID) {\n\t\tt.Error(\"errors.Is(err, ErrInvalidID) doit être vrai pour l'ID \\\"nope\\\"\")\n\t}\n\tif !strings.Contains(err.Error(), `invalid ID: \"nope\"`) {\n\t\tt.Errorf(\"le message doit citer l'ID fautif : %q\", err.Error())\n\t}\n\tfe, ok := errors.AsType[*EmptyFieldError](err)\n\tif !ok || fe.Field != \"FirstName\" {\n\t\tt.Errorf(\"la première *EmptyFieldError doit concerner FirstName, pas %+v\", fe)\n\t}\n\tmulti, ok := err.(interface{ Unwrap() []error })\n\tif !ok || len(multi.Unwrap()) != 3 {\n\t\tt.Fatalf(\"attendu 3 erreurs regroupées (ID, FirstName, Title), obtenu %v\", err)\n\t}\n\tif empty := ValidateEmployee(Employee{}); !errors.As(empty, new(*EmptyFieldError)) || errors.Is(empty, ErrInvalidID) {\n\t\tt.Errorf(\"un ID vide est un champ vide, pas un ID invalide : %v\", empty)\n\t}\n}\n\nfunc TestReport(t *testing.T) {\n\tcases := []struct {\n\t\te    Employee\n\t\twant []string\n\t}{\n\t\t{Employee{\"ab12-345\", \"Ana\", \"Lopez\", \"Dev\"}, []string{\"ab12-345: ok\"}},\n\t\t{Employee{ID: \"x-1\", FirstName: \"Bob\", LastName: \"Li\"}, []string{\"x-1: invalid ID\", \"x-1: missing Title\"}},\n\t\t{Employee{Title: \"Ops\"}, []string{\": missing ID\", \": missing FirstName\", \": missing LastName\"}},\n\t}\n\tfor _, c := range cases {\n\t\tif got := Report(c.e); !slices.Equal(got, c.want) {\n\t\t\tt.Errorf(\"Report(%+v) = %q ; attendu %q\", c.e, got, c.want)\n\t\t}\n\t}\n}\n\nfunc TestLoadCSV(t *testing.T) {\n\tok := \"id,first,last,title\\nab12-345,Ana,Lopez,Dev\\ncd34-678,Bob,Li,Ops\\n\"\n\temps, err := LoadCSV(strings.NewReader(ok))\n\tif err != nil || len(emps) != 2 || emps[1].Title != \"Ops\" {\n\t\tt.Fatalf(\"LoadCSV valide = %+v, %v\", emps, err)\n\t}\n\tif emps, err := LoadCSV(strings.NewReader(\"\")); err != nil || len(emps) != 0 {\n\t\tt.Fatalf(\"fichier vide = %+v, %v ; attendu aucun salarié et nil\", emps, err)\n\t}\n\tbad := \"id,first,last,title\\nab12-345,Ana,Lopez,Dev\\ncd34-678,Bob\\n\"\n\temps, err = LoadCSV(strings.NewReader(bad))\n\tif err == nil {\n\t\tt.Fatal(\"un enregistrement incomplet doit renvoyer une erreur\")\n\t}\n\tif emps != nil {\n\t\tt.Errorf(\"en cas d'erreur, LoadCSV renvoie nil, pas %+v\", emps)\n\t}\n\tif !errors.Is(err, csv.ErrFieldCount) {\n\t\tt.Errorf(\"errors.Is(err, csv.ErrFieldCount) doit être vrai : %v\", err)\n\t}\n\tif !strings.HasPrefix(err.Error(), \"record 3: \") {\n\t\tt.Errorf(\"le message doit commencer par \\\"record 3: \\\" : %q\", err.Error())\n\t}\n}\n"
+    }
+   },
+   "xp": 150
+  },
+  "name": "exercise:go-ch08-assignment",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch08",
+   "checks": [],
+   "concepts": [
+    "go-error-tree",
+    "go-errors-is",
+    "go-custom-is",
+    "go-errors-astype",
+    "go-errors-join",
+    "go-unwrap-method"
+   ],
+   "debrief": "",
+   "difficulty": 5,
+   "id": "go-ch08-boss",
+   "instructions": "## Contexte\n\nTu as utilisé `errors.Is`, `errors.AsType` et `errors.Join` tout au long du module. Pour être sûr de comprendre l'arbre d'erreurs, rien ne vaut de les **réécrire**. L'outil de diagnostic de Relay a aussi besoin de deux fonctions que la bibliothèque standard ne fournit pas : parcourir tout l'arbre, et l'afficher.\n\nInterdiction d'importer le package `errors` dans `xerr.go` (un test le vérifie). `fmt`, `strings` et `iter` sont autorisés.\n\n## Ta mission\n\nDans `xerr.go` :\n\n| Fonction | Rôle |\n|---|---|\n| `All(err) iter.Seq[error]` | parcourt l'arbre en profondeur : le nœud, puis chacun de ses enfants dans l'ordre ; rien pour `nil` |\n| `Is(err, target) bool` | se comporte **exactement** comme `errors.Is` |\n| `AsType[E error](err) (E, bool)` | se comporte **exactement** comme `errors.AsType` |\n| `Join(errs ...error) error` | se comporte comme `errors.Join` : `nil` sans erreur non nil, messages séparés par `\\n`, `Unwrap() []error` sans les `nil` |\n| `Format(err) string` | une ligne par nœud, indentée de deux espaces par niveau : `<type>: <message>` (le type avec `%T`), les retours à la ligne du message remplacés par ` \\| ` ; chaîne vide pour `nil` |\n\nExemple de `Format` :\n\n```text\n*fmt.wrapError: top: a | w: c\n  *lab.joined: a | w: c\n    *errors.errorString: a\n    lab.wrapper: w: c\n      *errors.errorString: c\n```\n\n### Ce que « exactement » veut dire\n\nLis la documentation de `errors.Is` et `errors.AsType` (`go doc errors.Is`) : tout y est. En particulier :\n\n- un enfant `nil` (un `Unwrap() error` qui renvoie `nil`, un `nil` dans un `Unwrap() []error`) termine la branche ;\n- `Is` utilise `==` **et** une éventuelle méthode `Is(error) bool` de chaque nœud, et ne panique **jamais**, même si la cible ou un nœud est d'un type non comparable ;\n- `AsType` utilise une assertion de type **et** une éventuelle méthode `As(any) bool` de chaque nœud, à qui il passe un `*E` ;\n- `Is(nil, nil)` est vrai.\n\nUn test compare tes fonctions à celles de la bibliothèque standard sur 3 000 arbres aléatoires (`%w`, plusieurs `%w`, `Join`, types à soi, méthodes `Is` et `As`, types non comparables).\n\nPas d'indice pour ce boss. Lance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "boss",
+   "rubric": [],
+   "source": null,
+   "title": "Boss : réécrire le package errors",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "xerr.go": "package lab\n\nimport \"iter\"\n\n// Ce fichier ne doit pas importer le package errors.\n\n// All parcourt l'arbre de err en profondeur : le nœud, puis ses enfants dans l'ordre.\nfunc All(err error) iter.Seq[error] {\n\treturn func(yield func(error) bool) {}\n}\n\n// Is se comporte comme errors.Is.\nfunc Is(err, target error) bool { return false }\n\n// AsType se comporte comme errors.AsType.\nfunc AsType[E error](err error) (E, bool) {\n\tvar zero E\n\treturn zero, false\n}\n\n// Join se comporte comme errors.Join.\nfunc Join(errs ...error) error { return nil }\n\n// Format affiche l'arbre de err, un nœud par ligne, indenté de deux espaces par niveau :\n// \"<type>: <message>\", les retours à la ligne du message remplacés par \" | \".\nfunc Format(err error) string { return \"\" }\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.26\n",
+     "tests/xerr_test.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"go/parser\"\n\t\"go/token\"\n\t\"io/fs\"\n\t\"math/rand\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"slices\"\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc TestNoErrorsImport(t *testing.T) {\n\tfiles, _ := filepath.Glob(\"*.go\")\n\tfor _, f := range files {\n\t\tif strings.HasSuffix(f, \"_test.go\") {\n\t\t\tcontinue\n\t\t}\n\t\tast, err := parser.ParseFile(token.NewFileSet(), f, nil, parser.ImportsOnly)\n\t\tif err != nil {\n\t\t\tt.Fatal(err)\n\t\t}\n\t\tfor _, imp := range ast.Imports {\n\t\t\tif imp.Path.Value == `\"errors\"` {\n\t\t\t\tt.Fatalf(\"%s importe le package errors : tout le boss consiste à s'en passer\", f)\n\t\t\t}\n\t\t}\n\t}\n}\n\n// ---- types de test ----\n\ntype codeErr struct{ Codes []int } // non comparable\n\nfunc (c codeErr) Error() string { return fmt.Sprint(\"codes \", c.Codes) }\nfunc (c codeErr) Is(target error) bool {\n\to, ok := target.(codeErr)\n\treturn ok && slices.Equal(c.Codes, o.Codes)\n}\n\ntype resErr struct {\n\tRes  string\n\tCode int\n}\n\nfunc (r *resErr) Error() string { return fmt.Sprintf(\"%s: %d\", r.Res, r.Code) }\nfunc (r *resErr) Is(target error) bool {\n\to, ok := target.(*resErr)\n\treturn ok && (o.Res == \"\" || o.Res == r.Res) && (o.Code == 0 || o.Code == r.Code)\n}\n\ntype wrapper struct {\n\tMsg string\n\tErr error\n}\n\nfunc (w wrapper) Error() string { return w.Msg + \": \" + w.Err.Error() }\nfunc (w wrapper) Unwrap() error { return w.Err }\n\ntype nilWrapper struct{} // Unwrap renvoie nil\n\nfunc (nilWrapper) Error() string { return \"nil wrapper\" }\nfunc (nilWrapper) Unwrap() error { return nil }\n\ntype multi struct{ errs []error }\n\nfunc (m multi) Error() string   { return fmt.Sprintf(\"%d errors\", len(m.errs)) }\nfunc (m multi) Unwrap() []error { return m.errs }\n\ntype legacy struct{ Code int } // se convertit en *resErr via As\n\nfunc (l legacy) Error() string { return fmt.Sprintf(\"legacy %d\", l.Code) }\nfunc (l legacy) As(target any) bool {\n\tif p, ok := target.(**resErr); ok {\n\t\t*p = &resErr{Res: \"legacy\", Code: l.Code}\n\t\treturn true\n\t}\n\treturn false\n}\n\nvar (\n\tErrA = errors.New(\"a\")\n\tErrB = errors.New(\"b\")\n\tErrC = errors.New(\"c\")\n)\n\n// ---- tests ciblés ----\n\nfunc TestJoin(t *testing.T) {\n\tif Join() != nil || Join(nil, nil) != nil {\n\t\tt.Fatal(\"Join sans erreur non nil doit renvoyer nil\")\n\t}\n\tj := Join(ErrA, nil, ErrB)\n\tif j.Error() != \"a\\nb\" {\n\t\tt.Fatalf(\"Join(a, nil, b).Error() = %q ; attendu \\\"a\\\\nb\\\"\", j.Error())\n\t}\n\tu, ok := j.(interface{ Unwrap() []error })\n\tif !ok || !slices.Equal(u.Unwrap(), []error{ErrA, ErrB}) {\n\t\tt.Fatal(\"Join doit exposer Unwrap() []error sans les nil\")\n\t}\n\tif !errors.Is(j, ErrB) {\n\t\tt.Fatal(\"la bibliothèque standard doit pouvoir parcourir ton Join\")\n\t}\n\tif Join(ErrA).Error() != \"a\" {\n\t\tt.Fatal(\"Join d'une seule erreur : même message\")\n\t}\n}\n\nfunc TestIsBasics(t *testing.T) {\n\tdeep := fmt.Errorf(\"top: %w\", Join(ErrA, wrapper{\"mid\", fmt.Errorf(\"x: %w, y: %w\", ErrB, &resErr{\"db\", 503})}))\n\tchecks := []struct {\n\t\ttarget error\n\t\twant   bool\n\t}{\n\t\t{ErrA, true}, {ErrB, true}, {ErrC, false},\n\t\t{&resErr{Res: \"db\"}, true}, {&resErr{Code: 503}, true}, {&resErr{\"cache\", 503}, false},\n\t\t{codeErr{[]int{1}}, false},\n\t}\n\tfor _, c := range checks {\n\t\tif got := Is(deep, c.target); got != c.want {\n\t\t\tt.Errorf(\"Is(deep, %v) = %v ; attendu %v\", c.target, got, c.want)\n\t\t}\n\t}\n\tif !Is(nil, nil) || Is(nil, ErrA) || Is(ErrA, nil) {\n\t\tt.Error(\"cas nil : Is(nil, nil) vrai, sinon faux\")\n\t}\n\tnc := fmt.Errorf(\"w: %w\", codeErr{[]int{1, 2}})\n\tfunc() {\n\t\tdefer func() {\n\t\t\tif p := recover(); p != nil {\n\t\t\t\tt.Fatalf(\"Is a paniqué sur un type non comparable : %v\", p)\n\t\t\t}\n\t\t}()\n\t\tif !Is(nc, codeErr{[]int{1, 2}}) || Is(nc, codeErr{[]int{2}}) {\n\t\t\tt.Error(\"codeErr : la méthode Is doit être utilisée\")\n\t\t}\n\t\tif Is(codeErr{[]int{3}}, ErrA) || Is(ErrA, codeErr{[]int{3}}) {\n\t\t\tt.Error(\"comparaisons avec un type non comparable : faux, sans panique\")\n\t\t}\n\t}()\n\tif Is(nilWrapper{}, ErrA) || !Is(nilWrapper{}, nilWrapper{}) {\n\t\tt.Error(\"un Unwrap qui renvoie nil termine la branche\")\n\t}\n}\n\nfunc TestAsType(t *testing.T) {\n\t_, err := os.Open(\"/nope/relay.conf\")\n\tdeep := fmt.Errorf(\"load: %w\", Join(ErrA, wrapper{\"read\", err}))\n\tpe, ok := AsType[*fs.PathError](deep)\n\tif !ok || pe.Path != \"/nope/relay.conf\" {\n\t\tt.Fatalf(\"AsType[*fs.PathError] = %v, %v\", pe, ok)\n\t}\n\tw, ok := AsType[wrapper](deep)\n\tif !ok || w.Msg != \"read\" {\n\t\tt.Fatalf(\"AsType[wrapper] = %+v, %v\", w, ok)\n\t}\n\tif _, ok := AsType[*resErr](deep); ok {\n\t\tt.Fatal(\"AsType[*resErr] ne doit rien trouver\")\n\t}\n\tr, ok := AsType[*resErr](fmt.Errorf(\"x: %w\", legacy{42}))\n\tif !ok || r.Res != \"legacy\" || r.Code != 42 {\n\t\tt.Fatalf(\"une méthode As(any) bool doit être utilisée : %+v, %v\", r, ok)\n\t}\n\tif _, ok := AsType[interface {\n\t\terror\n\t\tStatusCode() int\n\t}](deep); ok {\n\t\tt.Fatal(\"aucune erreur de l'arbre n'a StatusCode()\")\n\t}\n\tif te, ok := AsType[interface {\n\t\terror\n\t\tTimeout() bool\n\t}](deep); !ok || te.Timeout() {\n\t\tt.Fatal(\"AsType avec une interface : le *fs.PathError a une méthode Timeout() (qui renvoie false)\")\n\t}\n\tif e, ok := AsType[error](nil); ok || e != nil {\n\t\tt.Fatal(\"AsType sur nil : zéro, false\")\n\t}\n}\n\nfunc TestAll(t *testing.T) {\n\ttree := fmt.Errorf(\"top: %w\", Join(ErrA, multi{[]error{ErrB, nil, wrapper{\"w\", ErrC}}}))\n\tvar got []string\n\tfor e := range All(tree) {\n\t\tgot = append(got, e.Error())\n\t}\n\twant := []string{\"top: a\\n3 errors\", \"a\\n3 errors\", \"a\", \"3 errors\", \"b\", \"w: c\", \"c\"}\n\tif !slices.Equal(got, want) {\n\t\tt.Fatalf(\"All = %q ;\\nattendu %q\", got, want)\n\t}\n\tn := 0\n\tfunc() {\n\t\tdefer func() {\n\t\t\tif p := recover(); p != nil {\n\t\t\t\tt.Fatalf(\"break dans range All a paniqué : %v\", p)\n\t\t\t}\n\t\t}()\n\t\tfor range All(tree) {\n\t\t\tn++\n\t\t\tif n == 3 {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t}()\n\tif n != 3 {\n\t\tt.Fatalf(\"%d tours ; attendu 3\", n)\n\t}\n\tfor range All(nil) {\n\t\tt.Fatal(\"All(nil) ne doit rien produire\")\n\t}\n}\n\nfunc TestFormat(t *testing.T) {\n\ttree := fmt.Errorf(\"top: %w\", Join(ErrA, wrapper{\"w\", ErrC}))\n\twant := \"*fmt.wrapError: top: a | w: c\\n\" +\n\t\t\"  *lab.joined: a | w: c\\n\" +\n\t\t\"    *errors.errorString: a\\n\" +\n\t\t\"    lab.wrapper: w: c\\n\" +\n\t\t\"      *errors.errorString: c\\n\"\n\tgot := Format(tree)\n\t// Le nom du type de Join dépend de ton implémentation : on le neutralise.\n\tlines := strings.Split(got, \"\\n\")\n\tif len(lines) > 1 {\n\t\tif i := strings.Index(lines[1], \": \"); i > 0 {\n\t\t\tlines[1] = \"  *lab.joined\" + lines[1][i:]\n\t\t}\n\t}\n\tif strings.Join(lines, \"\\n\") != want {\n\t\tt.Fatalf(\"Format =\\n%s\\nattendu\\n%s\", got, want)\n\t}\n\tif Format(nil) != \"\" {\n\t\tt.Fatal(\"Format(nil) doit renvoyer une chaîne vide\")\n\t}\n}\n\n// ---- comparaison avec la bibliothèque standard sur des arbres aléatoires ----\n\nfunc randomTree(r *rand.Rand, depth int, leaves []error) error {\n\tif depth == 0 || r.Intn(4) == 0 {\n\t\treturn leaves[r.Intn(len(leaves))]\n\t}\n\tswitch r.Intn(5) {\n\tcase 0:\n\t\treturn fmt.Errorf(\"w%d: %w\", r.Intn(9), randomTree(r, depth-1, leaves))\n\tcase 1:\n\t\treturn fmt.Errorf(\"m: %w + %w\", randomTree(r, depth-1, leaves), randomTree(r, depth-1, leaves))\n\tcase 2:\n\t\tkids := make([]error, r.Intn(4))\n\t\tfor i := range kids {\n\t\t\tif r.Intn(5) > 0 {\n\t\t\t\tkids[i] = randomTree(r, depth-1, leaves)\n\t\t\t}\n\t\t}\n\t\tif j := Join(kids...); j != nil {\n\t\t\treturn j\n\t\t}\n\t\treturn leaves[0]\n\tcase 3:\n\t\treturn wrapper{\"wr\", randomTree(r, depth-1, leaves)}\n\tdefault:\n\t\treturn multi{[]error{randomTree(r, depth-1, leaves), nil, randomTree(r, depth-1, leaves)}}\n\t}\n}\n\nfunc TestMatchesStandardLibrary(t *testing.T) {\n\tr := rand.New(rand.NewSource(1))\n\tleaves := []error{ErrA, ErrB, &resErr{\"db\", 503}, &resErr{\"cache\", 404}, codeErr{[]int{7}}, legacy{9}, nilWrapper{}}\n\ttargets := []error{ErrA, ErrB, ErrC, &resErr{Res: \"db\"}, &resErr{Code: 404}, &resErr{\"db\", 404}, codeErr{[]int{7}}, codeErr{[]int{8}}, nilWrapper{}}\n\tfor i := range 3000 {\n\t\ttree := randomTree(r, 5, leaves)\n\t\tfor _, target := range targets {\n\t\t\tif got, want := Is(tree, target), errors.Is(tree, target); got != want {\n\t\t\t\tt.Fatalf(\"arbre n°%d, cible %v : Is = %v, errors.Is = %v\\n%s\", i, target, got, want, Format(tree))\n\t\t\t}\n\t\t}\n\t\tg1, ok1 := AsType[*resErr](tree)\n\t\tw1, okw := errors.AsType[*resErr](tree)\n\t\tif ok1 != okw || (ok1 && *g1 != *w1) {\n\t\t\tt.Fatalf(\"arbre n°%d : AsType[*resErr] = %v, %v ; errors.AsType = %v, %v\\n%s\", i, g1, ok1, w1, okw, Format(tree))\n\t\t}\n\t\tg2, ok2 := AsType[codeErr](tree)\n\t\tw2, okw2 := errors.AsType[codeErr](tree)\n\t\tif ok2 != okw2 || (ok2 && !slices.Equal(g2.Codes, w2.Codes)) {\n\t\t\tt.Fatalf(\"arbre n°%d : AsType[codeErr] diffère de errors.AsType\", i)\n\t\t}\n\t}\n}\n"
+    }
+   },
+   "xp": 300
+  },
+  "name": "exercise:go-ch08-boss",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch08",
+   "checks": [],
+   "concepts": [
+    "go-sentinel-error",
+    "go-custom-error-type",
+    "go-error-messages",
+    "go-golden-path"
+   ],
+   "debrief": "",
+   "difficulty": 2,
+   "id": "go-ch08-l01-lab-config-loader",
+   "instructions": "## Le contexte\n\nLe planificateur de Relay lit sa configuration au démarrage. Aujourd'hui, `Parse` renvoie `errors.New(\"Error!\")` pour tout problème : impossible de savoir si le fichier est vide, s'il manque un réglage ou quelle ligne est fausse. L'outil de déploiement veut **réagir différemment** selon le cas, et l'éditeur veut **surligner la ligne fautive**.\n\n## Le format\n\n```text\n# commentaire\nname = relay-eu\nworkers = 8\nqueue = mail\n```\n\n- Une ligne par réglage, `key=value`, espaces autour de la clé et de la valeur ignorés.\n- Lignes vides et lignes qui commencent par `#` ignorées.\n- Clés connues : `name` (obligatoire), `workers` (entier positif, 4 par défaut), `queue` (`default` par défaut).\n\n## Ta mission\n\nDans `config.go` :\n\n1. Déclare deux **sentinelles** :\n   - `ErrEmpty` (`\"config: no settings\"`) : aucun réglage dans le texte (vide ou seulement des commentaires) ;\n   - `ErrNoName` (`\"config: name is required\"`) : des réglages, mais pas de `name`.\n2. Complète `SyntaxError` : sa méthode `Error` renvoie `line 2: expected key=value: \"workers 4\"` (le texte est entre guillemets, avec `%q`).\n3. Réécris `Parse` pour renvoyer un `*SyntaxError` (avec la ligne, à partir de 1, et le texte de la ligne sans espaces autour) quand :\n   - une ligne n'a pas de `=` ou a une clé vide : `expected key=value` ;\n   - `workers` n'est pas un entier `>= 1` : `workers must be a positive integer` ;\n   - la clé est inconnue : `unknown key \"color\"`.\n\nEn cas d'erreur, `Parse` renvoie `Config{}`. En cas de succès, une erreur `nil`.\n\nGarde le chemin doré à gauche : chaque cas d'erreur sort tout de suite avec `return`.\n\nLance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch08-l01",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Des erreurs qu'on peut reconnaître",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "config.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\n// Config est la configuration du planificateur de Relay.\ntype Config struct {\n\tName    string\n\tWorkers int\n\tQueue   string\n}\n\n// TODO : déclare les sentinelles ErrEmpty et ErrNoName (voir les instructions).\nvar ErrEmpty error\nvar ErrNoName error\n\n// SyntaxError signale une ligne mal formée.\ntype SyntaxError struct {\n\tLine int    // numéro de ligne, à partir de 1\n\tText string // la ligne fautive, sans espaces autour\n\tMsg  string // ce qui ne va pas\n}\n\n// Error renvoie par exemple : line 3: expected key=value: \"workers 4\"\nfunc (e *SyntaxError) Error() string {\n\treturn fmt.Sprintf(\"TODO\")\n}\n\n// Parse lit une configuration au format key=value, une par ligne.\n// La version actuelle renvoie des erreurs impossibles à reconnaître.\nfunc Parse(text string) (Config, error) {\n\tcfg := Config{Workers: 4, Queue: \"default\"}\n\tfor _, raw := range strings.Split(text, \"\\n\") {\n\t\tline := strings.TrimSpace(raw)\n\t\tif line == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tkey, value, ok := strings.Cut(line, \"=\")\n\t\tif !ok {\n\t\t\treturn cfg, errors.New(\"Error!\")\n\t\t}\n\t\tswitch key {\n\t\tcase \"name\":\n\t\t\tcfg.Name = value\n\t\t}\n\t}\n\treturn cfg, nil\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/config_test.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"testing\"\n)\n\nfunc TestValidConfig(t *testing.T) {\n\tcfg, err := Parse(\"# planificateur\\nname = relay-eu\\n\\nworkers= 8\\nqueue =mail\\n\")\n\tif err != nil {\n\t\tt.Fatalf(\"Parse d'une configuration valide : erreur %v\", err)\n\t}\n\tif want := (Config{Name: \"relay-eu\", Workers: 8, Queue: \"mail\"}); cfg != want {\n\t\tt.Fatalf(\"Parse = %+v ; attendu %+v\", cfg, want)\n\t}\n\tcfg, err = Parse(\"name=solo\")\n\tif err != nil || cfg != (Config{Name: \"solo\", Workers: 4, Queue: \"default\"}) {\n\t\tt.Fatalf(\"valeurs par défaut : %+v, %v ; attendu workers 4 et queue default\", cfg, err)\n\t}\n}\n\nfunc TestSentinels(t *testing.T) {\n\tif ErrEmpty == nil || ErrNoName == nil || ErrEmpty == ErrNoName {\n\t\tt.Fatal(\"ErrEmpty et ErrNoName doivent être deux erreurs distinctes, créées avec errors.New\")\n\t}\n\tif ErrEmpty.Error() != \"config: no settings\" || ErrNoName.Error() != \"config: name is required\" {\n\t\tt.Fatalf(\"messages : %q et %q\", ErrEmpty.Error(), ErrNoName.Error())\n\t}\n\tfor _, in := range []string{\"\", \"\\n\\n\", \"# seulement\\n  # des commentaires\\n\"} {\n\t\tcfg, err := Parse(in)\n\t\tif err != ErrEmpty {\n\t\t\tt.Errorf(\"Parse(%q) : erreur %v ; attendu ErrEmpty (comparée avec ==)\", in, err)\n\t\t}\n\t\tif cfg != (Config{}) {\n\t\t\tt.Errorf(\"Parse(%q) en erreur doit renvoyer Config{}, pas %+v\", in, cfg)\n\t\t}\n\t}\n\tif _, err := Parse(\"workers=2\\nqueue=pdf\"); err != ErrNoName {\n\t\tt.Errorf(\"sans name : erreur %v ; attendu ErrNoName\", err)\n\t}\n}\n\nfunc TestSyntaxErrors(t *testing.T) {\n\tcases := []struct {\n\t\tin   string\n\t\tline int\n\t\ttext string\n\t\tmsg  string\n\t}{\n\t\t{\"name=a\\nworkers 4\\n\", 2, \"workers 4\", `line 2: expected key=value: \"workers 4\"`},\n\t\t{\"name=a\\n\\n  =oops  \\n\", 3, \"=oops\", `line 3: expected key=value: \"=oops\"`},\n\t\t{\"name=a\\nworkers=zero\", 2, \"workers=zero\", `line 2: workers must be a positive integer: \"workers=zero\"`},\n\t\t{\"workers=-1\\nname=a\", 1, \"workers=-1\", `line 1: workers must be a positive integer: \"workers=-1\"`},\n\t\t{\"name=a\\ncolor=blue\", 2, \"color=blue\", `line 2: unknown key \"color\": \"color=blue\"`},\n\t}\n\tfor _, c := range cases {\n\t\tcfg, err := Parse(c.in)\n\t\tvar se *SyntaxError\n\t\tif !errors.As(err, &se) {\n\t\t\tt.Errorf(\"Parse(%q) : erreur %v (%T) ; attendu un *SyntaxError\", c.in, err, err)\n\t\t\tcontinue\n\t\t}\n\t\tif se.Line != c.line || se.Text != c.text {\n\t\t\tt.Errorf(\"Parse(%q) : Line %d, Text %q ; attendu %d, %q\", c.in, se.Line, se.Text, c.line, c.text)\n\t\t}\n\t\tif err.Error() != c.msg {\n\t\t\tt.Errorf(\"Parse(%q) : message %q ; attendu %q\", c.in, err.Error(), c.msg)\n\t\t}\n\t\tif cfg != (Config{}) {\n\t\t\tt.Errorf(\"Parse(%q) en erreur doit renvoyer Config{}\", c.in)\n\t\t}\n\t}\n}\n"
+    }
+   },
+   "xp": 60
+  },
+  "name": "exercise:go-ch08-l01-lab-config-loader",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch08",
+   "checks": [],
+   "concepts": [
+    "go-error-wrapping",
+    "go-unwrap-method",
+    "go-errors-join",
+    "go-error-tree"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch08-l02-lab-import-report",
+   "instructions": "## Le contexte\n\nL'import nocturne de Relay lit un fichier de jobs ligne par ligne. Aujourd'hui, `Import` s'arrête à la **première** erreur, et l'enveloppe avec `%v` : l'équipe corrige une ligne, relance, découvre l'erreur suivante, et ainsi de suite. Pire, le code qui relance l'import en cas de `db timeout` ne reconnaît plus jamais l'erreur.\n\n## Ta mission\n\nDans `report.go` :\n\n1. **`validate`** doit signaler **toutes** les erreurs d'une ligne : `ErrMissingID` si `JobID` est vide, et `priority 9: <ErrPriority>` si la priorité n'est pas entre 1 et 5, en gardant `ErrPriority` dans l'arbre. Plusieurs erreurs se regroupent avec `errors.Join`.\n2. **`Import`** valide puis enregistre (avec `save`) **chaque** ligne, sans s'arrêter à la première erreur. Une ligne invalide n'est pas enregistrée. Chaque erreur est enveloppée avec son numéro : `line 4: db timeout`.\n   - aucune erreur : `Import` renvoie `nil` ;\n   - sinon : un `*ImportError{File, Errs}` avec les erreurs des lignes, dans l'ordre.\n3. **`ImportError`** : `Error()` renvoie `import jobs.csv: 2 errors` (ou `1 error`), et une méthode expose les erreurs des lignes, pour que `errors.Is(err, ErrTimeout)` trouve un timeout survenu à n'importe quelle ligne.\n4. **`Flatten(err)`** renvoie les **feuilles** de l'arbre (les erreurs qui n'en enveloppent aucune), dans l'ordre d'un parcours en profondeur. Elle doit fonctionner sur n'importe quel arbre : `%w`, plusieurs `%w`, `errors.Join`, ton `ImportError`.\n\nLance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch08-l02",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Un rapport d'import qui ne perd rien",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "report.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\n// Erreurs de validation d'une ligne.\nvar (\n\tErrMissingID = errors.New(\"missing job id\")\n\tErrPriority  = errors.New(\"priority must be between 1 and 5\")\n)\n\n// Row est une ligne du fichier d'import.\ntype Row struct {\n\tLine     int\n\tJobID    string\n\tPriority int\n}\n\n// ImportError regroupe les erreurs de toutes les lignes d'un fichier.\ntype ImportError struct {\n\tFile string\n\tErrs []error\n}\n\n// Error renvoie \"import jobs.csv: 2 errors\" (ou \"1 error\").\nfunc (e *ImportError) Error() string {\n\treturn \"TODO\"\n}\n\n// TODO : la méthode qui expose les erreurs des lignes à errors.Is et errors.As.\n\nfunc validate(r Row) error {\n\tif r.JobID == \"\" {\n\t\treturn ErrMissingID\n\t}\n\tif r.Priority < 1 || r.Priority > 5 {\n\t\treturn fmt.Errorf(\"priority %d: %v\", r.Priority, ErrPriority)\n\t}\n\treturn nil\n}\n\n// Import valide puis enregistre chaque ligne, et continue après une erreur.\n// Il renvoie nil si tout a réussi, sinon un *ImportError.\nfunc Import(file string, rows []Row, save func(Row) error) error {\n\tfor _, r := range rows {\n\t\tif err := validate(r); err != nil {\n\t\t\treturn fmt.Errorf(\"import %s: line %d: %v\", file, r.Line, err)\n\t\t}\n\t\tif err := save(r); err != nil {\n\t\t\treturn fmt.Errorf(\"import %s: line %d: %v\", file, r.Line, err)\n\t\t}\n\t}\n\treturn nil\n}\n\n// Flatten renvoie les feuilles de l'arbre d'erreurs (les erreurs qui n'en enveloppent aucune),\n// dans l'ordre d'un parcours en profondeur. Flatten(nil) renvoie nil.\nfunc Flatten(err error) []error {\n\treturn nil\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/report_test.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"slices\"\n\t\"testing\"\n)\n\nvar ErrTimeout = errors.New(\"db timeout\")\n\nfunc saver(failing map[string]error) (func(Row) error, *[]string) {\n\tvar saved []string\n\treturn func(r Row) error {\n\t\tif err := failing[r.JobID]; err != nil {\n\t\t\treturn err\n\t\t}\n\t\tsaved = append(saved, r.JobID)\n\t\treturn nil\n\t}, &saved\n}\n\nfunc sample() []Row {\n\treturn []Row{\n\t\t{Line: 2, JobID: \"a\", Priority: 3},\n\t\t{Line: 3, JobID: \"\", Priority: 9},\n\t\t{Line: 4, JobID: \"c\", Priority: 1},\n\t\t{Line: 5, JobID: \"d\", Priority: 2},\n\t}\n}\n\nfunc TestImportSuccessIsNil(t *testing.T) {\n\tsave, saved := saver(nil)\n\terr := Import(\"ok.csv\", []Row{{2, \"a\", 1}, {3, \"b\", 5}}, save)\n\tif err != nil {\n\t\tt.Fatalf(\"import sans erreur : %v (%T) ; attendu une erreur vraiment nil\", err, err)\n\t}\n\tif !slices.Equal(*saved, []string{\"a\", \"b\"}) {\n\t\tt.Fatalf(\"lignes enregistrées : %v\", *saved)\n\t}\n}\n\nfunc TestImportCollectsEverything(t *testing.T) {\n\tsave, saved := saver(map[string]error{\"c\": ErrTimeout})\n\terr := Import(\"jobs.csv\", sample(), save)\n\tif !slices.Equal(*saved, []string{\"a\", \"d\"}) {\n\t\tt.Fatalf(\"lignes enregistrées : %v ; attendu [a d] (continuer après une erreur)\", *saved)\n\t}\n\tvar ie *ImportError\n\tif !errors.As(err, &ie) {\n\t\tt.Fatalf(\"erreur %v (%T) ; attendu un *ImportError\", err, err)\n\t}\n\tif ie.File != \"jobs.csv\" || len(ie.Errs) != 2 {\n\t\tt.Fatalf(\"ImportError{File: %q, %d erreurs} ; attendu jobs.csv et 2 erreurs (lignes 3 et 4)\", ie.File, len(ie.Errs))\n\t}\n\tif err.Error() != \"import jobs.csv: 2 errors\" {\n\t\tt.Fatalf(\"message %q ; attendu \\\"import jobs.csv: 2 errors\\\"\", err.Error())\n\t}\n\twant := []string{\n\t\t\"line 3: missing job id\\npriority 9: priority must be between 1 and 5\",\n\t\t\"line 4: db timeout\",\n\t}\n\tfor i, e := range ie.Errs {\n\t\tif e.Error() != want[i] {\n\t\t\tt.Errorf(\"erreur n°%d : %q ; attendu %q\", i, e.Error(), want[i])\n\t\t}\n\t}\n\tone := Import(\"one.csv\", []Row{{7, \"x\", 0}}, save)\n\tif one == nil || one.Error() != \"import one.csv: 1 error\" {\n\t\tt.Errorf(\"une seule erreur : %v ; attendu \\\"import one.csv: 1 error\\\"\", one)\n\t}\n}\n\nfunc TestIsFindsEveryCause(t *testing.T) {\n\tsave, _ := saver(map[string]error{\"c\": ErrTimeout})\n\terr := fmt.Errorf(\"nightly: %w\", Import(\"jobs.csv\", sample(), save))\n\tfor _, target := range []error{ErrMissingID, ErrPriority, ErrTimeout} {\n\t\tif !errors.Is(err, target) {\n\t\t\tt.Errorf(\"errors.Is(err, %q) = false : l'erreur doit rester dans l'arbre (%%w, Unwrap)\", target)\n\t\t}\n\t}\n\tif errors.Is(err, errors.New(\"db timeout\")) {\n\t\tt.Error(\"errors.Is ne doit pas trouver une autre erreur au même texte\")\n\t}\n}\n\nfunc TestFlatten(t *testing.T) {\n\tif Flatten(nil) != nil {\n\t\tt.Fatal(\"Flatten(nil) doit renvoyer nil\")\n\t}\n\tsave, _ := saver(map[string]error{\"c\": ErrTimeout})\n\terr := fmt.Errorf(\"nightly: %w\", Import(\"jobs.csv\", sample(), save))\n\tgot := Flatten(err)\n\tif want := []error{ErrMissingID, ErrPriority, ErrTimeout}; !slices.Equal(got, want) {\n\t\tt.Fatalf(\"Flatten = %v ; attendu %v (feuilles, en profondeur)\", got, want)\n\t}\n\ta, b, c, d := errors.New(\"a\"), errors.New(\"b\"), errors.New(\"c\"), errors.New(\"d\")\n\ttree := errors.Join(fmt.Errorf(\"x: %w, y: %w\", a, b), fmt.Errorf(\"plain: %v\", c), errors.Join(d))\n\tif got := Flatten(tree); len(got) != 4 || got[0] != a || got[1] != b || got[2].Error() != \"plain: c\" || got[3] != d {\n\t\tt.Fatalf(\"Flatten d'un arbre mixte = %v ; attendu [a b plain: c d]\", got)\n\t}\n\tif got := Flatten(c); len(got) != 1 || got[0] != c {\n\t\tt.Fatalf(\"Flatten d'une feuille = %v ; attendu [c]\", got)\n\t}\n}\n"
+    }
+   },
+   "xp": 70
+  },
+  "name": "exercise:go-ch08-l02-lab-import-report",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch08",
+   "checks": [],
+   "concepts": [
+    "go-errors-is",
+    "go-custom-is",
+    "go-errors-as",
+    "go-errors-astype",
+    "go-defer-wrap"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch08-l03-lab-http-status",
+   "instructions": "## Le contexte\n\nL'API de Relay répond `500` à presque tout. Un article introuvable devrait donner `404`, un formulaire invalide `422`, un accès refusé `403`, et un délai dépassé `504`. Le code a été écrit avant que les erreurs ne soient enveloppées : `Respond` fait un type switch sur l'erreur du dessus, et `LoadPost` ajoute son contexte avec un `defer` un peu trop zélé.\n\nL'idée, reprise de Laravel Go : **une erreur choisit elle-même son statut** grâce à une méthode `StatusCode() int`. `Respond` cherche la première erreur de l'arbre qui en a une, même enveloppée dans du contexte.\n\n## Ta mission\n\nDans `status.go` :\n\n1. **`LoadPost`** : le `defer` n'enveloppe l'erreur avec `load post <id>: ` que s'il y en a une. En cas de succès, l'erreur est `nil`.\n2. **`ValidationError`** : `Error()` renvoie `invalid fields: body, title` (champs triés), et `StatusCode()` renvoie 422.\n3. **`ErrForbidden`** : une sentinelle de message `forbidden` et de statut 403. `errors.New` ne suffit pas (on ne peut pas lui ajouter de méthode) : utilise une valeur d'un type non exporté.\n4. **`WithStatus`** : donne un statut à une erreur qui n'en a pas ; `Error()` renvoie le message de l'erreur enveloppée, et elle reste trouvable par `errors.Is`.\n5. **`NotFoundError.Is`** : `errors.Is(err, &NotFoundError{Resource: \"post\"})` reconnaît **tout** article introuvable ; avec un `ID`, il faut le même ID. Une cible d'un autre type ne correspond jamais.\n6. **`Respond(err)`** renvoie le statut et le corps :\n\n| Erreur | Statut | Corps |\n|---|---|---|\n| `nil` | 200 | `ok` |\n| une erreur de l'arbre a `StatusCode()` (la première trouvée) | son statut | **son** message, sans le contexte autour |\n| l'arbre contient `context.DeadlineExceeded` | 504 | `gateway timeout` |\n| sinon | 500 | `internal server error` |\n\nLance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch08-l03",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Le bon statut HTTP pour chaque erreur",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "status.go": "package lab\n\nimport (\n\t\"context\"\n\t\"fmt\"\n)\n\n// StatusCoder est une erreur qui choisit le statut HTTP de la réponse.\ntype StatusCoder interface {\n\terror\n\tStatusCode() int\n}\n\n// NotFoundError : la ressource demandée n'existe pas.\ntype NotFoundError struct {\n\tResource string\n\tID       string\n}\n\nfunc (e *NotFoundError) Error() string   { return e.Resource + \" \" + e.ID + \" not found\" }\nfunc (e *NotFoundError) StatusCode() int { return 404 }\n\n// TODO : une méthode Is qui reconnaît toute erreur « introuvable » sur la même ressource\n// quand la cible n'a pas d'ID.\n\n// ValidationError : des champs du formulaire sont invalides.\ntype ValidationError struct {\n\tFields map[string]string // champ → problème\n}\n\n// Error renvoie \"invalid fields: email, name\" (champs triés).\nfunc (e *ValidationError) Error() string { return \"TODO\" }\n\n// TODO : StatusCode 422.\n\n// TODO : ErrForbidden, une sentinelle de statut 403 et de message \"forbidden\".\nvar ErrForbidden error\n\n// WithStatus donne un statut à une erreur qui n'en a pas (celle d'une bibliothèque, par exemple).\ntype WithStatus struct {\n\tStatus int\n\tErr    error\n}\n\n// TODO : Error, StatusCode et Unwrap.\nfunc (e *WithStatus) Error() string { return e.Err.Error() }\n\n// Respond choisit le statut et le corps de la réponse pour err.\nfunc Respond(err error) (int, string) {\n\tswitch e := err.(type) {\n\tcase nil:\n\t\treturn 200, \"ok\"\n\tcase *NotFoundError:\n\t\treturn 404, e.Error()\n\t}\n\tif err == context.DeadlineExceeded {\n\t\treturn 504, \"gateway timeout\"\n\t}\n\treturn 500, \"internal server error\"\n}\n\n// Post est un article.\ntype Post struct {\n\tID    string\n\tTitle string\n}\n\n// LoadPost charge un article ; toute erreur est enveloppée avec « load post <id>: ».\nfunc LoadPost(ctx context.Context, db map[string]Post, id string) (_ Post, err error) {\n\tdefer func() {\n\t\terr = fmt.Errorf(\"load post %s: %w\", id, err)\n\t}()\n\tif err := ctx.Err(); err != nil {\n\t\treturn Post{}, err\n\t}\n\tp, ok := db[id]\n\tif !ok {\n\t\treturn Post{}, &NotFoundError{Resource: \"post\", ID: id}\n\t}\n\treturn p, nil\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.26\n",
+     "tests/status_test.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"testing\"\n\t\"time\"\n)\n\nvar db = map[string]Post{\"7\": {ID: \"7\", Title: \"Hello\"}}\n\nfunc TestLoadPostSuccess(t *testing.T) {\n\tp, err := LoadPost(context.Background(), db, \"7\")\n\tif err != nil {\n\t\tt.Fatalf(\"LoadPost(7) : erreur %v ; attendu nil (le defer ne doit envelopper que les erreurs)\", err)\n\t}\n\tif p.Title != \"Hello\" {\n\t\tt.Fatalf(\"LoadPost(7) = %+v\", p)\n\t}\n}\n\nfunc TestRespond(t *testing.T) {\n\t_, notFound := LoadPost(context.Background(), db, \"9\")\n\tctx, cancel := context.WithDeadline(context.Background(), time.Now().Add(-time.Second))\n\tdefer cancel()\n\t_, timeout := LoadPost(ctx, db, \"7\")\n\tinvalid := fmt.Errorf(\"create post: %w\", &ValidationError{Fields: map[string]string{\"title\": \"required\", \"body\": \"too short\"}})\n\tlibrary := errors.New(\"search: connection refused\")\n\tcases := []struct {\n\t\tname   string\n\t\terr    error\n\t\tstatus int\n\t\tbody   string\n\t}{\n\t\t{\"nil\", nil, 200, \"ok\"},\n\t\t{\"introuvable enveloppé\", fmt.Errorf(\"handler: %w\", notFound), 404, \"post 9 not found\"},\n\t\t{\"validation\", invalid, 422, \"invalid fields: body, title\"},\n\t\t{\"sentinelle avec statut\", fmt.Errorf(\"delete post 7: %w\", ErrForbidden), 403, \"forbidden\"},\n\t\t{\"erreur de bibliothèque avec statut\", fmt.Errorf(\"search: %w\", &WithStatus{Status: 503, Err: library}), 503, \"search: connection refused\"},\n\t\t{\"délai dépassé enveloppé\", timeout, 504, \"gateway timeout\"},\n\t\t{\"erreur inconnue\", fmt.Errorf(\"db: %w\", errors.New(\"disk full\")), 500, \"internal server error\"},\n\t\t{\"statut dans un Join\", errors.Join(errors.New(\"audit failed\"), notFound), 404, \"post 9 not found\"},\n\t}\n\tfor _, c := range cases {\n\t\tstatus, body := Respond(c.err)\n\t\tif status != c.status || body != c.body {\n\t\t\tt.Errorf(\"%s : Respond = %d %q ; attendu %d %q\", c.name, status, body, c.status, c.body)\n\t\t}\n\t}\n}\n\nfunc TestContextIsKept(t *testing.T) {\n\t_, err := LoadPost(context.Background(), db, \"9\")\n\tif err == nil || err.Error() != \"load post 9: post 9 not found\" {\n\t\tt.Fatalf(\"message %v ; attendu \\\"load post 9: post 9 not found\\\"\", err)\n\t}\n\tif nf, ok := errors.AsType[*NotFoundError](err); !ok || nf.ID != \"9\" {\n\t\tt.Fatal(\"le *NotFoundError doit rester dans l'arbre\")\n\t}\n\tlib := errors.New(\"connection refused\")\n\tws := fmt.Errorf(\"x: %w\", &WithStatus{Status: 503, Err: lib})\n\tif !errors.Is(ws, lib) {\n\t\tt.Fatal(\"WithStatus doit exposer l'erreur qu'il enveloppe (Unwrap)\")\n\t}\n}\n\nfunc TestFamilyIs(t *testing.T) {\n\t_, err := LoadPost(context.Background(), db, \"9\")\n\tif !errors.Is(err, &NotFoundError{Resource: \"post\"}) {\n\t\tt.Error(\"errors.Is(err, &NotFoundError{Resource: \\\"post\\\"}) doit reconnaître tout post introuvable\")\n\t}\n\tif !errors.Is(err, &NotFoundError{Resource: \"post\", ID: \"9\"}) {\n\t\tt.Error(\"même ressource et même ID : doit correspondre\")\n\t}\n\tif errors.Is(err, &NotFoundError{Resource: \"post\", ID: \"8\"}) || errors.Is(err, &NotFoundError{Resource: \"user\"}) {\n\t\tt.Error(\"autre ID ou autre ressource : ne doit pas correspondre\")\n\t}\n\tif errors.Is(err, ErrForbidden) {\n\t\tt.Error(\"une cible d'un autre type ne doit pas correspondre\")\n\t}\n}\n\nfunc TestSentinelIdentity(t *testing.T) {\n\tif ErrForbidden == nil || !errors.Is(fmt.Errorf(\"x: %w\", ErrForbidden), ErrForbidden) {\n\t\tt.Fatal(\"ErrForbidden doit être une erreur, reconnue par errors.Is\")\n\t}\n\tif sc, ok := ErrForbidden.(StatusCoder); !ok || sc.StatusCode() != 403 {\n\t\tt.Fatal(\"ErrForbidden doit avoir une méthode StatusCode qui renvoie 403\")\n\t}\n}\n"
+    }
+   },
+   "xp": 75
+  },
+  "name": "exercise:go-ch08-l03-lab-http-status",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch08",
+   "checks": [],
+   "concepts": [
+    "go-error-wrapping",
+    "go-errors-as",
+    "go-defer-wrap",
+    "go-recover",
+    "go-panic-boundary"
+   ],
+   "debrief": "",
+   "difficulty": 4,
+   "id": "go-ch08-l04-lab-lying-importer",
+   "instructions": "## Le ticket\n\n> **#447. L'import de jobs répond n'importe quoi depuis la refonte des erreurs.** Depuis qu'on ajoute du contexte aux erreurs, même les imports parfaitement valides répondent `500 internal error`, alors que les jobs sont bien enregistrés. Un fichier avec une ligne mal formée devrait répondre 422 en indiquant la ligne : il répond 500. Un job déjà existant devrait répondre 409 : 500 aussi. Et hier soir, un client branché sur un stockage mal configuré a fait **tomber tout le service**, alors que l'endpoint est censé rattraper les paniques. Les logs montrent des messages comme `import batch: %!w(<nil>)`. Tout compile et `go vet` ne dit rien.\n\nLe comportement attendu de `Handle(store, body)` :\n\n| Situation | Status | Message |\n|---|---|---|\n| toutes les lignes importées | 200 | `imported 3 jobs` |\n| une ligne invalide | 422 | le message de la ligne, par exemple `line 2: invalid row: priority \"9\"` |\n| un job déjà existant (`ErrDuplicate`) | 409 | `duplicate job after 1 imported` |\n| le stockage panique | 500 | `internal error`, et le service continue |\n| toute autre erreur | 500 | `internal error` |\n\n## Ta mission\n\nLe code est réparti entre `errors.go`, `importer.go`, `safe.go` et `handler.go`. Trouve **toutes** les causes racines et corrige-les là où elles sont, sans changer le tableau ci-dessus ni les signatures exportées (`Import`, `Handle`, `Store`, `RowError`, `ErrDuplicate`, `ErrInvalid`).\n\nAvant de corriger, note pour toi-même, cause par cause :\n\n1. pourquoi le code compile et passe `go vet` ;\n2. quel est le plus petit programme qui reproduit le problème.\n\nLance `go test ./...` pour vérifier.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch08-l04",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Débogage : l'import qui ment",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "errors.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\n// ErrDuplicate : le job existe déjà.\nvar ErrDuplicate = errors.New(\"duplicate job\")\n\n// ErrInvalid : une ligne ne respecte pas le format \"id,priority\".\nvar ErrInvalid = errors.New(\"invalid row\")\n\n// RowError situe une erreur sur une ligne du fichier.\ntype RowError struct {\n\tLine int\n\tErr  error\n}\n\nfunc (e RowError) Error() string { return fmt.Sprintf(\"line %d: %v\", e.Line, e.Err) }\nfunc (e RowError) Unwrap() error { return e.Err }\n",
+     "handler.go": "package lab\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\n// Result est la réponse HTTP de l'endpoint d'import.\ntype Result struct {\n\tStatus  int\n\tMessage string\n}\n\n// Handle importe body dans store et choisit la réponse.\nfunc Handle(store Store, body string) (res Result) {\n\tdefer func() {\n\t\tif p := capturePanic(); p != nil {\n\t\t\tres = Result{Status: 500, Message: \"internal error\"}\n\t\t}\n\t}()\n\tn, err := Import(store, body)\n\tif err == nil {\n\t\treturn Result{Status: 200, Message: fmt.Sprintf(\"imported %d jobs\", n)}\n\t}\n\tvar re RowError\n\tif errors.As(err, &re) {\n\t\treturn Result{Status: 422, Message: re.Error()}\n\t}\n\tif errors.Is(err, ErrDuplicate) {\n\t\treturn Result{Status: 409, Message: fmt.Sprintf(\"duplicate job after %d imported\", n)}\n\t}\n\treturn Result{Status: 500, Message: \"internal error\"}\n}\n",
+     "importer.go": "package lab\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\n// Store enregistre les jobs importés.\ntype Store interface {\n\tSave(id string, priority int) error\n}\n\nfunc parseRow(line int, text string) (string, int, error) {\n\tid, prio, ok := strings.Cut(text, \",\")\n\tif !ok || strings.TrimSpace(id) == \"\" {\n\t\treturn \"\", 0, &RowError{Line: line, Err: fmt.Errorf(\"%w: expected id,priority\", ErrInvalid)}\n\t}\n\tp, err := strconv.Atoi(strings.TrimSpace(prio))\n\tif err != nil || p < 1 || p > 5 {\n\t\treturn \"\", 0, &RowError{Line: line, Err: fmt.Errorf(\"%w: priority %q\", ErrInvalid, strings.TrimSpace(prio))}\n\t}\n\treturn strings.TrimSpace(id), p, nil\n}\n\n// Import enregistre chaque ligne non vide de body et renvoie le nombre de jobs importés.\n// Il s'arrête à la première erreur.\nfunc Import(store Store, body string) (n int, err error) {\n\tdefer func() {\n\t\terr = fmt.Errorf(\"import batch: %w\", err)\n\t}()\n\tfor i, text := range strings.Split(body, \"\\n\") {\n\t\tif strings.TrimSpace(text) == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tid, p, err := parseRow(i+1, text)\n\t\tif err != nil {\n\t\t\treturn n, err\n\t\t}\n\t\tif err := store.Save(id, p); err != nil {\n\t\t\treturn n, fmt.Errorf(\"save job %s: %v\", id, err)\n\t\t}\n\t\tn++\n\t}\n\treturn n, nil\n}\n",
+     "safe.go": "package lab\n\nimport (\n\t\"log\"\n\t\"runtime/debug\"\n)\n\n// capturePanic journalise une panique en cours, avec sa pile, et renvoie sa valeur.\nfunc capturePanic() any {\n\tp := recover()\n\tif p != nil {\n\t\tlog.Printf(\"panic: %v\\n%s\", p, debug.Stack())\n\t}\n\treturn p\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.23\n",
+     "tests/importer_test.go": "package lab\n\nimport (\n\t\"io\"\n\t\"log\"\n\t\"os\"\n\t\"testing\"\n)\n\nfunc TestMain(m *testing.M) {\n\tlog.SetOutput(io.Discard)\n\tos.Exit(m.Run())\n}\n\ntype memStore struct {\n\tsaved map[string]int\n}\n\nfunc (s *memStore) Save(id string, p int) error {\n\tif _, ok := s.saved[id]; ok {\n\t\treturn ErrDuplicate\n\t}\n\ts.saved[id] = p\n\treturn nil\n}\n\ntype brokenStore struct{ idx map[string]int } // map nil : Save panique\n\nfunc (s *brokenStore) Save(id string, p int) error {\n\ts.idx[id] = p\n\treturn nil\n}\n\nfunc handle(t *testing.T, s Store, body string) (res Result) {\n\tt.Helper()\n\tdefer func() {\n\t\tif p := recover(); p != nil {\n\t\t\tt.Fatalf(\"Handle a laissé passer une panique : %v\", p)\n\t\t}\n\t}()\n\treturn Handle(s, body)\n}\n\nfunc TestValidImport(t *testing.T) {\n\ts := &memStore{saved: map[string]int{}}\n\tgot := handle(t, s, \"a,1\\n\\nb, 5\\nc,3\\n\")\n\tif want := (Result{200, \"imported 3 jobs\"}); got != want {\n\t\tt.Fatalf(\"import valide : %+v ; attendu %+v\", got, want)\n\t}\n\tif len(s.saved) != 3 {\n\t\tt.Fatalf(\"%d jobs enregistrés ; attendu 3\", len(s.saved))\n\t}\n\tif n, err := Import(&memStore{saved: map[string]int{}}, \"x,2\"); n != 1 || err != nil {\n\t\tt.Fatalf(\"Import d'une ligne valide = %d, %v ; attendu 1, nil\", n, err)\n\t}\n}\n\nfunc TestInvalidRowIs422(t *testing.T) {\n\tcases := map[string]Result{\n\t\t\"a,1\\nb\\n\":     {422, \"line 2: invalid row: expected id,priority\"},\n\t\t\"a,1\\nb,9\\n\":   {422, `line 2: invalid row: priority \"9\"`},\n\t\t\"\\n\\n ,3\\n\":    {422, \"line 3: invalid row: expected id,priority\"},\n\t\t\"a,1\\nb,two\\n\": {422, `line 2: invalid row: priority \"two\"`},\n\t}\n\tfor body, want := range cases {\n\t\tif got := handle(t, &memStore{saved: map[string]int{}}, body); got != want {\n\t\t\tt.Errorf(\"body %q : %+v ; attendu %+v\", body, got, want)\n\t\t}\n\t}\n}\n\nfunc TestDuplicateIs409(t *testing.T) {\n\ts := &memStore{saved: map[string]int{\"b\": 2}}\n\tgot := handle(t, s, \"a,1\\nb,2\\nc,3\\n\")\n\tif want := (Result{409, \"duplicate job after 1 imported\"}); got != want {\n\t\tt.Fatalf(\"doublon : %+v ; attendu %+v\", got, want)\n\t}\n}\n\nfunc TestPanicIs500(t *testing.T) {\n\tgot := handle(t, &brokenStore{}, \"a,1\\n\")\n\tif want := (Result{500, \"internal error\"}); got != want {\n\t\tt.Fatalf(\"store qui panique : %+v ; attendu %+v\", got, want)\n\t}\n}\n"
+    }
+   },
+   "xp": 85
+  },
+  "name": "exercise:go-ch08-l04-lab-lying-importer",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch08",
+   "checks": [],
+   "concepts": [
+    "go-custom-error-type",
+    "go-unwrap-method",
+    "go-custom-is",
+    "go-errors-astype",
+    "go-errors-join",
+    "go-recover",
+    "go-panic-boundary"
+   ],
+   "debrief": "",
+   "difficulty": 4,
+   "id": "go-ch08-project",
+   "instructions": "## Contexte\n\nQuand un job échoue, le worker de Relay le relance trois fois, quelle que soit l'erreur : un fichier de job introuvable est relu trois fois, pour rien. Les logs disent `upstream timeout`, sans préciser quel job ni à quelle tentative. Et un job qui panique arrête tout le worker, avec les autres jobs en cours.\n\nTu donnes à Relay un modèle d'erreurs, dans `relay.go`.\n\n## Jalon 1 : des erreurs qui disent tout\n\n- **`JobError{JobID, Attempt, Err}`** : `Error()` renvoie `job j1 (attempt 2): upstream timeout`, et l'erreur d'origine reste trouvable (`errors.Is`, `errors.As`).\n- **`Permanent(err)`** marque une erreur comme **définitive** : `errors.Is(Permanent(err), ErrPermanent)` est vrai, mais `err` reste trouvable dans l'arbre, et le message ne change pas. `Permanent(nil)` renvoie `nil`.\n- **`IsRetryable(err)`** : `false` pour `nil`, pour une erreur permanente, pour une annulation (`context.Canceled`) et pour une panique (`*PanicError`, jalon 2) ; `true` pour le reste, y compris un délai dépassé.\n\nPour `Permanent`, un type non exporté qui enveloppe l'erreur et dont la méthode `Is` reconnaît `ErrPermanent` fait l'affaire.\n\n## Jalon 2 : une panique devient une erreur\n\n**`SafeRun(ctx, fn)`** exécute `fn` et renvoie son erreur telle quelle. Si `fn` panique, il renvoie un **`*PanicError`** :\n\n- `Value` : la valeur passée à `panic` ; `Stack` : la pile au moment de la panique (`runtime/debug.Stack()`) ;\n- `Error()` renvoie `panic: <valeur>` ;\n- si la valeur est une erreur (`panic(err)`, ou une erreur du runtime comme `assignment to entry in nil map`), elle reste trouvable sous le `*PanicError` ; sinon, il n'enveloppe rien.\n\n## Jalon 3 : réessayer ce qui peut l'être\n\n- **`Retry(ctx, jobID, attempts, fn)`** exécute `fn` avec `SafeRun`, au plus `attempts` fois (au moins une), et s'arrête au premier succès (`nil`) ou à la première erreur **non réessayable**. En cas d'échec, il renvoie **toutes** les erreurs des tentatives, chacune dans un `*JobError` avec son numéro : une ligne par tentative.\n- **`RunAll(ctx, jobs, order, attempts)`** exécute chaque job dans l'ordre de `order` avec `Retry`, et regroupe les échecs ; `nil` si tous réussissent.\n\nLance `go test ./... -run TestM1` (puis `TestM2`, `TestM3`) pour valider jalon par jalon.\n\n### Pour réfléchir\n\n1. Pourquoi une panique n'est-elle pas réessayée, alors qu'un timeout l'est ?\n2. Pourquoi `Permanent` enveloppe-t-elle l'erreur au lieu de la remplacer par `ErrPermanent` ?\n3. Laravel Go transforme lui aussi les paniques de ses tâches en erreurs. Que perdrait-on à les laisser arrêter le worker ?\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [
+    {
+     "goal": "Écrire JobError (job, tentative, erreur enveloppée), Permanent, qui marque une erreur comme définitive sans la cacher, et IsRetryable.",
+     "id": "m1",
+     "review": false,
+     "tests": "go test ./... -run TestM1",
+     "title": "Des erreurs qui disent tout"
+    },
+    {
+     "goal": "Écrire SafeRun, qui transforme une panique en *PanicError avec sa valeur et sa pile, et dont Unwrap expose la valeur quand c'est une erreur.",
+     "id": "m2",
+     "review": false,
+     "tests": "go test ./... -run TestM2",
+     "title": "Une panique devient une erreur"
+    },
+    {
+     "goal": "Écrire Retry, qui relance tant que l'erreur est réessayable et regroupe les erreurs de chaque tentative, et RunAll, qui regroupe les échecs de tous les jobs.",
+     "id": "m3",
+     "review": true,
+     "tests": "go test ./... -run TestM3",
+     "title": "Réessayer ce qui peut l'être"
+    }
+   ],
+   "palette": [],
+   "role": "project",
+   "rubric": [],
+   "source": null,
+   "title": "Relay : des erreurs de job exploitables",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "relay.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n)\n\n// ---- Jalon 1 : des erreurs de job qui disent tout ----\n\n// ErrPermanent est la sentinelle des erreurs qu'il ne sert à rien de réessayer.\nvar ErrPermanent = errors.New(\"permanent failure\")\n\n// JobError situe une erreur : quel job, quelle tentative.\ntype JobError struct {\n\tJobID   string\n\tAttempt int\n\tErr     error\n}\n\n// Error renvoie \"job j1 (attempt 2): <message de Err>\". TODO, ainsi que Unwrap.\nfunc (e *JobError) Error() string { return \"TODO\" }\n\n// Permanent marque err comme définitive : errors.Is(…, ErrPermanent) devient vrai,\n// et l'erreur d'origine reste trouvable. Permanent(nil) renvoie nil.\nfunc Permanent(err error) error {\n\treturn err\n}\n\n// IsRetryable dit si un nouvel essai a une chance de réussir.\nfunc IsRetryable(err error) bool {\n\treturn err != nil\n}\n\n// ---- Jalon 2 : une panique devient une erreur ----\n\n// PanicError garde la valeur d'une panique et la pile au moment où elle a eu lieu.\ntype PanicError struct {\n\tValue any\n\tStack []byte\n}\n\n// Error renvoie \"panic: <valeur>\". TODO, ainsi que Unwrap.\nfunc (e *PanicError) Error() string { return \"TODO\" }\n\n// SafeRun exécute fn et transforme une éventuelle panique en *PanicError.\nfunc SafeRun(ctx context.Context, fn func(context.Context) error) (err error) {\n\treturn fn(ctx)\n}\n\n// ---- Jalon 3 : réessayer ce qui peut l'être ----\n\n// Retry exécute fn au plus attempts fois (au moins 1), avec SafeRun, et s'arrête au premier\n// succès ou à la première erreur non réessayable. Il renvoie nil en cas de succès, sinon\n// l'ensemble des erreurs des tentatives, chacune enveloppée dans un *JobError.\nfunc Retry(ctx context.Context, jobID string, attempts int, fn func(context.Context) error) error {\n\treturn fn(ctx)\n}\n\n// RunAll exécute chaque job avec Retry, dans l'ordre, et regroupe les échecs ; nil si tous réussissent.\nfunc RunAll(ctx context.Context, jobs map[string]func(context.Context) error, order []string, attempts int) error {\n\treturn nil\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.26\n",
+     "tests/relay_test.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"io/fs\"\n\t\"runtime\"\n\t\"strings\"\n\t\"testing\"\n)\n\nvar ErrTimeout = errors.New(\"upstream timeout\")\n\n// ---- Jalon 1 ----\n\nfunc TestM1JobError(t *testing.T) {\n\terr := fmt.Errorf(\"worker 2: %w\", &JobError{JobID: \"j1\", Attempt: 2, Err: ErrTimeout})\n\tif err.Error() != \"worker 2: job j1 (attempt 2): upstream timeout\" {\n\t\tt.Fatalf(\"message %q\", err.Error())\n\t}\n\tif !errors.Is(err, ErrTimeout) {\n\t\tt.Fatal(\"JobError doit exposer l'erreur qu'il enveloppe\")\n\t}\n\tje, ok := errors.AsType[*JobError](err)\n\tif !ok || je.Attempt != 2 {\n\t\tt.Fatal(\"le *JobError doit être trouvable dans l'arbre\")\n\t}\n}\n\nfunc TestM1Permanent(t *testing.T) {\n\tif Permanent(nil) != nil {\n\t\tt.Fatal(\"Permanent(nil) doit renvoyer nil\")\n\t}\n\tbase := &fs.PathError{Op: \"open\", Path: \"job.json\", Err: fs.ErrNotExist}\n\tp := fmt.Errorf(\"load: %w\", Permanent(base))\n\tif !errors.Is(p, ErrPermanent) {\n\t\tt.Error(\"errors.Is(Permanent(err), ErrPermanent) doit être vrai\")\n\t}\n\tif !errors.Is(p, fs.ErrNotExist) {\n\t\tt.Error(\"l'erreur d'origine doit rester trouvable sous Permanent\")\n\t}\n\tif pe, ok := errors.AsType[*fs.PathError](p); !ok || pe.Path != \"job.json\" {\n\t\tt.Error(\"errors.AsType doit retrouver le *fs.PathError sous Permanent\")\n\t}\n\tif p.Error() != \"load: open job.json: file does not exist\" {\n\t\tt.Errorf(\"Permanent ne doit pas changer le message : %q\", p.Error())\n\t}\n\tif errors.Is(ErrTimeout, ErrPermanent) {\n\t\tt.Error(\"une erreur ordinaire n'est pas permanente\")\n\t}\n}\n\nfunc TestM1IsRetryable(t *testing.T) {\n\tcases := []struct {\n\t\terr  error\n\t\twant bool\n\t}{\n\t\t{nil, false},\n\t\t{ErrTimeout, true},\n\t\t{fmt.Errorf(\"call: %w\", ErrTimeout), true},\n\t\t{Permanent(ErrTimeout), false},\n\t\t{fmt.Errorf(\"x: %w\", Permanent(errors.New(\"bad payload\"))), false},\n\t\t{fmt.Errorf(\"x: %w\", context.Canceled), false},\n\t\t{context.DeadlineExceeded, true},\n\t}\n\tfor _, c := range cases {\n\t\tif got := IsRetryable(c.err); got != c.want {\n\t\t\tt.Errorf(\"IsRetryable(%v) = %v ; attendu %v\", c.err, got, c.want)\n\t\t}\n\t}\n}\n\n// ---- Jalon 2 ----\n\nfunc TestM2SafeRun(t *testing.T) {\n\tctx := context.Background()\n\tif err := SafeRun(ctx, func(context.Context) error { return nil }); err != nil {\n\t\tt.Fatalf(\"SafeRun d'un succès : %v\", err)\n\t}\n\tif err := SafeRun(ctx, func(context.Context) error { return ErrTimeout }); err != ErrTimeout {\n\t\tt.Fatalf(\"SafeRun doit renvoyer l'erreur du job telle quelle : %v\", err)\n\t}\n\tvar err error\n\tfunc() {\n\t\tdefer func() {\n\t\t\tif p := recover(); p != nil {\n\t\t\t\tt.Fatalf(\"SafeRun a laissé passer une panique : %v\", p)\n\t\t\t}\n\t\t}()\n\t\terr = SafeRun(ctx, func(context.Context) error {\n\t\t\tvar m map[string]int\n\t\t\tm[\"x\"] = 1\n\t\t\treturn nil\n\t\t})\n\t}()\n\tpe, ok := errors.AsType[*PanicError](err)\n\tif !ok {\n\t\tt.Fatalf(\"SafeRun d'un job qui panique : %v (%T) ; attendu un *PanicError\", err, err)\n\t}\n\tif err.Error() != \"panic: assignment to entry in nil map\" {\n\t\tt.Errorf(\"message %q\", err.Error())\n\t}\n\tif !strings.Contains(string(pe.Stack), \"relay_test.go\") {\n\t\tt.Error(\"Stack doit contenir la pile au moment de la panique (runtime/debug.Stack)\")\n\t}\n\tif _, ok := errors.AsType[runtime.Error](err); !ok {\n\t\tt.Error(\"une panique du runtime est une runtime.Error : PanicError doit l'exposer avec Unwrap\")\n\t}\n\terr = SafeRun(ctx, func(context.Context) error { panic(ErrTimeout) })\n\tif !errors.Is(err, ErrTimeout) {\n\t\tt.Error(\"panic(err) : l'erreur doit rester trouvable sous le *PanicError\")\n\t}\n\terr = SafeRun(ctx, func(context.Context) error { panic(\"boom\") })\n\tif pe, ok := errors.AsType[*PanicError](err); !ok || pe.Value != \"boom\" || errors.Unwrap(err) != nil {\n\t\tt.Errorf(\"panic(\\\"boom\\\") : %v ; attendu un *PanicError de valeur \\\"boom\\\", sans erreur enveloppée\", err)\n\t}\n}\n\n// ---- Jalon 3 ----\n\nfunc counter(results ...error) (func(context.Context) error, *int) {\n\tn := 0\n\treturn func(context.Context) error {\n\t\tn++\n\t\tif n <= len(results) {\n\t\t\treturn results[n-1]\n\t\t}\n\t\treturn nil\n\t}, &n\n}\n\nfunc TestM3Retry(t *testing.T) {\n\tctx := context.Background()\n\tfn, n := counter(ErrTimeout, ErrTimeout)\n\tif err := Retry(ctx, \"j1\", 5, fn); err != nil || *n != 3 {\n\t\tt.Fatalf(\"deux échecs puis un succès : %v après %d appels ; attendu nil après 3\", err, *n)\n\t}\n\tfn, n = counter(ErrTimeout, ErrTimeout, ErrTimeout)\n\terr := Retry(ctx, \"j2\", 3, fn)\n\tif *n != 3 || err == nil {\n\t\tt.Fatalf(\"trois échecs : %v après %d appels\", err, *n)\n\t}\n\tif err.Error() != \"job j2 (attempt 1): upstream timeout\\njob j2 (attempt 2): upstream timeout\\njob j2 (attempt 3): upstream timeout\" {\n\t\tt.Errorf(\"message %q ; attendu une ligne par tentative\", err.Error())\n\t}\n\tfn, n = counter(ErrTimeout, Permanent(errors.New(\"bad payload\")), ErrTimeout)\n\terr = Retry(ctx, \"j3\", 5, fn)\n\tif *n != 2 || !errors.Is(err, ErrPermanent) || !errors.Is(err, ErrTimeout) {\n\t\tt.Errorf(\"erreur permanente à la 2ᵉ tentative : %d appels, %v ; attendu 2 appels et les deux erreurs\", *n, err)\n\t}\n\tfn, n = counter(ErrTimeout)\n\tif err := Retry(ctx, \"j4\", 0, fn); *n != 1 || err == nil {\n\t\tt.Errorf(\"attempts = 0 : %d appels ; attendu 1\", *n)\n\t}\n\tcalls := 0\n\tfunc() {\n\t\tdefer func() {\n\t\t\tif p := recover(); p != nil {\n\t\t\t\tt.Fatalf(\"Retry a laissé passer une panique : %v (utilise SafeRun)\", p)\n\t\t\t}\n\t\t}()\n\t\terr = Retry(ctx, \"j5\", 5, func(context.Context) error { calls++; panic(\"bug\") })\n\t}()\n\tif calls != 1 {\n\t\tt.Errorf(\"une panique est un bug : %d appels ; attendu 1 (pas de nouvel essai)\", calls)\n\t}\n\tif je, ok := errors.AsType[*JobError](err); !ok || je.JobID != \"j5\" || je.Attempt != 1 {\n\t\tt.Errorf(\"la panique doit être enveloppée dans un *JobError : %v\", err)\n\t}\n\tif _, ok := errors.AsType[*PanicError](err); !ok {\n\t\tt.Error(\"le *PanicError doit rester trouvable\")\n\t}\n}\n\nfunc TestM3RunAll(t *testing.T) {\n\tctx := context.Background()\n\tokFn, _ := counter()\n\tflaky, _ := counter(ErrTimeout)\n\tbroken, _ := counter(Permanent(errors.New(\"bad payload\")))\n\tjobs := map[string]func(context.Context) error{\"a\": okFn, \"b\": flaky, \"c\": broken}\n\terr := RunAll(ctx, jobs, []string{\"a\", \"b\", \"c\"}, 3)\n\tif err == nil || err.Error() != \"job c (attempt 1): bad payload\" {\n\t\tt.Fatalf(\"RunAll = %v ; attendu seulement l'échec de c\", err)\n\t}\n\tok1, _ := counter()\n\tok2, _ := counter()\n\tif err := RunAll(ctx, map[string]func(context.Context) error{\"x\": ok1, \"y\": ok2}, []string{\"x\", \"y\"}, 2); err != nil {\n\t\tt.Fatalf(\"tous les jobs réussissent : %v (%T) ; attendu nil\", err, err)\n\t}\n}\n"
+    }
+   },
+   "xp": 260
+  },
+  "name": "exercise:go-ch08-project",
+  "status": 200
+ },
+ {
+  "body": {
    "chapter_id": "go-ch10",
    "checks": [],
    "concepts": [
@@ -130019,9 +131483,26 @@
         "title": "Generics et itérateurs"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch08",
+        "lesson_count": 4,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "go-ch08",
+         "labs_passed": 0,
+         "labs_total": 4,
+         "lessons_done": 0,
+         "lessons_total": 4,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 20,
+         "score": 0,
+         "unlocked": false
+        },
         "slug": "08-errors",
-        "title": "Erreurs"
+        "subtitle": "Des erreurs qu'on peut reconnaître, enrichir sans rien perdre, interroger en profondeur, et des paniques réservées aux bugs",
+        "title": "Les erreurs"
        },
        {
         "available": false,
@@ -130886,6 +132367,20 @@
      "mastered": false,
      "quiz_correct": 0,
      "quiz_total": 26,
+     "score": 0,
+     "unlocked": false
+    },
+    "go-ch08": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "go-ch08",
+     "labs_passed": 0,
+     "labs_total": 4,
+     "lessons_done": 0,
+     "lessons_total": 4,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 20,
      "score": 0,
      "unlocked": false
     },

@@ -1,0 +1,87 @@
+id: go-ch08-l02-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"errors"
+      	"fmt"
+      )
+
+      type JobError struct {
+      	JobID string
+      	Err   error
+      }
+
+      func (e *JobError) Error() string { return "job " + e.JobID + ": " + e.Err.Error() }
+      func (e *JobError) Unwrap() error { return e.Err }
+
+      var ErrTimeout = errors.New("timeout")
+
+      func main() {
+      	err := fmt.Errorf("worker 3: %w", &JobError{JobID: "j42", Err: ErrTimeout})
+      	fmt.Println(err)
+      	fmt.Println(errors.Is(err, ErrTimeout))
+      }
+    answer: |
+      worker 3: job j42: timeout
+      true
+    explanation: "fmt.Errorf enveloppe le *JobError, qui enveloppe ErrTimeout grâce à sa méthode Unwrap : errors.Is descend deux niveaux."
+    concept: go-unwrap-method
+    difficulty: 2
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      a := errors.New("disk full")
+      b := errors.New("quota exceeded")
+      err := fmt.Errorf("save: %w; cleanup: %w", a, b)
+      fmt.Println(err)
+      fmt.Println(errors.Is(err, b), errors.Unwrap(err) == nil)
+    answer: |
+      save: disk full; cleanup: quota exceeded
+      true true
+    explanation: "Avec deux %w, l'erreur enveloppe les deux (Unwrap() []error) : errors.Is les trouve, mais errors.Unwrap, qui ne suit qu'un enfant, renvoie nil."
+    concept: go-errors-join
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Ton package utilise une bibliothèque de cache. Une erreur de connexion au cache doit-elle être enveloppée avec %w dans l'erreur que tu renvoies ?"
+    choices:
+      - "Toujours, pour ne rien perdre"
+      - "Seulement si tu acceptes que tes appelants testent cette erreur : elle devient une partie de ton API. Sinon %v, ou ta propre erreur"
+      - "Jamais, %w est déconseillé"
+      - "Oui, mais seulement avec errors.Join"
+    answer: 1
+    explanation: "Envelopper expose l'erreur d'origine : changer de bibliothèque casserait les appelants qui la testent. Le livre : comprendre la situation et choisir ce qui doit être renvoyé."
+    concept: go-error-wrapping
+    difficulty: 3
+  - id: q4
+    type: code-output
+    prompt: "Qu'affiche ce code ?"
+    code: |
+      errs := make([]error, 3)
+      errs[1] = errors.New("item 2: out of stock")
+      fmt.Println(errors.Join(errs...))
+      fmt.Println(errors.Join(make([]error, 3)...) == nil)
+    answer: |
+      item 2: out of stock
+      true
+    explanation: "Une case par goroutine, nil si elle a réussi : Join ignore les nil, et renvoie nil si toutes le sont. C'est le motif utilisé pour regrouper les erreurs de travaux parallèles."
+    concept: go-errors-join
+    difficulty: 2
+  - id: q5
+    type: multiple
+    prompt: "Dans quel ordre errors.Is examine-t-il `fmt.Errorf(\"top: %w\", errors.Join(A, fmt.Errorf(\"b: %w\", B), C))` en cherchant C ?"
+    choices:
+      - "top, puis le Join, puis A, puis « b: … », puis B, puis C"
+      - "Il examine C en premier, car c'est la cible"
+      - "Il s'arrête à C, qui est le dernier nœud visité"
+      - "Il visite tous les nœuds, mais dans un ordre aléatoire"
+    answer: [0, 2]
+    explanation: "Parcours en profondeur : le nœud, puis ses enfants dans l'ordre. C est trouvé en dernier, et le parcours s'arrête au premier nœud qui correspond."
+    concept: go-error-tree
+    difficulty: 3

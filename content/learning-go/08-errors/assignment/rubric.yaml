@@ -1,0 +1,29 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.5
+    source: tests
+  - id: design
+    label: "Modèle d'erreurs"
+    weight: 0.25
+    source: ai
+    levels:
+      4: "Sentinelle créée une fois et enveloppée avec %w pour citer l'ID ; EmptyFieldError à récepteur pointeur, renvoyé en *EmptyFieldError partout ; ValidateEmployee renvoie errors.Join(errs...) ; Report reconnaît les erreurs avec errors.Is et errors.As/AsType, sans comparer de texte ; LoadCSV enveloppe avec %w et un contexte utile"
+      2: "Correct, mais une comparaison de texte, un style valeur/pointeur mélangé, ou un contexte manquant"
+      0: "Erreurs reconnues par leur texte, ou erreurs de lecture avalées"
+  - id: robustness
+    label: "Robustesse"
+    weight: 0.1
+    source: ai
+    levels:
+      4: "nil littéral en cas de succès ; fichier vide, en-tête seul et enregistrement incomplet gérés sans panique ; aucun salarié partiel renvoyé avec une erreur"
+      2: "Les cas courants marchent, un cas limite renvoie des données partielles ou une erreur non nil inattendue"
+      0: "Panique sur un enregistrement incomplet"
+  - id: readability
+    label: "Lisibilité"
+    weight: 0.15
+    source: ai
+    levels:
+      4: "Chemin doré à gauche, validation des champs sans répétition (table ou boucle), messages en minuscules"
+      2: "Lisible mais répétitif"
+      0: "Difficile à suivre"

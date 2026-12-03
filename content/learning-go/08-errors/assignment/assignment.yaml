@@ -1,0 +1,12 @@
+id: go-ch08-assignment
+title: "Les exercices du livre : valider les salariés"
+kind: code
+language: go
+difficulty: 3
+xp: 150
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["employees.go"]
+concepts: [go-sentinel-error, go-custom-error-type, go-errors-join, go-errors-is, go-errors-as, go-error-wrapping]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

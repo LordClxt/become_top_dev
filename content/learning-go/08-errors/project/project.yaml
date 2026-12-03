@@ -1,0 +1,14 @@
+id: go-ch08-project
+title: "Relay : des erreurs de job exploitables"
+pitch: "Quand un job échoue, Relay le relance trois fois, même si l'erreur est définitive, et un job qui panique arrête tout le worker. Tu donnes à Relay un vrai modèle d'erreurs : des erreurs qui disent quel job et quelle tentative, une façon de marquer une erreur comme définitive, des paniques transformées en erreurs avec leur pile, et des relances qui savent s'arrêter."
+running_project: go-relay
+kind: code
+language: go
+difficulty: 4
+xp: 260
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["relay.go"]
+concepts: [go-custom-error-type, go-unwrap-method, go-custom-is, go-errors-astype, go-errors-join, go-recover, go-panic-boundary]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

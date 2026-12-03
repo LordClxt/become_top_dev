@@ -1,0 +1,6 @@
+id: go-ch08-error-tree
+concept: go-error-tree
+format: interactive
+justification: "errors.Is et errors.As parcourent un arbre que l'on ne voit jamais : afficher l'arbre construit par %w, errors.Join et Unwrap() []error, puis suivre nœud par nœud l'ordre de parcours et l'effet d'un %v à la place d'un %w, rend concret ce que le texte décrit."
+entry: ErrorTree.tsx
+status: built

@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "errors.Is ou errors.As ?"
+    back: "Is pour une valeur précise (une sentinelle), As ou AsType pour un type dont on veut lire les champs."
+    concept: go-errors-is
+  - id: fc2
+    front: "Que passer à errors.As ?"
+    back: "L'adresse d'une variable du type exact (*T si le code renvoie des *T) ou d'une interface. Sinon, pas de correspondance ou panique."
+    concept: go-errors-as
+  - id: fc3
+    front: "Avantage de errors.AsType[*T](err) ?"
+    back: "Pas de variable ni de pointeur, type vérifié à la compilation, pas de réflexion : environ 6 fois plus rapide que As dans le bac à sable."
+    concept: go-errors-astype
+  - id: fc4
+    front: "À quoi sert une méthode Is sur un type d'erreur ?"
+    back: "Comparer un type non comparable, ou reconnaître une famille (même ressource, n'importe quel code)."
+    concept: go-custom-is
+  - id: fc5
+    front: "Le piège du defer qui enveloppe l'erreur ?"
+    back: "Il s'exécute aussi en cas de succès : sans if err != nil, il transforme nil en « …: %!w(<nil>) »."
+    concept: go-defer-wrap
+  - id: fc6
+    front: "Comment chercher une erreur qui a une méthode StatusCode(), quel que soit son type ?"
+    back: "var sc interface{ StatusCode() int }; errors.As(err, &sc) — ou AsType avec une interface nommée."
+    concept: go-errors-as

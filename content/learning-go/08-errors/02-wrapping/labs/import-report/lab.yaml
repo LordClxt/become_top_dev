@@ -1,0 +1,12 @@
+id: go-ch08-l02-lab-import-report
+title: "Un rapport d'import qui ne perd rien"
+kind: code
+language: go
+difficulty: 3
+xp: 70
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["report.go"]
+concepts: [go-error-wrapping, go-unwrap-method, go-errors-join, go-error-tree]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

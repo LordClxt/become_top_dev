@@ -1,0 +1,12 @@
+id: go-ch08-l04-lab-lying-importer
+title: "Débogage : l'import qui ment"
+kind: code
+language: go
+difficulty: 4
+xp: 85
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["errors.go", "importer.go", "safe.go", "handler.go"]
+concepts: [go-error-wrapping, go-errors-as, go-defer-wrap, go-recover, go-panic-boundary]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

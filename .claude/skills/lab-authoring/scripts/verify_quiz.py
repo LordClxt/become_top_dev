@@ -46,6 +46,12 @@ KNOWN_IMPORTS = {
     "context.": "context",
     "cmp.": "cmp",
     "iter.": "iter",
+    "io.": "io",
+    "fs.": "io/fs",
+    "os.": "os",
+    "bytes.": "bytes",
+    "bufio.": "bufio",
+    "runtime.": "runtime",
 }
 
 

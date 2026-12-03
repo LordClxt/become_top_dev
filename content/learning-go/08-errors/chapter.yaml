@@ -1,0 +1,20 @@
+id: go-ch08
+title: "Les erreurs"
+subtitle: "Des erreurs qu'on peut reconnaître, enrichir sans rien perdre, interroger en profondeur, et des paniques réservées aux bugs"
+source: { chapter: 9, pages: "227-246" }
+objectives:
+  - "Signaler un échec par une valeur d'erreur, choisir entre sentinelle et type d'erreur, et garder le chemin doré à gauche"
+  - "Ajouter du contexte avec %w sans perdre l'erreur d'origine, et regrouper plusieurs erreurs avec errors.Join"
+  - "Interroger l'arbre d'erreurs avec errors.Is, errors.As et errors.AsType, et écrire une méthode Is pour une famille d'erreurs"
+  - "Réserver panic aux bugs, placer recover au bon endroit, et transformer une panique en erreur à la frontière d'une API"
+mastery_threshold: 0.8
+prerequisites: [go-ch07]
+lessons:
+  - "01-errors-are-values"
+  - "02-wrapping"
+  - "03-is-as"
+  - "04-panic-recover"
+xp: { assignment: 150, project: 260, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

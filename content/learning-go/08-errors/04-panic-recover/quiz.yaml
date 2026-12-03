@@ -1,0 +1,105 @@
+id: go-ch08-l04-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Dans quel ordre s'exécutent les defers pendant une panique ? Qu'affiche le programme ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      func inner() {
+      	defer fmt.Println("defer inner")
+      	var m map[string]int
+      	m["x"] = 1
+      	fmt.Println("jamais affiché")
+      }
+
+      func outer() {
+      	defer func() {
+      		fmt.Println("recover:", recover())
+      	}()
+      	defer fmt.Println("defer outer")
+      	inner()
+      }
+
+      func main() {
+      	outer()
+      	fmt.Println("main continue")
+      }
+    answer: |
+      defer inner
+      defer outer
+      recover: assignment to entry in nil map
+      main continue
+    explanation: "La panique arrête inner, exécute son defer, puis remonte dans outer, dont les defers s'exécutent du dernier déclaré au premier. Le recover arrête la panique : outer se termine normalement et main continue."
+    concept: go-panic
+    difficulty: 2
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"errors"
+      	"fmt"
+      )
+
+      func SafeRun(job func() error) (err error) {
+      	defer func() {
+      		if p := recover(); p != nil {
+      			err = fmt.Errorf("job panicked: %v", p)
+      		}
+      	}()
+      	return job()
+      }
+
+      func main() {
+      	fmt.Println(SafeRun(func() error { return nil }))
+      	fmt.Println(SafeRun(func() error { return errors.New("disk full") }))
+      	fmt.Println(SafeRun(func() error { var s []int; return fmt.Errorf("%d", s[2]) }))
+      }
+    answer: |
+      <nil>
+      disk full
+      job panicked: runtime error: index out of range [2] with length 0
+    explanation: "SafeRun transforme une panique en erreur grâce à la valeur de retour nommée : l'appelant reçoit une erreur, et le programme continue. Sans panique, le résultat du job passe tel quel."
+    concept: go-panic-boundary
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Ta bibliothèque de parsing peut paniquer sur une entrée très corrompue. Que faire dans sa fonction publique Parse ?"
+    choices:
+      - "Laisser la panique remonter : c'est à l'appelant de mettre un recover"
+      - "Rattraper la panique avec recover et la renvoyer comme une erreur : une panique ne doit pas sortir d'une API publique"
+      - "Appeler os.Exit(1)"
+      - "Mettre un recover dans main de l'application cliente"
+    answer: 1
+    explanation: "C'est le cas où le livre recommande recover : à la frontière d'une API, convertir la panique en erreur et laisser l'appelant décider. L'idéal reste de valider l'entrée pour ne pas paniquer du tout."
+    concept: go-panic-boundary
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Quelles situations justifient une erreur plutôt qu'une panique ?"
+    choices:
+      - "Le fichier de configuration n'existe pas"
+      - "Un client envoie un JSON invalide"
+      - "Un invariant interne est violé : un état « impossible » d'après ton propre code"
+      - "Le service de paiement ne répond pas"
+    answer: [0, 1, 3]
+    explanation: "Tout échec prévisible, venu de l'extérieur, est une erreur. Une panique signale un bug : un état que ton code n'aurait jamais dû atteindre."
+    concept: go-panic
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Un handler net/http panique (écriture dans une map nil). Que reçoit le client, vérifié avec Go 1.27 ?"
+    choices:
+      - "Une réponse 500 Internal Server Error"
+      - "Rien : le serveur rattrape la panique, la journalise (« http: panic serving … ») et ferme la connexion ; le client obtient une erreur réseau"
+      - "Le serveur entier s'arrête"
+      - "Une réponse 200 vide"
+    answer: 1
+    explanation: "Le serveur de la bibliothèque standard rattrape les paniques des handlers pour continuer à servir les autres requêtes, mais ne répond pas. Un middleware de recover doit écrire le 500 lui-même."
+    concept: go-recover
+    difficulty: 3

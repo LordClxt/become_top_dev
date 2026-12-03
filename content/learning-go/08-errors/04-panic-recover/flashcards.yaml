@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Que se passe-t-il pendant une panique ?"
+    back: "La fonction s'arrête, ses defers s'exécutent, puis ceux des appelants, jusqu'en haut de la goroutine ; sans recover, le programme s'arrête (code 2) avec la pile."
+    concept: go-panic
+  - id: fc2
+    front: "Où recover fonctionne-t-il ?"
+    back: "Seulement dans une fonction différée, appelé directement par elle. Ailleurs, il renvoie nil."
+    concept: go-recover
+  - id: fc3
+    front: "Un recover dans main protège-t-il les goroutines ?"
+    back: "Non : une panique non rattrapée dans n'importe quelle goroutine arrête tout le programme."
+    concept: go-goroutine-panic
+  - id: fc4
+    front: "Quand utiliser recover ?"
+    back: "À une frontière (API publique, exécuteur de jobs, serveur) : transformer la panique en erreur, avec la pile (debug.Stack())."
+    concept: go-panic-boundary
+  - id: fc5
+    front: "Que donne recover après panic(nil) depuis Go 1.21 ?"
+    back: "Une *runtime.PanicNilError (avant : nil, panique invisible)."
+    concept: go-panic
+  - id: fc6
+    front: "Coût d'un defer + recover sans panique ? Et d'une panique rattrapée ?"
+    back: "Environ 1,4 ns de plus ; une panique rattrapée environ 225 ns (bac à sable Go 1.27). On ne s'en sert pas pour le contrôle."
+    concept: go-recover

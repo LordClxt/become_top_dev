@@ -1,0 +1,12 @@
+id: go-ch08-l01-lab-config-loader
+title: "Des erreurs qu'on peut reconnaître"
+kind: code
+language: go
+difficulty: 2
+xp: 60
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["config.go"]
+concepts: [go-sentinel-error, go-custom-error-type, go-error-messages, go-golden-path]
+verified: { at: 2026-12-03, solution: pass, starter: fail }

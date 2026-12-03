@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Différence entre %w et %v dans fmt.Errorf ?"
+    back: "Même message ; %w garde l'erreur d'origine dans l'arbre (errors.Is la trouve), %v ne garde que son texte."
+    concept: go-error-wrapping
+  - id: fc2
+    front: "Comment un type d'erreur à soi enveloppe-t-il une erreur ?"
+    back: "Avec une méthode Unwrap() error ; pour plusieurs erreurs, Unwrap() []error (l'une ou l'autre, pas les deux)."
+    concept: go-unwrap-method
+  - id: fc3
+    front: "Que renvoie errors.Join(nil, nil) ?"
+    back: "nil. Join ignore les nil : on peut écrire return errors.Join(errs...) sans tester la longueur."
+    concept: go-errors-join
+  - id: fc4
+    front: "Que renvoie errors.Unwrap sur une erreur créée par errors.Join ?"
+    back: "nil : errors.Unwrap ne suit que Unwrap() error. Utilise errors.Is et errors.As."
+    concept: go-unwrap-method
+  - id: fc5
+    front: "Dans quel ordre errors.Is parcourt-il l'arbre ?"
+    back: "En profondeur : le nœud, puis chacun de ses enfants dans l'ordre ; arrêt au premier qui correspond."
+    concept: go-error-tree
+  - id: fc6
+    front: "Quand ne pas envelopper avec %w ?"
+    back: "Quand l'erreur d'origine est un détail interne : enveloppée, elle devient une partie de ton API."
+    concept: go-error-wrapping

@@ -1,0 +1,102 @@
+id: go-ch08-l01-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"errors"
+      	"fmt"
+      )
+
+      var ErrFull = errors.New("queue full")
+
+      func push(n int) error {
+      	if n >= 2 {
+      		return ErrFull
+      	}
+      	return nil
+      }
+
+      func pushCopy(n int) error {
+      	if n >= 2 {
+      		return errors.New("queue full")
+      	}
+      	return nil
+      }
+
+      func main() {
+      	fmt.Println(push(3) == ErrFull, pushCopy(3) == ErrFull, push(1) == nil)
+      }
+    answer: "true false true"
+    explanation: "push renvoie la sentinelle elle-même : même pointeur, donc égale. pushCopy crée une nouvelle erreur au même texte : jamais égale à ErrFull."
+    concept: go-sentinel-error
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Quand une erreur sentinelle est-elle le bon choix ?"
+    choices:
+      - "Pour toute erreur, afin que l'appelant puisse la comparer"
+      - "Pour un état précis que l'appelant doit reconnaître, qui n'a besoin d'aucun détail, et qu'on accepte de garder dans l'API publique"
+      - "Quand le message doit contenir l'identifiant du job"
+      - "Seulement dans la bibliothèque standard"
+    answer: 1
+    explanation: "Une sentinelle fait partie de l'API : on s'engage à la garder. Dès qu'il faut des détails (ligne, champ, identifiant), on préfère un type d'erreur."
+    concept: go-sentinel-error
+    difficulty: 2
+  - id: q3
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      type SyntaxError struct{ Line int }
+
+      func (e *SyntaxError) Error() string { return fmt.Sprintf("line %d: bad syntax", e.Line) }
+
+      func check(line int) error {
+      	if line > 0 {
+      		return &SyntaxError{Line: line}
+      	}
+      	return nil
+      }
+
+      func main() {
+      	err := check(7)
+      	fmt.Println(err)
+      	fmt.Println(check(0) == nil)
+      }
+    answer: |
+      line 7: bad syntax
+      true
+    explanation: "fmt.Println appelle la méthode Error de l'erreur. check renvoie nil littéralement en cas de succès : l'interface est vraiment nil."
+    concept: go-custom-error-type
+    difficulty: 1
+  - id: q4
+    type: multiple
+    prompt: "Quelles pratiques sont idiomatiques ?"
+    choices:
+      - "Renvoyer Config{} et l'erreur quand le chargement échoue"
+      - "Déclarer func Parse(s string) (Config, *SyntaxError)"
+      - "Écrire les cas d'erreur dans des if qui sortent tôt, sans else"
+      - "Tester if err.Error() == \"config: no settings\""
+    answer: [0, 2]
+    explanation: "On renvoie des valeurs zéro avec l'erreur et on garde le chemin doré à gauche. Le type de retour reste error, et on reconnaît une erreur par identité ou par type, jamais par son texte."
+    concept: go-golden-path
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Pourquoi un message d'erreur ne commence-t-il pas par une majuscule en Go ?"
+    choices:
+      - "Le compilateur l'interdit"
+      - "Il sera souvent intégré au milieu d'un autre message : « start: load config: open relay.conf: permission denied »"
+      - "Pour économiser de la mémoire"
+      - "Parce que fmt ne sait pas afficher les majuscules"
+    answer: 1
+    explanation: "C'est une convention (Go Code Review Comments), pas une règle du compilateur : les erreurs s'enchaînent en préfixes."
+    concept: go-error-messages
+    difficulty: 1

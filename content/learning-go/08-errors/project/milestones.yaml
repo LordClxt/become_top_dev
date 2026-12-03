@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Des erreurs qui disent tout"
+    goal: "Écrire JobError (job, tentative, erreur enveloppée), Permanent, qui marque une erreur comme définitive sans la cacher, et IsRetryable."
+    tests: "go test ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Une panique devient une erreur"
+    goal: "Écrire SafeRun, qui transforme une panique en *PanicError avec sa valeur et sa pile, et dont Unwrap expose la valeur quand c'est une erreur."
+    tests: "go test ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "Réessayer ce qui peut l'être"
+    goal: "Écrire Retry, qui relance tant que l'erreur est réessayable et regroupe les erreurs de chaque tentative, et RunAll, qui regroupe les échecs de tous les jobs."
+    tests: "go test ./... -run TestM3"
+    review: true
