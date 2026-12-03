@@ -22,6 +22,35 @@ glossary:
 visuals: [go-ch03-scope-shadowing]
 labs: [go-ch03-l01-lab-scopes]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Un `:=` dans un bloc if. Qu'affiche ce programme ?
+  code: "x := 10\nif x > 5 {\n\tfmt.Println(x)\n\tx := 5\n\tfmt.Println(x)\n}\nfmt.Println(x)\n"
+  answer: |-
+    10
+    5
+    10
+  explanation: Dans le bloc, x := 5 crée une nouvelle variable qui masque la première jusqu'à l'accolade fermante. La variable extérieure n'a jamais changé.
+  concept: go-shadowing
+- id: c2
+  type: code-output
+  prompt: Un `:=` avec deux variables dans un bloc interne. Qu'affiche ce programme ?
+  code: "x := 10\nif x > 5 {\n\tx, y := 5, 20\n\tfmt.Println(x, y)\n}\nfmt.Println(x)\n"
+  answer: |-
+    5 20
+    10
+  explanation: 'La règle « au moins une nouvelle variable » ne réutilise que les variables du même bloc. Ici, x n''existe pas dans le bloc du if : := crée un nouveau x, qui masque l''autre.'
+  concept: go-shadowing
+- id: c3
+  type: code-output
+  prompt: Un identifiant du bloc univers redéfini. Qu'affiche ce programme ?
+  code: |
+    true := 10
+    fmt.Println(true)
+  answer: '10'
+  explanation: 'true n''est pas un mot-clé : c''est un identifiant prédéclaré du bloc univers. On peut le masquer, et le compilateur ne dit rien. À ne jamais faire.'
+  concept: go-universe-block
 ---
 
 ## Pourquoi c'est important
@@ -71,6 +100,9 @@ L'ancienne variable n'a pas disparu ni changé : on ne peut simplement plus l'at
 
 ::visual{id="go-ch03-scope-shadowing"}
 
+::checkpoint{id="c1"}
+
+
 ### Le piège de `:=` avec plusieurs variables
 
 `:=` accepte des variables déjà existantes, **mais seulement celles du bloc courant** :
@@ -85,6 +117,9 @@ fmt.Println(x)     // 10
 ```
 
 Le `x` extérieur appartient à un autre bloc : `:=` le masque au lieu de le réutiliser. Quand tu veux réutiliser une variable extérieure avec une nouvelle, déclare la nouvelle avec `var`, puis affecte avec `=`.
+
+::checkpoint{id="c2"}
+
 
 ### Masquer un package
 
@@ -111,6 +146,12 @@ C'est légal et dangereux. Si tu écris `len := len(items)` puis plus bas `len(o
 
 > **Au-delà du livre.** `go vet` ne signale pas le shadowing, parce qu'il est parfois voulu. Des analyseurs plus stricts le font : l'analyseur `shadow` de `golang.org/x/tools`, ou `govet` configuré avec `enable: [shadow]` dans golangci-lint. Dans une grosse base de code, c'est un filet de sécurité utile pour le cas classique de `err`.
 
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** Java interdit de redéclarer une variable locale dans un bloc interne (`variable x is already defined`) ; Go l'autorise, et c'est la source du piège. Autre surprise : `true`, `false`, `nil`, `int`, `len` ne sont pas des mots réservés comme en Java. Ce sont des noms du bloc univers, qu'on peut masquer sans erreur.
+
+
 ## Pièges fréquents
 
 - **`err` masqué.** `if err := f(); err != nil { … }` est correct. Mais `result, err := g()` à l'intérieur d'un bloc, alors qu'une `err` existe dehors, crée une nouvelle `err` que personne ne retournera.
@@ -124,3 +165,7 @@ C'est légal et dangereux. Si tu écris `len := len(items)` puis plus bas `len(o
 - `x := …` dans un bloc interne **crée** une nouvelle variable qui masque celle de l'extérieur ; `x = …` **modifie** l'existante.
 - `:=` ne réutilise que les variables du bloc courant.
 - Les identifiants de l'univers (`true`, `nil`, `len`…) ne sont pas des mots-clés : ne les masque jamais.
+
+## Pour aller plus loin
+
+- [La spécification : Declarations and scope](https://go.dev/ref/spec#Declarations_and_scope) : les règles de portée exactes.

@@ -20,6 +20,32 @@ glossary:
 visuals: [go-ch04-by-value]
 labs: [go-ch04-l05-lab-copies]
 xp: 25
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Une struct passée à une fonction qui la modifie. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\ntype person struct {\n\tname string\n\tage  int\n}\n\nfunc birthday(p person) { p.age++ }\n\nfunc main() {\n\tp := person{\"Ada\", 36}\n\tbirthday(p)\n\tfmt.Println(p.age)\n}\n"
+  answer: '36'
+  explanation: 'birthday reçoit une copie de toute la struct. Elle incrémente la copie, qui disparaît au retour : l''original n''a pas changé.'
+  concept: go-call-by-value
+- id: c2
+  type: code-output
+  prompt: Une map et une slice passées à la même fonction. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\nfunc modify(m map[string]int, s []int) {\n\tm[\"a\"] = 100\n\ts[0] = 100\n\ts = append(s, 4)\n}\n\nfunc main() {\n\tm := map[string]int{\"a\": 1}\n\ts := []int{1, 2, 3}\n\tmodify(m, s)\n\tfmt.Println(m, s)\n}\n"
+  answer: map[a:100] [100 2 3]
+  explanation: 'La map et la slice sont copiées, mais leurs copies désignent les mêmes données : écrire dedans se voit. En revanche, l''append agrandit la copie de la slice, et la longueur de l''original ne change pas.'
+  concept: go-map-slice-param
+- id: c3
+  type: single
+  prompt: Quel est l'intérêt du passage par valeur pour une struct de configuration ?
+  choices:
+  - Il est toujours plus rapide qu'un pointeur
+  - 'La fonction appelée ne peut pas modifier la configuration de l''appelant : on sait, en lisant la signature, que l''appel est sans effet sur elle'
+  - Il évite le ramasse-miettes
+  - Il permet de passer nil
+  answer: 1
+  explanation: 'C''est une garantie qui se lit dans la signature : une struct passée par valeur revient intacte. Un pointeur dit l''inverse : « je peux modifier ». La vitesse dépend de la taille, et un pointeur peut être nil, pas une struct.'
+  concept: go-call-by-value
 ---
 
 ## Pourquoi c'est important
@@ -54,6 +80,9 @@ func main() {
 Rien n'a changé dans `main`. Ça vaut aussi pour la struct : si tu viens de Java, Python ou JavaScript, où passer un objet permet de le modifier, c'est une vraie différence.
 
 ::visual{id="go-ch04-by-value"}
+
+::checkpoint{id="c1"}
+
 
 ## Les maps et les slices se comportent différemment
 
@@ -102,6 +131,9 @@ fill(b)
 fmt.Println(b.items)   // [100 2] : la struct est copiée, le tableau est partagé
 ```
 
+::checkpoint{id="c2"}
+
+
 ### Ce qu'on en tire dans le code
 
 - Une fonction qui reçoit une slice peut changer ses éléments (c'est utile : trier, inverser sur place).
@@ -114,6 +146,12 @@ fmt.Println(b.items)   // [100 2] : la struct est copiée, le tableau est partag
 Comme les variables sont copiées, **appeler une fonction ne peut pas modifier tes variables simples** (sauf si tu lui donnes une slice ou une map). C'est ce qui permet de raisonner sur le flux de données : une fonction qui renvoie des valeurs nouvelles est plus facile à comprendre qu'une fonction qui en modifie en cachette.
 
 Mais parfois on a *besoin* de passer quelque chose de modifiable. C'est le rôle des **pointeurs**, dans le prochain module.
+
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** Java passe aussi tout par valeur, mais ses objets ne sont manipulés que par des références : passer un objet copie la référence, et la méthode appelée peut modifier l'objet. En Go, passer une struct copie **toute la struct**. Seuls les maps, les slices, les channels et les pointeurs se comportent un peu comme des références Java, et le module suivant montre comment choisir.
+
 
 ## Pièges fréquents
 
@@ -129,3 +167,7 @@ Mais parfois on a *besoin* de passer quelque chose de modifiable. C'est le rôle
 - Une map copiée pointe vers la même table ; une slice copiée pointe vers le même tableau mais a sa propre longueur.
 - Donc : éléments modifiables, longueur non. Pour agrandir, on renvoie la slice.
 - Pour changer une variable simple ou une struct, il faut renvoyer la nouvelle valeur… ou un pointeur (prochain module).
+
+## Pour aller plus loin
+
+- [Go FAQ : When are function parameters passed by value?](https://go.dev/doc/faq#pass_by_value) : la réponse officielle, en un paragraphe.

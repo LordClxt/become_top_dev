@@ -24,6 +24,40 @@ glossary:
 visuals: [go-ch02-slice-growth]
 labs: [go-ch02-l02-lab-squares]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Une slice nil et une slice vide. Qu'affiche ce programme ?
+  code: |
+    var a []int
+    b := []int{}
+    fmt.Println(a == nil, b == nil, len(a), len(b))
+  answer: true false 0 0
+  explanation: 'a n''a jamais reçu de tableau : elle est nil. b pointe vers un tableau vide : elle n''est pas nil. Les deux ont une longueur de 0, et range, len ou append fonctionnent sur les deux.'
+  concept: go-slice-nil-vs-empty
+- id: c2
+  type: code-output
+  prompt: Une slice de trois éléments, puis un append. Qu'affiche ce programme ?
+  code: |
+    s := []int{1, 2, 3}
+    fmt.Println(len(s), cap(s))
+    s = append(s, 4)
+    fmt.Println(len(s), cap(s))
+  answer: |-
+    3 3
+    4 6
+  explanation: Le littéral crée un tableau de 3 cases, plein. Pour ajouter un élément, append alloue un nouveau tableau de capacité double (6), y copie les trois éléments, puis ajoute 4.
+  concept: go-slice-len-cap
+- id: c3
+  type: code-output
+  prompt: Une slice créée avec make, puis un append. Qu'affiche ce programme ?
+  code: |
+    s := make([]int, 3)
+    s = append(s, 7)
+    fmt.Println(s, len(s))
+  answer: '[0 0 0 7] 4'
+  explanation: make([]int, 3) crée une slice de longueur 3, déjà remplie de zéros. append ajoute après eux. Pour réserver de la place sans éléments, c'est make([]int, 0, 3).
+  concept: go-slice-make
 ---
 
 ## Pourquoi c'est important
@@ -54,6 +88,9 @@ Une slice n'est **pas comparable** avec `==` (sauf à `nil`). Pour comparer le c
 ```go
 slices.Equal([]int{1, 2}, []int{1, 2}) // true
 ```
+
+::checkpoint{id="c1"}
+
 
 ## append : toujours réassigner
 
@@ -91,6 +128,9 @@ for i := 0; i < 5; i++ {
 
 La capacité double tant qu'elle est petite (moins de 256 éléments), puis grandit d'environ 25 % à chaque fois. Ces réallocations coûtent du temps et du travail au ramasse-miettes.
 
+::checkpoint{id="c2"}
+
+
 ## make : réserver la bonne taille dès le départ
 
 Si tu connais la taille finale, réserve-la :
@@ -112,6 +152,9 @@ fmt.Println(x) // [0 0 0 0 0 10] : append ajoute APRÈS les 5 zéros !
 - tu vas remplir avec `append` → `make([]T, 0, n)` ;
 - tu vas remplir par index (`x[i] = …`) → `make([]T, n)`.
 
+::checkpoint{id="c3"}
+
+
 ## Vider une slice
 
 `clear(s)` remet chaque élément à sa valeur zéro, **sans changer la longueur**. Pour vraiment vider, réduis la longueur : `s = s[:0]` (tu garderas la capacité, utile pour réutiliser la mémoire).
@@ -129,6 +172,12 @@ slices.Max(s)          // plus grand élément
 
 Utilise-les plutôt que tes propres versions.
 
+> **Sous le capot :** une slice est une petite struct de trois mots, définie dans le runtime (`runtime/slice.go`) : un pointeur vers le tableau sous-jacent, la longueur et la capacité. `unsafe.Sizeof` d'une `[]int` vaut 24 octets sur une machine 64 bits, quelle que soit la taille des données. Quand `append` manque de place, il appelle `growslice`, dont le calcul de capacité (`nextslicecap` en Go 1.27) est : doubler sous 256 éléments, puis ajouter `(cap + 768) / 4` à chaque tour, soit environ 25 %. La capacité obtenue est ensuite arrondie à une des tailles de bloc de l'allocateur : en ajoutant des `int` un par un, on observe 256, 512, puis **848** (512 + 320 = 832, arrondi au bloc suivant), 1280, 1792. Pour les toutes petites slices, le compilateur récent peut même placer le premier tableau sur la pile : ne compte jamais sur une capacité précise, seulement sur `len`.
+
+
+> **Si tu viens de Java/Groovy.** La slice remplace `ArrayList` (et la `List` de Groovy), mais ce n'est pas un objet : c'est une valeur de trois champs (pointeur, longueur, capacité). `append` ne modifie pas la slice reçue, il en **renvoie** une nouvelle : `s = append(s, x)`, là où `list.add(x)` modifie la liste. Pas de `<<` à la Groovy ni de `list.size()` : `len(s)`. Et l'équivalent du `new ArrayList<>(100)` est `make([]T, 0, 100)`.
+
+
 ## Pièges fréquents
 
 - `make([]T, n)` puis `append` : des zéros inattendus au début.
@@ -142,3 +191,8 @@ Utilise-les plutôt que tes propres versions.
 - `s = append(s, …)` : toujours réassigner.
 - Quand la capacité est pleine, `append` alloue un nouvel array et copie tout.
 - Pré-alloue avec `make([]T, 0, n)` quand tu connais la taille.
+
+## Pour aller plus loin
+
+- [Go Slices: usage and internals](https://go.dev/blog/slices-intro) et [Arrays, slices (and strings): The mechanics of 'append'](https://go.dev/blog/slices) : les deux articles de référence du blog Go.
+- [Le package slices](https://pkg.go.dev/slices) : `slices.Contains`, `slices.Index`, `slices.Sort`, `slices.Equal`…

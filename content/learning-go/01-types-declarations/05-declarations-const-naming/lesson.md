@@ -24,6 +24,39 @@ glossary:
 visuals: [go-ch01-declaration-styles]
 labs: [go-ch01-l05-lab-names]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Un `:=` dont une variable existe déjà. Qu'affiche ce programme ?
+  code: |
+    x := 10
+    x, y := 20, 30
+    fmt.Println(x, y)
+  answer: 20 30
+  explanation: 'y est nouvelle, donc := est permis ; x, qui existe déjà dans ce bloc, est simplement réaffectée. Attention : dans un bloc interne, x := … créerait une nouvelle variable qui masque l''autre (module 3).'
+  concept: go-var-vs-short
+- id: c2
+  type: single
+  prompt: Lequel de ces fragments compile ?
+  choices:
+  - '`const limit = len(os.Args)`'
+  - '`const timeout = 30 * time.Second`'
+  - '`const names = []string{"a"}`'
+  - '`const n = 5` puis `n = 6`'
+  answer: 1
+  explanation: 'Une constante doit être calculable à la compilation : 30 * time.Second l''est (time.Second est elle-même une constante). len(os.Args) dépend de l''exécution, une slice n''est jamais constante, et une constante ne se réaffecte pas.'
+  concept: go-const
+- id: c3
+  type: single
+  prompt: Quel nom est idiomatique en Go pour une constante interne au package ?
+  choices:
+  - MAX_RETRIES
+  - maxRetries
+  - max_retries
+  - kMaxRetries
+  answer: 1
+  explanation: 'Go utilise le camelCase partout, constantes comprises. La majuscule initiale a un sens (exporté hors du package) : MaxRetries serait visible des autres packages, maxRetries ne l''est pas.'
+  concept: go-naming
 ---
 
 ## Pourquoi c'est important
@@ -67,6 +100,9 @@ x, y := 30, "hello" // x est réaffectée, y est créée
 ```
 
 `:=` est interdit hors d'une fonction : au niveau du package, on doit utiliser `var`.
+
+::checkpoint{id="c1"}
+
 
 ### Alors, `var` ou `:=` ?
 
@@ -115,6 +151,9 @@ var b float64 = typed       // erreur : cannot use typed (constant of type int)
 
 Laisse une constante **non typée** par défaut : elle est plus flexible. Type-la quand elle doit imposer un type (les énumérations, plus tard dans le cours).
 
+::checkpoint{id="c2"}
+
+
 ## Variables inutilisées
 
 Toute variable **locale** déclarée doit être **lue** au moins une fois, sinon la compilation échoue avec `declared and not used`. La règle est volontairement stricte : du code mort, c'est du bruit pour toute l'équipe.
@@ -151,6 +190,12 @@ Les conventions :
 
 Si tu as du mal à suivre tes variables à nom court, c'est le signe que le bloc fait trop de choses.
 
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** `x := 10` ressemble à `var x = 10` (Java 10) ou à `def x = 10` (Groovy), mais le type est fixé une fois pour toutes à la compilation : Go n'a rien d'équivalent au typage dynamique de `def`. Pas de `final` sur une variable : `const` n'accepte que des valeurs calculables à la compilation (nombres, strings, booléens), jamais un objet ni le résultat d'un appel. Et une variable locale inutilisée est une **erreur de compilation**, pas un avertissement de l'IDE.
+
+
 ## Pièges fréquents
 
 - **`:=` qui crée une nouvelle variable** quand on voulait en modifier une (surtout avec `err`).
@@ -165,3 +210,8 @@ Si tu as du mal à suivre tes variables à nom court, c'est le signe que le bloc
 - `const` nomme un littéral calculable à la compilation ; non typée par défaut ; rien n'est immuable en dehors de ça.
 - Variable locale inutilisée : erreur. Constante ou variable de package inutilisée : tolérée.
 - Nomme en camelCase, en ASCII, court dans un petit scope, sans MAJUSCULES pour les constantes.
+
+## Pour aller plus loin
+
+- [Effective Go : Names](https://go.dev/doc/effective_go#names) et les [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments#variable-names) : les conventions de nommage de l'équipe Go.
+- [Google Go Style Guide : Naming](https://google.github.io/styleguide/go/decisions#naming) : les mêmes règles, détaillées avec des exemples.

@@ -22,6 +22,38 @@ glossary:
 visuals: [go-ch01-float-precision]
 labs: [go-ch01-l03-lab-money]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Deux variables flottantes additionnées, puis comparées. Qu'affiche ce programme ?
+  code: |
+    a, b := 0.1, 0.2
+    fmt.Println(a+b == 0.3, a+b)
+  answer: false 0.30000000000000004
+  explanation: '0.1 et 0.2 n''ont pas de représentation binaire exacte : leur somme en float64 tombe juste à côté de 0.3. Attention, fmt.Println(0.1+0.2 == 0.3) avec des constantes affiche true : le compilateur calcule les constantes en précision exacte (leçon suivante).'
+  concept: go-float-precision
+- id: c2
+  type: code-output
+  prompt: Des divisions par zéro sur des flottants. Qu'affiche ce programme ?
+  code: |
+    var zero float64
+    fmt.Println(1/zero, -1/zero, zero/zero)
+    x := zero / zero
+    fmt.Println(x == x)
+  answer: |-
+    +Inf -Inf NaN
+    false
+  explanation: 'Sur des flottants, diviser par zéro ne panique pas : on obtient l''infini signé, ou NaN pour 0/0. NaN n''est égal à rien, pas même à lui-même : utilise math.IsNaN.'
+  concept: go-float-compare
+- id: c3
+  type: code-output
+  prompt: Une string avec deux lettres accentuées. Qu'affiche ce programme ?
+  code: |
+    s := "été"
+    fmt.Println(len(s), s[0])
+  answer: 5 195
+  explanation: 'len compte des octets : chaque é en prend deux en UTF-8, t un seul. s[0] est le premier octet (195), pas la lettre é : indexer une string donne des octets.'
+  concept: go-string-rune-basics
 ---
 
 ## Pourquoi c'est important
@@ -54,6 +86,9 @@ fmt.Println(a+b == 0.3)    // false
 
 **Conséquence :** ne représente jamais de l'argent, ni aucune valeur décimale qui doit être exacte, avec un flottant. Utilise des **entiers** (des centimes) ou une bibliothèque décimale.
 
+::checkpoint{id="c1"}
+
+
 ### Valeurs spéciales
 
 ```go
@@ -62,6 +97,9 @@ fmt.Println(1/zero, -1/zero, zero/zero) // +Inf -Inf NaN
 ```
 
 Diviser un flottant non nul par zéro donne `+Inf` ou `-Inf` ; `0/0` donne `NaN`. Contrairement aux entiers, **aucun panic**. Et `NaN` n'est égal à rien, lui compris : `nan == nan` vaut `false`. Pour le détecter, utilise `math.IsNaN(x)`.
+
+::checkpoint{id="c2"}
+
 
 ### Comparer deux flottants
 
@@ -93,6 +131,12 @@ var n int32 = 'B'        // légal, mais l'intention est floue : préfère rune
 
 Écris `rune` quand tu parles d'un caractère. Les strings sont en réalité des suites d'**octets** UTF-8 : `len("héllo")` vaut 6, pas 5, car `é` en prend deux. Le chapitre suivant du cours y revient en détail.
 
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** `float64` est le `double` de Java, avec les mêmes pièges IEEE 754. Mais Go n'a pas de `BigDecimal` dans le langage : pour de l'argent, compte en centimes dans un entier, ou utilise `math/big`. Groovy, lui, calcule `0.1 + 0.2` en `BigDecimal` et obtient `0.3` : en Go, un littéral décimal rangé dans une variable devient un `float64`. Et une string Go est une suite d'**octets** UTF-8, pas de `char` UTF-16 comme en Java : `len` compte des octets.
+
+
 ## Pièges fréquents
 
 - **`f1 == f2` sur des résultats de calcul.** Compare avec une tolérance.
@@ -106,3 +150,8 @@ var n int32 = 'B'        // légal, mais l'intention est floue : préfère rune
 - On ne compare pas deux flottants avec `==` : on teste `|a − b| <= epsilon`.
 - L'argent se calcule en entiers (centimes), pas en flottants.
 - `string` : immuable, valeur zéro `""`, comparable, concaténable ; `rune` = un caractère (alias de `int32`).
+
+## Pour aller plus loin
+
+- [Strings, bytes, runes and characters in Go](https://go.dev/blog/strings) : l'article de référence de Rob Pike, repris au module 2.
+- [Le package math](https://pkg.go.dev/math) : `math.IsNaN`, `math.Inf`, `math.Nextafter`.

@@ -16,6 +16,38 @@ glossary:
 visuals: [go-ch02-array-copy]
 labs: [go-ch02-l01-lab-rotate]
 xp: 20
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Un littéral d'array qui ne donne que certains index. Qu'affiche ce programme ?
+  code: |
+    a := [...]int{1, 5: 4, 2}
+    fmt.Println(a, len(a))
+  answer: '[1 0 0 0 0 4 2] 7'
+  explanation: '5: 4 place 4 à l''index 5 ; la valeur suivante, 2, va à l''index 6. Les cases non données valent zéro, et [...] fait compter le compilateur : 7 éléments.'
+  concept: go-array-size-in-type
+- id: c2
+  type: code-output
+  prompt: Un array affecté à une autre variable, puis modifié. Qu'affiche ce programme ?
+  code: |
+    a := [3]int{1, 2, 3}
+    b := a
+    b[0] = 10
+    fmt.Println(a, b, a == b)
+  answer: '[1 2 3] [10 2 3] false'
+  explanation: 'Un array est une valeur : b := a copie les trois éléments. Modifier b ne touche pas a, et == compare les contenus élément par élément.'
+  concept: go-array-value-semantics
+- id: c3
+  type: single
+  prompt: '`func sum(a [3]int) int` existe. Que se passe-t-il avec `sum([4]int{1, 2, 3, 4})` ?'
+  choices:
+  - Seuls les trois premiers éléments sont additionnés
+  - 'Une erreur de compilation : [4]int et [3]int sont deux types différents'
+  - Une panic à l'exécution
+  - Le quatrième élément est ignoré avec un avertissement
+  answer: 1
+  explanation: 'La taille fait partie du type d''un array. Une fonction qui prend un [3]int n''accepte rien d''autre : c''est pourquoi on utilise presque toujours des slices.'
+  concept: go-array-size-in-type
 ---
 
 ## Pourquoi c'est important
@@ -41,6 +73,9 @@ fmt.Println(grid[2], len(grid)) // 9 3
 ```
 
 Un index hors limites est une **erreur de compilation** si l'index est une constante, et une **panic à l'exécution** si c'est une variable.
+
+::checkpoint{id="c1"}
+
 
 ## La règle qui change tout : la taille fait partie du type
 
@@ -78,6 +113,9 @@ fmt.Println([3]int{1, 2, 3} == [...]int{1, 2, 3}) // true
 
 ::visual{id="go-ch02-array-copy"}
 
+::checkpoint{id="c2"}
+
+
 ## Quand utiliser un array ?
 
 Seulement quand la taille est **une donnée du problème**, connue à l'avance et fixe :
@@ -87,6 +125,12 @@ Seulement quand la taille est **une donnée du problème**, connue à l'avance e
 - une coordonnée : `[2]float64`.
 
 Dans tous les autres cas, tu utiliseras une **slice** (leçon suivante).
+
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** En Java, un tableau est un objet : `int[] b = a;` partage les mêmes données. En Go, `b := a` **copie** tout l'array, et le passer à une fonction le copie aussi. Autre différence : la taille fait partie du type (`[3]int` et `[4]int` sont incompatibles), alors qu'un `int[]` Java accepte toutes les tailles. L'équivalent pratique du tableau Java, en Go, c'est la slice : la leçon suivante.
+
 
 ## Pièges fréquents
 
@@ -100,3 +144,7 @@ Dans tous les autres cas, tu utiliseras une **slice** (leçon suivante).
 - Un array est copié à l'assignation et au passage en paramètre.
 - Les arrays sont comparables avec `==`.
 - En pratique, ils servent surtout de stockage aux slices.
+
+## Pour aller plus loin
+
+- [Go Slices: usage and internals](https://go.dev/blog/slices-intro) : la première partie explique les arrays et pourquoi on les utilise si peu.

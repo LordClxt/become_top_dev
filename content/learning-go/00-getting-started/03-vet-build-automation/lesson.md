@@ -28,6 +28,40 @@ glossary:
 visuals: [go-ch00-make-pipeline]
 labs: [go-ch00-l03-lab-vet-fix, go-ch00-l03-lab-lying-version]
 xp: 25
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Un Printf avec deux verbes et une seule valeur. Qu'affiche ce programme ?
+  code: |
+    name := "Ada"
+    fmt.Printf("Bonjour, %s ! Tu as %d messages.\n", name)
+  answer: Bonjour, Ada ! Tu as %!d(MISSING) messages.
+  explanation: 'fmt ne plante pas : il remplace le verbe sans valeur par un marqueur %!d(MISSING). Le programme compile et tourne ; seul go vet (ou go test, qui en lance une partie) signale l''erreur avant l''exécution.'
+  concept: go-vet-printf
+- id: c2
+  type: code-output
+  prompt: Trois façons de coller des valeurs. Qu'affiche ce programme ?
+  code: |
+    fmt.Println(fmt.Sprint("relay", "v1", "ok"))
+    fmt.Println(fmt.Sprint("a", 1, 2, "b"))
+    fmt.Print(fmt.Sprintln("relay", "v1"))
+  answer: |-
+    relayv1ok
+    a1 2b
+    relay v1
+  explanation: Sprint n'ajoute un espace qu'entre deux valeurs qui ne sont pas des strings (entre 1 et 2) ; Sprintln en met toujours un, et termine par un retour à la ligne. vet ne vérifie pas ces espaces.
+  concept: go-fmt-print-spacing
+- id: c3
+  type: single
+  prompt: 'Avec le Makefile de la leçon (`build: vet`, `vet: fmt`), `go vet` trouve une erreur. Que fait `make` ?'
+  choices:
+  - Il lance fmt, vet, puis build malgré l'erreur
+  - 'Il lance fmt, puis vet, qui échoue : il s''arrête, build n''est jamais lancé'
+  - Il lance build d'abord, puis vet
+  - Il ignore vet, qui n'est qu'un avertissement
+  answer: 1
+  explanation: make remonte les dépendances (build → vet → fmt), les exécute dans l'ordre, et s'arrête à la première commande qui renvoie un code d'erreur.
+  concept: go-makefile-targets
 ---
 
 ## Pourquoi c'est important
@@ -66,6 +100,9 @@ Petit mémo des verbes de `fmt` :
 | `%T` | le type de la valeur | `[]int` |
 | `%%` | un `%` littéral | `%` |
 
+::checkpoint{id="c1"}
+
+
 ### `Print`, `Sprint`, `Println` : la règle des espaces
 
 Les fonctions sans `f` n'ont pas de format, mais elles ont une règle d'espacement qu'il faut connaître, car **vet ne la vérifie pas** :
@@ -80,6 +117,9 @@ fmt.Sprintln("relay", "v1")     // "relay v1\n"
 ```
 
 `Sprint` sert à coller des morceaux. Pour une phrase avec une présentation précise, utilise `Sprintf` : le format montre exactement le résultat.
+
+::checkpoint{id="c2"}
+
 
 ## Automatiser : un Makefile
 
@@ -116,6 +156,9 @@ clean:
 
 N'oublie pas d'ajouter `clean` à la ligne `.PHONY`.
 
+::checkpoint{id="c3"}
+
+
 ## La promesse de compatibilité Go 1
 
 Une nouvelle version de Go sort environ tous les six mois. L'équipe Go s'est engagée à ne **pas casser** le langage ni la bibliothèque standard dans les versions 1.x, sauf pour corriger un bug ou une faille. Russ Cox voit dans ce choix la décision de conception la plus importante de Go 1. En pratique, un code écrit pour Go 1.0 compile encore aujourd'hui.
@@ -145,6 +188,9 @@ Pourquoi `go test` ne lance-t-il qu'une partie de vet ? Parce qu'un test qui ne 
 
 > **Ce que vet ne verra jamais.** Il vérifie que le format est **cohérent** avec les valeurs, pas qu'il est **juste**. Deux strings passées dans le mauvais ordre, ou un `Sprint` qui colle les mots, passent sans un mot. Le TP de débogage de cette leçon en contient.
 
+> **Si tu viens de Java/Groovy.** `go vet` joue le rôle des inspections d'IntelliJ ou de SpotBugs, mais il est livré avec Go et tourne tout seul dans `go test`. En Groovy, une GString `"Tu as ${n} messages"` ne peut pas oublier sa valeur ; en Go, `Printf` sépare le format des valeurs, comme `String.format` en Java, d'où l'intérêt de vet. Et pas de Gradle : un Makefile de dix lignes suffit, car `go build` sait déjà trouver les dépendances et l'ordre de compilation.
+
+
 ## Pièges fréquents
 
 - **Ignorer vet parce que « ça compile »** : la compilation ne prouve pas que le format est correct.
@@ -162,3 +208,9 @@ Pourquoi `go test` ne lance-t-il qu'une partie de vet ? Parce qu'un test qui ne 
 - Un Makefile fixe l'ordre fmt → vet → build pour tout le monde. Une étape qui échoue arrête la suite.
 - Indentation des Makefiles : des tabulations, et `.PHONY` pour les cibles qui ne sont pas des fichiers.
 - Go 1.x ne casse pas ton code : langage et bibliothèque standard restent compatibles, l'outil `go` non.
+
+## Pour aller plus loin
+
+- [La documentation de go vet](https://pkg.go.dev/cmd/vet) : la liste des analyseurs et ce que chacun vérifie.
+- [Go by Example : String Formatting](https://gobyexample.com/string-formatting) : tous les verbes de fmt, avec leur sortie.
+- [Go 1 and the Future of Go Programs](https://go.dev/doc/go1compat) : le texte de la promesse de compatibilité.

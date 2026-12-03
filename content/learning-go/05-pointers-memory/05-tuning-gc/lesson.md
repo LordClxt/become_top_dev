@@ -22,6 +22,36 @@ glossary:
 visuals: [go-ch05-gogc]
 labs: [go-ch05-l05-lab-gctune]
 xp: 25
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Changer GOGC depuis le programme. Qu'affiche ce programme ?
+  code: "package main\n\nimport (\n\t\"fmt\"\n\t\"runtime/debug\"\n)\n\nfunc main() {\n\told := debug.SetGCPercent(50)\n\tfmt.Println(old, debug.SetGCPercent(old))\n}\n"
+  answer: 100 50
+  explanation: 'SetGCPercent renvoie l''ancienne valeur : 100 par défaut (GOGC n''est pas défini), puis 50 quand on la remet. C''est l''équivalent de la variable d''environnement GOGC, réglable à chaud.'
+  concept: go-gogc
+- id: c2
+  type: single
+  prompt: Avec GOGC=100, le tas vivant fait 40 Mo après un cycle. Vers quelle taille de tas le prochain cycle démarre-t-il ?
+  choices:
+  - 40 Mo
+  - 'Environ 80 Mo : le tas peut grandir de 100 % de la mémoire vivante avant le cycle suivant'
+  - 100 Mo
+  - 140 Mo
+  answer: 1
+  explanation: 'GOGC est un pourcentage de croissance : 100 % de 40 Mo, soit environ 80 Mo de tas avant le prochain cycle (le runtime y ajoute un peu pour les piles et les variables globales). GOGC=50 viserait environ 60 Mo.'
+  concept: go-gogc
+- id: c3
+  type: single
+  prompt: Un service a GOMEMLIMIT=500MiB, mais sa mémoire vivante atteint 490 Mo. Que risque-t-il ?
+  choices:
+  - Rien, la limite le protège
+  - Un crash immédiat
+  - Le ramasse-miettes tourne presque sans arrêt pour rester sous la limite (thrashing) et le service ralentit fortement
+  - Le runtime libère des données vivantes
+  answer: 2
+  explanation: 'La limite est souple : le GC accélère pour la tenir, et si presque tout le tas est vivant, il passe son temps à tourner pour rien. Le runtime plafonne ce temps (environ 50 % du CPU) et finit par dépasser la limite plutôt que de bloquer le programme.'
+  concept: go-gc-thrashing
 ---
 
 ## Pourquoi c'est important
@@ -50,6 +80,9 @@ Avec la valeur par défaut `GOGC=100`, le prochain cycle démarre quand le tas a
 
 (Le calcul réel tient aussi compte des piles des goroutines et des variables de package ; le plus souvent, le tas domine.)
 
+::checkpoint{id="c1"}
+
+
 ## `GOMEMLIMIT` : un plafond de mémoire
 
 `GOMEMLIMIT` fixe la mémoire totale que le programme est autorisé à utiliser, comme `-Xmx` en Java. Désactivée par défaut, elle se donne en octets, avec éventuellement les suffixes `B`, `KiB`, `MiB`, `GiB` ou `TiB` :
@@ -68,11 +101,20 @@ Pourquoi limiter la mémoire améliorerait-il les performances ? Parce qu'une ma
 
 Conséquence : fixe `GOMEMLIMIT` **en dessous** de la mémoire réellement disponible, pour garder de la marge (par exemple 90 % de celle du conteneur).
 
+::checkpoint{id="c2"}
+
+
 ## Les combiner
 
 Techniquement, tu peux mettre `GOGC=off` et compter sur `GOMEMLIMIT` seul pour ne pas manquer de mémoire. Mais tu échanges alors des pauses **fréquentes et très courtes** contre des pauses **rares et longues**. Pour un service web, c'est des temps de réponse irréguliers : exactement ce que le GC de Go cherche à éviter.
 
 La meilleure option : **les deux ensemble**. `GOGC` donne un rythme raisonnable au GC ; `GOMEMLIMIT` impose un maximum qui sera respecté. Le Guide officiel du ramasse-miettes de Go (« A Guide to the Go Garbage Collector ») détaille tout cela.
+
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** Pas de `-Xmx`, pas de choix entre G1, ZGC et Shenandoah, pas de générations : Go a **un seul** ramasse-miettes, concurrent et non générationnel, avec deux réglages. `GOMEMLIMIT` est ce qui ressemble le plus à `-Xmx`, mais c'est une limite souple : le programme peut la dépasser au lieu de lever une `OutOfMemoryError`. Et une application Go démarre sans échauffement du JIT : elle est compilée d'avance.
+
 
 ## Pièges fréquents
 
@@ -88,3 +130,8 @@ La meilleure option : **les deux ensemble**. `GOGC` donne un rythme raisonnable 
 - Thrashing : le GC ne fait plus que tourner. Il est évité en gardant de la marge.
 - Le meilleur réglage combine les deux : un rythme raisonnable et un maximum respecté.
 - Mesure d'abord (`gctrace`, profils), règle ensuite.
+
+## Pour aller plus loin
+
+- [A Guide to the Go Garbage Collector](https://go.dev/doc/gc-guide) : GOGC, GOMEMLIMIT et le thrashing, avec des simulations interactives.
+- [Le package runtime/debug](https://pkg.go.dev/runtime/debug) : `SetGCPercent`, `SetMemoryLimit`, `FreeOSMemory`.

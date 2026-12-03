@@ -20,6 +20,28 @@ glossary:
 visuals: []
 labs: [go-ch03-l02-lab-loops]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Une variable déclarée dans le if. Qu'affiche ce programme ?
+  code: "if n := 7; n%2 == 0 {\n\tfmt.Println(\"pair\", n)\n} else {\n\tfmt.Println(\"impair\", n)\n}\n"
+  answer: impair 7
+  explanation: n existe dans la condition et dans toutes les branches, else compris. Elle disparaît après l'accolade fermante du dernier else.
+  concept: go-if-scoped
+- id: c2
+  type: code-output
+  prompt: Un for réduit à sa condition. Qu'affiche ce programme ?
+  code: "i := 1\nfor i < 100 {\n\ti *= 3\n}\nfmt.Println(i)\n"
+  answer: '243'
+  explanation: 'C''est le while de Go : 1, 3, 9, 27, 81, puis 243, qui n''est plus inférieur à 100. La condition est testée avant chaque tour.'
+  concept: go-for-forms
+- id: c3
+  type: code-output
+  prompt: continue et break dans la même boucle. Qu'affiche ce programme ?
+  code: "for i := 1; i <= 10; i++ {\n\tif i%3 != 0 {\n\t\tcontinue\n\t}\n\tif i > 7 {\n\t\tbreak\n\t}\n\tfmt.Print(i, \" \")\n}\n"
+  answer: 3 6
+  explanation: 'continue saute les nombres qui ne sont pas multiples de 3. 9 est le premier multiple supérieur à 7 : break sort de la boucle.'
+  concept: go-break-continue
 ---
 
 ## Pourquoi c'est important
@@ -66,6 +88,9 @@ if err := save(user); err != nil {
 > **Habitude pro.** Réserve cette forme aux **nouvelles variables**. Mettre un appel ou une affectation à une variable existante avant la condition est légal, mais déroutant.
 
 Comme toujours, cette variable est dans un bloc : elle **masque** une variable du même nom déclarée dehors.
+
+::checkpoint{id="c1"}
+
 
 ## `for` : un seul mot-clé, quatre formes
 
@@ -119,6 +144,9 @@ Le corps doit contenir un `break`, un `return` ou un `panic` : en vrai, on borne
 ### 4. `for-range`
 
 Pour parcourir slices, maps, strings, channels : voir la leçon suivante.
+
+::checkpoint{id="c2"}
+
 
 ## `break` et `continue`
 
@@ -181,6 +209,12 @@ Go préfère un code **court et aligné à gauche** : des cas traités tôt et a
 
 > **Au-delà du livre.** Depuis Go 1.22, `for i := range 10` parcourt les entiers de 0 à 9. C'est la forme à préférer quand tu n'as pas besoin de l'initialisation ni de l'incrément personnalisés : `for range 3 { … }` répète un corps trois fois sans variable.
 
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** Pas de parenthèses autour des conditions, mais des accolades **toujours** (pas de `if (x) doSomething();`). Pas de `while` ni de `do-while` : `for` fait tout. Pas d'opérateur ternaire `a ? b : c`, ni d'Elvis `?:` de Groovy : on écrit un `if`/`else`. Et la condition doit être un `bool` : `if list` ou `if name` ne compile pas.
+
+
 ## Pièges fréquents
 
 - **Parenthèses autour des conditions.** `if (x > 3) {` compile (les parenthèses sont de simples sous-expressions) mais `gofmt` les retire et le style les refuse.
@@ -196,3 +230,8 @@ Go préfère un code **court et aligné à gauche** : des cas traités tôt et a
 - Un seul mot-clé de boucle, `for`, quatre formes : complète, condition seule, infinie, `range`.
 - `do-while` s'écrit `for { …; if !cond { break } }`.
 - `continue` et les sorties anticipées gardent le code plat et lisible.
+
+## Pour aller plus loin
+
+- [A Tour of Go : For](https://go.dev/tour/flowcontrol/1) et [If](https://go.dev/tour/flowcontrol/5) : les exercices interactifs.
+- [Go by Example : For](https://gobyexample.com/for) : toutes les formes de boucle, avec leur sortie.

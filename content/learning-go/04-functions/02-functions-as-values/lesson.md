@@ -22,6 +22,36 @@ glossary:
 visuals: []
 labs: [go-ch04-l02-lab-values]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Une variable de type fonction. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\nfunc length(s string) int { return len(s) }\n\nfunc main() {\n\tvar f func(string) int\n\tfmt.Println(f == nil)\n\tf = length\n\tfmt.Println(f(\"relay\"))\n}\n"
+  answer: |-
+    true
+    5
+  explanation: Le type d'une fonction est sa signature. Une variable de ce type vaut nil tant qu'on ne lui a rien affecté ; ensuite, on l'appelle comme la fonction elle-même.
+  concept: go-func-values
+- id: c2
+  type: code-output
+  prompt: Une map d'opérateurs, et un opérateur absent. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\nfunc add(a, b int) int { return a + b }\nfunc sub(a, b int) int { return a - b }\n\nfunc main() {\n\tops := map[string]func(int, int) int{\"+\": add, \"-\": sub}\n\tfmt.Println(ops[\"+\"](2, 3), ops[\"-\"](2, 3))\n\top, ok := ops[\"*\"]\n\tfmt.Println(op == nil, ok)\n}\n"
+  answer: |-
+    5 -1
+    true false
+  explanation: 'Une clé absente donne la valeur zéro du type de valeur : pour une fonction, nil. L''appeler paniquerait : d''où le test ok avant d''appeler.'
+  concept: go-func-types
+- id: c3
+  type: single
+  prompt: '`var handler func()` n''a jamais été affectée, puis on écrit `handler()`. Que se passe-t-il ?'
+  choices:
+  - 'Rien : appeler une fonction nil ne fait rien'
+  - 'Une panic : invalid memory address or nil pointer dereference'
+  - Une erreur de compilation
+  - handler renvoie sa valeur zéro
+  answer: 1
+  explanation: 'La valeur zéro d''un type fonction est nil, et appeler nil panique à l''exécution. Le compilateur ne peut pas le voir : teste handler != nil si elle peut être absente.'
+  concept: go-func-values
 ---
 
 ## Pourquoi c'est important
@@ -52,6 +82,9 @@ fmt.Println(myFunc("Hello"))   // 500
 ```
 
 Toute fonction qui a **exactement** le même nombre et les mêmes types de paramètres et de retours peut être affectée à `myFunc`. La valeur zéro d'une variable de type fonction est `nil` ; l'appeler **provoque un panic**.
+
+::checkpoint{id="c1"}
+
 
 ## Une table de fonctions : la calculatrice
 
@@ -90,6 +123,9 @@ var opMap = map[string]BinaryOp{ "+": add, "-": sub }
 ```
 
 Rien ne change pour les fonctions elles-mêmes : toute fonction de la bonne signature satisfait automatiquement le type. Le gain est la lisibilité (un nom au lieu d'une signature à rallonge), et plus tard un lien avec les interfaces.
+
+::checkpoint{id="c2"}
+
 
 ## Les fonctions anonymes
 
@@ -132,6 +168,12 @@ func changeAdd() {
 
 Contrairement à une fonction déclarée avec `func add(…)`, cette variable peut être **réaffectée** : le sens de `add(2, 3)` change pendant que le programme tourne. C'est la pire sorte d'état global, car le code appelant ne le sait pas. N'utilise ce mécanisme que si tu en as vraiment besoin (par exemple, pour remplacer une dépendance dans un test) et garde l'état du package immuable autant que possible.
 
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** Une fonction est une vraie valeur, sans interface fonctionnelle à déclarer : là où Java demande `Function<String, Integer>` ou `BiFunction<Integer, Integer, Integer>`, Go écrit directement le type `func(string) int` ou `func(int, int) int`. Une closure Groovy `{ a, b -> a + b }` s'écrit `func(a, b int) int { return a + b }`, avec des types obligatoires et un `return` explicite.
+
+
 ## Pièges fréquents
 
 - **Appeler une variable fonction `nil`** : panic. Vérifie `if f != nil` quand elle est optionnelle.
@@ -146,3 +188,8 @@ Contrairement à une fonction déclarée avec `func add(…)`, cette variable pe
 - Une map de fonctions remplace un `switch` : on ajoute une entrée plutôt qu'un `case`.
 - `type Nom func(…)` nomme une signature ; toute fonction de la bonne forme y correspond.
 - Une fonction anonyme se définit sur place ; réserve l'appel immédiat à `defer` et aux goroutines.
+
+## Pour aller plus loin
+
+- [Go by Example : Closures](https://gobyexample.com/closures) : fonctions anonymes et capture, avec leur sortie.
+- [Codewalk : First-Class Functions in Go](https://go.dev/doc/codewalk/functions/) : un programme complet construit sur des fonctions comme valeurs.

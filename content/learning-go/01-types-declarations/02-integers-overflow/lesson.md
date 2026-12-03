@@ -24,6 +24,35 @@ glossary:
 visuals: [go-ch01-int-overflow]
 labs: [go-ch01-l02-lab-checked]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Division et reste sur des entiers, positifs et négatifs. Qu'affiche ce programme ?
+  code: |
+    fmt.Println(7/2, -7/2, 7%3, -7%3)
+  answer: 3 -3 1 -1
+  explanation: 'La division entière tronque vers zéro : -7/2 vaut -3, pas -4. Le reste a le signe du dividende : -7 % 3 vaut -1.'
+  concept: go-int-division
+- id: c2
+  type: code-output
+  prompt: 6 vaut 110 en binaire, 3 vaut 011. Qu'affiche ce programme ?
+  code: |
+    fmt.Println(6&3, 6|3, 6^3, 6&^3, 1<<4)
+  answer: 2 7 5 4 16
+  explanation: '& garde les bits communs (010), | les réunit (111), ^ garde ceux qui diffèrent (101), &^ efface de 6 les bits allumés dans 3 (100), et 1<<4 décale de quatre positions (10000).'
+  concept: go-bit-ops
+- id: c3
+  type: code-output
+  prompt: Deux variables à leur maximum, incrémentées. Qu'affiche ce programme ?
+  code: |
+    var b byte = 255
+    b++
+    var i int8 = 127
+    i++
+    fmt.Println(b, i)
+  answer: 0 -128
+  explanation: 'Pas de panic : la valeur fait le tour. Un byte (non signé) repasse de 255 à 0, un int8 (signé) de 127 à -128.'
+  concept: go-int-overflow
 ---
 
 ## Pourquoi c'est important
@@ -72,6 +101,9 @@ fmt.Println(7%2, -7%2, 7%-2)  // 1 -1 1
 
 Le reste prend le signe du dividende : `-7 % 2` vaut `-1`, ce qui surprend ceux qui viennent de Python. Diviser par **zéro** déclenche un `panic` à l'exécution (si le diviseur est une constante, c'est une erreur de compilation). Pour obtenir un résultat décimal, convertis d'abord en flottant (leçon sur les conversions).
 
+::checkpoint{id="c1"}
+
+
 ### Opérateurs bit à bit
 
 | Opérateur | Rôle | Exemple (8 bits) |
@@ -94,6 +126,9 @@ perms := 0o755 // rwxr-xr-x
 perms &^= write // en retire le bit d'écriture
 ```
 
+::checkpoint{id="c2"}
+
+
 ## Le débordement : pas de panique, un tour complet
 
 Quand un calcul sort de la plage du type, Go **ne signale rien** : le résultat fait le tour.
@@ -113,6 +148,9 @@ Le dernier cas est le piège des non signés : soustraire plus que ce qu'on a ne
 
 Une exception : une **constante** qui ne rentre pas est une erreur de compilation. `var b byte = 256` ne compile pas. C'est donc le calcul fait à l'exécution qui est dangereux.
 
+::checkpoint{id="c3"}
+
+
 ### Détecter un débordement
 
 Il n'existe pas d'opérateur « checked » : tu le détectes toi-même.
@@ -120,6 +158,12 @@ Il n'existe pas d'opérateur « checked » : tu le détectes toi-même.
 - Pour une addition signée : un débordement a eu lieu si les deux opérandes ont le même signe et que le résultat a un signe différent.
 - Pour une multiplication non signée : si `a != 0` et que `(a*b)/a != b`, le produit a débordé.
 - Le paquet `math/bits` fournit des opérations avec retenue (`bits.Add64`, `bits.Mul64`) quand tu travailles avec des tailles de 64 bits.
+
+> **Sous le capot :** le débordement ne coûte rien parce que c'est le comportement du processeur. Une addition de deux `int64` se compile en une seule instruction : `go build -gcflags=-S` montre, pour `func add(a, b int64) int64 { return a + b }` sur arm64, `ADD R1, R0, R0` puis `RET`. Aucun test de débordement n'est ajouté ; les bits qui dépassent sont simplement perdus. Conséquence étonnante : pour `x := int64(math.MinInt64)`, `-x == x` est vrai, car l'opposé de la plus petite valeur ne tient pas sur 64 bits.
+
+
+> **Si tu viens de Java/Groovy.** En Java, `int` fait toujours 32 bits ; en Go, `int` fait 64 bits sur une machine 64 bits (et `int32` est le `int` de Java). Le `byte` de Go est **non signé** (0 à 255), celui de Java va de -128 à 127. Pas de `Integer` ni d'autoboxing. Le débordement tourne en silence, comme en Java, et il n'existe pas de `Math.addExact` : on teste soi-même (section précédente). Enfin, Groovy calcule `7 / 2` en `BigDecimal` et obtient `3.5` ; en Go, comme en Java, c'est `3`.
+
 
 ## Pièges fréquents
 
@@ -134,3 +178,8 @@ Il n'existe pas d'opérateur « checked » : tu le détectes toi-même.
 - La division entière tronque vers zéro, le reste suit le signe du dividende, et `/ 0` fait paniquer.
 - `&^` efface des bits ; `x &^ mask` est « retirer ces drapeaux ».
 - Un calcul qui sort de la plage fait le tour sans erreur : à toi de le détecter quand l'entrée n'est pas de confiance.
+
+## Pour aller plus loin
+
+- [La spécification : Arithmetic operators](https://go.dev/ref/spec#Arithmetic_operators) : division tronquée, reste, décalages, débordement.
+- [Le package math/bits](https://pkg.go.dev/math/bits) : `bits.Add64` et `bits.Mul64` renvoient la retenue, pour détecter un débordement sans deviner.

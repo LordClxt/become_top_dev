@@ -32,6 +32,40 @@ glossary:
 visuals: [go-ch00-native-binary]
 labs: [go-ch00-l01-lab-gomod]
 xp: 20
+checkpoints:
+- id: c1
+  type: single
+  prompt: Que signifie la ligne `go 1.27` dans `go.mod` ?
+  choices:
+  - Le module a été créé avec Go 1.27, sans autre effet
+  - C'est la version minimale de Go que le module exige pour compiler
+  - Le module ne compile qu'avec Go 1.27 exactement
+  - C'est la version du module lui-même
+  answer: 1
+  explanation: La directive go fixe la version minimale exigée. Un Go plus récent compile le module ; un Go plus ancien refuse, ou télécharge la bonne chaîne d'outils. La version du module, elle, vient des tags git.
+  concept: go-module-gomod
+- id: c2
+  type: single
+  prompt: Tu ajoutes `import "os"` en haut de ton programme sans t'en servir. Que se passe-t-il ?
+  choices:
+  - 'Rien : un import inutilisé est ignoré'
+  - Un avertissement à la compilation, le binaire est produit
+  - 'Une erreur de compilation : "os" imported and not used'
+  - Une erreur à l'exécution
+  answer: 2
+  explanation: 'Go refuse le code mort dès la compilation : un import ou une variable locale inutilisés sont des erreurs, pas des avertissements.'
+  concept: go-program-structure
+- id: c3
+  type: single
+  prompt: Le code déclare `const Version = "dev"`, et on compile avec `go build -ldflags "-X main.Version=v1.4.2"`. Qu'affiche `fmt.Println(Version)` ?
+  choices:
+  - v1.4.2
+  - dev, sans aucun message d'erreur au build
+  - 'Le build échoue : on ne peut pas modifier une constante'
+  - Une chaîne vide
+  answer: 1
+  explanation: 'Une constante n''existe plus au moment du link : le compilateur l''a remplacée par sa valeur partout. -X ne trouve aucune variable à modifier et se tait. Il faut var Version = "dev".'
+  concept: go-ldflags-x
 ---
 
 ## Pourquoi c'est important
@@ -61,6 +95,9 @@ go 1.27
 
 C'est l'équivalent de `package.json` (Node), `requirements.txt` (Python) ou `Gemfile` (Ruby). On ne l'édite presque jamais à la main : `go get` et `go mod tidy` s'en chargent.
 
+::checkpoint{id="c1"}
+
+
 ## Anatomie d'un programme
 
 ```go
@@ -78,6 +115,9 @@ Trois choses à retenir :
 1. **`package main`** : le code d'un module est rangé en packages. Le package `main` est celui qui devient un exécutable.
 2. **`import "fmt"`** : on importe un **package entier**. Impossible d'importer une seule fonction comme en Python (`from x import y`). On appelle ensuite `fmt.Println`, toujours préfixé par le nom du package.
 3. **`func main()`** : tout programme démarre là, sans argument et sans valeur de retour. Les arguments de la ligne de commande se lisent avec `os.Args`, le code de sortie se fixe avec `os.Exit`.
+
+::checkpoint{id="c2"}
+
 
 ## Compiler : `go build`
 
@@ -143,6 +183,12 @@ go build -ldflags "-X main.Version=v1.4.2"
 
 Dans les deux cas, le build réussit et le binaire affiche `dev`. C'est l'objet du TP de débogage de la leçon 3.
 
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** Pas de JVM ni de classpath : `go build` produit un exécutable natif, l'équivalent d'un jar exécutable et de la JVM réunis en un fichier (ce que GraalVM `native-image` essaie de faire pour Java, ici sans configuration). `go.mod` joue le rôle de `build.gradle` ou du `pom.xml`, mais il n'est pas programmable : pas de plugins, pas de tâches, juste des versions. Un **package est un dossier** (pas une classe par fichier), et `main` est une simple fonction, pas une méthode `static` d'une classe : Go n'a pas de classes du tout. Pas de mot-clé `public` non plus : la majuscule initiale d'un nom le rend visible hors du package (module 1, leçon 5).
+
+
 ## Pièges fréquents
 
 - **Éditer `go.mod` à la main** pour ajouter une dépendance : utilise `go get`, puis `go mod tidy` pour retirer ce qui ne sert plus.
@@ -158,3 +204,9 @@ Dans les deux cas, le build réussit et le binaire affiche `dev`. C'est l'objet 
 - On importe des packages entiers, et un import inutilisé ne compile pas.
 - `go build` produit un binaire natif, sans dépendance à l'exécution. `-o` choisit son nom.
 - Le binaire embarque le runtime et ses infos de build (`go version -m`). `-X chemin/complet.Var=valeur` injecte une string dans une **variable**, jamais dans une constante.
+
+## Pour aller plus loin
+
+- [How to Write Go Code](https://go.dev/doc/code) : créer un module, un package, un test, pas à pas (doc officielle).
+- [A Tour of Go](https://go.dev/tour/) : la visite interactive du langage, à faire en parallèle des modules 0 à 5.
+- [Effective Go](https://go.dev/doc/effective_go) : le guide des idiomes, cité tout au long du cours.

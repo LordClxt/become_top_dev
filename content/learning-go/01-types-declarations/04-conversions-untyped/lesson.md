@@ -20,6 +20,39 @@ glossary:
 visuals: [go-ch01-untyped-constants]
 labs: [go-ch01-l04-lab-convert]
 xp: 25
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Un flottant converti en entier, puis un int trop grand converti en byte. Qu'affiche ce programme ?
+  code: |
+    f := 3.99
+    fmt.Println(int(f), int(-f))
+    big := 300
+    fmt.Println(byte(big))
+  answer: |-
+    3 -3
+    44
+  explanation: 'Convertir un flottant en entier tronque vers zéro, sans arrondir. Convertir un entier vers un type plus petit garde les bits du bas : 300 - 256 = 44, sans erreur.'
+  concept: go-explicit-conversion
+- id: c2
+  type: code-output
+  prompt: Deux façons de « transformer 65 en string ». Qu'affiche ce programme ?
+  code: |
+    fmt.Println(string(rune(65)), strconv.Itoa(65))
+  answer: A 65
+  explanation: string(rune(65)) donne le caractère de code 65, A. Pour le texte d'un nombre, c'est strconv.Itoa (ou fmt.Sprint). go vet signale string(i) sur un entier, justement pour cette confusion.
+  concept: go-explicit-conversion
+- id: c3
+  type: single
+  prompt: Lequel de ces fragments compile ?
+  choices:
+  - '`var a int = 1` puis `var b float64 = a`'
+  - '`const c = 1` puis `var d float64 = c`'
+  - '`var e int8 = 200`'
+  - '`x := 2.5` puis `var y int = x`'
+  answer: 1
+  explanation: 'c est une constante non typée : elle prend le type de la variable qui la reçoit, ici float64. Les deux variables typées demandent une conversion explicite, et 200 ne tient pas dans un int8 : le compilateur refuse.'
+  concept: go-untyped-literals
 ---
 
 ## Pourquoi c'est important
@@ -58,6 +91,9 @@ fmt.Println(byte(300))      // erreur de compilation : la constante déborde
 
 > **Habitude pro.** Quand une conversion peut perdre de l'information et que la valeur vient de l'extérieur (fichier, réseau, utilisateur), **vérifie la plage avant de convertir**. C'est exactement le travail du TP de cette leçon.
 
+::checkpoint{id="c1"}
+
+
 ### Pas de conversion vers `bool`
 
 Aucun type ne se convertit en `bool`, ni implicitement ni avec `bool(x)`. On écrit une comparaison : `n != 0`, `s == ""`, `p != nil`.
@@ -65,6 +101,9 @@ Aucun type ne se convertit en `bool`, ni implicitement ni avec `bool(x)`. On éc
 ### Les pièges de string
 
 `string(65)` ne produit pas `"65"` mais `"A"` : un entier converti en string est interprété comme un point de code. `go vet` te prévient. Pour afficher un nombre, utilise `strconv.Itoa` ou `fmt.Sprint`.
+
+::checkpoint{id="c2"}
+
 
 ## Les littéraux sont non typés
 
@@ -97,6 +136,15 @@ Quand rien ne précise le type, le littéral prend son **type par défaut** :
 
 C'est aussi pour ça que `7 / 2` vaut `3` (deux littéraux entiers, division entière) et `7 / 2.0` vaut `3.5` (un des deux est un flottant).
 
+::checkpoint{id="c3"}
+
+
+> **Sous le capot :** le compilateur calcule les constantes non typées en **précision arbitraire** (la spécification exige au moins 256 bits pour les entiers). `const big = 1 << 100` est donc permis, et `big >> 98` vaut 4, qui tient dans un `int`. L'erreur n'arrive qu'au moment de ranger la valeur dans une variable : `var x int = big` est refusé avec `cannot use big (untyped int constant 1267650600228229401496703205376) as int value in variable declaration (overflows)`. C'est aussi pourquoi `0.1 + 0.2 == 0.3` est vrai entre constantes, et faux entre variables `float64`.
+
+
+> **Si tu viens de Java/Groovy.** Java élargit tout seul `int` vers `long` ou `double` ; Go ne convertit **jamais** implicitement, même de `int32` vers `int64`. `T(v)` est une conversion de valeur, pas un cast d'objet : elle crée une nouvelle valeur. Et `string(65)` donne `"A"`, comme `(char) 65` en Java : pour obtenir `"65"`, il faut `strconv.Itoa`, l'équivalent d'`Integer.toString`.
+
+
 ## Pièges fréquents
 
 - **Convertir sans vérifier la plage.** `int8(n)` sur une valeur inconnue fait le tour en silence.
@@ -110,3 +158,8 @@ C'est aussi pour ça que `7 / 2` vaut `3` (deux littéraux entiers, division ent
 - Flottant → entier tronque vers zéro ; entier → plus petit entier garde les bits de poids faible, sans erreur.
 - Rien ne se convertit en `bool` : on écrit une comparaison.
 - Les littéraux n'ont pas de type : ils s'adaptent à leur contexte et retombent sur `int`, `float64`, `rune` ou `string` par défaut.
+
+## Pour aller plus loin
+
+- [Constants](https://go.dev/blog/constants) : l'article de Rob Pike sur les constantes non typées et leur type par défaut.
+- [La spécification : Conversions](https://go.dev/ref/spec#Conversions) : toutes les conversions permises et leurs règles.

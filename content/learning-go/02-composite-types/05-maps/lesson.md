@@ -22,6 +22,36 @@ glossary:
 visuals: [go-ch02-map-buckets]
 labs: [go-ch02-l05-lab-common-tags]
 xp: 30
+checkpoints:
+- id: c1
+  type: single
+  prompt: '`var counts map[string]int` puis `counts["go"]++`. Que se passe-t-il ?'
+  choices:
+  - counts vaut map[go:1]
+  - 'Une panic : assignment to entry in nil map'
+  - Une erreur de compilation
+  - 'Rien : l''écriture est ignorée'
+  answer: 1
+  explanation: Une map déclarée sans make (ni littéral) est nil. La lire fonctionne et renvoie la valeur zéro, mais y écrire panique. Il faut counts := map[string]int{} ou make(map[string]int).
+  concept: go-map-nil
+- id: c2
+  type: code-output
+  prompt: Une clé présente avec la valeur zéro, et une clé absente. Qu'affiche ce programme ?
+  code: |
+    m := map[string]int{"a": 0}
+    v1, ok1 := m["a"]
+    v2, ok2 := m["b"]
+    fmt.Println(v1, ok1, v2, ok2)
+  answer: 0 true 0 false
+  explanation: 'Les deux lectures renvoient 0. Seul le second résultat, ok, distingue la clé présente (true) de la clé absente (false) : c''est l''idiome comma ok.'
+  concept: go-map-comma-ok
+- id: c3
+  type: code-output
+  prompt: Une map utilisée comme ensemble. Qu'affiche ce programme ?
+  code: "seen := map[string]bool{}\nfor _, w := range []string{\"go\", \"java\", \"go\"} {\n\tseen[w] = true\n}\nfmt.Println(len(seen), seen[\"go\"], seen[\"rust\"])\n"
+  answer: 2 true false
+  explanation: 'Une clé n''existe qu''une fois : go n''est compté qu''une fois. Lire une clé absente renvoie false, la valeur zéro de bool : pratique pour un ensemble.'
+  concept: go-map-as-set
 ---
 
 ## Pourquoi c'est important
@@ -49,6 +79,9 @@ m["x"] = 1          // panic: assignment to entry in nil map
 
 Initialise toujours une map avant d'écrire : `map[K]V{}` ou `make(map[K]V)`.
 
+::checkpoint{id="c1"}
+
+
 ## Surprise n°2 : une clé absente renvoie la valeur zéro
 
 ```go
@@ -67,6 +100,9 @@ if !ok {
 ```
 
 Tu retrouveras cet idiome avec les channels et les assertions de type.
+
+::checkpoint{id="c2"}
+
 
 ## Supprimer et vider
 
@@ -111,6 +147,9 @@ if seen["go"] { … } // false si absent : valeur zéro
 
 Variante : `map[string]struct{}`. Une `struct{}` vide occupe 0 octet, mais il faut alors utiliser comma ok pour tester la présence. Pour des sets de taille normale, `map[T]bool` est plus lisible.
 
+::checkpoint{id="c3"}
+
+
 ## Comparer deux maps
 
 `==` ne fonctionne pas entre maps. Utilise `maps.Equal(a, b)`.
@@ -119,6 +158,12 @@ Variante : `map[string]struct{}`. Une `struct{}` vide occupe 0 octet, mais il fa
 
 - L'ordre compte, ou tu parcours tout dans l'ordre → **slice**.
 - Tu cherches par une clé (nom, identifiant) → **map**.
+
+> **Sous le capot :** depuis Go 1.24, une map est une **Swiss table** (`internal/runtime/maps`, inspirée de la bibliothèque Abseil de Google). Les cases sont rangées par **groupes de 8**, avec un mot de contrôle de 8 octets : un octet par case, qui contient 7 bits du hachage de la clé. Pour chercher une clé, le runtime compare ces 8 octets en une seule opération, et ne compare vraiment les clés que pour les cases dont les 7 bits correspondent. Une table grandit quand elle est remplie aux 7/8. Deux détails expliquent ce que tu as vu plus haut : chaque map reçoit sa propre **graine de hachage aléatoire** à sa création (`m.seed = uintptr(rand())` dans `map.go`), et chaque parcours `range` démarre à une position tirée au hasard (`it.entryOffset = rand()` dans `table.go`). D'où l'ordre qui change d'une exécution à l'autre : c'est voulu, pour que personne n'en dépende et pour résister aux attaques qui fabriquent des collisions. Enfin, une variable de type map ne contient qu'un pointeur (`unsafe.Sizeof` vaut 8) : la passer à une fonction ne copie pas les données.
+
+
+> **Si tu viens de Java/Groovy.** La map remplace `HashMap` et la map littérale `[a: 1]` de Groovy, avec trois différences qui piègent. Lire une clé absente ne renvoie pas `null` mais la **valeur zéro** : d'où `v, ok := m[k]`. Une map déclarée sans `make` est `nil` : la lire marche, y écrire panique. Et l'ordre de parcours n'est **pas** l'ordre d'insertion : pas d'équivalent de `LinkedHashMap`, alors que les maps Groovy gardent l'ordre par défaut. Pour un ordre stable, il faut trier les clés avant de les parcourir.
+
 
 ## Pièges fréquents
 
@@ -132,3 +177,8 @@ Variante : `map[string]struct{}`. Une `struct{}` vide occupe 0 octet, mais il fa
 - Une clé absente renvoie la valeur zéro ; comma ok fait la différence.
 - L'ordre de `range` sur une map est aléatoire.
 - Un set en Go : `map[T]bool`.
+
+## Pour aller plus loin
+
+- [Go maps in action](https://go.dev/blog/maps) : l'usage courant, sets et compteurs compris.
+- [Faster Go maps with Swiss Tables](https://go.dev/blog/swisstable) : l'article de l'équipe Go sur la nouvelle implémentation.

@@ -4,7 +4,8 @@
 Usage: python3 verify_quiz.py <chapter_dir> [--image golang:1]
 
 The language is read from the course.yaml next to the chapter folder (default: go).
-Go: each snippet is wrapped in `func main()` with the imports it uses. Groovy: each
+Go: a snippet that starts with `package main` is a complete program; otherwise it is
+wrapped in `func main()` with the imports it uses. Groovy: each
 snippet is a script run with `groovy` (image btd-runner-groovy). Java: a snippet that
 declares its own `main` is a complete source file; otherwise it is wrapped in
 `Main.main`. Common java.util / java.math imports are added; run with `java Main.java`
@@ -47,6 +48,8 @@ KNOWN_IMPORTS = {
 
 
 def wrap(code: str) -> str:
+    if code.lstrip().startswith("package main"):
+        return code  # complete program (types with methods, several functions): used as is
     imports = sorted({pkg for prefix, pkg in KNOWN_IMPORTS.items() if re.search(r"\b" + re.escape(prefix), code)})
     body = "\n".join("\t" + line for line in code.rstrip().splitlines())
     imp = "\n".join(f'\t"{p}"' for p in imports)

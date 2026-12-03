@@ -26,6 +26,30 @@ glossary:
 visuals: []
 labs: [go-ch04-l01-lab-signatures]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Une struct d'options dont on ne remplit qu'un champ. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\ntype JobOpts struct {\n\tName    string\n\tRetries int\n\tVerbose bool\n}\n\nfunc describe(o JobOpts) string {\n\treturn fmt.Sprintf(\"%s retries=%d verbose=%v\", o.Name, o.Retries, o.Verbose)\n}\n\nfunc main() {\n\tfmt.Println(describe(JobOpts{Name: \"sync\"}))\n}\n"
+  answer: sync retries=0 verbose=false
+  explanation: 'Go n''a ni paramètres nommés ni valeurs par défaut : la struct d''options en tient lieu. Les champs non donnés prennent leur valeur zéro, ce qui doit être un défaut raisonnable.'
+  concept: go-options-struct
+- id: c2
+  type: code-output
+  prompt: Une fonction variadique, appelée de trois façons. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\nfunc sum(base int, vals ...int) int {\n\tfor _, v := range vals {\n\t\tbase += v\n\t}\n\treturn base\n}\n\nfunc main() {\n\tnums := []int{1, 2, 3}\n\tfmt.Println(sum(10), sum(10, 1, 2), sum(10, nums...))\n}\n"
+  answer: 10 13 16
+  explanation: 'vals est une slice : vide au premier appel, [1 2] au deuxième. Pour passer une slice existante, il faut l''étaler avec nums... ; sum(10, nums) ne compilerait pas.'
+  concept: go-variadic
+- id: c3
+  type: code-output
+  prompt: Une fonction à trois résultats, dont une erreur. Qu'affiche ce programme ?
+  code: "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc divmod(n, d int) (int, int, error) {\n\tif d == 0 {\n\t\treturn 0, 0, errors.New(\"division par zéro\")\n\t}\n\treturn n / d, n % d, nil\n}\n\nfunc main() {\n\tfmt.Println(divmod(7, 2))\n\tq, _, err := divmod(7, 0)\n\tfmt.Println(q, err)\n}\n"
+  answer: |-
+    3 1 <nil>
+    0 division par zéro
+  explanation: 'Les résultats multiples ne forment pas un tuple : on les reçoit dans autant de variables (_ pour ignorer). L''erreur vient en dernier, et vaut nil quand tout s''est bien passé ; les autres résultats valent alors zéro.'
+  concept: go-multi-return
 ---
 
 ## Pourquoi c'est important
@@ -68,6 +92,9 @@ Register(Options{FirstName: "Joe", LastName: "Smith"})
 
 Les champs omis valent leur **valeur zéro** : c'est pourquoi on prépare des valeurs zéro utiles. Si une fonction a besoin de beaucoup de paramètres, c'est souvent le signe qu'elle fait trop de choses.
 
+::checkpoint{id="c1"}
+
+
 ## Les paramètres variadiques
 
 `fmt.Println` accepte autant d'arguments qu'on veut. Tu peux écrire pareil avec `...` devant le type du **dernier** paramètre :
@@ -90,6 +117,9 @@ addTo(3, nums...)         // [7 6] : les trois points « déplient » une slice
 Dans la fonction, `vals` est une **slice** ordinaire (`nil` si aucun argument). Pour passer une slice existante, il faut les trois points derrière : `addTo(3, nums)` ne compile pas.
 
 > **Piège.** Quand tu passes `nums...`, la fonction reçoit la **même** slice, pas une copie. Si elle la trie ou la modifie, l'appelant le voit. Copie avant de modifier (tu le vérifieras dans le TP).
+
+::checkpoint{id="c2"}
+
 
 ## Plusieurs valeurs de retour
 
@@ -120,6 +150,9 @@ if err != nil {
 Si tu n'as pas besoin d'une valeur, ignore-la avec `_` : `quotient, _, err := divAndRemainder(5, 2)`. Mettre le résultat de plusieurs valeurs dans une seule variable est une erreur de compilation, contrairement à Python.
 
 Appeler une fonction en jetant **tout** son résultat est légal (`fmt.Println` renvoie deux valeurs que l'on ignore toujours), mais dans presque tous les autres cas, on écrit `_` pour montrer qu'on ignore volontairement.
+
+::checkpoint{id="c3"}
+
 
 ## Les valeurs de retour nommées
 
@@ -162,6 +195,9 @@ func divAndRemainder(num, denom int) (result, remainder int, err error) {
 
 C'est compact, mais le lecteur doit remonter dans la fonction pour savoir **ce qui est vraiment renvoyé**. Les développeurs Go expérimentés le considèrent comme une erreur de conception. **Si ta fonction retourne des valeurs, ne l'utilise jamais.**
 
+> **Si tu viens de Java/Groovy.** Pas de **surcharge** : impossible d'avoir `send(String)` et `send(String, int)` côte à côte, il faut deux noms. Pas de paramètres par défaut comme en Groovy (`def send(String to, int retries = 3)`), ni de paramètres nommés (`send(to: 'ada')`) : on passe une struct d'options. Les varargs ressemblent à ceux de Java (`int... vals`), mais une slice existante doit être étalée : `sum(nums...)`. Et surtout, pas d'exceptions : l'erreur est un résultat comme un autre, en dernière position, que l'appelant teste avec `if err != nil`. Le module Erreurs y reviendra en détail.
+
+
 ## Pièges fréquents
 
 - **`addTo(3, nums)`** au lieu de `addTo(3, nums...)`.
@@ -177,3 +213,8 @@ C'est compact, mais le lecteur doit remonter dans la fonction pour savoir **ce q
 - `...T` pour le dernier paramètre ; une slice se déplie avec `xs...`.
 - Plusieurs retours, l'erreur en dernier ; `_` pour ignorer ; pas de tuple.
 - Retours nommés : utiles pour `defer`, risqués ailleurs ; retour nu : jamais.
+
+## Pour aller plus loin
+
+- [A Tour of Go : Functions](https://go.dev/tour/basics/4) et [Multiple results](https://go.dev/tour/basics/6) : les exercices interactifs.
+- [Go by Example : Variadic Functions](https://gobyexample.com/variadic-functions) : la forme `f(s...)`.

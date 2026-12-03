@@ -26,6 +26,40 @@ glossary:
 visuals: [go-ch05-stack-heap]
 labs: [go-ch05-l04-lab-allocs]
 xp: 30
+checkpoints:
+- id: c1
+  type: single
+  prompt: Une fonction déclare `buf := make([]byte, 64)`, l'utilise, et ne la renvoie pas. Où le compilateur range-t-il probablement ce tableau ?
+  choices:
+  - Toujours sur le tas, car make alloue
+  - 'Sur la pile : sa taille est connue à la compilation et il ne survit pas à la fonction'
+  - Dans un registre
+  - Dans une variable globale
+  answer: 1
+  explanation: 'make n''implique pas le tas : si la taille est constante et petite, et que rien ne garde de référence après le retour, l''analyse d''échappement le place sur la pile, sans travail pour le ramasse-miettes.'
+  concept: go-stack-heap
+- id: c2
+  type: single
+  prompt: Laquelle de ces fonctions fait s'échapper sa variable vers le tas ?
+  choices:
+  - func f() int { x := 42; return x }
+  - func f() *int { x := 42; return &x }
+  - func f() { x := 42; fmt.Sprint(x + 1) }
+  - func f(n int) int { a := [4]int{n}; return a[0] }
+  answer: 1
+  explanation: 'Renvoyer l''adresse de x oblige x à survivre au retour de f : la pile de f disparaît, donc x va sur le tas (go build -gcflags=-m affiche moved to heap: x). Renvoyer une valeur la copie, sans échappement.'
+  concept: go-escape-analysis
+- id: c3
+  type: single
+  prompt: Pour parcourir un million de petites structs, quelle structure est la plus rapide en général ?
+  choices:
+  - Une []*Point (slice de pointeurs)
+  - Une []Point (slice de valeurs)
+  - Une map[int]Point
+  - Elles se valent
+  answer: 1
+  explanation: 'Une slice de valeurs range les structs côte à côte en mémoire : le processeur les charge par lignes de cache entières et anticipe la suite. Une slice de pointeurs saute d''adresse en adresse sur le tas, et chaque struct est un objet de plus pour le ramasse-miettes.'
+  concept: go-mechanical-sympathy
 ---
 
 ## Pourquoi c'est important
@@ -44,6 +78,9 @@ C'est extrêmement rapide, et il n'y a **rien** à nettoyer ensuite : la mémoir
 Pour stocker une valeur sur la pile, sa taille doit être **connue à la compilation**. C'est le cas des types valeur de Go : les nombres, les booléens, les arrays (c'est pour ça que la taille fait partie du type d'un array) et les structs. Un pointeur a aussi une taille connue.
 
 > Go peut même faire **grandir** la pile pendant l'exécution, parce que chaque goroutine a la sienne et que le runtime les gère. Les piles démarrent petites, au prix d'une copie quand elles grossissent.
+
+::checkpoint{id="c1"}
+
 
 ## Le tas
 
@@ -81,6 +118,9 @@ go build -gcflags=-m ./...
 
 L'analyse n'est pas parfaite : des données qui pourraient rester sur la pile s'échappent parfois. Elle est **prudente** (elle n'ose pas laisser une référence invalide) et progresse à chaque version de Go.
 
+::checkpoint{id="c2"}
+
+
 ## Pourquoi le tas coûte cher
 
 ### 1. Le ramasse-miettes travaille
@@ -99,6 +139,9 @@ scattered := make([]*Point, 1_000_000)  // un million d'adresses vers des blocs 
 ```
 
 Écrire du code qui tient compte du matériel s'appelle la **mechanical sympathy** (le terme vient du sport automobile : le pilote qui comprend sa voiture en tire le meilleur). En suivant les bonnes pratiques de Go, tu l'obtiens presque gratuitement.
+
+::checkpoint{id="c3"}
+
 
 ## Comparaison avec Java
 
@@ -127,3 +170,8 @@ Go prend le chemin inverse : **créer moins de déchets** dès le départ. Garde
 - Le GC de Go vise la faible latence, mais moins il y a de déchets, mieux c'est.
 - Les valeurs contiguës (slices de structs) sont bien plus rapides à parcourir que des pointeurs éparpillés.
 - Moins de pointeurs, c'est à la fois plus clair et plus rapide.
+
+## Pour aller plus loin
+
+- [Language Mechanics On Escape Analysis](https://www.ardanlabs.com/blog/2017/05/language-mechanics-on-escape-analysis.html) (Ardan Labs) : lire la sortie de -gcflags=-m, ligne à ligne.
+- [A Guide to the Go Garbage Collector](https://go.dev/doc/gc-guide) : le guide officiel, avec ses graphiques interactifs.

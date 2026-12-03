@@ -22,6 +22,33 @@ glossary:
 visuals: [go-ch02-utf8-bytes]
 labs: [go-ch02-l04-lab-truncate]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Indexer et découper une string. Qu'affiche ce programme ?
+  code: |
+    s := "Hello"
+    fmt.Println(s[1], s[1:3], len(s))
+  answer: 101 el 5
+  explanation: s[1] est un octet (le code de e, 101), pas une lettre. s[1:3] découpe des octets et renvoie une string. len compte les octets.
+  concept: go-string-bytes
+- id: c2
+  type: code-output
+  prompt: Un for range sur une string accentuée. Qu'affiche ce programme ?
+  code: "for i, r := range \"né!\" {\n\tfmt.Print(i, \":\", string(r), \" \")\n}\n"
+  answer: 0:n 1:é 3:!
+  explanation: 'range avance rune par rune, mais i est la position en octets : é occupe les octets 1 et 2, le ! est donc à l''octet 3.'
+  concept: go-string-utf8
+- id: c3
+  type: code-output
+  prompt: La même string convertie en octets et en runes. Qu'affiche ce programme ?
+  code: |
+    b := []byte("été")
+    r := []rune("été")
+    fmt.Println(len(b), len(r))
+  answer: 5 3
+  explanation: '[]byte donne les 5 octets UTF-8 (2 + 1 + 2), []rune les 3 points de code. Les deux conversions copient les données.'
+  concept: go-string-conversions
 ---
 
 ## Pourquoi c'est important
@@ -38,6 +65,9 @@ fmt.Println(s[1], s[1:3]) // 101 el
 ```
 
 `s[1]` renvoie un `byte` (le nombre 101, code de `e`), pas une lettre.
+
+::checkpoint{id="c1"}
+
 
 ## UTF-8 : tous les caractères n'ont pas la même taille
 
@@ -84,6 +114,9 @@ for i, r := range "café" {
 
 L'index `i` reste une position en **bytes**.
 
+::checkpoint{id="c2"}
+
+
 ## Conversions
 
 ```go
@@ -95,6 +128,9 @@ string(r[3])   // "é"
 
 - `[]byte` : le plus courant, c'est le format des fichiers et du réseau.
 - `[]rune` : quand tu dois accéder aux caractères par position. Chaque conversion copie les données.
+
+::checkpoint{id="c3"}
+
 
 ## Le piège string(int)
 
@@ -109,6 +145,12 @@ fmt.Println(string(x)) // "A", pas "65" !
 
 `strings.ToUpper`, `strings.Split`, `strings.Contains`, `strings.Fields`… gèrent correctement l'UTF-8. Préfère-les à tes propres manipulations d'index.
 
+> **Sous le capot :** une string est une struct de deux mots, un pointeur vers les octets et une longueur : `unsafe.Sizeof("")` vaut 16 octets, quelle que soit la longueur du texte. Comme les octets d'une string ne changent jamais, `s[1:3]` ne copie rien : la nouvelle string pointe dans les mêmes octets. À l'inverse, `[]byte(s)` doit **copier**, sinon modifier la slice modifierait la string : après `b := []byte("hello"); b[0] = 'H'`, la string vaut toujours `hello`.
+
+
+> **Si tu viens de Java/Groovy.** Une `String` Java est en UTF-16 et `charAt` renvoie un `char` de 16 bits. En Go, une string est une suite d'**octets** UTF-8 : `s[i]` renvoie un octet et `len(s)` compte des octets. Le `char` Java correspond plutôt au `rune` de Go, un point de code complet sur 32 bits (un emoji tient dans une rune, alors qu'il faut deux `char` en Java). Dans les deux langages, les strings sont immuables.
+
+
 ## Pièges fréquents
 
 - Utiliser `len(s)` pour vérifier une limite de caractères (pseudo, tweet).
@@ -121,3 +163,8 @@ fmt.Println(string(x)) // "A", pas "65" !
 - Un caractère UTF-8 fait de 1 à 4 bytes.
 - Pour les caractères : `utf8.RuneCountInString`, `for range`, `[]rune`.
 - Pour convertir un nombre en texte : `strconv.Itoa`.
+
+## Pour aller plus loin
+
+- [Strings, bytes, runes and characters in Go](https://go.dev/blog/strings) : l'article de Rob Pike, la référence sur le sujet.
+- [Le package unicode/utf8](https://pkg.go.dev/unicode/utf8) : `RuneCountInString`, `DecodeRuneInString`, `ValidString`.

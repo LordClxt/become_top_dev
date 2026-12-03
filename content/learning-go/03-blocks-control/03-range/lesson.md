@@ -24,6 +24,35 @@ glossary:
 visuals: [go-ch03-range-string]
 labs: [go-ch03-l03-lab-ranges]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Un for-range sur une slice. Qu'affiche ce programme ?
+  code: "for i, v := range []string{\"a\", \"b\", \"c\"} {\n\tfmt.Print(i, v, \" \")\n}\n"
+  answer: 0a 1b 2c
+  explanation: range donne l'index puis une copie de l'élément. (Print n'ajoute pas d'espace entre 0 et a, car a est une string.)
+  concept: go-for-range
+- id: c2
+  type: code-output
+  prompt: Compter les tours d'un range sur une string. Qu'affiche ce programme ?
+  code: "n := 0\nfor range \"héllo\" {\n\tn++\n}\nfmt.Println(n, len(\"héllo\"))\n"
+  answer: 5 6
+  explanation: 'range sur une string avance rune par rune : 5 tours. len compte les octets : é en prend deux, donc 6.'
+  concept: go-range-string
+- id: c3
+  type: code-output
+  prompt: Modifier la variable de boucle. Qu'affiche ce programme ?
+  code: "nums := []int{1, 2, 3}\nfor _, v := range nums {\n\tv *= 10\n}\nfmt.Println(nums)\n"
+  answer: '[1 2 3]'
+  explanation: 'v est une copie de l''élément : la multiplier ne change rien dans la slice. Pour modifier, utilise l''index : nums[i] *= 10.'
+  concept: go-range-copy
+- id: c4
+  type: code-output
+  prompt: Des fonctions créées dans une boucle, appelées après. Qu'affiche ce programme (Go 1.22 ou plus) ?
+  code: "var fs []func()\nfor i := 0; i < 3; i++ {\n\tfs = append(fs, func() { fmt.Print(i, \" \") })\n}\nfor _, f := range fs {\n\tf()\n}\n"
+  answer: 0 1 2
+  explanation: 'Depuis Go 1.22, chaque tour a sa propre variable i : chaque fonction garde la sienne. Avant 1.22, les trois partageaient la même variable et affichaient 3 3 3.'
+  concept: go-for-range
 ---
 
 ## Pourquoi c'est important
@@ -49,6 +78,9 @@ for k := range uniqueNames { … }     // seulement les clés : on supprime le s
 ```
 
 Parcourir seulement les clés est typique d'une **map utilisée comme ensemble**. Sur une slice, c'est rare : si tu ne veux que les positions, demande-toi si la structure de données est la bonne.
+
+::checkpoint{id="c1"}
+
 
 ## Parcourir une map : l'ordre est aléatoire
 
@@ -93,6 +125,9 @@ Si le range rencontre des octets qui ne forment pas de l'UTF-8 valide, il renvoi
 
 > **À retenir pour les strings.** `range` est la seule façon naturelle de parcourir les *caractères*. Une boucle `for i := 0; i < len(s); i++` parcourt les **octets** et coupe un `é` ou un emoji en deux.
 
+::checkpoint{id="c2"}
+
+
 ## La valeur est une copie
 
 `v` est une **copie** de l'élément. La modifier ne change pas la collection :
@@ -112,6 +147,9 @@ fmt.Println(evenVals)   // [4 8 12]
 
 Pour modifier en place, passe par l'indice.
 
+::checkpoint{id="c3"}
+
+
 ### Une variable neuve à chaque tour (Go 1.22)
 
 Avant Go 1.22, les variables de boucle (`i`, `v`) étaient créées **une seule fois** et réutilisées. Si tu en capturais une dans une closure ou une goroutine, toutes voyaient la dernière valeur : un bug classique.
@@ -125,6 +163,9 @@ for i := 0; i < 3; i++ {
 }
 // Go 1.22+ : 0, 1, 2     ·     avant : 3, 3, 3
 ```
+
+::checkpoint{id="c4"}
+
 
 ## Choisir la bonne forme de `for`
 
@@ -141,6 +182,12 @@ Exception : **n'utilise jamais** un `for` à indice pour sauter le début d'une 
 - **Condition seule** pour boucler sur une valeur calculée.
 - **Infinie** pour les lectures jusqu'à une sentinelle ou un `do-while`, avec une sortie garantie.
 
+> **Sous le capot :** l'expression à droite de `range` est évaluée **une seule fois**, avant le premier tour : pour une slice, le compilateur garde sa longueur de départ. Ajouter des éléments pendant la boucle ne la prolonge donc pas : avec `s := []int{1, 2, 3}` et `for _, v := range s { s = append(s, v) }`, la boucle fait 3 tours et `len(s)` vaut 6 à la fin. Une map, elle, est parcourue par un itérateur du runtime (`internal/runtime/maps`) qui démarre à une position aléatoire : une clé ajoutée pendant le parcours peut apparaître ou non, comme le dit la spécification.
+
+
+> **Si tu viens de Java/Groovy.** `for i, v := range s` ressemble au `for (var v : list)` de Java ou au `list.eachWithIndex { v, i -> }` de Groovy, avec deux différences : l'index (ou la clé) vient en premier, et `v` est une **copie** de l'élément. Pour modifier l'élément, passe par `s[i]`. Et pas de `ConcurrentModificationException` : modifier une map pendant son parcours est permis, sans garantie de voir les clés ajoutées.
+
+
 ## Pièges fréquents
 
 - **Supposer un ordre pour une map.** Trie les clés, ou utilise une slice.
@@ -156,3 +203,8 @@ Exception : **n'utilise jamais** un `for` à indice pour sauter le début d'une 
 - Sur une string, `range` donne des **runes** et des **décalages en octets**.
 - `v` est une copie : modifie `x[i]` pour changer la collection.
 - Depuis Go 1.22, chaque tour de boucle a ses propres variables.
+
+## Pour aller plus loin
+
+- [La spécification : For statements with range clause](https://go.dev/ref/spec#For_range) : ce que range produit pour chaque type, et quand l'expression est évaluée.
+- [Fixing For Loops in Go 1.22](https://go.dev/blog/loopvar-preview) : l'histoire du changement de portée des variables de boucle.

@@ -24,6 +24,36 @@ glossary:
 visuals: [go-ch05-pointer-update]
 labs: [go-ch05-l02-lab-accounts]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Un pointeur vers un élément de slice. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\nfunc reset(p *int) { *p = 0 }\n\nfunc main() {\n\tscores := []int{5, 8, 13}\n\treset(&scores[1])\n\tfmt.Println(scores)\n}\n"
+  answer: '[5 0 13]'
+  explanation: '&scores[1] est l''adresse de la case du tableau sous-jacent. reset écrit à travers ce pointeur : la slice voit la modification.'
+  concept: go-pointer-mutable-param
+- id: c2
+  type: single
+  prompt: '`func setup(p *string) { s := "prêt"; p = &s }`, appelée avec un `var status *string` nil. Comment faire pour que l''appelant récupère "prêt" ?'
+  choices:
+  - Appeler setup(&status)
+  - 'Renvoyer la valeur : func setup() string, puis status := setup()'
+  - Déclarer s en variable globale
+  - Écrire *p = s même si p est nil
+  answer: 1
+  explanation: 'p est une copie du pointeur nil : le faire pointer ailleurs ne change pas status, et écrire *p sur nil panique. La solution idiomatique est de renvoyer la valeur. (setup(&status) ne compile pas : &status est un **string.)'
+  concept: go-pointer-copy-semantics
+- id: c3
+  type: single
+  prompt: Pourquoi `json.Unmarshal(data, &cfg)` prend-il un pointeur, alors que Go préfère renvoyer des valeurs ?
+  choices:
+  - Par habitude historique
+  - 'Parce qu''Unmarshal reçoit un paramètre de type any : il ne connaît pas le type à créer, l''appelant fournit donc la variable à remplir'
+  - Pour aller plus vite
+  - Parce que les structs ne peuvent pas être renvoyées
+  answer: 1
+  explanation: 'C''est l''exception de la leçon : quand l''API travaille sur une interface (any), elle ne peut pas fabriquer la bonne valeur elle-même. L''appelant passe l''adresse de sa variable typée, que la fonction remplit.'
+  concept: go-pointer-last-resort
 ---
 
 ## Pourquoi c'est important
@@ -61,6 +91,9 @@ Go n'a pas de mot-clé `final`, `readonly` ou `const` pour les variables ordinai
 - Passer un **pointeur** déclare que la fonction **peut** modifier la donnée d'origine.
 
 Un lecteur qui voit `func Deposit(a *Account, amount int)` comprend sans lire le corps que l'`Account` de l'appelant sera modifié.
+
+::checkpoint{id="c1"}
+
 
 ## Les deux conséquences de la copie
 
@@ -108,6 +141,9 @@ Dans `update`, `px` est une copie de l'adresse de `x`, mais *les deux désignent
 
 ::visual{id="go-ch05-pointer-update"}
 
+::checkpoint{id="c2"}
+
+
 ## Les pointeurs : un dernier recours
 
 Les pointeurs rendent le flux des données plus difficile à suivre et ajoutent du travail pour le ramasse-miettes. **Plutôt que de remplir une struct reçue par pointeur, fabrique-la et renvoie-la.**
@@ -149,6 +185,12 @@ Renvoie une **valeur** par défaut. Renvoie un **pointeur** seulement quand le t
 
 Passer un pointeur coûte à peu près 1 nanoseconde quelle que soit la taille de la donnée. Passer une valeur coûte de plus en plus cher quand elle grossit (de l'ordre de 0,7 ms vers 10 Mo). Mais pour **renvoyer**, c'est étonnamment le contraire sous ~10 Mo : renvoyer une petite structure par valeur est plus rapide que renvoyer un pointeur (qui peut forcer une allocation sur le tas). Ces temps sont minuscules ; ne choisis un pointeur pour la performance que sur des données de plusieurs mégaoctets et après avoir mesuré.
 
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** L'exemple Python ci-dessus se transpose mot pour mot en Java : `void inner1(Foo f) { f.x = 20; }` modifie l'objet de l'appelant, `void inner2(Foo f) { f = new Foo(30); }` ne change rien pour lui. Une variable Java de type objet est donc un pointeur Go sans l'étoile. La différence : en Go, une struct peut aussi être passée **sans** pointeur, et elle est alors copiée entièrement.
+
+
 ## Pièges fréquents
 
 - **Réaffecter le paramètre** (`g = &x`) en croyant changer l'appelant.
@@ -164,3 +206,7 @@ Passer un pointeur coûte à peu près 1 nanoseconde quelle que soit la taille d
 - Réaffecter le pointeur reçu est sans effet ; écrire à travers (`*p = …` ou `p.Champ = …`) agit sur l'original.
 - On ne rend pas non nil un pointeur nil de l'appelant : on renvoie le pointeur.
 - Préfère renvoyer des valeurs ; le pointeur en sortie est une exception (JSON, interfaces).
+
+## Pour aller plus loin
+
+- [Go FAQ : Should I define methods on values or pointers?](https://go.dev/doc/faq#methods_on_values_or_pointers) : le même choix, appliqué aux méthodes (module suivant).

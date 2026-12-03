@@ -24,6 +24,37 @@ glossary:
 visuals: [go-ch01-literal-bases]
 labs: [go-ch01-l01-lab-literals]
 xp: 25
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Quatre variables déclarées sans valeur. Qu'affiche ce programme ?
+  code: |
+    var n int
+    var s string
+    var ok bool
+    var f float64
+    fmt.Printf("%d %q %v %v\n", n, s, ok, f)
+  answer: 0 "" false 0
+  explanation: 'Toute variable déclarée sans valeur reçoit la valeur zéro de son type : 0, la chaîne vide, false, 0.0 (que %v affiche 0). Jamais de valeur indéfinie, jamais de null pour ces types.'
+  concept: go-zero-value
+- id: c2
+  type: code-output
+  prompt: Quatre écritures de littéraux entiers. Qu'affiche ce programme ?
+  code: |
+    fmt.Println(0x1F, 0o17, 0b101, 1_000_000)
+  answer: 31 15 5 1000000
+  explanation: '0x = hexadécimal (1×16 + 15), 0o = octal (8 + 7), 0b = binaire (4 + 1). Le _ ne sert qu''à la lisibilité : il disparaît de la valeur.'
+  concept: go-literals
+- id: c3
+  type: code-output
+  prompt: La même suite de caractères, en string interprétée et en string brute. Qu'affiche ce programme ?
+  code: |
+    a := "C:\\temp\n"
+    b := `C:\temp\n`
+    fmt.Println(len(a), len(b))
+  answer: 8 9
+  explanation: 'Entre guillemets, \\ devient un seul antislash et \n un retour à la ligne : C, :, \, t, e, m, p, retour = 8 octets. Entre accents graves, rien n''est interprété : les 9 caractères sont gardés tels quels.'
+  concept: go-literals
 ---
 
 ## Pourquoi c'est important
@@ -51,6 +82,9 @@ Tu peux donc écrire du code dont le comportement par défaut est sûr : un comp
 
 > **Habitude pro.** Quand tu veux la valeur zéro, écris `var x int` plutôt que `x := 0` : l'intention est visible. Tu en reparleras dans la leçon sur `var` et `:=`.
 
+::checkpoint{id="c1"}
+
+
 ## Les littéraux
 
 Un **littéral** est une valeur écrite telle quelle dans le code. Go en a quatre familles courantes.
@@ -69,6 +103,9 @@ Le `_` n'a aucun effet sur la valeur : c'est de la lisibilité. Il doit séparer
 ::visual{id="go-ch01-literal-bases"}
 
 En pratique : écris en **décimal** par défaut. L'octal sert presque uniquement aux permissions Unix (`0o755`), l'hexadécimal et le binaire aux masques de bits et aux protocoles réseau.
+
+::checkpoint{id="c2"}
+
 
 ### Flottants et runes
 
@@ -97,6 +134,9 @@ FROM users
 WHERE name = "ada"`
 ```
 
+::checkpoint{id="c3"}
+
+
 ## Les booléens
 
 `bool` n'a que deux valeurs, `true` et `false`, et sa valeur zéro est `false`.
@@ -116,6 +156,9 @@ if user != nil { … }
 
 C'est plus verbeux, mais la condition dit exactement ce qu'elle teste.
 
+> **Si tu viens de Java/Groovy.** Pas de `null` pour les types de base : une `string` non initialisée vaut `""`, jamais `null` (en Java, un champ `String` vaudrait `null`). Une variable déclarée est toujours utilisable. Et pas de *Groovy truth* : `if count` ou `if name` ne compile pas, il faut écrire `count != 0` ou `name != ""`. Une string vide ou un zéro ne sont pas « faux ».
+
+
 ## Pièges fréquents
 
 - **Zéro octal caché.** `010` vaut **8**, pas 10 : un zéro au début, sans lettre, désigne l'octal. Ne l'écris jamais ; utilise `0o10` si tu veux de l'octal.
@@ -129,3 +172,8 @@ C'est plus verbeux, mais la condition dit exactement ce qu'elle teste.
 - Entiers : décimal par défaut, `0b`, `0o`, `0x` pour les autres bases, `_` pour la lisibilité.
 - Rune = apostrophes, un caractère ; string = guillemets (interprétée) ou accents graves (raw).
 - `bool` : `true`/`false`, zéro = `false`, et jamais de conversion implicite depuis un nombre ou une string.
+
+## Pour aller plus loin
+
+- [A Tour of Go : Zero values](https://go.dev/tour/basics/12) : l'exemple interactif.
+- [La spécification : The zero value](https://go.dev/ref/spec#The_zero_value) : la valeur zéro de chaque type.

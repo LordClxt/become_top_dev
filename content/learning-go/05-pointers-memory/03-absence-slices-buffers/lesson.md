@@ -24,6 +24,32 @@ glossary:
 visuals: [go-ch05-slice-header]
 labs: [go-ch05-l03-lab-optional]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Signaler une absence avec un second résultat. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\nfunc find(id int) (string, bool) {\n\tnames := map[int]string{1: \"Ada\"}\n\tname, ok := names[id]\n\treturn name, ok\n}\n\nfunc main() {\n\tn, ok := find(2)\n\tfmt.Printf(\"%q %v\\n\", n, ok)\n}\n"
+  answer: '"" false'
+  explanation: 'La valeur zéro ("") ne suffit pas à dire « absent » : un nom pourrait être vide. Le couple (valeur, bool) le dit sans ambiguïté, sans pointeur.'
+  concept: go-pointer-optional
+- id: c2
+  type: single
+  prompt: Pourquoi éviter une `map[string]any` dans l'API publique d'un package, à la place d'une struct ?
+  choices:
+  - Parce qu'une map est plus lente
+  - 'Parce qu''elle ne dit pas quelles clés existent ni leur type : le compilateur ne vérifie rien, et la fonction appelée peut la modifier'
+  - Parce qu'une map ne peut pas être passée en paramètre
+  - Parce qu'elle est copiée à chaque appel
+  answer: 1
+  explanation: Une struct documente ses champs et leurs types, et elle est copiée. Une map ne garantit rien sur son contenu, et comme elle contient un pointeur, toute modification se voit chez l'appelant.
+  concept: go-map-pointer
+- id: c3
+  type: code-output
+  prompt: Une slice avec de la capacité en réserve, passée à une fonction qui l'agrandit. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\nfunc grow(s []int) {\n\ts = append(s, 4)\n\ts[0] = 100\n}\n\nfunc main() {\n\ts := make([]int, 3, 10)\n\tgrow(s)\n\tfmt.Println(s, len(s), s[:4])\n}\n"
+  answer: '[100 0 0] 3 [100 0 0 4]'
+  explanation: 'grow reçoit une copie de l''en-tête (pointeur, longueur 3, capacité 10). Grâce à la capacité, append écrit dans le même tableau, et s[0] = 100 se voit. Mais la longueur de l''appelant reste 3 : le 4 n''est visible qu''en redécoupant jusqu''à s[:4].'
+  concept: go-slice-header
 ---
 
 ## Pourquoi c'est important
@@ -43,6 +69,9 @@ type Settings struct {
 ```
 
 `nil` signifie « absent », un pointeur non nil signifie « présent », **même si la valeur pointée est le zéro**. C'est pourquoi les champs d'une struct qui sert à lire du JSON sont souvent des pointeurs : le décodeur distingue un champ absent d'un champ à `0` ou `""`.
+
+::checkpoint{id="c1"}
+
 
 ### Mais pas partout
 
@@ -70,6 +99,9 @@ Pour les **API publiques**, cela rend les maps peu recommandées en entrée ou e
 
 Go est un langage typé. Plutôt que de passer une `map[string]any` « fourre-tout », utilise une **struct**, dont les champs sont déclarés. Une map est le bon choix quand les clés **ne sont pas connues à la compilation** (un compteur par mot, un index).
 
+::checkpoint{id="c2"}
+
+
 ## Les slices : trois champs
 
 Une slice est une petite structure de trois champs :
@@ -91,6 +123,9 @@ fmt.Println(len(s), len(t)) // 2 3
 Conséquence : une fonction qui reçoit une slice peut changer son **contenu**, jamais sa **taille**. Par défaut, suppose qu'une fonction ne modifie pas la slice qu'on lui passe, et documente celles qui le font.
 
 > **Pourquoi une slice de n'importe quelle taille passe à une fonction, et pas un array ?** Une slice est toujours la même petite structure (deux entiers et un pointeur). Un array de taille N est passé entier, et sa taille fait partie de son type.
+
+::checkpoint{id="c3"}
+
 
 ## Les slices comme tampons
 
@@ -122,6 +157,9 @@ C'est justement la propriété qu'on vient de voir : la fonction `Read` ne peut 
 
 Attention : `process` reçoit une vue sur le tampon, qui sera **écrasée** à la lecture suivante. Si elle doit conserver les données, elle doit les copier.
 
+> **Si tu viens de Java/Groovy.** Pas d'`Optional` ni d'opérateur `?.` de Groovy : l'absence s'exprime avec un pointeur nil (pour un champ JSON facultatif, par exemple) ou, plus souvent, avec le couple `(valeur, ok)`, comme pour les maps. La slice qu'on réutilise comme tampon joue le rôle d'un `byte[]` Java qu'on remplit avec `InputStream.read(buf)` : même idée, éviter une allocation par lecture.
+
+
 ## Pièges fréquents
 
 - **Utiliser `0` ou `""` comme « absent »** quand ces valeurs sont aussi valides.
@@ -137,3 +175,7 @@ Attention : `process` reçoit une vue sur le tampon, qui sera **écrasée** à l
 - Une slice = (pointeur, longueur, capacité). La copie partage le tableau mais a sa propre longueur.
 - Une fonction modifie le contenu d'une slice reçue, jamais sa taille.
 - Pour lire par morceaux, alloue un tampon une fois et réutilise-le.
+
+## Pour aller plus loin
+
+- [Go Slices: usage and internals](https://go.dev/blog/slices-intro) : l'en-tête de slice et le tableau sous-jacent, en schémas.

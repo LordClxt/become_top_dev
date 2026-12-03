@@ -24,6 +24,32 @@ glossary:
 visuals: [go-ch04-closure-counter]
 labs: [go-ch04-l03-lab-closures]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Une closure qui lit puis modifie une variable extérieure. Qu'affiche ce programme ?
+  code: "a := 20\nf := func() {\n\tfmt.Println(a)\n\ta = 30\n}\nf()\nfmt.Println(a)\n"
+  answer: |-
+    20
+    30
+  explanation: 'La closure capture la variable a elle-même, pas une copie de sa valeur : l''affectation a = 30 modifie la variable de main.'
+  concept: go-closure-capture
+- id: c2
+  type: code-output
+  prompt: La même closure, avec := à l'intérieur. Qu'affiche ce programme ?
+  code: "a := 20\nf := func() {\n\ta := 30\n\tfmt.Println(a)\n}\nf()\nfmt.Println(a)\n"
+  answer: |-
+    30
+    20
+  explanation: a := 30 déclare une nouvelle variable dans le corps de la closure, qui masque celle de main. La variable extérieure n'est jamais touchée.
+  concept: go-closure-capture
+- id: c3
+  type: code-output
+  prompt: Deux compteurs créés par la même fonction. Qu'affiche ce programme ?
+  code: "package main\n\nimport \"fmt\"\n\nfunc counter() func() int {\n\tn := 0\n\treturn func() int {\n\t\tn++\n\t\treturn n\n\t}\n}\n\nfunc main() {\n\ta, b := counter(), counter()\n\ta()\n\ta()\n\tfmt.Println(a(), b())\n}\n"
+  answer: 3 1
+  explanation: Chaque appel de counter crée sa propre variable n, capturée par la closure renvoyée. a et b ont donc chacun leur état.
+  concept: go-closure-state
 ---
 
 ## Pourquoi c'est important
@@ -48,6 +74,9 @@ func main() {
 
 `a` n'est pas passée en paramètre : la closure l'**a capturée**. Ce n'est pas une copie : la closure et la fonction extérieure partagent la **même** variable.
 
+::checkpoint{id="c1"}
+
+
 ### Attention à `:=`
 
 Comme partout, `:=` crée une nouvelle variable qui masque l'ancienne :
@@ -64,6 +93,9 @@ fmt.Println(a)      // 20 : inchangée
 ```
 
 Dans une closure, vérifie toujours si tu veux **modifier** (`=`) ou **déclarer** (`:=`).
+
+::checkpoint{id="c2"}
+
 
 ## À quoi servent-elles ?
 
@@ -147,6 +179,9 @@ fmt.Println(a(), a(), a(), b())   // 1 2 3 1
 
 ::visual{id="go-ch04-closure-counter"}
 
+::checkpoint{id="c3"}
+
+
 ## Les boucles et les closures
 
 Depuis Go 1.22, chaque tour de boucle a **sa propre** variable. Les closures créées dans une boucle `for` capturent donc chacune une valeur différente :
@@ -160,6 +195,12 @@ for i := 0; i < 3; i++ {
 ```
 
 Si tu maintiens un module plus ancien (`go 1.21` dans le `go.mod`), passe la valeur en paramètre ou copie-la : `i := i`.
+
+> **Sous le capot :** une variable locale vit normalement sur la pile, qui disparaît au retour de la fonction. Une closure qui survit à sa fonction (comme celle renvoyée par `counter`) ne peut pas garder un pointeur vers cette pile : le compilateur déplace donc la variable capturée **sur le tas**. `go build -gcflags=-m` le dit en clair : `moved to heap: n` et `func literal escapes to heap`. La closure elle-même est une petite struct : un pointeur vers le code de la fonction, et les adresses des variables capturées. Une closure qui ne sort pas de sa fonction (`func literal does not escape`) reste sur la pile et ne coûte rien au ramasse-miettes. Le module 5 revient sur cette analyse d'échappement.
+
+
+> **Si tu viens de Java/Groovy.** Une lambda Java ne capture que des variables *effectivement finales* : impossible d'y écrire `count++`. Une closure Go capture la **variable elle-même** et peut la modifier, comme une closure Groovy. C'est ce qui permet le compteur ci-dessus, et c'est aussi un piège dès que plusieurs goroutines modifient la même variable capturée (module Concurrence).
+
 
 ## Pièges fréquents
 
@@ -175,3 +216,8 @@ Si tu maintiens un module plus ancien (`go 1.21` dans le `go.mod`), passe la val
 - Fabriquer une fonction avec `makeMult(3)` ou `counter()` donne des fonctions indépendantes.
 - Passer une closure à `sort.Slice` (ou `slices.SortFunc`) change le comportement sans changer la donnée.
 - Dans une closure, `=` modifie, `:=` masque.
+
+## Pour aller plus loin
+
+- [A Tour of Go : Function closures](https://go.dev/tour/moretypes/25) : l'exercice du générateur de Fibonacci.
+- [Go by Example : Closures](https://gobyexample.com/closures) : le compteur, pas à pas.

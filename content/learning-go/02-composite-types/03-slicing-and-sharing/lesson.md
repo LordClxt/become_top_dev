@@ -22,6 +22,40 @@ glossary:
 visuals: [go-ch02-slice-sharing]
 labs: [go-ch02-l03-lab-chunk]
 xp: 40
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Une sous-slice modifiée. Qu'affiche ce programme ?
+  code: |
+    x := []int{1, 2, 3, 4}
+    y := x[:2]
+    y[0] = 10
+    fmt.Println(x, y)
+  answer: '[10 2 3 4] [10 2]'
+  explanation: 'y ne copie rien : elle désigne les deux premières cases du même tableau. Écrire y[0], c''est écrire x[0].'
+  concept: go-slice-shared-memory
+- id: c2
+  type: code-output
+  prompt: Un append sur une sous-slice. Qu'affiche ce programme ?
+  code: |
+    x := []int{1, 2, 3, 4}
+    y := x[:2]
+    y = append(y, 30)
+    fmt.Println(x, y)
+  answer: '[1 2 30 4] [1 2 30]'
+  explanation: 'y a une longueur de 2 mais une capacité de 4 (elle hérite de la place restante de x). append écrit donc dans la case suivante du tableau partagé : x[2] est écrasé, sans erreur.'
+  concept: go-slice-append-overwrite
+- id: c3
+  type: code-output
+  prompt: La même opération, avec une full slice expression. Qu'affiche ce programme ?
+  code: |
+    x := []int{1, 2, 3, 4}
+    y := x[:2:2]
+    y = append(y, 30)
+    fmt.Println(x, y)
+  answer: '[1 2 3 4] [1 2 30]'
+  explanation: 'x[:2:2] limite la capacité de y à 2. Le premier append manque de place : il alloue un nouveau tableau, et x reste intact.'
+  concept: go-slice-full-expression
 ---
 
 ## Pourquoi c'est important
@@ -52,6 +86,9 @@ fmt.Println(x) // [Z b c d] : x a changé aussi !
 
 ::visual{id="go-ch02-slice-sharing"}
 
+::checkpoint{id="c1"}
+
+
 ## Le vrai piège : append sur une sous-slice
 
 La capacité d'une sous-slice va **jusqu'au bout de l'array d'origine**. Donc `append` peut écrire dans des cases qui appartiennent encore à la slice parente :
@@ -66,6 +103,9 @@ fmt.Println(x) // [a b z d] : le "c" de x a été écrasé
 Pourquoi ? `y` a encore de la place (capacité 4), donc `append` ne réalloue pas : il écrit dans la case 2, qui est aussi `x[2]`.
 
 À l'inverse, si la capacité est pleine, `append` réalloue et les deux slices **se séparent** silencieusement. Selon l'état de la capacité, le même code partage ou ne partage pas. C'est exactement ce qui rend ce bug difficile à repérer.
+
+::checkpoint{id="c2"}
+
 
 ## Solution 1 : la full slice expression
 
@@ -93,9 +133,15 @@ Tu peux copier depuis le milieu (`copy(dst, src[2:])`), et même entre deux zone
 
 Raccourci courant pour cloner une slice : `slices.Clone(s)`.
 
+::checkpoint{id="c3"}
+
+
 ## Arrays et slices
 
 Tu peux découper un array (`arr[:]`), avec le même partage de mémoire. Dans l'autre sens, une conversion `[4]int(s)` **copie** les données dans un nouvel array. Elle panique si la slice est plus courte que l'array demandé.
+
+> **Si tu viens de Java/Groovy.** `list.subList(0, 2)` en Java est aussi une vue partagée, comme une sous-slice. Mais `add` sur cette vue **insère** proprement dans la liste d'origine, alors qu'`append` sur une sous-slice **écrase** l'élément suivant du parent, sans prévenir. En Groovy, `list[0..1]` renvoie une **copie** : aucun partage. En Go, le partage est la règle : copie explicitement (`copy`, `slices.Clone`) dès que deux parties du code doivent vivre indépendamment.
+
 
 ## Pièges fréquents
 
@@ -110,3 +156,8 @@ Tu peux découper un array (`arr[:]`), avec le même partage de mémoire. Dans l
 - Une sous-slice garde la capacité restante de la parente : `append` peut écraser la parente.
 - `s[a:b:b]` empêche cet écrasement en limitant la capacité.
 - `copy` ou `slices.Clone` donnent des données indépendantes.
+
+## Pour aller plus loin
+
+- [Arrays, slices (and strings): The mechanics of 'append'](https://go.dev/blog/slices) : le partage et append, pas à pas.
+- [La spécification : Slice expressions](https://go.dev/ref/spec#Slice_expressions) : les formes `a[low:high]` et `a[low:high:max]`.

@@ -20,6 +20,41 @@ glossary:
 visuals: [go-ch02-struct-literals]
 labs: [go-ch02-l06-lab-payroll]
 xp: 30
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Deux styles de littéraux de struct. Qu'affiche ce programme ?
+  code: |
+    type point struct{ X, Y int }
+    p := point{Y: 2}
+    q := point{1, 2}
+    fmt.Println(p, q)
+  answer: '{0 2} {1 2}'
+  explanation: 'Avec les noms de champs, on ne donne que ceux qu''on veut ; les autres prennent leur valeur zéro. Le style positionnel exige tous les champs, dans l''ordre : il casse dès qu''on ajoute un champ.'
+  concept: go-struct-literals
+- id: c2
+  type: code-output
+  prompt: Une struct copiée, puis modifiée. Qu'affiche ce programme ?
+  code: |
+    type point struct{ X, Y int }
+    a := point{1, 2}
+    b := a
+    b.X = 10
+    fmt.Println(a == b, a)
+  answer: false {1 2}
+  explanation: 'Comme un array, une struct est une valeur : b := a copie les champs. == compare les champs un à un, pas des adresses.'
+  concept: go-struct-comparable
+- id: c3
+  type: single
+  prompt: '`type job struct { id string; tags []string }`. Que donne `j1 == j2` entre deux `job` ?'
+  choices:
+  - true si les id et les tags sont égaux
+  - 'Une erreur de compilation : un champ slice rend la struct non comparable'
+  - true seulement si ce sont les mêmes variables
+  - Une panic à l'exécution
+  answer: 1
+  explanation: 'Une struct est comparable si tous ses champs le sont. Une slice ne l''est pas (seulement à nil) : le compilateur refuse ==. Il faut écrire sa propre fonction de comparaison, avec slices.Equal pour les tags.'
+  concept: go-struct-comparable
 ---
 
 ## Pourquoi c'est important
@@ -53,6 +88,9 @@ beth := Person{Name: "Beth", Age: 30}          // nommé : n'importe quel ordre,
 **Préfère le style nommé.** Il se lit sans regarder la définition, et il ne casse pas quand on ajoute un champ à la struct. On ne peut pas mélanger les deux styles.
 
 On lit et écrit les champs avec un point : `beth.Pet = "chien"`.
+
+::checkpoint{id="c1"}
+
 
 ## Structs anonymes
 
@@ -92,6 +130,9 @@ Petite exception : une struct anonyme se compare et s'assigne directement à une
 
 ::visual{id="go-ch02-struct-literals"}
 
+::checkpoint{id="c2"}
+
+
 ## Struct ou map ?
 
 | | struct | map |
@@ -101,6 +142,12 @@ Petite exception : une struct anonyme se compare et s'assigne directement à une
 | Clés inventées à l'exécution | ❌ | ✅ |
 
 Pour passer des données entre fonctions, utilise une struct.
+
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** Une struct ressemble à une classe Java réduite à ses champs : pas de constructeur (la valeur zéro sert d'état initial, ou une fonction `NewJob` le construit), pas d'héritage, et les méthodes viendront plus tard dans le cours. `b := a` **copie** tous les champs, alors qu'en Java on copierait une référence. Et `==` compare les champs, comme `equals` d'un `record` Java, sans rien à écrire. Pas de `@Canonical` ou de `@EqualsAndHashCode` à la Groovy : c'est le comportement par défaut.
+
 
 ## Pièges fréquents
 
@@ -115,3 +162,8 @@ Pour passer des données entre fonctions, utilise une struct.
 - Préfère les littéraux nommés : `Person{Name: "Ana"}`.
 - Les structs anonymes servent au JSON et aux tests en table.
 - `==` fonctionne si tous les champs sont comparables.
+
+## Pour aller plus loin
+
+- [A Tour of Go : Structs](https://go.dev/tour/moretypes/2) : la visite interactive.
+- [La spécification : Comparison operators](https://go.dev/ref/spec#Comparison_operators) : quels types sont comparables, et comment.

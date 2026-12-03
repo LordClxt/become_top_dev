@@ -24,6 +24,41 @@ glossary:
 visuals: [go-ch05-pointer-basics]
 labs: [go-ch05-l01-lab-primer]
 xp: 25
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Écrire à travers un pointeur. Qu'affiche ce programme ?
+  code: |
+    x := 10
+    p := &x
+    *p = 20
+    fmt.Println(x, *p, p == &x)
+  answer: 20 20 true
+  explanation: '&x donne l''adresse de x, *p désigne la variable pointée : écrire *p, c''est écrire x. Deux pointeurs sont égaux s''ils désignent la même variable.'
+  concept: go-pointer-basics
+- id: c2
+  type: single
+  prompt: '`var p *int` puis `fmt.Println(*p)`. Que se passe-t-il ?'
+  choices:
+  - Affiche 0, la valeur zéro d'un int
+  - 'Une panic : invalid memory address or nil pointer dereference'
+  - Une erreur de compilation
+  - Affiche <nil>
+  answer: 1
+  explanation: 'p vaut nil : il ne désigne aucune variable. Le déréférencer panique à l''exécution ; le compilateur ne peut pas le prévoir. Afficher p lui-même donnerait <nil>.'
+  concept: go-nil-pointer
+- id: c3
+  type: code-output
+  prompt: new et &T{} pour la même struct. Qu'affiche ce programme ?
+  code: |
+    type job struct{ id int }
+    a := new(job)
+    b := &job{id: 7}
+    a.id = 3
+    fmt.Println(a.id, b.id, *a)
+  answer: 3 7 {3}
+  explanation: 'new(job) et &job{} renvoient tous deux un *job vers une struct neuve (à zéro pour new). a.id est un raccourci pour (*a).id : Go déréférence automatiquement pour accéder à un champ.'
+  concept: go-new-and-literal
 ---
 
 ## Pourquoi c'est important
@@ -72,6 +107,9 @@ fmt.Println(x, *p)   // 5 5
 
 ::visual{id="go-ch05-pointer-basics"}
 
+::checkpoint{id="c1"}
+
+
 ### Pas d'arithmétique sur les pointeurs
 
 Contrairement au C, Go interdit `p + 1`. Le ramasse-miettes gère la mémoire à ta place, et le paquet `unsafe` (réservé à des cas très rares) est le seul moyen de contourner cette règle.
@@ -87,6 +125,9 @@ fmt.Println(*x)        // panic : invalid memory address or nil pointer derefere
 **Avant de déréférencer un pointeur dont tu n'es pas sûr, vérifie qu'il n'est pas `nil`.** Un déréférencement de `nil` fait paniquer le programme : c'est l'erreur d'exécution la plus courante en Go.
 
 Contrairement à `NULL` en C, `nil` n'est **pas** un autre nom pour `0` : on ne peut pas les convertir l'un en l'autre. Et comme `nil` est un identifiant du bloc univers, il peut être masqué : ne nomme jamais une variable `nil`.
+
+::checkpoint{id="c2"}
+
 
 ## Créer un pointeur
 
@@ -113,6 +154,9 @@ t := &T{N: 1}
 t.N++               // identique à (*t).N++
 fmt.Println(t.N)    // 2
 ```
+
+::checkpoint{id="c3"}
+
 
 ## On ne peut pas prendre l'adresse d'un littéral
 
@@ -152,6 +196,12 @@ p := person{FirstName: "Pat", MiddleName: makePointer("Perry"), LastName: "Peter
 
 Ça marche parce qu'un paramètre est une variable : elle a une adresse, que la fonction renvoie. (Les génériques seront détaillés dans un prochain module ; ici, retiens simplement le modèle.) C'est ce que tu écris dans le TP, sous le nom `Ptr`.
 
+> **Sous le capot :** un pointeur n'est qu'une adresse, toujours de la même taille quel que soit le type pointé : `unsafe.Sizeof` vaut 8 octets pour un `*int` comme pour un `*job` dont la struct en fait 48. Copier un pointeur coûte donc toujours 8 octets, copier la struct en coûterait 48. Où la struct elle-même est rangée (pile ou tas) ne dépend pas de l'écriture `new(job)` ou `&job{}`, qui sont équivalentes : c'est l'analyse d'échappement du compilateur qui décide (leçon 4).
+
+
+> **Si tu viens de Java/Groovy.** Java a des références partout, mais les cache : pas de `&` ni de `*`, et on ne peut pas choisir. En Go, tu choisis pour chaque variable : une valeur (copiée) ou un pointeur (partagé). La `NullPointerException` s'appelle ici `invalid memory address or nil pointer dereference`, et elle arrive au même genre d'endroit. Pas d'arithmétique de pointeurs non plus : Go n'est pas du C.
+
+
 ## Pièges fréquents
 
 - **Déréférencer un pointeur `nil`.** Teste `if p != nil` quand le pointeur peut être absent.
@@ -167,3 +217,8 @@ p := person{FirstName: "Pat", MiddleName: makePointer("Perry"), LastName: "Peter
 - Déréférencer `nil` fait paniquer.
 - On crée un pointeur avec `&x`, `&T{…}` ou `new(T)` ; on ne peut pas prendre l'adresse d'un littéral.
 - Pas d'arithmétique de pointeurs en Go.
+
+## Pour aller plus loin
+
+- [A Tour of Go : Pointers](https://go.dev/tour/moretypes/1) : l'exercice interactif.
+- [Language Mechanics On Stacks And Pointers](https://www.ardanlabs.com/blog/2017/05/language-mechanics-on-stacks-and-pointers.html) (Ardan Labs) : la sémantique valeur/pointeur expliquée avec la pile.
