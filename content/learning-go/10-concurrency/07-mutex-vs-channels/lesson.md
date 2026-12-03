@@ -39,6 +39,43 @@ labs:
 - go-ch10-l07-lab-scoreboard
 - go-ch10-l07-lab-gather-process
 xp: 55
+checkpoints:
+- id: c1
+  type: single
+  prompt: 1 000 goroutines exécutent `n++` sur la même variable, sans protection. Que vaut n à la fin ?
+  choices:
+  - Toujours 1000
+  - 'Souvent moins de 1000 : n++ est lecture, addition, écriture, et deux goroutines peuvent lire la même valeur avant d''écrire'
+  - Toujours 0
+  - Le programme ne compile pas
+  answer: 1
+  explanation: 'C''est une course de données : le résultat dépend de l''entrelacement, et il change d''une exécution à l''autre. go test -race ou go run -race la signale avec les deux lignes en conflit.'
+  concept: go-data-race
+- id: c2
+  type: code-output
+  prompt: Le même compteur, protégé par un mutex. Qu'affiche ce programme ?
+  code: "var mu sync.Mutex\nvar wg sync.WaitGroup\nn := 0\nfor i := 0; i < 1000; i++ {\n\twg.Add(1)\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tmu.Lock()\n\t\tn++\n\t\tmu.Unlock()\n\t}()\n}\nwg.Wait()\nfmt.Println(n)\n"
+  answer: '1000'
+  explanation: 'Le verrou garantit qu''une seule goroutine à la fois exécute n++ : les trois étapes ne se mélangent plus. Le résultat est exact à chaque exécution.'
+  concept: go-mutex
+- id: c3
+  type: code-output
+  prompt: Le même compteur, avec un entier atomique. Qu'affiche ce programme ?
+  code: "var n atomic.Int64\nvar wg sync.WaitGroup\nfor i := 0; i < 1000; i++ {\n\twg.Add(1)\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tn.Add(1)\n\t}()\n}\nwg.Wait()\nfmt.Println(n.Load())\n"
+  answer: '1000'
+  explanation: atomic.Int64 fait la lecture, l'addition et l'écriture en une seule instruction indivisible du processeur. Pour un simple compteur, c'est plus léger qu'un mutex ; au-delà d'une valeur isolée, le mutex reste plus sûr.
+  concept: go-atomic
+- id: c4
+  type: single
+  prompt: Un cache en mémoire est lu des milliers de fois par seconde et mis à jour une fois par minute. Quel outil ?
+  choices:
+  - Un channel par lecteur
+  - 'Un sync.RWMutex : beaucoup de lecteurs en même temps, un écrivain seul'
+  - 'Aucune protection : les lectures sont sûres'
+  - Un sync.Once
+  answer: 1
+  explanation: Partager un état et le lire souvent est le cas d'usage du verrou, pas du channel. RWMutex laisse plusieurs RLock en parallèle et n'exclut tout le monde que pendant l'écriture. Lire sans protection pendant qu'un autre écrit reste une course de données.
+  concept: go-rwmutex
 ---
 
 ## Pourquoi c'est important
@@ -52,6 +89,9 @@ Une **course de données** apparaît quand deux goroutines accèdent à la **mê
 ::visual{id="go-ch10-race-and-mutex"}
 
 Le résultat est imprévisible : parfois juste, parfois faux, sans erreur ni plantage. Heureusement Go fournit le **détecteur de courses** : `go test -race ./...` (ou `go run -race`) instrumente le programme et signale les accès concurrents non synchronisés. **Lance toujours tes tests concurrents avec `-race`.**
+
+::checkpoint{id="c1"}
+
 
 ## Le mutex
 
@@ -78,9 +118,15 @@ Règles d'usage :
 - **ne copie jamais** une struct qui contient un mutex (utilise des méthodes à receveur pointeur) ; `go vet` le signale ;
 - place le mutex **à côté des données qu'il protège**, dans la même struct, et ne l'expose pas.
 
+::checkpoint{id="c2"}
+
+
 ### RWMutex
 
 Quand les **lectures dominent** largement, un `sync.RWMutex` permet **plusieurs lecteurs en même temps** (`RLock`/`RUnlock`) ou **un seul écrivain** (`Lock`/`Unlock`) : un cache, une table de configuration, un tableau de scores consultés bien plus souvent qu'ils ne sont modifiés. Si les écritures sont fréquentes, un simple `Mutex` est plus simple et souvent aussi rapide.
+
+::checkpoint{id="c3"}
+
 
 ## Mutex ou channel ?
 
@@ -108,6 +154,15 @@ Les outils des leçons précédentes se combinent en **pipeline** : des étapes 
 
 Un exemple typique : pour répondre à une requête, on interroge en parallèle deux services A et B (avec un délai global), on **annule l'un dès que l'autre échoue**, puis une troisième étape C combine les deux résultats. Tout est piloté par un `context` annulable : s'il expire, chaque étape voit `ctx.Done()` et s'arrête, sans fuite.
 
+::checkpoint{id="c4"}
+
+
+> **Sous le capot :** `sync.Mutex` (implémenté dans `internal/sync/mutex.go` depuis Go 1.24) a deux modes. En mode **normal**, une goroutine qui arrive peut prendre le verrou avant celles qui attendent déjà : c'est plus rapide, car elle tourne déjà sur un processeur. Mais si une goroutine attend plus d'une milliseconde (`starvationThresholdNs = 1e6`), le verrou passe en mode **famine** : il est alors donné directement, dans l'ordre d'arrivée, à la plus ancienne en attente, jusqu'à ce que la file se vide. Le verrou garde aussi un court moment d'attente active (*spinning*) avant d'endormir la goroutine, quand il y a plusieurs cœurs.
+
+
+> **Si tu viens de Java/Groovy.** `sync.Mutex` ressemble à `ReentrantLock`, **sauf qu'il n'est pas réentrant** : verrouiller deux fois depuis la même goroutine bloque pour toujours. Pas de mot-clé `synchronized`, pas de `volatile` : la visibilité entre goroutines passe par un mutex, un channel ou un atomique, comme le décrit le modèle mémoire de Go. `atomic.Int64` correspond à `AtomicLong`, et le détecteur `-race` est intégré à `go test` et `go run`.
+
+
 ## Pièges fréquents
 
 - **Une course de données « qui marche en général »** : elle échouera au pire moment ; passe `-race`.
@@ -123,3 +178,9 @@ Un exemple typique : pour répondre à une requête, on interroge en parallèle 
 - Mutex : section critique courte, `defer Unlock`, non réentrant, jamais copié ; RWMutex si les lectures dominent.
 - Channel pour transmettre des données et coordonner ; mutex pour protéger un état partagé.
 - Pipeline : fan-out / fan-in, délai et annulation par `context`, résultats dans l'ordre de fin.
+
+## Pour aller plus loin
+
+- [The Go Memory Model](https://go.dev/ref/mem) : ce qui garantit qu'une écriture est vue par une autre goroutine.
+- [Data Race Detector](https://go.dev/doc/articles/race_detector) : utiliser `-race` et lire ses rapports.
+- [Go by Example : Mutexes](https://gobyexample.com/mutexes) et [Atomic Counters](https://gobyexample.com/atomic-counters).

@@ -34,6 +34,36 @@ visuals:
 labs:
 - go-ch10-l05-lab-no-leaks
 xp: 50
+checkpoints:
+- id: c1
+  type: single
+  prompt: Ton package expose `func Fetch(urls []string) <-chan Result`. Pourquoi est-ce discutable ?
+  choices:
+  - Parce qu'un channel ne peut pas être renvoyé
+  - Parce que l'appelant doit alors gérer la concurrence (lire jusqu'au bout, sinon des goroutines fuient), et que l'API ne pourra plus changer d'implémentation sans casser les clients
+  - Parce que <-chan est plus lent qu'une slice
+  - Ce n'est pas discutable
+  answer: 1
+  explanation: 'La concurrence est un détail d''implémentation : une API qui renvoie une []Result (ou prend un callback) cache ses goroutines et garde la liberté de les changer. Un appelant qui arrête de lire un channel renvoyé laisse des goroutines bloquées pour toujours.'
+  concept: go-api-no-concurrency
+- id: c2
+  type: single
+  prompt: Un serveur accepte au plus 10 traitements en même temps et doit répondre 429 au 11e au lieu de l'attendre. Quel outil ?
+  choices:
+  - Un channel sans tampon
+  - 'Un channel tamponné de 10 jetons, pris avec un select et un default : sans jeton disponible, on refuse aussitôt'
+  - Un time.Sleep avant chaque traitement
+  - Une goroutine par requête, sans limite
+  answer: 1
+  explanation: 'C''est la contre-pression : le tampon borne le nombre de traitements, et le default transforme l''attente en refus immédiat. Le client sait qu''il doit réessayer plus tard, et le serveur ne s''effondre pas.'
+  concept: go-backpressure
+- id: c3
+  type: code-output
+  prompt: Un travail de 50 ms, avec un délai de 10 ms. Qu'affiche ce programme ?
+  code: "ch := make(chan int, 1)\ngo func() {\n\ttime.Sleep(50 * time.Millisecond)\n\tch <- 42\n}()\nselect {\ncase v := <-ch:\n\tfmt.Println(v)\ncase <-time.After(10 * time.Millisecond):\n\tfmt.Println(\"délai dépassé\")\n}\n"
+  answer: délai dépassé
+  explanation: 'time.After renvoie un channel qui reçoit une valeur après la durée donnée : il gagne la course. Le tampon d''une place est essentiel : sans lui, la goroutine resterait bloquée pour toujours sur son envoi, faute de lecteur.'
+  concept: go-timeout-pattern
 ---
 
 ## Pourquoi c'est important
@@ -50,6 +80,9 @@ func Fetch(ctx context.Context, ids []int) ([]Result, error)   // la concurrence
 ```
 
 Il y a des exceptions : une API dont le but **est** de livrer un flux (un abonnement, un générateur) renvoie un channel. Dans ce cas, documente qui ferme et comment on l'arrête.
+
+::checkpoint{id="c1"}
+
 
 ## Nettoie toujours tes goroutines
 
@@ -95,6 +128,9 @@ Un serveur qui accepte toutes les requêtes finit par s'effondrer : les files gr
 
 C'est la structure d'un limiteur de charge : au-delà de N requêtes simultanées, on répond « 429, trop de requêtes » plutôt que de mettre en file.
 
+::checkpoint{id="c2"}
+
+
 ## Limiter la durée d'un travail
 
 Pour donner un délai maximal à une fonction lente, on la lance dans une goroutine et on attend le résultat **ou** le délai, avec `select`. Piège : si le délai expire d'abord, la goroutine finira plus tard et voudra **écrire son résultat** sur un channel que plus personne ne lit : elle resterait bloquée pour toujours. La parade : un channel de **capacité 1**. L'écriture réussit toujours sans lecteur, et la goroutine se termine.
@@ -115,6 +151,12 @@ func timeLimit[T any](work func() T, limit time.Duration) (T, error) {
 
 Note : le travail continue de s'exécuter en arrière-plan jusqu'à sa fin ; on n'a pas arrêté le calcul, seulement cessé de l'attendre. Pour l'interrompre vraiment, le travail doit lui-même observer un `ctx`.
 
+::checkpoint{id="c3"}
+
+
+> **Si tu viens de Java/Groovy.** Une goroutine bloquée ne s'arrête jamais toute seule, et on ne peut ni l'interrompre ni la tuer de l'extérieur : `Thread.interrupt()` et `Future.cancel(true)` n'ont pas d'équivalent. Si personne ne lit son channel, elle reste en mémoire jusqu'à la fin du programme. L'arrêt est toujours **coopératif** : la goroutine surveille un channel `done` ou un `context`, et se termine quand on le lui demande.
+
+
 ## Pièges fréquents
 
 - **Une API qui impose à l'appelant de gérer des channels** sans raison.
@@ -130,3 +172,8 @@ Note : le travail continue de s'exécuter en arrière-plan jusqu'à sa fin ; on 
 - Tampon : nombre de goroutines connu ou charge bornée, jamais un pansement.
 - Contre-pression : jetons dans un channel tamponné, `select` + `default` pour refuser.
 - Délai : channel de résultat de capacité 1 pour ne pas fuir.
+
+## Pour aller plus loin
+
+- [Go Concurrency Patterns: Pipelines and cancellation](https://go.dev/blog/pipelines) : l'article de référence sur l'arrêt propre des goroutines.
+- [Go Concurrency Patterns: Context](https://go.dev/blog/context) : l'annulation par contexte, reprise au module Context.

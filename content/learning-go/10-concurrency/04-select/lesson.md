@@ -33,6 +33,34 @@ visuals:
 labs:
 - go-ch10-l04-lab-select-patterns
 xp: 45
+checkpoints:
+- id: c1
+  type: single
+  prompt: Deux cases d'un select sont prêtes en même temps, et le programme boucle un million de fois. Combien de fois la première case est-elle choisie ?
+  choices:
+  - Toujours, car elle est écrite en premier
+  - 'Environ la moitié des fois : select choisit au hasard parmi les cases prêtes'
+  - Jamais
+  - Cela dépend de la vitesse du processeur
+  answer: 1
+  explanation: Le choix aléatoire évite qu'une case en famine ne soit jamais servie, et qu'un ordre d'écriture crée des interblocages selon l'ordre d'acquisition.
+  concept: go-select-random
+- id: c2
+  type: code-output
+  prompt: Deux select avec default, sur un channel qui contient une valeur. Qu'affiche ce programme ?
+  code: "ch := make(chan string, 1)\nch <- \"prêt\"\nfor i := 0; i < 2; i++ {\n\tselect {\n\tcase v := <-ch:\n\t\tfmt.Println(\"reçu\", v)\n\tdefault:\n\t\tfmt.Println(\"rien\")\n\t}\n}\n"
+  answer: |-
+    reçu prêt
+    rien
+  explanation: 'Au premier tour, la lecture est possible : elle est choisie. Au second, le channel est vide : au lieu de bloquer, select prend default aussitôt.'
+  concept: go-select-default
+- id: c3
+  type: code-output
+  prompt: Lire deux channels jusqu'à leur fermeture, en désactivant chacun avec nil. Qu'affiche ce programme ?
+  code: "a := make(chan int, 2)\nb := make(chan int, 1)\na <- 1\na <- 2\nclose(a)\nb <- 10\nclose(b)\nsum := 0\nfor a != nil || b != nil {\n\tselect {\n\tcase v, ok := <-a:\n\t\tif !ok {\n\t\t\ta = nil\n\t\t\tcontinue\n\t\t}\n\t\tsum += v\n\tcase v, ok := <-b:\n\t\tif !ok {\n\t\t\tb = nil\n\t\t\tcontinue\n\t\t}\n\t\tsum += v\n\t}\n}\nfmt.Println(sum)\n"
+  answer: '13'
+  explanation: 'Une lecture sur un channel nil bloque pour toujours : select ne choisit donc plus jamais sa case. Mettre un channel fermé à nil le retire du select, et la boucle s''arrête quand les deux le sont. L''ordre des lectures varie, la somme non.'
+  concept: go-nil-channel-select
 ---
 
 ## Pourquoi c'est important
@@ -61,6 +89,9 @@ Il **bloque** jusqu'à ce qu'**une** des opérations puisse avoir lieu, exécute
 Si plusieurs cases sont prêtes en même temps, Go en choisit **une au hasard**. Ce n'est pas un défaut : c'est ce qui empêche une case d'être systématiquement servie avant les autres (la **famine**). Conséquence pratique : **l'ordre d'écriture des cases ne compte pas** et ne donne aucune priorité.
 
 ::visual{id="go-ch10-select-random"}
+
+::checkpoint{id="c1"}
+
 
 ## select et deadlock
 
@@ -93,6 +124,9 @@ default:
 ```
 
 Attention à `default` dans une boucle `for` : la boucle tourne alors **sans jamais dormir**, et consomme un cœur à 100 %. Utilise-le pour un essai ponctuel, pas pour attendre.
+
+::checkpoint{id="c2"}
+
 
 ## for-select
 
@@ -133,6 +167,15 @@ for in1 != nil || in2 != nil {
 
 Sans cette astuce, un channel fermé serait relu en boucle (il est toujours « prêt » et renvoie la valeur zéro).
 
+::checkpoint{id="c3"}
+
+
+> **Sous le capot :** `select` est compilé en un appel à `runtime.selectgo` (`runtime/select.go`). La fonction mélange d'abord l'ordre des cases avec un tirage aléatoire (`j := cheaprandn(uint32(norder + 1))`, un mélange de Fisher-Yates), puis verrouille tous les channels concernés dans l'ordre de leurs **adresses**, pour que deux `select` concurrents ne s'interbloquent jamais. Elle parcourt ensuite les cases dans l'ordre mélangé et prend la première prête ; si aucune ne l'est et qu'il n'y a pas de `default`, la goroutine s'inscrit dans la file d'attente de chaque channel et s'endort. Un `select` avec une seule case et un `default` est même réécrit par le compilateur en simple tentative non bloquante, sans passer par `selectgo`.
+
+
+> **Si tu viens de Java/Groovy.** Java n'a pas d'équivalent direct de `select` : il faudrait combiner `CompletableFuture.anyOf`, des `poll(timeout)` sur plusieurs files, ou un `Selector` NIO pour les sockets. C'est ce qui rend les channels Go si pratiques : attendre plusieurs sources à la fois, avec un délai, ou sans jamais bloquer.
+
+
 ## Pièges fréquents
 
 - **Croire que l'ordre des cases donne une priorité** : le choix est aléatoire.
@@ -147,3 +190,7 @@ Sans cette astuce, un channel fermé serait relu en boucle (il est toujours « p
 - `default` le rend non bloquant ; jamais en boucle serrée.
 - for-select + case de sortie : l'idiome standard ; channel nil : désactive une case.
 - Deadlock : toutes les goroutines endormies ; détecté par le runtime seulement dans ce cas.
+
+## Pour aller plus loin
+
+- [Go by Example : Select](https://gobyexample.com/select) et [Non-Blocking Channel Operations](https://gobyexample.com/non-blocking-channel-operations).

@@ -35,6 +35,39 @@ labs:
 - go-ch10-l03-lab-channel-basics
 - go-ch10-l03-lab-channel-states
 xp: 50
+checkpoints:
+- id: c1
+  type: single
+  prompt: 'Dans `main`, sans autre goroutine : `ch := make(chan int); ch <- 1; fmt.Println(<-ch)`. Que se passe-t-il ?'
+  choices:
+  - Affiche 1
+  - 'fatal error: all goroutines are asleep - deadlock! : l''envoi sur un channel sans tampon attend un récepteur qui n''arrivera jamais'
+  - Affiche 0
+  - Erreur de compilation
+  answer: 1
+  explanation: 'Sans tampon, l''envoi est un rendez-vous : il bloque jusqu''à ce qu''une autre goroutine reçoive. main est la seule goroutine et elle est bloquée : le runtime détecte que plus rien ne peut avancer.'
+  concept: go-chan-unbuffered
+- id: c2
+  type: code-output
+  prompt: Un channel avec un tampon de deux places. Qu'affiche ce programme ?
+  code: |
+    ch := make(chan int, 2)
+    ch <- 1
+    ch <- 2
+    fmt.Println(len(ch), cap(ch))
+    fmt.Println(<-ch, <-ch)
+  answer: |-
+    2 2
+    1 2
+  explanation: 'Les deux envois ne bloquent pas : le tampon a la place. len donne le nombre de valeurs en attente, cap la taille du tampon. Les valeurs sortent dans l''ordre d''entrée.'
+  concept: go-chan-buffered
+- id: c3
+  type: code-output
+  prompt: Lire un channel fermé, avec range puis directement. Qu'affiche ce programme ?
+  code: "ch := make(chan int, 3)\nch <- 1\nch <- 2\nclose(ch)\nfor v := range ch {\n\tfmt.Print(v, \" \")\n}\nv, ok := <-ch\nfmt.Println(v, ok)\n"
+  answer: 1 2 0 false
+  explanation: 'Fermer n''efface pas les valeurs en attente : range les lit toutes, puis s''arrête. Ensuite, lire un channel fermé et vide renvoie aussitôt la valeur zéro, avec ok à false.'
+  concept: go-chan-close
 ---
 
 ## Pourquoi c'est important
@@ -76,6 +109,9 @@ Par défaut, un channel est **sans tampon** (capacité 0). Un envoi **bloque** j
 
 ::visual{id="go-ch10-unbuffered-rendezvous"}
 
+::checkpoint{id="c1"}
+
+
 ## Avec tampon : une file d'attente
 
 `make(chan int, 3)` crée un channel **tamponné** de capacité 3 : on peut y déposer 3 valeurs sans qu'aucun récepteur soit là. L'envoi ne bloque que si le tampon est **plein** ; la réception ne bloque que s'il est **vide**. `len(ch)` donne le nombre de valeurs en attente, `cap(ch)` la capacité. Les valeurs sortent dans l'ordre d'entrée.
@@ -83,6 +119,9 @@ Par défaut, un channel est **sans tampon** (capacité 0). Un envoi **bloque** j
 ::visual{id="go-ch10-buffered-queue"}
 
 Un tampon découple le rythme de l'émetteur de celui du récepteur, jusqu'à une limite. Quand il est plein, l'émetteur ralentit : c'est de la **contre-pression** naturelle.
+
+::checkpoint{id="c2"}
+
 
 ## Fermer un channel
 
@@ -96,6 +135,9 @@ Un tampon découple le rythme de l'émetteur de celui du récepteur, jusqu'à un
 
 Fermer n'est pas obligatoire pour libérer la mémoire (le ramasse-miettes s'en charge) : on ferme pour **prévenir les lecteurs** qu'il n'y aura plus rien. Un channel fermé sert aussi de signal de diffusion : tous les lecteurs bloqués sont réveillés d'un coup.
 
+::checkpoint{id="c3"}
+
+
 ## Le tableau des comportements
 
 Selon l'état d'un channel, lire, écrire et fermer se comportent différemment : bloquer, réussir ou paniquer. C'est la table à connaître par cœur.
@@ -103,6 +145,12 @@ Selon l'état d'un channel, lire, écrire et fermer se comportent différemment 
 ::visual{id="go-ch10-channel-states"}
 
 En résumé : **lire un channel fermé est sûr, écrire dedans ne l'est jamais**, et un channel `nil` bloque pour toujours en lecture comme en écriture (ce qui devient utile dans un `select`, voir la leçon suivante).
+
+> **Sous le capot :** `make(chan T, n)` alloue sur le tas une struct `hchan` (`runtime/chan.go`) : un **tampon circulaire** (`buf`, avec `dataqsiz` cases, `qcount` occupées, et les index `sendx`/`recvx`), deux **files d'attente** de goroutines bloquées (`recvq` et `sendq`), un indicateur `closed`, et un **verrou** qui protège le tout. Un channel est donc une file protégée par un mutex, avec une astuce : quand un récepteur attend déjà, l'émetteur copie la valeur **directement** dans la pile du récepteur et le réveille, sans passer par le tampon. La variable de type `chan` ne contient qu'un pointeur vers ce `hchan`, d'où son comportement de type référence.
+
+
+> **Si tu viens de Java/Groovy.** Un channel ressemble à une `BlockingQueue` : `make(chan T)` se comporte comme une `SynchronousQueue`, `make(chan T, n)` comme une `ArrayBlockingQueue(n)`. Mais il est intégré au langage (`<-`, `range`, `select`), et il se **ferme** : `close` dit aux lecteurs qu'il n'y aura plus rien, ce qu'une `BlockingQueue` ne sait pas exprimer sans valeur spéciale (*poison pill*).
+
 
 ## Pièges fréquents
 
@@ -118,3 +166,8 @@ En résumé : **lire un channel fermé est sûr, écrire dedans ne l'est jamais*
 - `<-chan T` et `chan<- T` restreignent l'usage ; l'écrivain ferme, une seule fois.
 - Lire un channel fermé : valeurs restantes puis zéro (`ok == false`) ; écrire ou refermer : panic.
 - `range` sur un channel s'arrête à la fermeture ; `nil` bloque pour toujours.
+
+## Pour aller plus loin
+
+- [Go by Example : Channels](https://gobyexample.com/channels), [Channel Buffering](https://gobyexample.com/channel-buffering) et [Closing Channels](https://gobyexample.com/closing-channels).
+- [Effective Go : Channels](https://go.dev/doc/effective_go#channels) : les idiomes de l'équipe Go.

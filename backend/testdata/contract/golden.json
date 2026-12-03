@@ -29110,14 +29110,60 @@
  },
  {
   "body": {
-   "body": "\n## Pourquoi c'est important\n\nLa concurrence est la fonctionnalité dont Go est le plus fier : les goroutines et les channels font partie du langage. Mais la promesse « mon programme ira plus vite » est souvent fausse. Avant d'écrire `go`, il faut savoir **ce que la concurrence apporte**, **quand elle ne sert à rien** et **comment l'estimer**.\n\n## Concurrence et parallélisme : deux idées distinctes\n\nLa **concurrence** décrit la **structure** d'un programme : on le découpe en tâches **indépendantes**, qui peuvent progresser sans s'attendre. Le **parallélisme** décrit son **exécution** : plusieurs tâches avancent **au même instant**, sur plusieurs cœurs.\n\nUn programme concurrent peut tourner sur un seul cœur : le planificateur alterne entre les tâches, qui progressent toutes mais jamais au même moment. Le même programme, sur deux cœurs, devient parallèle **sans que son code change**.\n\n::visual{id=\"go-ch10-concurrency-vs-parallelism\"}\n\nC'est le message à retenir : tu écris du code **concurrent**, et c'est le runtime et le matériel qui décident s'il est **parallèle**. Plus ton code est découpé en morceaux indépendants, plus il peut en profiter.\n\n## Quand la concurrence aide\n\nElle rapporte surtout quand des tâches **indépendantes** passent leur temps à **attendre** : appeler plusieurs services, lire plusieurs fichiers, interroger plusieurs bases. Pendant qu'une tâche attend la réponse du réseau, une autre peut travailler. On parle de tâches **liées aux E/S**. Un serveur web est l'exemple type : chaque requête est indépendante, et beaucoup attendent une base de données.\n\nElle rapporte aussi pour du calcul pur, à condition que le travail soit **divisible** en morceaux qui ne dépendent pas les uns des autres (traiter 1 000 images, chacune seule).\n\n## Quand elle n'aide pas\n\n- **Chaque étape dépend du résultat de la précédente** : il n'y a rien à faire en même temps. Découper en goroutines ajoute du coût sans gain.\n- **Le travail est minuscule** : créer une goroutine, synchroniser et regrouper les résultats coûte plus cher que le travail lui-même.\n- **Une ressource partagée devient le goulot** : tout le monde attend le même verrou ou la même connexion.\n\n## La loi d'Amdahl\n\nMême un travail bien parallélisable garde une part **séquentielle** : lire la configuration, regrouper les résultats, écrire le fichier final. Si une fraction *p* du travail est parallélisable, le gain avec *n* cœurs est au plus :\n\n`gain = 1 / ((1 − p) + p / n)`\n\nAvec *p* = 0,75, deux cœurs donnent ×1,6 (pas ×2), huit cœurs ×2,9, et **même une infinité de cœurs ne dépasse jamais ×4**, parce que les 25 % séquentiels restent.\n\n::visual{id=\"go-ch10-amdahl\"}\n\nConséquence pratique : **mesure la part vraiment parallélisable** avant de te lancer. Si elle est de 20 %, le plafond est ×1,25 ; le jeu n'en vaut pas la chandelle.\n\n## La démarche d'un développeur Go expérimenté\n\n1. Écris d'abord une version **séquentielle, claire et correcte**.\n2. **Mesure** (un benchmark, un profil) pour trouver où le temps passe réellement.\n3. Introduis la concurrence **là où les tâches sont indépendantes et lentes**, pas partout.\n4. Vérifie avec `go test -race` et mesure de nouveau : le gain est-il réel ?\n\nLes débutants font souvent l'inverse : tout en goroutines d'emblée, puis des tampons et des verrous ajoutés au hasard pour calmer les bugs. Les leçons suivantes te donnent les outils pour éviter cela.\n\n> Au-delà du livre : Go ajuste `GOMAXPROCS` au nombre de cœurs. Tu peux le consulter avec `runtime.GOMAXPROCS(0)`. Concurrence ne veut pas dire « plus de cœurs utilisés » : un programme concurrent sur `GOMAXPROCS=1` reste correct, il est simplement séquentiel dans le temps.\n\n## Pièges fréquents\n\n- **Confondre concurrence et parallélisme** : un code concurrent n'est pas forcément plus rapide.\n- **Lancer une goroutine par micro-tâche** : le coût de coordination dépasse le gain.\n- **Paralléliser sans mesurer** : on optimise une partie qui ne pèse pas dans le temps total.\n- **Oublier la part séquentielle** : elle fixe le plafond du gain.\n\n## À retenir\n\n- Concurrence = structure (tâches indépendantes) ; parallélisme = exécution simultanée.\n- Elle aide pour les tâches indépendantes qui attendent ou pour le calcul divisible ; elle ne sert à rien si tout est enchaîné.\n- Amdahl : gain ≤ 1 / (1 − p), quel que soit le nombre de cœurs.\n- Séquentiel d'abord, mesure ensuite, concurrence là où ça rapporte.\n",
+   "body": "\n## Pourquoi c'est important\n\nLa concurrence est la fonctionnalité dont Go est le plus fier : les goroutines et les channels font partie du langage. Mais la promesse « mon programme ira plus vite » est souvent fausse. Avant d'écrire `go`, il faut savoir **ce que la concurrence apporte**, **quand elle ne sert à rien** et **comment l'estimer**.\n\n## Concurrence et parallélisme : deux idées distinctes\n\nLa **concurrence** décrit la **structure** d'un programme : on le découpe en tâches **indépendantes**, qui peuvent progresser sans s'attendre. Le **parallélisme** décrit son **exécution** : plusieurs tâches avancent **au même instant**, sur plusieurs cœurs.\n\nUn programme concurrent peut tourner sur un seul cœur : le planificateur alterne entre les tâches, qui progressent toutes mais jamais au même moment. Le même programme, sur deux cœurs, devient parallèle **sans que son code change**.\n\n::visual{id=\"go-ch10-concurrency-vs-parallelism\"}\n\nC'est le message à retenir : tu écris du code **concurrent**, et c'est le runtime et le matériel qui décident s'il est **parallèle**. Plus ton code est découpé en morceaux indépendants, plus il peut en profiter.\n\n::checkpoint{id=\"c1\"}\n\n\n## Quand la concurrence aide\n\nElle rapporte surtout quand des tâches **indépendantes** passent leur temps à **attendre** : appeler plusieurs services, lire plusieurs fichiers, interroger plusieurs bases. Pendant qu'une tâche attend la réponse du réseau, une autre peut travailler. On parle de tâches **liées aux E/S**. Un serveur web est l'exemple type : chaque requête est indépendante, et beaucoup attendent une base de données.\n\nElle rapporte aussi pour du calcul pur, à condition que le travail soit **divisible** en morceaux qui ne dépendent pas les uns des autres (traiter 1 000 images, chacune seule).\n\n## Quand elle n'aide pas\n\n- **Chaque étape dépend du résultat de la précédente** : il n'y a rien à faire en même temps. Découper en goroutines ajoute du coût sans gain.\n- **Le travail est minuscule** : créer une goroutine, synchroniser et regrouper les résultats coûte plus cher que le travail lui-même.\n- **Une ressource partagée devient le goulot** : tout le monde attend le même verrou ou la même connexion.\n\n::checkpoint{id=\"c2\"}\n\n\n## La loi d'Amdahl\n\nMême un travail bien parallélisable garde une part **séquentielle** : lire la configuration, regrouper les résultats, écrire le fichier final. Si une fraction *p* du travail est parallélisable, le gain avec *n* cœurs est au plus :\n\n`gain = 1 / ((1 − p) + p / n)`\n\nAvec *p* = 0,75, deux cœurs donnent ×1,6 (pas ×2), huit cœurs ×2,9, et **même une infinité de cœurs ne dépasse jamais ×4**, parce que les 25 % séquentiels restent.\n\n::visual{id=\"go-ch10-amdahl\"}\n\nConséquence pratique : **mesure la part vraiment parallélisable** avant de te lancer. Si elle est de 20 %, le plafond est ×1,25 ; le jeu n'en vaut pas la chandelle.\n\n::checkpoint{id=\"c3\"}\n\n\n## La démarche d'un développeur Go expérimenté\n\n1. Écris d'abord une version **séquentielle, claire et correcte**.\n2. **Mesure** (un benchmark, un profil) pour trouver où le temps passe réellement.\n3. Introduis la concurrence **là où les tâches sont indépendantes et lentes**, pas partout.\n4. Vérifie avec `go test -race` et mesure de nouveau : le gain est-il réel ?\n\nLes débutants font souvent l'inverse : tout en goroutines d'emblée, puis des tampons et des verrous ajoutés au hasard pour calmer les bugs. Les leçons suivantes te donnent les outils pour éviter cela.\n\n> Au-delà du livre : Go ajuste `GOMAXPROCS` au nombre de cœurs. Tu peux le consulter avec `runtime.GOMAXPROCS(0)`. Concurrence ne veut pas dire « plus de cœurs utilisés » : un programme concurrent sur `GOMAXPROCS=1` reste correct, il est simplement séquentiel dans le temps.\n\n> **Si tu viens de Java/Groovy.** La JVM t'a peut-être appris à sortir un `ExecutorService` dès qu'un traitement est long. En Go, lancer une goroutine est si bon marché qu'on est tenté d'en mettre partout : la question à se poser vient avant, « ce travail attend-il des entrées-sorties, ou calcule-t-il ? ». Mesure, puis parallélise.\n\n\n## Pièges fréquents\n\n- **Confondre concurrence et parallélisme** : un code concurrent n'est pas forcément plus rapide.\n- **Lancer une goroutine par micro-tâche** : le coût de coordination dépasse le gain.\n- **Paralléliser sans mesurer** : on optimise une partie qui ne pèse pas dans le temps total.\n- **Oublier la part séquentielle** : elle fixe le plafond du gain.\n\n## À retenir\n\n- Concurrence = structure (tâches indépendantes) ; parallélisme = exécution simultanée.\n- Elle aide pour les tâches indépendantes qui attendent ou pour le calcul divisible ; elle ne sert à rien si tout est enchaîné.\n- Amdahl : gain ≤ 1 / (1 − p), quel que soit le nombre de cœurs.\n- Séquentiel d'abord, mesure ensuite, concurrence là où ça rapporte.\n\n## Pour aller plus loin\n\n- [Concurrency is not Parallelism](https://go.dev/blog/waza-talk) : la conférence de Rob Pike qui a fixé ce vocabulaire.\n",
    "cards_rated": 0,
    "chapter": {
     "course_id": "go",
     "id": "go-ch10",
     "title": "Concurrence"
    },
-   "checkpoints": [],
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "parallèle, mais pas concurrent",
+      "concurrent, mais pas parallèle : les tâches progressent en même temps, sans s'exécuter au même instant",
+      "ni l'un ni l'autre",
+      "les deux"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Un programme tourne sur un seul cœur et alterne entre 1 000 goroutines qui attendent des réponses réseau. Il est…",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Additionner les éléments d'une slice de 1 000 entiers",
+      "Appeler trois API indépendantes qui répondent chacune en 200 ms",
+      "Incrémenter un compteur un million de fois",
+      "Formater une date"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Quel traitement gagne le plus à être découpé en goroutines ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "4 fois plus rapide",
+      "3 fois plus rapide",
+      "Environ 2,3 fois plus rapide",
+      "1,75 fois plus rapide"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "75 % d'un traitement est parallélisable, et tu as 4 cœurs. Quel gain maximal la loi d'Amdahl prévoit-elle ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
    "completed": false,
    "concepts": [
     {
@@ -29224,8 +29270,8 @@
    "reading": null,
    "requirement": {
     "done": 0,
-    "kind": "quiz",
-    "total": 8
+    "kind": "checkpoints",
+    "total": 3
    },
    "source": {
     "chapter": 12,
@@ -29259,14 +29305,60 @@
  },
  {
   "body": {
-   "body": "\n## Pourquoi c'est important\n\nLes goroutines sont l'idée qui rend Go agréable pour les serveurs : on en lance des milliers sans y penser. Pour s'en servir sans surprise, il faut comprendre **ce qu'elle sont** (et ne sont pas) et **comment le runtime les fait tourner**.\n\n## Processus, thread, goroutine\n\n- Un **processus** est un programme en cours d'exécution, avec sa mémoire propre.\n- Un processus contient un ou plusieurs **threads** : des unités d'exécution du système d'exploitation, qui partagent la mémoire du processus. L'OS décide quand chacun tourne sur un cœur.\n- Une **goroutine** est une unité d'exécution gérée par le **runtime de Go**, pas par l'OS. Plusieurs goroutines tournent au-dessus d'un petit nombre de threads.\n\nPourquoi c'est plus léger qu'un thread ? Une goroutine démarre avec une **petite pile** qui grandit à la demande (quelques kilo-octets, contre de l'ordre du mégaoctet pour un thread), sa **création** est très rapide, et le **changement de contexte** entre goroutines se fait dans le runtime, sans passer par le noyau. Résultat : lancer 100 000 goroutines est réaliste ; lancer 100 000 threads ne l'est pas.\n\n## Lancer une goroutine : `go`\n\nIl suffit de faire précéder un appel de fonction du mot-clé `go` :\n\n```go\ngo fetchPrices(ids)   // l'appelant continue tout de suite\n```\n\nL'appel retourne immédiatement ; la fonction s'exécute à côté. Ses **valeurs de retour sont perdues** : pour récupérer un résultat, il faudra un channel (leçon suivante). Et `main` est lui-même une goroutine : **quand `main` se termine, le programme s'arrête**, même si d'autres goroutines n'ont pas fini.\n\n### Envelopper la logique dans une fonction anonyme\n\nGo n'a pas de « fonctions colorées » (async/await) : la fonction que tu lances est une fonction normale, et c'est à l'appelant de décider si elle tourne dans une goroutine. L'idiome est donc une **fonction anonyme** qui enveloppe l'appel :\n\n```go\ngo func() {\n    result := compute(input)\n    results <- result\n}()\n```\n\nGarde la **logique métier** dans des fonctions ordinaires, testables sans concurrence ; la goroutine n'est que la colle autour.\n\n### Les paramètres\n\nUne fonction anonyme lancée avec `go` peut **capturer** des variables de son contexte, mais depuis Go 1.22 chaque itération d'une boucle `for` a **sa propre copie** de la variable de boucle : le piège classique (toutes les goroutines voient la dernière valeur) a disparu pour le code récent. Dans du code plus ancien, on passait la valeur en paramètre : `go func(v int) { ... }(v)`. Passer en paramètre reste la façon la plus lisible de montrer ce que la goroutine utilise.\n\n## Le planificateur : G, M, P\n\nLe runtime orchestre trois notions :\n\n- **G** : une goroutine ;\n- **M** : un thread du système ;\n- **P** : un processeur logique, qui porte une **file locale** de goroutines prêtes et un emplacement `runnext` pour la dernière créée. Un M doit détenir un P pour exécuter du code Go.\n\nLe nombre de P est `GOMAXPROCS` (par défaut, le nombre de cœurs) : c'est le nombre maximal de goroutines qui s'exécutent **vraiment en parallèle**. Un P prend d'abord la goroutine dans `runnext`, puis dans sa file locale, puis dans la **file globale**, et s'il n'a rien, il **vole** la moitié de la file d'un autre P. Une goroutine qui tourne trop longtemps est **préemptée** et renvoyée en file globale ; une goroutine **bloquée** (réseau, channel) est garée hors de tout P et réveillée plus tard. Le réseau est géré par un *network poller* qui évite de bloquer un thread par connexion.\n\n::visual{id=\"go-ch10-goroutine-scheduler\"}\n\nTu n'as presque jamais à régler cela. Mais ce modèle explique trois choses : pourquoi lancer beaucoup de goroutines est bon marché, pourquoi une goroutine bloquée ne gaspille pas de cœur, et pourquoi l'**ordre d'exécution n'est pas garanti**.\n\n## Pièges fréquents\n\n- **Compter sur l'ordre d'exécution** : rien ne garantit quelle goroutine tourne la première.\n- **Oublier d'attendre** : `main` se termine et emporte les goroutines en cours, sans erreur.\n- **Perdre le résultat** : une goroutine ne retourne rien ; utilise un channel ou une variable synchronisée.\n- **Écrire dans une même variable depuis plusieurs goroutines** : c'est une course de données (leçon sur les mutex).\n\n## À retenir\n\n- Une goroutine = une fonction concurrente, légère, planifiée par le runtime ; `go f()` ne bloque pas.\n- `main` terminé = programme terminé.\n- Enveloppe la logique métier dans une fonction anonyme ; garde-la testable séparément.\n- G, M, P : les goroutines prêtes attendent dans les files des P ; GOMAXPROCS borne le parallélisme réel ; le vol de travail équilibre la charge.\n",
+   "body": "\n## Pourquoi c'est important\n\nLes goroutines sont l'idée qui rend Go agréable pour les serveurs : on en lance des milliers sans y penser. Pour s'en servir sans surprise, il faut comprendre **ce qu'elle sont** (et ne sont pas) et **comment le runtime les fait tourner**.\n\n## Processus, thread, goroutine\n\n- Un **processus** est un programme en cours d'exécution, avec sa mémoire propre.\n- Un processus contient un ou plusieurs **threads** : des unités d'exécution du système d'exploitation, qui partagent la mémoire du processus. L'OS décide quand chacun tourne sur un cœur.\n- Une **goroutine** est une unité d'exécution gérée par le **runtime de Go**, pas par l'OS. Plusieurs goroutines tournent au-dessus d'un petit nombre de threads.\n\nPourquoi c'est plus léger qu'un thread ? Une goroutine démarre avec une **petite pile** qui grandit à la demande (quelques kilo-octets, contre de l'ordre du mégaoctet pour un thread), sa **création** est très rapide, et le **changement de contexte** entre goroutines se fait dans le runtime, sans passer par le noyau. Résultat : lancer 100 000 goroutines est réaliste ; lancer 100 000 threads ne l'est pas.\n\n## Lancer une goroutine : `go`\n\nIl suffit de faire précéder un appel de fonction du mot-clé `go` :\n\n```go\ngo fetchPrices(ids)   // l'appelant continue tout de suite\n```\n\nL'appel retourne immédiatement ; la fonction s'exécute à côté. Ses **valeurs de retour sont perdues** : pour récupérer un résultat, il faudra un channel (leçon suivante). Et `main` est lui-même une goroutine : **quand `main` se termine, le programme s'arrête**, même si d'autres goroutines n'ont pas fini.\n\n::checkpoint{id=\"c1\"}\n\n\n### Envelopper la logique dans une fonction anonyme\n\nGo n'a pas de « fonctions colorées » (async/await) : la fonction que tu lances est une fonction normale, et c'est à l'appelant de décider si elle tourne dans une goroutine. L'idiome est donc une **fonction anonyme** qui enveloppe l'appel :\n\n```go\ngo func() {\n    result := compute(input)\n    results <- result\n}()\n```\n\nGarde la **logique métier** dans des fonctions ordinaires, testables sans concurrence ; la goroutine n'est que la colle autour.\n\n### Les paramètres\n\nUne fonction anonyme lancée avec `go` peut **capturer** des variables de son contexte, mais depuis Go 1.22 chaque itération d'une boucle `for` a **sa propre copie** de la variable de boucle : le piège classique (toutes les goroutines voient la dernière valeur) a disparu pour le code récent. Dans du code plus ancien, on passait la valeur en paramètre : `go func(v int) { ... }(v)`. Passer en paramètre reste la façon la plus lisible de montrer ce que la goroutine utilise.\n\n::checkpoint{id=\"c2\"}\n\n\n## Le planificateur : G, M, P\n\nLe runtime orchestre trois notions :\n\n- **G** : une goroutine ;\n- **M** : un thread du système ;\n- **P** : un processeur logique, qui porte une **file locale** de goroutines prêtes et un emplacement `runnext` pour la dernière créée. Un M doit détenir un P pour exécuter du code Go.\n\nLe nombre de P est `GOMAXPROCS` (par défaut, le nombre de cœurs) : c'est le nombre maximal de goroutines qui s'exécutent **vraiment en parallèle**. Un P prend d'abord la goroutine dans `runnext`, puis dans sa file locale, puis dans la **file globale**, et s'il n'a rien, il **vole** la moitié de la file d'un autre P. Une goroutine qui tourne trop longtemps est **préemptée** et renvoyée en file globale ; une goroutine **bloquée** (réseau, channel) est garée hors de tout P et réveillée plus tard. Le réseau est géré par un *network poller* qui évite de bloquer un thread par connexion.\n\n::visual{id=\"go-ch10-goroutine-scheduler\"}\n\nTu n'as presque jamais à régler cela. Mais ce modèle explique trois choses : pourquoi lancer beaucoup de goroutines est bon marché, pourquoi une goroutine bloquée ne gaspille pas de cœur, et pourquoi l'**ordre d'exécution n'est pas garanti**.\n\n::checkpoint{id=\"c3\"}\n\n\n> **Sous le capot :** une goroutine démarre avec une pile de 2 048 octets (`stackMin = 2048` dans `runtime/stack.go`), copiée dans un bloc deux fois plus grand quand elle déborde. Depuis Go 1.19, le runtime ajuste même cette taille de départ : à chaque cycle du GC, il mesure la taille moyenne des piles et s'en sert pour les nouvelles goroutines (réglage `GODEBUG=adaptivestackstart`, actif par défaut). Le nombre de P vaut `runtime.GOMAXPROCS(0)` : par défaut le nombre de cœurs, et depuis Go 1.25 il tient compte de la limite CPU d'un conteneur Linux. Mesuré dans le bac à sable : 8 sur la machine, mais 2 dans un conteneur lancé avec `docker run --cpus=2`.\n\n\n> **Si tu viens de Java/Groovy.** Une goroutine ressemble à un thread virtuel de Java 21 (`Thread.ofVirtual().start(...)`) : légère, planifiée par le runtime sur quelques threads de l'OS. Mais il n'y a ni objet `Thread`, ni identifiant, ni `join()`, ni valeur de retour : on communique par channel. Et une goroutine ne peut pas être interrompue de l'extérieur (pas de `Thread.interrupt()`) : elle doit s'arrêter d'elle-même, ce que la leçon 5 montre comment organiser.\n\n\n## Pièges fréquents\n\n- **Compter sur l'ordre d'exécution** : rien ne garantit quelle goroutine tourne la première.\n- **Oublier d'attendre** : `main` se termine et emporte les goroutines en cours, sans erreur.\n- **Perdre le résultat** : une goroutine ne retourne rien ; utilise un channel ou une variable synchronisée.\n- **Écrire dans une même variable depuis plusieurs goroutines** : c'est une course de données (leçon sur les mutex).\n\n## À retenir\n\n- Une goroutine = une fonction concurrente, légère, planifiée par le runtime ; `go f()` ne bloque pas.\n- `main` terminé = programme terminé.\n- Enveloppe la logique métier dans une fonction anonyme ; garde-la testable séparément.\n- G, M, P : les goroutines prêtes attendent dans les files des P ; GOMAXPROCS borne le parallélisme réel ; le vol de travail équilibre la charge.\n\n## Pour aller plus loin\n\n- [Scheduling In Go : Go Scheduler](https://www.ardanlabs.com/blog/2018/08/scheduling-in-go-part2.html) (Ardan Labs) : G, M et P en détail, avec schémas.\n- [Go by Example : Goroutines](https://gobyexample.com/goroutines) : l'exemple minimal.\n",
    "cards_rated": 0,
    "chapter": {
     "course_id": "go",
     "id": "go-ch10",
     "title": "Concurrence"
    },
-   "checkpoints": [],
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "Toujours les deux lignes",
+      "« main se termine », et la goroutine n'a souvent pas le temps de s'exécuter : quand main retourne, le programme s'arrête sans l'attendre",
+      "Une erreur : une goroutine doit être attendue",
+      "Toujours « dans la goroutine » en premier"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "`func main() { go fmt.Println(\"dans la goroutine\"); fmt.Println(\"main se termine\") }`. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "3, 3 et 3",
+      "0, 1 et 2, dans un ordre quelconque : les arguments sont évalués au moment de l'instruction go",
+      "0, 1 et 2, dans cet ordre",
+      "Des valeurs imprévisibles"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "`for i := 0; i < 3; i++ { go process(i) }` : quelles valeurs reçoit process ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Il bloque tout le programme",
+      "Il détache le thread (M) bloqué de son processeur logique (P) et confie ce P à un autre thread, pour que les autres goroutines continuent",
+      "Il tue la goroutine",
+      "Il crée un nouveau processus"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Une goroutine fait un appel système bloquant (lecture de fichier). Que fait le planificateur ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
    "completed": false,
    "concepts": [
     {
@@ -29377,8 +29469,8 @@
    "reading": null,
    "requirement": {
     "done": 0,
-    "kind": "quiz",
-    "total": 9
+    "kind": "checkpoints",
+    "total": 3
    },
    "source": {
     "chapter": 12,
@@ -29403,14 +29495,50 @@
  },
  {
   "body": {
-   "body": "\n## Pourquoi c'est important\n\nDes goroutines qui travaillent chacune dans leur coin ne servent à rien : il faut qu'elles **échangent des résultats** et **se synchronisent**. Go propose pour cela les **channels**, avec un principe directeur : *ne communique pas en partageant la mémoire, partage la mémoire en communiquant*.\n\n## Créer et utiliser un channel\n\nUn channel est un conduit **typé**. On le crée avec `make` :\n\n```go\nch := make(chan int)\n```\n\nL'opérateur `<-` envoie ou reçoit selon le côté où il se trouve :\n\n```go\nch <- 42      // envoyer 42 sur ch\nv := <-ch     // recevoir une valeur de ch\n<-ch          // recevoir et ignorer\n```\n\nChaque valeur envoyée n'est lue que **par une seule goroutine** : si plusieurs lisent le même channel, elles se partagent les valeurs. Un channel est un **type référence** (comme les maps et les slices) : le passer à une fonction ne le copie pas, les deux côtés voient le même conduit. Sa **valeur zéro est `nil`**.\n\n### Les directions\n\nUn paramètre peut restreindre l'usage :\n\n```go\nfunc producer(out chan<- int) { out <- 1 }   // écriture seule\nfunc consumer(in <-chan int)  { <-in }       // lecture seule\n```\n\nC'est de la documentation que le compilateur vérifie : un `consumer` ne pourra pas envoyer, un `producer` ne pourra pas lire. Une fonction qui **renvoie** un channel doit en général renvoyer `<-chan T`, pour que l'appelant ne puisse que lire.\n\n## Sans tampon : le rendez-vous\n\nPar défaut, un channel est **sans tampon** (capacité 0). Un envoi **bloque** jusqu'à ce qu'une autre goroutine reçoive, et une réception **bloque** jusqu'à ce qu'une autre envoie. Les deux se terminent **ensemble** : c'est un rendez-vous. Ce n'est pas seulement un transfert de valeur, c'est une **synchronisation**.\n\n::visual{id=\"go-ch10-unbuffered-rendezvous\"}\n\n## Avec tampon : une file d'attente\n\n`make(chan int, 3)` crée un channel **tamponné** de capacité 3 : on peut y déposer 3 valeurs sans qu'aucun récepteur soit là. L'envoi ne bloque que si le tampon est **plein** ; la réception ne bloque que s'il est **vide**. `len(ch)` donne le nombre de valeurs en attente, `cap(ch)` la capacité. Les valeurs sortent dans l'ordre d'entrée.\n\n::visual{id=\"go-ch10-buffered-queue\"}\n\nUn tampon découple le rythme de l'émetteur de celui du récepteur, jusqu'à une limite. Quand il est plein, l'émetteur ralentit : c'est de la **contre-pression** naturelle.\n\n## Fermer un channel\n\n`close(ch)` signale qu'**aucune valeur ne sera plus envoyée**. Règles à retenir :\n\n- c'est **l'écrivain** qui ferme, jamais le lecteur ;\n- on ferme **une seule fois** : refermer provoque un `panic` ;\n- **lire un channel fermé** est toujours permis : on reçoit d'abord les valeurs restantes du tampon, puis la **valeur zéro** à l'infini ;\n- pour distinguer « zéro envoyé » de « channel fermé », on utilise l'idiome *comma ok* : `v, ok := <-ch`, où `ok` vaut `false` si le channel est fermé et vide ;\n- `for v := range ch` lit jusqu'à la fermeture, puis sort de la boucle : c'est la façon courante de consommer un flux.\n\nFermer n'est pas obligatoire pour libérer la mémoire (le ramasse-miettes s'en charge) : on ferme pour **prévenir les lecteurs** qu'il n'y aura plus rien. Un channel fermé sert aussi de signal de diffusion : tous les lecteurs bloqués sont réveillés d'un coup.\n\n## Le tableau des comportements\n\nSelon l'état d'un channel, lire, écrire et fermer se comportent différemment : bloquer, réussir ou paniquer. C'est la table à connaître par cœur.\n\n::visual{id=\"go-ch10-channel-states\"}\n\nEn résumé : **lire un channel fermé est sûr, écrire dedans ne l'est jamais**, et un channel `nil` bloque pour toujours en lecture comme en écriture (ce qui devient utile dans un `select`, voir la leçon suivante).\n\n## Pièges fréquents\n\n- **Fermer côté lecteur**, ou fermer deux fois : `panic`.\n- **Écrire sur un channel fermé** : `panic`.\n- **Oublier de fermer** un channel parcouru par `range` : la boucle bloque pour toujours.\n- **Utiliser un channel `nil`** par oubli du `make` : toute lecture ou écriture bloque sans fin.\n- **Ajouter un tampon pour « réparer » un blocage** sans comprendre la cause : le problème revient quand le tampon se remplit.\n\n## À retenir\n\n- `make(chan T)` : rendez-vous synchrone ; `make(chan T, n)` : file d'attente de taille n.\n- `<-chan T` et `chan<- T` restreignent l'usage ; l'écrivain ferme, une seule fois.\n- Lire un channel fermé : valeurs restantes puis zéro (`ok == false`) ; écrire ou refermer : panic.\n- `range` sur un channel s'arrête à la fermeture ; `nil` bloque pour toujours.\n",
+   "body": "\n## Pourquoi c'est important\n\nDes goroutines qui travaillent chacune dans leur coin ne servent à rien : il faut qu'elles **échangent des résultats** et **se synchronisent**. Go propose pour cela les **channels**, avec un principe directeur : *ne communique pas en partageant la mémoire, partage la mémoire en communiquant*.\n\n## Créer et utiliser un channel\n\nUn channel est un conduit **typé**. On le crée avec `make` :\n\n```go\nch := make(chan int)\n```\n\nL'opérateur `<-` envoie ou reçoit selon le côté où il se trouve :\n\n```go\nch <- 42      // envoyer 42 sur ch\nv := <-ch     // recevoir une valeur de ch\n<-ch          // recevoir et ignorer\n```\n\nChaque valeur envoyée n'est lue que **par une seule goroutine** : si plusieurs lisent le même channel, elles se partagent les valeurs. Un channel est un **type référence** (comme les maps et les slices) : le passer à une fonction ne le copie pas, les deux côtés voient le même conduit. Sa **valeur zéro est `nil`**.\n\n### Les directions\n\nUn paramètre peut restreindre l'usage :\n\n```go\nfunc producer(out chan<- int) { out <- 1 }   // écriture seule\nfunc consumer(in <-chan int)  { <-in }       // lecture seule\n```\n\nC'est de la documentation que le compilateur vérifie : un `consumer` ne pourra pas envoyer, un `producer` ne pourra pas lire. Une fonction qui **renvoie** un channel doit en général renvoyer `<-chan T`, pour que l'appelant ne puisse que lire.\n\n## Sans tampon : le rendez-vous\n\nPar défaut, un channel est **sans tampon** (capacité 0). Un envoi **bloque** jusqu'à ce qu'une autre goroutine reçoive, et une réception **bloque** jusqu'à ce qu'une autre envoie. Les deux se terminent **ensemble** : c'est un rendez-vous. Ce n'est pas seulement un transfert de valeur, c'est une **synchronisation**.\n\n::visual{id=\"go-ch10-unbuffered-rendezvous\"}\n\n::checkpoint{id=\"c1\"}\n\n\n## Avec tampon : une file d'attente\n\n`make(chan int, 3)` crée un channel **tamponné** de capacité 3 : on peut y déposer 3 valeurs sans qu'aucun récepteur soit là. L'envoi ne bloque que si le tampon est **plein** ; la réception ne bloque que s'il est **vide**. `len(ch)` donne le nombre de valeurs en attente, `cap(ch)` la capacité. Les valeurs sortent dans l'ordre d'entrée.\n\n::visual{id=\"go-ch10-buffered-queue\"}\n\nUn tampon découple le rythme de l'émetteur de celui du récepteur, jusqu'à une limite. Quand il est plein, l'émetteur ralentit : c'est de la **contre-pression** naturelle.\n\n::checkpoint{id=\"c2\"}\n\n\n## Fermer un channel\n\n`close(ch)` signale qu'**aucune valeur ne sera plus envoyée**. Règles à retenir :\n\n- c'est **l'écrivain** qui ferme, jamais le lecteur ;\n- on ferme **une seule fois** : refermer provoque un `panic` ;\n- **lire un channel fermé** est toujours permis : on reçoit d'abord les valeurs restantes du tampon, puis la **valeur zéro** à l'infini ;\n- pour distinguer « zéro envoyé » de « channel fermé », on utilise l'idiome *comma ok* : `v, ok := <-ch`, où `ok` vaut `false` si le channel est fermé et vide ;\n- `for v := range ch` lit jusqu'à la fermeture, puis sort de la boucle : c'est la façon courante de consommer un flux.\n\nFermer n'est pas obligatoire pour libérer la mémoire (le ramasse-miettes s'en charge) : on ferme pour **prévenir les lecteurs** qu'il n'y aura plus rien. Un channel fermé sert aussi de signal de diffusion : tous les lecteurs bloqués sont réveillés d'un coup.\n\n::checkpoint{id=\"c3\"}\n\n\n## Le tableau des comportements\n\nSelon l'état d'un channel, lire, écrire et fermer se comportent différemment : bloquer, réussir ou paniquer. C'est la table à connaître par cœur.\n\n::visual{id=\"go-ch10-channel-states\"}\n\nEn résumé : **lire un channel fermé est sûr, écrire dedans ne l'est jamais**, et un channel `nil` bloque pour toujours en lecture comme en écriture (ce qui devient utile dans un `select`, voir la leçon suivante).\n\n> **Sous le capot :** `make(chan T, n)` alloue sur le tas une struct `hchan` (`runtime/chan.go`) : un **tampon circulaire** (`buf`, avec `dataqsiz` cases, `qcount` occupées, et les index `sendx`/`recvx`), deux **files d'attente** de goroutines bloquées (`recvq` et `sendq`), un indicateur `closed`, et un **verrou** qui protège le tout. Un channel est donc une file protégée par un mutex, avec une astuce : quand un récepteur attend déjà, l'émetteur copie la valeur **directement** dans la pile du récepteur et le réveille, sans passer par le tampon. La variable de type `chan` ne contient qu'un pointeur vers ce `hchan`, d'où son comportement de type référence.\n\n\n> **Si tu viens de Java/Groovy.** Un channel ressemble à une `BlockingQueue` : `make(chan T)` se comporte comme une `SynchronousQueue`, `make(chan T, n)` comme une `ArrayBlockingQueue(n)`. Mais il est intégré au langage (`<-`, `range`, `select`), et il se **ferme** : `close` dit aux lecteurs qu'il n'y aura plus rien, ce qu'une `BlockingQueue` ne sait pas exprimer sans valeur spéciale (*poison pill*).\n\n\n## Pièges fréquents\n\n- **Fermer côté lecteur**, ou fermer deux fois : `panic`.\n- **Écrire sur un channel fermé** : `panic`.\n- **Oublier de fermer** un channel parcouru par `range` : la boucle bloque pour toujours.\n- **Utiliser un channel `nil`** par oubli du `make` : toute lecture ou écriture bloque sans fin.\n- **Ajouter un tampon pour « réparer » un blocage** sans comprendre la cause : le problème revient quand le tampon se remplit.\n\n## À retenir\n\n- `make(chan T)` : rendez-vous synchrone ; `make(chan T, n)` : file d'attente de taille n.\n- `<-chan T` et `chan<- T` restreignent l'usage ; l'écrivain ferme, une seule fois.\n- Lire un channel fermé : valeurs restantes puis zéro (`ok == false`) ; écrire ou refermer : panic.\n- `range` sur un channel s'arrête à la fermeture ; `nil` bloque pour toujours.\n\n## Pour aller plus loin\n\n- [Go by Example : Channels](https://gobyexample.com/channels), [Channel Buffering](https://gobyexample.com/channel-buffering) et [Closing Channels](https://gobyexample.com/closing-channels).\n- [Effective Go : Channels](https://go.dev/doc/effective_go#channels) : les idiomes de l'équipe Go.\n",
    "cards_rated": 0,
    "chapter": {
     "course_id": "go",
     "id": "go-ch10",
     "title": "Concurrence"
    },
-   "checkpoints": [],
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "Affiche 1",
+      "fatal error: all goroutines are asleep - deadlock! : l'envoi sur un channel sans tampon attend un récepteur qui n'arrivera jamais",
+      "Affiche 0",
+      "Erreur de compilation"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Dans `main`, sans autre goroutine : `ch := make(chan int); ch <- 1; fmt.Println(<-ch)`. Que se passe-t-il ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "ch := make(chan int, 2)\nch <- 1\nch <- 2\nfmt.Println(len(ch), cap(ch))\nfmt.Println(<-ch, <-ch)\n",
+     "id": "c2",
+     "prompt": "Un channel avec un tampon de deux places. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "ch := make(chan int, 3)\nch <- 1\nch <- 2\nclose(ch)\nfor v := range ch {\n\tfmt.Print(v, \" \")\n}\nv, ok := <-ch\nfmt.Println(v, ok)\n",
+     "id": "c3",
+     "prompt": "Lire un channel fermé, avec range puis directement. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    }
+   ],
    "completed": false,
    "concepts": [
     {
@@ -29545,8 +29673,8 @@
    "reading": null,
    "requirement": {
     "done": 0,
-    "kind": "quiz",
-    "total": 9
+    "kind": "checkpoints",
+    "total": 3
    },
    "source": {
     "chapter": 12,
@@ -29589,14 +29717,50 @@
  },
  {
   "body": {
-   "body": "\n## Pourquoi c'est important\n\nUn `<-ch` simple attend **un** channel. Dans un vrai programme, une goroutine doit souvent attendre **plusieurs choses** : une valeur, un signal d'arrêt, un délai d'expiration. Sans `select`, elle devrait choisir un channel et ignorer les autres, au risque de bloquer. `select` est l'autre pilier de la concurrence en Go, avec les channels.\n\n## La syntaxe\n\n`select` ressemble à un `switch`, mais chaque `case` est une **opération sur un channel** :\n\n```go\nselect {\ncase v := <-ch1:\n    fmt.Println(\"ch1 :\", v)\ncase ch2 <- 42:\n    fmt.Println(\"42 envoyé sur ch2\")\ncase <-time.After(time.Second):\n    fmt.Println(\"rien depuis une seconde\")\n}\n```\n\nIl **bloque** jusqu'à ce qu'**une** des opérations puisse avoir lieu, exécute cette case et ressort. Il s'applique aux lectures comme aux envois.\n\n## Plusieurs cases prêtes : le hasard\n\nSi plusieurs cases sont prêtes en même temps, Go en choisit **une au hasard**. Ce n'est pas un défaut : c'est ce qui empêche une case d'être systématiquement servie avant les autres (la **famine**). Conséquence pratique : **l'ordre d'écriture des cases ne compte pas** et ne donne aucune priorité.\n\n::visual{id=\"go-ch10-select-random\"}\n\n## select et deadlock\n\nUn deadlock (« interblocage ») apparaît quand plus aucune goroutine ne peut avancer. Le cas le plus simple : `main` envoie sur un channel sans tampon que personne ne lit. Un cas plus sournois : deux goroutines, chacune attendant une valeur que **l'autre** doit envoyer **après** avoir lu.\n\nQuand **toutes** les goroutines sont endormies, le runtime Go le détecte et arrête le programme avec :\n\n```\nfatal error: all goroutines are asleep - deadlock!\n```\n\nDeux précisions importantes :\n\n- si **une seule** goroutine peut encore tourner (un serveur HTTP, un `time.Ticker`), le runtime ne dit **rien** et les goroutines bloquées le restent en silence ;\n- `select` aide à éviter l'**ordre d'attente** qui provoque un deadlock : au lieu de lire d'abord `a` puis `b`, on lit celui qui arrive en premier.\n\n::visual{id=\"go-ch10-deadlock\"}\n\n## default : ne jamais bloquer\n\nUne case `default` s'exécute **immédiatement** si aucune autre n'est prête. Elle transforme `select` en test **non bloquant** : « y a-t-il une valeur ? sinon je continue ».\n\n```go\nselect {\ncase v := <-ch:\n    use(v)\ndefault:\n    // rien de prêt\n}\n```\n\nAttention à `default` dans une boucle `for` : la boucle tourne alors **sans jamais dormir**, et consomme un cœur à 100 %. Utilise-le pour un essai ponctuel, pas pour attendre.\n\n## for-select\n\nL'idiome le plus fréquent est un `for` autour d'un `select`, pour traiter plusieurs sources jusqu'à une **condition d'arrêt** :\n\n```go\nfor {\n    select {\n    case v, ok := <-in:\n        if !ok {\n            return          // la source est épuisée\n        }\n        process(v)\n    case <-done:\n        return              // on nous demande de nous arrêter\n    }\n}\n```\n\nUne case de sortie (un channel `done`, un `ctx.Done()`) est indispensable : sans elle, la goroutine ne peut jamais s'arrêter (fuite, voir la leçon suivante).\n\n## Désactiver une case avec un channel nil\n\nUn channel `nil` **n'est jamais prêt** : une lecture ou une écriture dessus bloque pour toujours. Dans un `select`, la case correspondante est donc ignorée. On s'en sert pour **désactiver** une case une fois sa source terminée :\n\n```go\nfor in1 != nil || in2 != nil {\n    select {\n    case v, ok := <-in1:\n        if !ok { in1 = nil; continue }   // fini : cette case ne sera plus jamais choisie\n        out = append(out, v)\n    case v, ok := <-in2:\n        if !ok { in2 = nil; continue }\n        out = append(out, v)\n    }\n}\n```\n\nSans cette astuce, un channel fermé serait relu en boucle (il est toujours « prêt » et renvoie la valeur zéro).\n\n## Pièges fréquents\n\n- **Croire que l'ordre des cases donne une priorité** : le choix est aléatoire.\n- **`default` dans un `for`** : boucle active à 100 % CPU.\n- **Relire un channel fermé** dans un for-select : valeurs zéro à l'infini ; teste `ok` et mets le channel à nil.\n- **Oublier la case de sortie** : la goroutine ne peut plus s'arrêter.\n- **Compter sur la détection de deadlock** : elle ne marche que si toutes les goroutines sont bloquées.\n\n## À retenir\n\n- `select` exécute la première case prête, au hasard si plusieurs ; il bloque s'il n'y en a aucune.\n- `default` le rend non bloquant ; jamais en boucle serrée.\n- for-select + case de sortie : l'idiome standard ; channel nil : désactive une case.\n- Deadlock : toutes les goroutines endormies ; détecté par le runtime seulement dans ce cas.\n",
+   "body": "\n## Pourquoi c'est important\n\nUn `<-ch` simple attend **un** channel. Dans un vrai programme, une goroutine doit souvent attendre **plusieurs choses** : une valeur, un signal d'arrêt, un délai d'expiration. Sans `select`, elle devrait choisir un channel et ignorer les autres, au risque de bloquer. `select` est l'autre pilier de la concurrence en Go, avec les channels.\n\n## La syntaxe\n\n`select` ressemble à un `switch`, mais chaque `case` est une **opération sur un channel** :\n\n```go\nselect {\ncase v := <-ch1:\n    fmt.Println(\"ch1 :\", v)\ncase ch2 <- 42:\n    fmt.Println(\"42 envoyé sur ch2\")\ncase <-time.After(time.Second):\n    fmt.Println(\"rien depuis une seconde\")\n}\n```\n\nIl **bloque** jusqu'à ce qu'**une** des opérations puisse avoir lieu, exécute cette case et ressort. Il s'applique aux lectures comme aux envois.\n\n## Plusieurs cases prêtes : le hasard\n\nSi plusieurs cases sont prêtes en même temps, Go en choisit **une au hasard**. Ce n'est pas un défaut : c'est ce qui empêche une case d'être systématiquement servie avant les autres (la **famine**). Conséquence pratique : **l'ordre d'écriture des cases ne compte pas** et ne donne aucune priorité.\n\n::visual{id=\"go-ch10-select-random\"}\n\n::checkpoint{id=\"c1\"}\n\n\n## select et deadlock\n\nUn deadlock (« interblocage ») apparaît quand plus aucune goroutine ne peut avancer. Le cas le plus simple : `main` envoie sur un channel sans tampon que personne ne lit. Un cas plus sournois : deux goroutines, chacune attendant une valeur que **l'autre** doit envoyer **après** avoir lu.\n\nQuand **toutes** les goroutines sont endormies, le runtime Go le détecte et arrête le programme avec :\n\n```\nfatal error: all goroutines are asleep - deadlock!\n```\n\nDeux précisions importantes :\n\n- si **une seule** goroutine peut encore tourner (un serveur HTTP, un `time.Ticker`), le runtime ne dit **rien** et les goroutines bloquées le restent en silence ;\n- `select` aide à éviter l'**ordre d'attente** qui provoque un deadlock : au lieu de lire d'abord `a` puis `b`, on lit celui qui arrive en premier.\n\n::visual{id=\"go-ch10-deadlock\"}\n\n## default : ne jamais bloquer\n\nUne case `default` s'exécute **immédiatement** si aucune autre n'est prête. Elle transforme `select` en test **non bloquant** : « y a-t-il une valeur ? sinon je continue ».\n\n```go\nselect {\ncase v := <-ch:\n    use(v)\ndefault:\n    // rien de prêt\n}\n```\n\nAttention à `default` dans une boucle `for` : la boucle tourne alors **sans jamais dormir**, et consomme un cœur à 100 %. Utilise-le pour un essai ponctuel, pas pour attendre.\n\n::checkpoint{id=\"c2\"}\n\n\n## for-select\n\nL'idiome le plus fréquent est un `for` autour d'un `select`, pour traiter plusieurs sources jusqu'à une **condition d'arrêt** :\n\n```go\nfor {\n    select {\n    case v, ok := <-in:\n        if !ok {\n            return          // la source est épuisée\n        }\n        process(v)\n    case <-done:\n        return              // on nous demande de nous arrêter\n    }\n}\n```\n\nUne case de sortie (un channel `done`, un `ctx.Done()`) est indispensable : sans elle, la goroutine ne peut jamais s'arrêter (fuite, voir la leçon suivante).\n\n## Désactiver une case avec un channel nil\n\nUn channel `nil` **n'est jamais prêt** : une lecture ou une écriture dessus bloque pour toujours. Dans un `select`, la case correspondante est donc ignorée. On s'en sert pour **désactiver** une case une fois sa source terminée :\n\n```go\nfor in1 != nil || in2 != nil {\n    select {\n    case v, ok := <-in1:\n        if !ok { in1 = nil; continue }   // fini : cette case ne sera plus jamais choisie\n        out = append(out, v)\n    case v, ok := <-in2:\n        if !ok { in2 = nil; continue }\n        out = append(out, v)\n    }\n}\n```\n\nSans cette astuce, un channel fermé serait relu en boucle (il est toujours « prêt » et renvoie la valeur zéro).\n\n::checkpoint{id=\"c3\"}\n\n\n> **Sous le capot :** `select` est compilé en un appel à `runtime.selectgo` (`runtime/select.go`). La fonction mélange d'abord l'ordre des cases avec un tirage aléatoire (`j := cheaprandn(uint32(norder + 1))`, un mélange de Fisher-Yates), puis verrouille tous les channels concernés dans l'ordre de leurs **adresses**, pour que deux `select` concurrents ne s'interbloquent jamais. Elle parcourt ensuite les cases dans l'ordre mélangé et prend la première prête ; si aucune ne l'est et qu'il n'y a pas de `default`, la goroutine s'inscrit dans la file d'attente de chaque channel et s'endort. Un `select` avec une seule case et un `default` est même réécrit par le compilateur en simple tentative non bloquante, sans passer par `selectgo`.\n\n\n> **Si tu viens de Java/Groovy.** Java n'a pas d'équivalent direct de `select` : il faudrait combiner `CompletableFuture.anyOf`, des `poll(timeout)` sur plusieurs files, ou un `Selector` NIO pour les sockets. C'est ce qui rend les channels Go si pratiques : attendre plusieurs sources à la fois, avec un délai, ou sans jamais bloquer.\n\n\n## Pièges fréquents\n\n- **Croire que l'ordre des cases donne une priorité** : le choix est aléatoire.\n- **`default` dans un `for`** : boucle active à 100 % CPU.\n- **Relire un channel fermé** dans un for-select : valeurs zéro à l'infini ; teste `ok` et mets le channel à nil.\n- **Oublier la case de sortie** : la goroutine ne peut plus s'arrêter.\n- **Compter sur la détection de deadlock** : elle ne marche que si toutes les goroutines sont bloquées.\n\n## À retenir\n\n- `select` exécute la première case prête, au hasard si plusieurs ; il bloque s'il n'y en a aucune.\n- `default` le rend non bloquant ; jamais en boucle serrée.\n- for-select + case de sortie : l'idiome standard ; channel nil : désactive une case.\n- Deadlock : toutes les goroutines endormies ; détecté par le runtime seulement dans ce cas.\n\n## Pour aller plus loin\n\n- [Go by Example : Select](https://gobyexample.com/select) et [Non-Blocking Channel Operations](https://gobyexample.com/non-blocking-channel-operations).\n",
    "cards_rated": 0,
    "chapter": {
     "course_id": "go",
     "id": "go-ch10",
     "title": "Concurrence"
    },
-   "checkpoints": [],
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "Toujours, car elle est écrite en premier",
+      "Environ la moitié des fois : select choisit au hasard parmi les cases prêtes",
+      "Jamais",
+      "Cela dépend de la vitesse du processeur"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Deux cases d'un select sont prêtes en même temps, et le programme boucle un million de fois. Combien de fois la première case est-elle choisie ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "ch := make(chan string, 1)\nch <- \"prêt\"\nfor i := 0; i < 2; i++ {\n\tselect {\n\tcase v := <-ch:\n\t\tfmt.Println(\"reçu\", v)\n\tdefault:\n\t\tfmt.Println(\"rien\")\n\t}\n}\n",
+     "id": "c2",
+     "prompt": "Deux select avec default, sur un channel qui contient une valeur. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "a := make(chan int, 2)\nb := make(chan int, 1)\na <- 1\na <- 2\nclose(a)\nb <- 10\nclose(b)\nsum := 0\nfor a != nil || b != nil {\n\tselect {\n\tcase v, ok := <-a:\n\t\tif !ok {\n\t\t\ta = nil\n\t\t\tcontinue\n\t\t}\n\t\tsum += v\n\tcase v, ok := <-b:\n\t\tif !ok {\n\t\t\tb = nil\n\t\t\tcontinue\n\t\t}\n\t\tsum += v\n\t}\n}\nfmt.Println(sum)\n",
+     "id": "c3",
+     "prompt": "Lire deux channels jusqu'à leur fermeture, en désactivant chacun avec nil. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    }
+   ],
    "completed": false,
    "concepts": [
     {
@@ -29717,8 +29881,8 @@
    "reading": null,
    "requirement": {
     "done": 0,
-    "kind": "quiz",
-    "total": 9
+    "kind": "checkpoints",
+    "total": 3
    },
    "source": {
     "chapter": 12,
@@ -29752,14 +29916,55 @@
  },
  {
   "body": {
-   "body": "\n## Pourquoi c'est important\n\nLes outils (goroutines, channels, select) sont simples ; les **erreurs** viennent de la façon de les assembler. Cette leçon rassemble les habitudes qui séparent un programme concurrent fiable d'un programme qui fuit, se bloque ou s'effondre sous la charge.\n\n## Garde la concurrence hors de ton API\n\nLa concurrence est un **détail d'implémentation**. Une fonction publique qui expose des channels ou demande à l'appelant de prendre un mutex lui impose de connaître ses règles internes. Préfère une API **synchrone** qui renvoie un résultat, et gère la concurrence **à l'intérieur**.\n\n```go\n// Plutôt que : func Fetch(ids []int) <-chan Result   (l'appelant doit lire, fermer, gérer les erreurs)\nfunc Fetch(ctx context.Context, ids []int) ([]Result, error)   // la concurrence reste cachée\n```\n\nIl y a des exceptions : une API dont le but **est** de livrer un flux (un abonnement, un générateur) renvoie un channel. Dans ce cas, documente qui ferme et comment on l'arrête.\n\n## Nettoie toujours tes goroutines\n\nUne goroutine qui ne se termine pas est une **fuite**. Elle garde sa pile et tout ce qu'elle référence, et le ramasse-miettes ne la collecte pas, car une goroutine bloquée est considérée comme vivante. Le cas typique : un générateur dont le consommateur s'arrête avant la fin.\n\n::visual{id=\"go-ch10-goroutine-leak\"}\n\n**Règle** : chaque goroutine démarrée doit avoir une **condition d'arrêt claire**. Le moyen standard est un signal d'annulation lu dans un `select`, avec le package `context` (`ctx.Done()` est un channel fermé à l'annulation) :\n\n```go\nfunc countTo(ctx context.Context, max int) <-chan int {\n    ch := make(chan int)\n    go func() {\n        defer close(ch)\n        for i := 1; i <= max; i++ {\n            select {\n            case ch <- i:\n            case <-ctx.Done():\n                return              // le consommateur est parti : on s'arrête\n            }\n        }\n    }()\n    return ch\n}\n```\n\nLe consommateur fait `ctx, cancel := context.WithCancel(...)` puis `defer cancel()` : où qu'il sorte de la boucle, le producteur est libéré. (Le package `context` est étudié en détail dans un module ultérieur ; ici seul `Done()` compte.) Tu peux vérifier l'absence de fuite dans un test avec `runtime.NumGoroutine()`.\n\n## Tampon ou pas ?\n\nUn tampon n'est pas un remède magique. Il a deux bons usages :\n\n- **Le nombre de goroutines est connu** : tu lances 10 workers qui écriront chacun un résultat ; avec un tampon de 10, aucun n'attend le lecteur, aucun ne fuit s'il part trop tôt.\n- **Tu veux borner la charge** : le tampon est un nombre de places, et le remplir est le signal de dire non.\n\nMauvais usage : ajouter un tampon pour faire disparaître un blocage dont on ne comprend pas la cause. Le blocage revient dès que le tampon est plein.\n\n## La contre-pression\n\nUn serveur qui accepte toutes les requêtes finit par s'effondrer : les files grandissent, la latence explose pour tout le monde. Mieux vaut **refuser tôt** ce qu'on ne peut pas traiter. Un channel tamponné sert de **jeu de jetons** (un sémaphore) : prendre un jeton, c'est envoyer dans le channel ; le rendre, c'est lire. Avec `select` et `default`, on **refuse sans attendre** quand il n'y a plus de place.\n\n::visual{id=\"go-ch10-backpressure\"}\n\nC'est la structure d'un limiteur de charge : au-delà de N requêtes simultanées, on répond « 429, trop de requêtes » plutôt que de mettre en file.\n\n## Limiter la durée d'un travail\n\nPour donner un délai maximal à une fonction lente, on la lance dans une goroutine et on attend le résultat **ou** le délai, avec `select`. Piège : si le délai expire d'abord, la goroutine finira plus tard et voudra **écrire son résultat** sur un channel que plus personne ne lit : elle resterait bloquée pour toujours. La parade : un channel de **capacité 1**. L'écriture réussit toujours sans lecteur, et la goroutine se termine.\n\n```go\nfunc timeLimit[T any](work func() T, limit time.Duration) (T, error) {\n    out := make(chan T, 1)          // capacité 1 : la goroutine ne fuira pas\n    go func() { out <- work() }()\n    select {\n    case v := <-out:\n        return v, nil\n    case <-time.After(limit):\n        var zero T\n        return zero, errors.New(\"délai dépassé\")\n    }\n}\n```\n\nNote : le travail continue de s'exécuter en arrière-plan jusqu'à sa fin ; on n'a pas arrêté le calcul, seulement cessé de l'attendre. Pour l'interrompre vraiment, le travail doit lui-même observer un `ctx`.\n\n## Pièges fréquents\n\n- **Une API qui impose à l'appelant de gérer des channels** sans raison.\n- **Une goroutine sans issue** : générateur abandonné, `select` sans case de sortie.\n- **Un tampon « pour que ça passe »** : le problème est seulement repoussé.\n- **Un channel de délai sans tampon** : la goroutine de travail fuit si le délai expire.\n- **File d'attente non bornée** : la mémoire et la latence explosent sous charge.\n\n## À retenir\n\n- Cache la concurrence derrière une API synchrone quand c'est possible.\n- Toute goroutine a une condition d'arrêt ; l'annulation se lit dans un `select` (`ctx.Done()`).\n- Tampon : nombre de goroutines connu ou charge bornée, jamais un pansement.\n- Contre-pression : jetons dans un channel tamponné, `select` + `default` pour refuser.\n- Délai : channel de résultat de capacité 1 pour ne pas fuir.\n",
+   "body": "\n## Pourquoi c'est important\n\nLes outils (goroutines, channels, select) sont simples ; les **erreurs** viennent de la façon de les assembler. Cette leçon rassemble les habitudes qui séparent un programme concurrent fiable d'un programme qui fuit, se bloque ou s'effondre sous la charge.\n\n## Garde la concurrence hors de ton API\n\nLa concurrence est un **détail d'implémentation**. Une fonction publique qui expose des channels ou demande à l'appelant de prendre un mutex lui impose de connaître ses règles internes. Préfère une API **synchrone** qui renvoie un résultat, et gère la concurrence **à l'intérieur**.\n\n```go\n// Plutôt que : func Fetch(ids []int) <-chan Result   (l'appelant doit lire, fermer, gérer les erreurs)\nfunc Fetch(ctx context.Context, ids []int) ([]Result, error)   // la concurrence reste cachée\n```\n\nIl y a des exceptions : une API dont le but **est** de livrer un flux (un abonnement, un générateur) renvoie un channel. Dans ce cas, documente qui ferme et comment on l'arrête.\n\n::checkpoint{id=\"c1\"}\n\n\n## Nettoie toujours tes goroutines\n\nUne goroutine qui ne se termine pas est une **fuite**. Elle garde sa pile et tout ce qu'elle référence, et le ramasse-miettes ne la collecte pas, car une goroutine bloquée est considérée comme vivante. Le cas typique : un générateur dont le consommateur s'arrête avant la fin.\n\n::visual{id=\"go-ch10-goroutine-leak\"}\n\n**Règle** : chaque goroutine démarrée doit avoir une **condition d'arrêt claire**. Le moyen standard est un signal d'annulation lu dans un `select`, avec le package `context` (`ctx.Done()` est un channel fermé à l'annulation) :\n\n```go\nfunc countTo(ctx context.Context, max int) <-chan int {\n    ch := make(chan int)\n    go func() {\n        defer close(ch)\n        for i := 1; i <= max; i++ {\n            select {\n            case ch <- i:\n            case <-ctx.Done():\n                return              // le consommateur est parti : on s'arrête\n            }\n        }\n    }()\n    return ch\n}\n```\n\nLe consommateur fait `ctx, cancel := context.WithCancel(...)` puis `defer cancel()` : où qu'il sorte de la boucle, le producteur est libéré. (Le package `context` est étudié en détail dans un module ultérieur ; ici seul `Done()` compte.) Tu peux vérifier l'absence de fuite dans un test avec `runtime.NumGoroutine()`.\n\n## Tampon ou pas ?\n\nUn tampon n'est pas un remède magique. Il a deux bons usages :\n\n- **Le nombre de goroutines est connu** : tu lances 10 workers qui écriront chacun un résultat ; avec un tampon de 10, aucun n'attend le lecteur, aucun ne fuit s'il part trop tôt.\n- **Tu veux borner la charge** : le tampon est un nombre de places, et le remplir est le signal de dire non.\n\nMauvais usage : ajouter un tampon pour faire disparaître un blocage dont on ne comprend pas la cause. Le blocage revient dès que le tampon est plein.\n\n## La contre-pression\n\nUn serveur qui accepte toutes les requêtes finit par s'effondrer : les files grandissent, la latence explose pour tout le monde. Mieux vaut **refuser tôt** ce qu'on ne peut pas traiter. Un channel tamponné sert de **jeu de jetons** (un sémaphore) : prendre un jeton, c'est envoyer dans le channel ; le rendre, c'est lire. Avec `select` et `default`, on **refuse sans attendre** quand il n'y a plus de place.\n\n::visual{id=\"go-ch10-backpressure\"}\n\nC'est la structure d'un limiteur de charge : au-delà de N requêtes simultanées, on répond « 429, trop de requêtes » plutôt que de mettre en file.\n\n::checkpoint{id=\"c2\"}\n\n\n## Limiter la durée d'un travail\n\nPour donner un délai maximal à une fonction lente, on la lance dans une goroutine et on attend le résultat **ou** le délai, avec `select`. Piège : si le délai expire d'abord, la goroutine finira plus tard et voudra **écrire son résultat** sur un channel que plus personne ne lit : elle resterait bloquée pour toujours. La parade : un channel de **capacité 1**. L'écriture réussit toujours sans lecteur, et la goroutine se termine.\n\n```go\nfunc timeLimit[T any](work func() T, limit time.Duration) (T, error) {\n    out := make(chan T, 1)          // capacité 1 : la goroutine ne fuira pas\n    go func() { out <- work() }()\n    select {\n    case v := <-out:\n        return v, nil\n    case <-time.After(limit):\n        var zero T\n        return zero, errors.New(\"délai dépassé\")\n    }\n}\n```\n\nNote : le travail continue de s'exécuter en arrière-plan jusqu'à sa fin ; on n'a pas arrêté le calcul, seulement cessé de l'attendre. Pour l'interrompre vraiment, le travail doit lui-même observer un `ctx`.\n\n::checkpoint{id=\"c3\"}\n\n\n> **Si tu viens de Java/Groovy.** Une goroutine bloquée ne s'arrête jamais toute seule, et on ne peut ni l'interrompre ni la tuer de l'extérieur : `Thread.interrupt()` et `Future.cancel(true)` n'ont pas d'équivalent. Si personne ne lit son channel, elle reste en mémoire jusqu'à la fin du programme. L'arrêt est toujours **coopératif** : la goroutine surveille un channel `done` ou un `context`, et se termine quand on le lui demande.\n\n\n## Pièges fréquents\n\n- **Une API qui impose à l'appelant de gérer des channels** sans raison.\n- **Une goroutine sans issue** : générateur abandonné, `select` sans case de sortie.\n- **Un tampon « pour que ça passe »** : le problème est seulement repoussé.\n- **Un channel de délai sans tampon** : la goroutine de travail fuit si le délai expire.\n- **File d'attente non bornée** : la mémoire et la latence explosent sous charge.\n\n## À retenir\n\n- Cache la concurrence derrière une API synchrone quand c'est possible.\n- Toute goroutine a une condition d'arrêt ; l'annulation se lit dans un `select` (`ctx.Done()`).\n- Tampon : nombre de goroutines connu ou charge bornée, jamais un pansement.\n- Contre-pression : jetons dans un channel tamponné, `select` + `default` pour refuser.\n- Délai : channel de résultat de capacité 1 pour ne pas fuir.\n\n## Pour aller plus loin\n\n- [Go Concurrency Patterns: Pipelines and cancellation](https://go.dev/blog/pipelines) : l'article de référence sur l'arrêt propre des goroutines.\n- [Go Concurrency Patterns: Context](https://go.dev/blog/context) : l'annulation par contexte, reprise au module Context.\n",
    "cards_rated": 0,
    "chapter": {
     "course_id": "go",
     "id": "go-ch10",
     "title": "Concurrence"
    },
-   "checkpoints": [],
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "Parce qu'un channel ne peut pas être renvoyé",
+      "Parce que l'appelant doit alors gérer la concurrence (lire jusqu'au bout, sinon des goroutines fuient), et que l'API ne pourra plus changer d'implémentation sans casser les clients",
+      "Parce que <-chan est plus lent qu'une slice",
+      "Ce n'est pas discutable"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Ton package expose `func Fetch(urls []string) <-chan Result`. Pourquoi est-ce discutable ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Un channel sans tampon",
+      "Un channel tamponné de 10 jetons, pris avec un select et un default : sans jeton disponible, on refuse aussitôt",
+      "Un time.Sleep avant chaque traitement",
+      "Une goroutine par requête, sans limite"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Un serveur accepte au plus 10 traitements en même temps et doit répondre 429 au 11e au lieu de l'attendre. Quel outil ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "ch := make(chan int, 1)\ngo func() {\n\ttime.Sleep(50 * time.Millisecond)\n\tch <- 42\n}()\nselect {\ncase v := <-ch:\n\tfmt.Println(v)\ncase <-time.After(10 * time.Millisecond):\n\tfmt.Println(\"délai dépassé\")\n}\n",
+     "id": "c3",
+     "prompt": "Un travail de 50 ms, avec un délai de 10 ms. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    }
+   ],
    "completed": false,
    "concepts": [
     {
@@ -29880,8 +30085,8 @@
    "reading": null,
    "requirement": {
     "done": 0,
-    "kind": "quiz",
-    "total": 9
+    "kind": "checkpoints",
+    "total": 3
    },
    "source": {
     "chapter": 12,
@@ -29915,14 +30120,50 @@
  },
  {
   "body": {
-   "body": "\n## Pourquoi c'est important\n\nLancer des goroutines est facile ; savoir **quand elles ont toutes fini** l'est moins. Et quand plusieurs goroutines écrivent dans le même channel, **qui le ferme ?** Cette leçon donne les outils standard : `sync.WaitGroup`, le moniteur de fermeture, et `sync.Once` pour l'initialisation unique.\n\n## Attendre un groupe avec `sync.WaitGroup`\n\nUn `WaitGroup` est un **compteur** de goroutines en cours :\n\n```go\nvar wg sync.WaitGroup\nfor _, id := range ids {\n    wg.Add(1)                 // avant de lancer\n    go func() {\n        defer wg.Done()       // à la fin, quoi qu'il arrive\n        process(id)\n    }()\n}\nwg.Wait()                     // bloque jusqu'à ce que le compteur retombe à 0\n```\n\nTrois règles :\n\n1. **`Add` avant le `go`**, dans la goroutine appelante, jamais dans la goroutine lancée (sinon `Wait` peut passer avant que `Add` ait eu lieu).\n2. **`Done` avec `defer`**, pour qu'un retour anticipé ou un panic ne laisse pas le compteur bloqué.\n3. **Ne copie jamais un `WaitGroup`** : une copie a son propre compteur et `Wait` ne se débloquerait jamais. Capture-le dans une fermeture ou passe un **pointeur**. `go vet` signale la copie.\n\nUn compteur qui devient négatif (trop de `Done`) provoque un panic.\n\n## Plusieurs écrivains, une seule fermeture\n\nUn channel doit être fermé **une seule fois**, par celui qui écrit. Mais si trois goroutines écrivent dans `out`, aucune ne peut le fermer en sortant : les autres écriraient sur un channel fermé (panic). La solution classique est une **goroutine moniteur** :\n\n```go\ngo func() {\n    wg.Wait()      // attend que TOUS les écrivains aient terminé\n    close(out)     // ferme une seule fois\n}()\nfor v := range out { use(v) }   // se termine tout seul à la fermeture\n```\n\n::visual{id=\"go-ch10-waitgroup-close-monitor\"}\n\nC'est le cœur de la **fusion** de plusieurs flux en un seul (*fan-in*). Le moniteur est la seule goroutine qui ferme, donc aucun risque de double fermeture.\n\n## errgroup : un WaitGroup qui gère les erreurs\n\n`WaitGroup` ne sait pas rapporter une erreur. Le package `golang.org/x/sync/errgroup` (hors bibliothèque standard) y ajoute : `g.Go(func() error {...})` lance une goroutine, `g.Wait()` attend et renvoie la **première erreur**, et `errgroup.WithContext` annule un contexte dès la première erreur pour arrêter les autres. À connaître : c'est la façon courante de lancer N appels en parallèle et d'abandonner dès que l'un échoue. Sans dépendance externe, on écrit la même chose avec un `WaitGroup` et un channel d'erreurs.\n\n## Initialiser une seule fois : `sync.Once`\n\nCertaines ressources coûteuses (lecture d'un fichier de configuration, construction d'une table) doivent être créées **à la demande, une seule fois**, même si plusieurs goroutines la demandent au même moment :\n\n```go\nvar once sync.Once\nfunc config() *Config {\n    once.Do(func() { cfg = load() })   // load() n'est appelée qu'une fois\n    return cfg\n}\n```\n\nLes autres appelants **attendent** la fin de la première exécution. Depuis Go 1.21, trois raccourcis existent :\n\n- `sync.OnceFunc(f)` renvoie une fonction qui n'appelle `f` qu'une fois ;\n- `sync.OnceValue(f)` renvoie une fonction qui calcule une valeur une fois, puis la renvoie à chaque appel ;\n- `sync.OnceValues(f)` fait de même pour deux valeurs (typiquement un résultat et une erreur).\n\n```go\nroots := sync.OnceValue(func() map[int]float64 { return buildTable() })\ntable := roots()    // premier appel : construit ; les suivants : renvoient la même table\n```\n\n## Pièges fréquents\n\n- **`wg.Add` dans la goroutine** : `Wait` peut rendre la main trop tôt.\n- **Oublier `Done`** (ou ne pas le mettre en `defer`) : `Wait` bloque pour toujours.\n- **Copier un `WaitGroup`** (paramètre par valeur) : le compteur de la copie n'est jamais décrémenté.\n- **Fermer depuis un des écrivains** : panic « send on closed channel » chez les autres.\n- **Croire que `sync.Once` se réinitialise** : une fois exécuté, il ne le sera plus jamais ; pour réessayer après une erreur, il faut une autre technique.\n\n## À retenir\n\n- `WaitGroup` : `Add` avant `go`, `defer Done`, `Wait` ; ne se copie pas.\n- Plusieurs écrivains : un moniteur `wg.Wait(); close(out)` ferme une seule fois.\n- `errgroup` ajoute la première erreur et l'annulation (hors stdlib).\n- `sync.Once` / `OnceFunc` / `OnceValue` : initialisation unique, sûre en concurrence.\n",
+   "body": "\n## Pourquoi c'est important\n\nLancer des goroutines est facile ; savoir **quand elles ont toutes fini** l'est moins. Et quand plusieurs goroutines écrivent dans le même channel, **qui le ferme ?** Cette leçon donne les outils standard : `sync.WaitGroup`, le moniteur de fermeture, et `sync.Once` pour l'initialisation unique.\n\n## Attendre un groupe avec `sync.WaitGroup`\n\nUn `WaitGroup` est un **compteur** de goroutines en cours :\n\n```go\nvar wg sync.WaitGroup\nfor _, id := range ids {\n    wg.Add(1)                 // avant de lancer\n    go func() {\n        defer wg.Done()       // à la fin, quoi qu'il arrive\n        process(id)\n    }()\n}\nwg.Wait()                     // bloque jusqu'à ce que le compteur retombe à 0\n```\n\nTrois règles :\n\n1. **`Add` avant le `go`**, dans la goroutine appelante, jamais dans la goroutine lancée (sinon `Wait` peut passer avant que `Add` ait eu lieu).\n2. **`Done` avec `defer`**, pour qu'un retour anticipé ou un panic ne laisse pas le compteur bloqué.\n3. **Ne copie jamais un `WaitGroup`** : une copie a son propre compteur et `Wait` ne se débloquerait jamais. Capture-le dans une fermeture ou passe un **pointeur**. `go vet` signale la copie.\n\nUn compteur qui devient négatif (trop de `Done`) provoque un panic.\n\n::checkpoint{id=\"c1\"}\n\n\n## Plusieurs écrivains, une seule fermeture\n\nUn channel doit être fermé **une seule fois**, par celui qui écrit. Mais si trois goroutines écrivent dans `out`, aucune ne peut le fermer en sortant : les autres écriraient sur un channel fermé (panic). La solution classique est une **goroutine moniteur** :\n\n```go\ngo func() {\n    wg.Wait()      // attend que TOUS les écrivains aient terminé\n    close(out)     // ferme une seule fois\n}()\nfor v := range out { use(v) }   // se termine tout seul à la fermeture\n```\n\n::visual{id=\"go-ch10-waitgroup-close-monitor\"}\n\nC'est le cœur de la **fusion** de plusieurs flux en un seul (*fan-in*). Le moniteur est la seule goroutine qui ferme, donc aucun risque de double fermeture.\n\n::checkpoint{id=\"c2\"}\n\n\n## errgroup : un WaitGroup qui gère les erreurs\n\n`WaitGroup` ne sait pas rapporter une erreur. Le package `golang.org/x/sync/errgroup` (hors bibliothèque standard) y ajoute : `g.Go(func() error {...})` lance une goroutine, `g.Wait()` attend et renvoie la **première erreur**, et `errgroup.WithContext` annule un contexte dès la première erreur pour arrêter les autres. À connaître : c'est la façon courante de lancer N appels en parallèle et d'abandonner dès que l'un échoue. Sans dépendance externe, on écrit la même chose avec un `WaitGroup` et un channel d'erreurs.\n\n## Initialiser une seule fois : `sync.Once`\n\nCertaines ressources coûteuses (lecture d'un fichier de configuration, construction d'une table) doivent être créées **à la demande, une seule fois**, même si plusieurs goroutines la demandent au même moment :\n\n```go\nvar once sync.Once\nfunc config() *Config {\n    once.Do(func() { cfg = load() })   // load() n'est appelée qu'une fois\n    return cfg\n}\n```\n\nLes autres appelants **attendent** la fin de la première exécution. Depuis Go 1.21, trois raccourcis existent :\n\n- `sync.OnceFunc(f)` renvoie une fonction qui n'appelle `f` qu'une fois ;\n- `sync.OnceValue(f)` renvoie une fonction qui calcule une valeur une fois, puis la renvoie à chaque appel ;\n- `sync.OnceValues(f)` fait de même pour deux valeurs (typiquement un résultat et une erreur).\n\n```go\nroots := sync.OnceValue(func() map[int]float64 { return buildTable() })\ntable := roots()    // premier appel : construit ; les suivants : renvoient la même table\n```\n\n::checkpoint{id=\"c3\"}\n\n\n> **Au-delà du livre :** depuis Go 1.25, `WaitGroup` a une méthode `Go` qui fait l'`Add(1)`, lance la goroutine et appelle `Done` à sa fin : `wg.Go(func() { … })`. Elle supprime les deux oublis les plus courants (un `Add` fait **dans** la goroutine, trop tard, et un `Done` manquant). Vérifié avec Go 1.27 : dix `wg.Go` qui incrémentent un compteur protégé, puis `wg.Wait()`, donnent bien 10.\n\n\n> **Si tu viens de Java/Groovy.** `sync.WaitGroup` joue le rôle d'un `CountDownLatch`, à ceci près que son compteur peut augmenter (`Add`). `errgroup` ressemble à un `invokeAll` qui s'arrête à la première erreur. Et `sync.Once` remplace l'idiome du *holder* paresseux ou le *double-checked locking* : aucune variable `volatile` à déclarer, Go garantit la visibilité.\n\n\n## Pièges fréquents\n\n- **`wg.Add` dans la goroutine** : `Wait` peut rendre la main trop tôt.\n- **Oublier `Done`** (ou ne pas le mettre en `defer`) : `Wait` bloque pour toujours.\n- **Copier un `WaitGroup`** (paramètre par valeur) : le compteur de la copie n'est jamais décrémenté.\n- **Fermer depuis un des écrivains** : panic « send on closed channel » chez les autres.\n- **Croire que `sync.Once` se réinitialise** : une fois exécuté, il ne le sera plus jamais ; pour réessayer après une erreur, il faut une autre technique.\n\n## À retenir\n\n- `WaitGroup` : `Add` avant `go`, `defer Done`, `Wait` ; ne se copie pas.\n- Plusieurs écrivains : un moniteur `wg.Wait(); close(out)` ferme une seule fois.\n- `errgroup` ajoute la première erreur et l'annulation (hors stdlib).\n- `sync.Once` / `OnceFunc` / `OnceValue` : initialisation unique, sûre en concurrence.\n\n## Pour aller plus loin\n\n- [Go by Example : WaitGroups](https://gobyexample.com/waitgroups) : l'usage de base.\n- [Le package sync](https://pkg.go.dev/sync) : `WaitGroup`, `Once`, `OnceFunc`, `OnceValue`.\n",
    "cards_rated": 0,
    "chapter": {
     "course_id": "go",
     "id": "go-ch10",
     "title": "Concurrence"
    },
-   "checkpoints": [],
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "var wg sync.WaitGroup\nresults := make(chan int, 4)\nfor i := 1; i <= 4; i++ {\n\twg.Add(1)\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tresults <- i * i\n\t}()\n}\nwg.Wait()\nclose(results)\nsum := 0\nfor r := range results {\n\tsum += r\n}\nfmt.Println(sum)\n",
+     "id": "c1",
+     "prompt": "Quatre goroutines, un WaitGroup et un channel de résultats. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Chacune, à la fin de son travail",
+      "La première qui termine",
+      "Une goroutine dédiée qui attend wg.Wait() puis ferme le channel, une seule fois",
+      "Le lecteur"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Trois goroutines écrivent dans le même channel. Qui doit le fermer ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "var once sync.Once\ncalls := 0\nfor i := 0; i < 3; i++ {\n\tonce.Do(func() { calls++ })\n}\nfmt.Println(calls)\n",
+     "id": "c3",
+     "prompt": "sync.Once appelé trois fois. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    }
+   ],
    "completed": false,
    "concepts": [
     {
@@ -30033,8 +30274,8 @@
    "reading": null,
    "requirement": {
     "done": 0,
-    "kind": "quiz",
-    "total": 9
+    "kind": "checkpoints",
+    "total": 3
    },
    "source": {
     "chapter": 12,
@@ -30059,14 +30300,65 @@
  },
  {
   "body": {
-   "body": "\n## Pourquoi c'est important\n\nLes channels ne sont pas le seul outil de Go. Parfois, plusieurs goroutines doivent **partager un état** (un cache, un compteur, un tableau de scores) et passer par un channel serait lourd. Savoir **quand utiliser un mutex et quand utiliser un channel** est ce qui distingue un code idiomatique d'un code laborieux, et savoir reconnaître une **course de données** évite des bugs qui n'apparaissent qu'en production.\n\n## La course de données\n\nUne **course de données** apparaît quand deux goroutines accèdent à la **même variable**, que l'une au moins **écrit**, et qu'aucune synchronisation ne les ordonne. `counter++` ressemble à une instruction atomique, mais c'est **lire, ajouter 1, écrire** : si deux goroutines lisent la même valeur avant que l'une écrive, une mise à jour est perdue.\n\n::visual{id=\"go-ch10-race-and-mutex\"}\n\nLe résultat est imprévisible : parfois juste, parfois faux, sans erreur ni plantage. Heureusement Go fournit le **détecteur de courses** : `go test -race ./...` (ou `go run -race`) instrumente le programme et signale les accès concurrents non synchronisés. **Lance toujours tes tests concurrents avec `-race`.**\n\n## Le mutex\n\nUn `sync.Mutex` garantit qu'**une seule goroutine à la fois** exécute la section qu'il protège :\n\n```go\ntype Counter struct {\n    mu sync.Mutex\n    n  int\n}\n\nfunc (c *Counter) Inc() {\n    c.mu.Lock()\n    defer c.mu.Unlock()     // libère même en cas de retour anticipé ou de panic\n    c.n++\n}\n```\n\nRègles d'usage :\n\n- garde la **section critique courte** : tout ce qui est sous le verrou fait attendre les autres ;\n- **`defer mu.Unlock()`** juste après `Lock()` ;\n- un `Mutex` **n'est pas réentrant** : verrouiller deux fois dans la même goroutine bloque pour toujours ;\n- **ne copie jamais** une struct qui contient un mutex (utilise des méthodes à receveur pointeur) ; `go vet` le signale ;\n- place le mutex **à côté des données qu'il protège**, dans la même struct, et ne l'expose pas.\n\n### RWMutex\n\nQuand les **lectures dominent** largement, un `sync.RWMutex` permet **plusieurs lecteurs en même temps** (`RLock`/`RUnlock`) ou **un seul écrivain** (`Lock`/`Unlock`) : un cache, une table de configuration, un tableau de scores consultés bien plus souvent qu'ils ne sont modifiés. Si les écritures sont fréquentes, un simple `Mutex` est plus simple et souvent aussi rapide.\n\n## Mutex ou channel ?\n\nLe slogan de Go : *« Ne communique pas en partageant la mémoire ; partage la mémoire en communiquant. »* Autrement dit, quand c'est naturel, **transmets la donnée** (et avec elle la responsabilité de s'en occuper) par un channel plutôt que de laisser plusieurs goroutines la modifier.\n\nUn guide de décision :\n\n| Situation | Outil |\n|---|---|\n| Passer des données d'une goroutine à une autre, répartir du travail, livrer des résultats | **channel** |\n| Coordonner des étapes d'un flux (pipeline), signaler une fin ou une annulation | **channel** (ou `context`) |\n| Protéger un état partagé consulté et modifié par plusieurs goroutines (cache, compteur, structure) | **mutex** |\n| Lectures très fréquentes, écritures rares | **RWMutex** |\n| Un compteur ou un drapeau ultra-simple, chemin très chaud | **atomique** (avancé) |\n\nUn exemple instructif : un tableau de scores. On peut le protéger avec un `RWMutex`, ou le confier à **une seule goroutine** qui reçoit des demandes par channel. Les deux fonctionnent ; le mutex est plus court et plus direct pour un simple état partagé. Choisis ce qui rend le code le plus clair, et garde la synchronisation **cachée** dans le type.\n\n> Au-delà du livre : `sync/atomic` offre des types (`atomic.Int64`, `atomic.Bool`) dont les opérations (`Add`, `Load`, `Store`, `CompareAndSwap`) sont indivisibles. C'est plus rapide qu'un mutex pour un simple compteur, mais difficile à utiliser correctement dès que deux variables doivent changer ensemble. Commence par un mutex ; passe aux atomiques sur preuve de mesure. `sync.Map` existe aussi, mais pour des cas rares (clés écrites une fois et lues souvent, ou ensembles de clés disjoints entre goroutines) : une map ordinaire sous mutex est généralement préférable.\n\n## Assembler : le pipeline\n\nLes outils des leçons précédentes se combinent en **pipeline** : des étapes reliées par des channels. On **répartit** le travail d'une étape entre plusieurs workers (*fan-out*), puis on **fusionne** leurs sorties (*fan-in*) avec un moniteur de fermeture. Les résultats sortent dans l'**ordre de fin**, pas dans l'ordre d'entrée.\n\n::visual{id=\"go-ch10-pipeline-fanout-fanin\"}\n\nUn exemple typique : pour répondre à une requête, on interroge en parallèle deux services A et B (avec un délai global), on **annule l'un dès que l'autre échoue**, puis une troisième étape C combine les deux résultats. Tout est piloté par un `context` annulable : s'il expire, chaque étape voit `ctx.Done()` et s'arrête, sans fuite.\n\n## Pièges fréquents\n\n- **Une course de données « qui marche en général »** : elle échouera au pire moment ; passe `-race`.\n- **Verrouiller trop large** : une section critique qui fait de l'E/S bloque tout le monde.\n- **Copier un Mutex** (struct passée par valeur) : chaque copie a son propre verrou.\n- **Verrouiller deux fois** dans la même goroutine : deadlock (le mutex n'est pas réentrant).\n- **Exposer le mutex** dans l'API : les appelants ne devraient pas avoir à connaître le verrou.\n- **Utiliser des channels pour tout** : un mutex est parfois la solution la plus claire.\n\n## À retenir\n\n- `counter++` n'est pas atomique : une course de données perd des mises à jour sans erreur ; `go test -race` les détecte.\n- Mutex : section critique courte, `defer Unlock`, non réentrant, jamais copié ; RWMutex si les lectures dominent.\n- Channel pour transmettre des données et coordonner ; mutex pour protéger un état partagé.\n- Pipeline : fan-out / fan-in, délai et annulation par `context`, résultats dans l'ordre de fin.\n",
+   "body": "\n## Pourquoi c'est important\n\nLes channels ne sont pas le seul outil de Go. Parfois, plusieurs goroutines doivent **partager un état** (un cache, un compteur, un tableau de scores) et passer par un channel serait lourd. Savoir **quand utiliser un mutex et quand utiliser un channel** est ce qui distingue un code idiomatique d'un code laborieux, et savoir reconnaître une **course de données** évite des bugs qui n'apparaissent qu'en production.\n\n## La course de données\n\nUne **course de données** apparaît quand deux goroutines accèdent à la **même variable**, que l'une au moins **écrit**, et qu'aucune synchronisation ne les ordonne. `counter++` ressemble à une instruction atomique, mais c'est **lire, ajouter 1, écrire** : si deux goroutines lisent la même valeur avant que l'une écrive, une mise à jour est perdue.\n\n::visual{id=\"go-ch10-race-and-mutex\"}\n\nLe résultat est imprévisible : parfois juste, parfois faux, sans erreur ni plantage. Heureusement Go fournit le **détecteur de courses** : `go test -race ./...` (ou `go run -race`) instrumente le programme et signale les accès concurrents non synchronisés. **Lance toujours tes tests concurrents avec `-race`.**\n\n::checkpoint{id=\"c1\"}\n\n\n## Le mutex\n\nUn `sync.Mutex` garantit qu'**une seule goroutine à la fois** exécute la section qu'il protège :\n\n```go\ntype Counter struct {\n    mu sync.Mutex\n    n  int\n}\n\nfunc (c *Counter) Inc() {\n    c.mu.Lock()\n    defer c.mu.Unlock()     // libère même en cas de retour anticipé ou de panic\n    c.n++\n}\n```\n\nRègles d'usage :\n\n- garde la **section critique courte** : tout ce qui est sous le verrou fait attendre les autres ;\n- **`defer mu.Unlock()`** juste après `Lock()` ;\n- un `Mutex` **n'est pas réentrant** : verrouiller deux fois dans la même goroutine bloque pour toujours ;\n- **ne copie jamais** une struct qui contient un mutex (utilise des méthodes à receveur pointeur) ; `go vet` le signale ;\n- place le mutex **à côté des données qu'il protège**, dans la même struct, et ne l'expose pas.\n\n::checkpoint{id=\"c2\"}\n\n\n### RWMutex\n\nQuand les **lectures dominent** largement, un `sync.RWMutex` permet **plusieurs lecteurs en même temps** (`RLock`/`RUnlock`) ou **un seul écrivain** (`Lock`/`Unlock`) : un cache, une table de configuration, un tableau de scores consultés bien plus souvent qu'ils ne sont modifiés. Si les écritures sont fréquentes, un simple `Mutex` est plus simple et souvent aussi rapide.\n\n::checkpoint{id=\"c3\"}\n\n\n## Mutex ou channel ?\n\nLe slogan de Go : *« Ne communique pas en partageant la mémoire ; partage la mémoire en communiquant. »* Autrement dit, quand c'est naturel, **transmets la donnée** (et avec elle la responsabilité de s'en occuper) par un channel plutôt que de laisser plusieurs goroutines la modifier.\n\nUn guide de décision :\n\n| Situation | Outil |\n|---|---|\n| Passer des données d'une goroutine à une autre, répartir du travail, livrer des résultats | **channel** |\n| Coordonner des étapes d'un flux (pipeline), signaler une fin ou une annulation | **channel** (ou `context`) |\n| Protéger un état partagé consulté et modifié par plusieurs goroutines (cache, compteur, structure) | **mutex** |\n| Lectures très fréquentes, écritures rares | **RWMutex** |\n| Un compteur ou un drapeau ultra-simple, chemin très chaud | **atomique** (avancé) |\n\nUn exemple instructif : un tableau de scores. On peut le protéger avec un `RWMutex`, ou le confier à **une seule goroutine** qui reçoit des demandes par channel. Les deux fonctionnent ; le mutex est plus court et plus direct pour un simple état partagé. Choisis ce qui rend le code le plus clair, et garde la synchronisation **cachée** dans le type.\n\n> Au-delà du livre : `sync/atomic` offre des types (`atomic.Int64`, `atomic.Bool`) dont les opérations (`Add`, `Load`, `Store`, `CompareAndSwap`) sont indivisibles. C'est plus rapide qu'un mutex pour un simple compteur, mais difficile à utiliser correctement dès que deux variables doivent changer ensemble. Commence par un mutex ; passe aux atomiques sur preuve de mesure. `sync.Map` existe aussi, mais pour des cas rares (clés écrites une fois et lues souvent, ou ensembles de clés disjoints entre goroutines) : une map ordinaire sous mutex est généralement préférable.\n\n## Assembler : le pipeline\n\nLes outils des leçons précédentes se combinent en **pipeline** : des étapes reliées par des channels. On **répartit** le travail d'une étape entre plusieurs workers (*fan-out*), puis on **fusionne** leurs sorties (*fan-in*) avec un moniteur de fermeture. Les résultats sortent dans l'**ordre de fin**, pas dans l'ordre d'entrée.\n\n::visual{id=\"go-ch10-pipeline-fanout-fanin\"}\n\nUn exemple typique : pour répondre à une requête, on interroge en parallèle deux services A et B (avec un délai global), on **annule l'un dès que l'autre échoue**, puis une troisième étape C combine les deux résultats. Tout est piloté par un `context` annulable : s'il expire, chaque étape voit `ctx.Done()` et s'arrête, sans fuite.\n\n::checkpoint{id=\"c4\"}\n\n\n> **Sous le capot :** `sync.Mutex` (implémenté dans `internal/sync/mutex.go` depuis Go 1.24) a deux modes. En mode **normal**, une goroutine qui arrive peut prendre le verrou avant celles qui attendent déjà : c'est plus rapide, car elle tourne déjà sur un processeur. Mais si une goroutine attend plus d'une milliseconde (`starvationThresholdNs = 1e6`), le verrou passe en mode **famine** : il est alors donné directement, dans l'ordre d'arrivée, à la plus ancienne en attente, jusqu'à ce que la file se vide. Le verrou garde aussi un court moment d'attente active (*spinning*) avant d'endormir la goroutine, quand il y a plusieurs cœurs.\n\n\n> **Si tu viens de Java/Groovy.** `sync.Mutex` ressemble à `ReentrantLock`, **sauf qu'il n'est pas réentrant** : verrouiller deux fois depuis la même goroutine bloque pour toujours. Pas de mot-clé `synchronized`, pas de `volatile` : la visibilité entre goroutines passe par un mutex, un channel ou un atomique, comme le décrit le modèle mémoire de Go. `atomic.Int64` correspond à `AtomicLong`, et le détecteur `-race` est intégré à `go test` et `go run`.\n\n\n## Pièges fréquents\n\n- **Une course de données « qui marche en général »** : elle échouera au pire moment ; passe `-race`.\n- **Verrouiller trop large** : une section critique qui fait de l'E/S bloque tout le monde.\n- **Copier un Mutex** (struct passée par valeur) : chaque copie a son propre verrou.\n- **Verrouiller deux fois** dans la même goroutine : deadlock (le mutex n'est pas réentrant).\n- **Exposer le mutex** dans l'API : les appelants ne devraient pas avoir à connaître le verrou.\n- **Utiliser des channels pour tout** : un mutex est parfois la solution la plus claire.\n\n## À retenir\n\n- `counter++` n'est pas atomique : une course de données perd des mises à jour sans erreur ; `go test -race` les détecte.\n- Mutex : section critique courte, `defer Unlock`, non réentrant, jamais copié ; RWMutex si les lectures dominent.\n- Channel pour transmettre des données et coordonner ; mutex pour protéger un état partagé.\n- Pipeline : fan-out / fan-in, délai et annulation par `context`, résultats dans l'ordre de fin.\n\n## Pour aller plus loin\n\n- [The Go Memory Model](https://go.dev/ref/mem) : ce qui garantit qu'une écriture est vue par une autre goroutine.\n- [Data Race Detector](https://go.dev/doc/articles/race_detector) : utiliser `-race` et lire ses rapports.\n- [Go by Example : Mutexes](https://gobyexample.com/mutexes) et [Atomic Counters](https://gobyexample.com/atomic-counters).\n",
    "cards_rated": 0,
    "chapter": {
     "course_id": "go",
     "id": "go-ch10",
     "title": "Concurrence"
    },
-   "checkpoints": [],
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "Toujours 1000",
+      "Souvent moins de 1000 : n++ est lecture, addition, écriture, et deux goroutines peuvent lire la même valeur avant d'écrire",
+      "Toujours 0",
+      "Le programme ne compile pas"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "1 000 goroutines exécutent `n++` sur la même variable, sans protection. Que vaut n à la fin ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "var mu sync.Mutex\nvar wg sync.WaitGroup\nn := 0\nfor i := 0; i < 1000; i++ {\n\twg.Add(1)\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tmu.Lock()\n\t\tn++\n\t\tmu.Unlock()\n\t}()\n}\nwg.Wait()\nfmt.Println(n)\n",
+     "id": "c2",
+     "prompt": "Le même compteur, protégé par un mutex. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "var n atomic.Int64\nvar wg sync.WaitGroup\nfor i := 0; i < 1000; i++ {\n\twg.Add(1)\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tn.Add(1)\n\t}()\n}\nwg.Wait()\nfmt.Println(n.Load())\n",
+     "id": "c3",
+     "prompt": "Le même compteur, avec un entier atomique. Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Un channel par lecteur",
+      "Un sync.RWMutex : beaucoup de lecteurs en même temps, un écrivain seul",
+      "Aucune protection : les lectures sont sûres",
+      "Un sync.Once"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Un cache en mémoire est lu des milliers de fois par seconde et mis à jour une fois par minute. Quel outil ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
    "completed": false,
    "concepts": [
     {
@@ -30209,8 +30501,8 @@
    "reading": null,
    "requirement": {
     "done": 0,
-    "kind": "quiz",
-    "total": 10
+    "kind": "checkpoints",
+    "total": 4
    },
    "source": {
     "chapter": 12,

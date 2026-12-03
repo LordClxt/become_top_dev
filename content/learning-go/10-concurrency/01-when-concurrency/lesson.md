@@ -29,6 +29,40 @@ visuals:
 labs:
 - go-ch10-l01-lab-speedup-math
 xp: 30
+checkpoints:
+- id: c1
+  type: single
+  prompt: Un programme tourne sur un seul cœur et alterne entre 1 000 goroutines qui attendent des réponses réseau. Il est…
+  choices:
+  - parallèle, mais pas concurrent
+  - 'concurrent, mais pas parallèle : les tâches progressent en même temps, sans s''exécuter au même instant'
+  - ni l'un ni l'autre
+  - les deux
+  answer: 1
+  explanation: La concurrence est une façon de structurer le programme (plusieurs tâches indépendantes qui avancent) ; le parallélisme est l'exécution simultanée sur plusieurs cœurs. Un seul cœur exclut le parallélisme, pas la concurrence.
+  concept: go-concurrency-vs-parallelism
+- id: c2
+  type: single
+  prompt: Quel traitement gagne le plus à être découpé en goroutines ?
+  choices:
+  - Additionner les éléments d'une slice de 1 000 entiers
+  - Appeler trois API indépendantes qui répondent chacune en 200 ms
+  - Incrémenter un compteur un million de fois
+  - Formater une date
+  answer: 1
+  explanation: 'Les trois appels passent leur temps à attendre le réseau : en les lançant ensemble, on attend environ 200 ms au lieu de 600. Les calculs courts, eux, coûtent moins cher que la création et la coordination de goroutines.'
+  concept: go-when-concurrency
+- id: c3
+  type: single
+  prompt: 75 % d'un traitement est parallélisable, et tu as 4 cœurs. Quel gain maximal la loi d'Amdahl prévoit-elle ?
+  choices:
+  - 4 fois plus rapide
+  - 3 fois plus rapide
+  - Environ 2,3 fois plus rapide
+  - 1,75 fois plus rapide
+  answer: 2
+  explanation: 'Gain = 1 / (0,25 + 0,75 / 4) = 1 / 0,4375 ≈ 2,29. Les 25 % séquentiels plafonnent le gain : même avec une infinité de cœurs, on ne dépasserait pas 4.'
+  concept: go-amdahl
 ---
 
 ## Pourquoi c'est important
@@ -45,6 +79,9 @@ Un programme concurrent peut tourner sur un seul cœur : le planificateur altern
 
 C'est le message à retenir : tu écris du code **concurrent**, et c'est le runtime et le matériel qui décident s'il est **parallèle**. Plus ton code est découpé en morceaux indépendants, plus il peut en profiter.
 
+::checkpoint{id="c1"}
+
+
 ## Quand la concurrence aide
 
 Elle rapporte surtout quand des tâches **indépendantes** passent leur temps à **attendre** : appeler plusieurs services, lire plusieurs fichiers, interroger plusieurs bases. Pendant qu'une tâche attend la réponse du réseau, une autre peut travailler. On parle de tâches **liées aux E/S**. Un serveur web est l'exemple type : chaque requête est indépendante, et beaucoup attendent une base de données.
@@ -56,6 +93,9 @@ Elle rapporte aussi pour du calcul pur, à condition que le travail soit **divis
 - **Chaque étape dépend du résultat de la précédente** : il n'y a rien à faire en même temps. Découper en goroutines ajoute du coût sans gain.
 - **Le travail est minuscule** : créer une goroutine, synchroniser et regrouper les résultats coûte plus cher que le travail lui-même.
 - **Une ressource partagée devient le goulot** : tout le monde attend le même verrou ou la même connexion.
+
+::checkpoint{id="c2"}
+
 
 ## La loi d'Amdahl
 
@@ -69,6 +109,9 @@ Avec *p* = 0,75, deux cœurs donnent ×1,6 (pas ×2), huit cœurs ×2,9, et **m�
 
 Conséquence pratique : **mesure la part vraiment parallélisable** avant de te lancer. Si elle est de 20 %, le plafond est ×1,25 ; le jeu n'en vaut pas la chandelle.
 
+::checkpoint{id="c3"}
+
+
 ## La démarche d'un développeur Go expérimenté
 
 1. Écris d'abord une version **séquentielle, claire et correcte**.
@@ -79,6 +122,9 @@ Conséquence pratique : **mesure la part vraiment parallélisable** avant de te 
 Les débutants font souvent l'inverse : tout en goroutines d'emblée, puis des tampons et des verrous ajoutés au hasard pour calmer les bugs. Les leçons suivantes te donnent les outils pour éviter cela.
 
 > Au-delà du livre : Go ajuste `GOMAXPROCS` au nombre de cœurs. Tu peux le consulter avec `runtime.GOMAXPROCS(0)`. Concurrence ne veut pas dire « plus de cœurs utilisés » : un programme concurrent sur `GOMAXPROCS=1` reste correct, il est simplement séquentiel dans le temps.
+
+> **Si tu viens de Java/Groovy.** La JVM t'a peut-être appris à sortir un `ExecutorService` dès qu'un traitement est long. En Go, lancer une goroutine est si bon marché qu'on est tenté d'en mettre partout : la question à se poser vient avant, « ce travail attend-il des entrées-sorties, ou calcule-t-il ? ». Mesure, puis parallélise.
+
 
 ## Pièges fréquents
 
@@ -93,3 +139,7 @@ Les débutants font souvent l'inverse : tout en goroutines d'emblée, puis des t
 - Elle aide pour les tâches indépendantes qui attendent ou pour le calcul divisible ; elle ne sert à rien si tout est enchaîné.
 - Amdahl : gain ≤ 1 / (1 − p), quel que soit le nombre de cœurs.
 - Séquentiel d'abord, mesure ensuite, concurrence là où ça rapporte.
+
+## Pour aller plus loin
+
+- [Concurrency is not Parallelism](https://go.dev/blog/waza-talk) : la conférence de Rob Pike qui a fixé ce vocabulaire.

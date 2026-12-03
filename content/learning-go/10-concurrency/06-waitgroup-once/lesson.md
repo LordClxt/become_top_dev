@@ -30,6 +30,32 @@ visuals:
 labs:
 - go-ch10-l06-lab-waitgroup-patterns
 xp: 45
+checkpoints:
+- id: c1
+  type: code-output
+  prompt: Quatre goroutines, un WaitGroup et un channel de résultats. Qu'affiche ce programme ?
+  code: "var wg sync.WaitGroup\nresults := make(chan int, 4)\nfor i := 1; i <= 4; i++ {\n\twg.Add(1)\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tresults <- i * i\n\t}()\n}\nwg.Wait()\nclose(results)\nsum := 0\nfor r := range results {\n\tsum += r\n}\nfmt.Println(sum)\n"
+  answer: '30'
+  explanation: 1 + 4 + 9 + 16 = 30, quel que soit l'ordre d'arrivée. Wait rend la main quand les quatre Done ont été appelés ; on peut alors fermer le channel sans risque d'envoi après fermeture.
+  concept: go-waitgroup
+- id: c2
+  type: single
+  prompt: Trois goroutines écrivent dans le même channel. Qui doit le fermer ?
+  choices:
+  - Chacune, à la fin de son travail
+  - La première qui termine
+  - Une goroutine dédiée qui attend wg.Wait() puis ferme le channel, une seule fois
+  - Le lecteur
+  answer: 2
+  explanation: 'Fermer deux fois panique, et écrire dans un channel fermé aussi. Le moniteur attend que tous les écrivains aient fini (wg.Wait), puis ferme : un seul close, au bon moment, et le range du lecteur s''arrête.'
+  concept: go-close-monitor
+- id: c3
+  type: code-output
+  prompt: sync.Once appelé trois fois. Qu'affiche ce programme ?
+  code: "var once sync.Once\ncalls := 0\nfor i := 0; i < 3; i++ {\n\tonce.Do(func() { calls++ })\n}\nfmt.Println(calls)\n"
+  answer: '1'
+  explanation: Do n'exécute la fonction qu'au premier appel, même si plusieurs goroutines l'appellent en même temps ; les suivants attendent qu'elle soit finie, puis ne font rien.
+  concept: go-once
 ---
 
 ## Pourquoi c'est important
@@ -60,6 +86,9 @@ Trois règles :
 
 Un compteur qui devient négatif (trop de `Done`) provoque un panic.
 
+::checkpoint{id="c1"}
+
+
 ## Plusieurs écrivains, une seule fermeture
 
 Un channel doit être fermé **une seule fois**, par celui qui écrit. Mais si trois goroutines écrivent dans `out`, aucune ne peut le fermer en sortant : les autres écriraient sur un channel fermé (panic). La solution classique est une **goroutine moniteur** :
@@ -75,6 +104,9 @@ for v := range out { use(v) }   // se termine tout seul à la fermeture
 ::visual{id="go-ch10-waitgroup-close-monitor"}
 
 C'est le cœur de la **fusion** de plusieurs flux en un seul (*fan-in*). Le moniteur est la seule goroutine qui ferme, donc aucun risque de double fermeture.
+
+::checkpoint{id="c2"}
+
 
 ## errgroup : un WaitGroup qui gère les erreurs
 
@@ -103,6 +135,15 @@ roots := sync.OnceValue(func() map[int]float64 { return buildTable() })
 table := roots()    // premier appel : construit ; les suivants : renvoient la même table
 ```
 
+::checkpoint{id="c3"}
+
+
+> **Au-delà du livre :** depuis Go 1.25, `WaitGroup` a une méthode `Go` qui fait l'`Add(1)`, lance la goroutine et appelle `Done` à sa fin : `wg.Go(func() { … })`. Elle supprime les deux oublis les plus courants (un `Add` fait **dans** la goroutine, trop tard, et un `Done` manquant). Vérifié avec Go 1.27 : dix `wg.Go` qui incrémentent un compteur protégé, puis `wg.Wait()`, donnent bien 10.
+
+
+> **Si tu viens de Java/Groovy.** `sync.WaitGroup` joue le rôle d'un `CountDownLatch`, à ceci près que son compteur peut augmenter (`Add`). `errgroup` ressemble à un `invokeAll` qui s'arrête à la première erreur. Et `sync.Once` remplace l'idiome du *holder* paresseux ou le *double-checked locking* : aucune variable `volatile` à déclarer, Go garantit la visibilité.
+
+
 ## Pièges fréquents
 
 - **`wg.Add` dans la goroutine** : `Wait` peut rendre la main trop tôt.
@@ -117,3 +158,8 @@ table := roots()    // premier appel : construit ; les suivants : renvoient la m
 - Plusieurs écrivains : un moniteur `wg.Wait(); close(out)` ferme une seule fois.
 - `errgroup` ajoute la première erreur et l'annulation (hors stdlib).
 - `sync.Once` / `OnceFunc` / `OnceValue` : initialisation unique, sûre en concurrence.
+
+## Pour aller plus loin
+
+- [Go by Example : WaitGroups](https://gobyexample.com/waitgroups) : l'usage de base.
+- [Le package sync](https://pkg.go.dev/sync) : `WaitGroup`, `Once`, `OnceFunc`, `OnceValue`.
