@@ -1,0 +1,12 @@
+id: gob-ch01-l02-lab-request-id
+title: "Un identifiant de requête du répartiteur jusqu'au journal"
+kind: code
+language: go
+difficulty: 3
+xp: 70
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["reqid.go"]
+concepts: [gob-ch01-context-keys, gob-ch01-with-context, gob-ch01-request-id, gob-ch01-slog-context]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

@@ -1,0 +1,6 @@
+id: gob-ch01-onion
+concept: gob-ch01-chain-order
+format: interactive
+justification: "L'ordre d'une chaîne de middlewares décide de ce que chacun voit : un journal placé à l'intérieur de la récupération ne voit jamais les paniques, un contrôle d'accès qui court-circuite empêche tout ce qui est plus profond de s'exécuter. Changer l'ordre et les scénarios (jeton valide ou non, handler qui panique) et lire la trace des appels, à l'aller et au retour, montre ces effets sans exécuter de code."
+entry: MiddlewareOnion.tsx
+status: built

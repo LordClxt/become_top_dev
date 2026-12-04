@@ -1,0 +1,90 @@
+id: gob-ch01-l04-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Le serveur net/http rattrape déjà les paniques des handlers. Pourquoi ajouter un middleware Recover ?"
+    choices:
+      - "Sans lui, le processus s'arrête à la première panique d'un handler"
+      - "Pour répondre un vrai 500 au client, journaliser la pile dans les journaux structurés avec l'identifiant de requête, et laisser les middlewares extérieurs (journal d'accès) finir leur travail"
+      - "Pour rendre les paniques plus rapides"
+      - "Pour transformer toutes les erreurs en paniques"
+    answer: 1
+    explanation: "Sans Recover, net/http ferme la connexion sans réponse et écrit la pile dans Server.ErrorLog, hors des journaux de l'application. Le processus, lui, continue."
+    concept: gob-ch01-recover
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"io"
+      	"net/http"
+      	"net/http/httptest"
+      )
+
+      func main() {
+      	h := func(w http.ResponseWriter, r *http.Request) {
+      		defer func() {
+      			if recover() != nil {
+      				w.WriteHeader(http.StatusInternalServerError)
+      				io.WriteString(w, "oops")
+      			}
+      		}()
+      		w.Header().Set("Content-Type", "text/csv")
+      		io.WriteString(w, "a,b\n")
+      		panic("db gone")
+      	}
+      	rec := httptest.NewRecorder()
+      	h(rec, httptest.NewRequest("GET", "/", nil))
+      	fmt.Println(rec.Code, rec.Header().Get("Content-Type"))
+      	fmt.Printf("%q\n", rec.Body.String())
+      }
+    answer: "200 text/csv\n\"a,b\\noops\""
+    explanation: "Le premier Write a envoyé le statut 200 et les en-têtes ; le WriteHeader(500) arrive trop tard et n'a aucun effet. « oops » est collé au CSV. Vérifié avec Go 1.27."
+    concept: gob-ch01-abort-after-write
+  - id: q3
+    type: single
+    prompt: "La panique arrive après le début de la réponse. Que doit faire Recover ?"
+    choices:
+      - "Écrire un 500"
+      - "Ne rien faire et laisser le handler revenir normalement"
+      - "Journaliser, puis panic(http.ErrAbortHandler) : le serveur coupe la connexion sans écrire de pile, et le client voit une réponse incomplète"
+      - "Appeler os.Exit(1)"
+    answer: 2
+    explanation: "Le client ne doit pas croire qu'un corps tronqué est complet. Couper la connexion le lui signale (unexpected EOF). ErrAbortHandler évite une seconde pile dans le journal du serveur."
+    concept: gob-ch01-abort-after-write
+  - id: q4
+    type: multiple
+    prompt: "Lesquelles de ces paniques arrêtent tout le processus, même avec un middleware Recover correct autour du handler ?"
+    choices:
+      - "Une panique dans le handler lui-même"
+      - "Une panique dans une goroutine lancée par le handler, sans defer/recover"
+      - "Une panique dans un middleware placé entre Recover et le handler"
+      - "Une panique dans une goroutine time.AfterFunc programmée par le handler"
+    answer: [1, 3]
+    explanation: "recover n'agit que dans la goroutine qui panique. time.AfterFunc exécute sa fonction dans sa propre goroutine. Les middlewares sous Recover s'exécutent dans la goroutine de la requête et sont couverts."
+    concept: gob-ch01-goroutine-panic
+  - id: q5
+    type: single
+    prompt: "Pourquoi journaliser `r.Pattern` plutôt que `r.URL.Path` dans le journal d'accès ?"
+    choices:
+      - "r.URL.Path n'existe pas pour les requêtes GET"
+      - "r.Pattern (GET /orders/{id}) regroupe toutes les requêtes d'une même route ; le chemin donne une valeur par identifiant, inutilisable pour compter ou alerter par route"
+      - "r.Pattern est plus court à taper"
+      - "r.URL.Path contient le mot de passe de l'utilisateur"
+    answer: 1
+    explanation: "Les tableaux de bord et les métriques regroupent par route. Le chemin peut aller dans un autre attribut si besoin."
+    concept: gob-ch01-access-log
+  - id: q6
+    type: single
+    prompt: "Quel ordre de pile, de l'extérieur vers l'intérieur, donne au journal d'accès le 500 d'une panique, le request_id et la route ?"
+    choices:
+      - "Recover, AccessLog, RequestID, routeur"
+      - "AccessLog, RequestID, Recover, routeur"
+      - "RequestID, AccessLog, Recover, routeur"
+      - "RequestID, Recover, routeur, puis AccessLog dans chaque handler"
+    answer: 2
+    explanation: "AccessLog à l'extérieur de Recover voit le 500. À l'intérieur de RequestID, il reçoit la requête qui porte l'identifiant. Rien ne copie la requête entre lui et le routeur, qui y écrit Pattern."
+    concept: gob-ch01-stack-order

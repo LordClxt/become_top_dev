@@ -1,0 +1,20 @@
+id: gob-ch01
+title: "Middlewares, erreurs et journaux"
+subtitle: "Composer des middlewares, passer des valeurs par le contexte, renvoyer des erreurs depuis les handlers, récupérer les paniques et journaliser avec slog"
+source: { book: laravel-go-docs, chapter: 30, pages: "#introduction", url: "https://laravel.com/go/docs/middleware" }
+objectives:
+  - "Composer une chaîne de middlewares dans le bon ordre, court-circuiter et agir sur la réponse au retour"
+  - "Passer des valeurs de requête par le contexte avec des clés typées, sans en faire un conteneur de dépendances"
+  - "Faire renvoyer une error aux handlers et la traduire en un seul endroit en réponse HTTP (statut, application/problem+json), sans fuite d'information"
+  - "Récupérer une panique sans corrompre la réponse, et journaliser chaque requête avec slog et un identifiant de requête"
+mastery_threshold: 0.8
+prerequisites: [gob-ch00]
+lessons:
+  - "01-middleware-chain"
+  - "02-context-values"
+  - "03-handler-errors"
+  - "04-recover-logging"
+xp: { assignment: 150, project: 260, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

@@ -1,0 +1,12 @@
+id: gob-ch01-l03-lab-problem-json
+title: "Des handlers qui renvoient une erreur, des réponses problem+json"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["web.go"]
+concepts: [gob-ch01-error-handlers, gob-ch01-status-from-error, gob-ch01-problem-json, gob-ch01-no-leak]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

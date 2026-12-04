@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Des handlers qui renvoient une erreur"
+    goal: "Les routes reçoivent des HandlerFunc ; une erreur devient un problem+json (type, title, status, detail pour un 4xx, instance) dont le statut vient de la chaîne (StatusCode, *http.MaxBytesError, sinon 500) ; le detail d'un *Error est son Msg ; un 5xx est journalisé « request failed » ; une erreur après le début de la réponse est seulement journalisée ; les middlewares de groupe enveloppent l'adaptateur et voient le statut ; Flush traverse ; RenderErrors remplace l'écriture et ne reçoit que le Problem."
+    tests: "go test -race ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Identifiant de requête et journal par requête"
+    goal: "Chaque requête routée ou non reçoit un identifiant (celui de X-Request-Id s'il fait 1 à 64 caractères parmi lettres, chiffres, - _ ., sinon 16 octets aléatoires en hexadécimal), renvoyé dans X-Request-Id, lisible avec RequestID(ctx) et repris dans le request_id des problèmes ; Logger ajoute request_id aux messages écrits avec un contexte de requête, y compris après With et WithGroup."
+    tests: "go test -race ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "Paniques et journal d'accès"
+    goal: "Une panique avant écriture donne un problème 500 sans les en-têtes posés par le handler, après écriture coupe la connexion, et http.ErrAbortHandler passe sans journal ; chaque requête laisse une ligne « request » (method, route, status, bytes, duration, request_id ; ERROR pour un 5xx) ; la route est celle de l'enregistrement, même si un middleware global copie la requête, et unmatched sinon ; /up reste hors de la pile."
+    tests: "go test -race ./... -run TestM3"
+    review: true

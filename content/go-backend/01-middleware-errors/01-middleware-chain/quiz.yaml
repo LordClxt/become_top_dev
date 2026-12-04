@@ -1,0 +1,94 @@
+id: gob-ch01-l01-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quel est le type d'un middleware dans l'écosystème net/http ?"
+    choices:
+      - "func(w http.ResponseWriter, r *http.Request, next func())"
+      - "func(http.Handler) http.Handler"
+      - "interface { Before(*http.Request); After(*http.Response) }"
+      - "func(*http.Request) *http.Request"
+    answer: 1
+    explanation: "Une fonction qui reçoit le handler suivant et renvoie un handler. C'est la convention de net/http (StripPrefix, TimeoutHandler) et des bibliothèques tierces."
+    concept: gob-ch01-middleware
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"net/http"
+      	"net/http/httptest"
+      )
+
+      func tag(s string) func(http.Handler) http.Handler {
+      	return func(next http.Handler) http.Handler {
+      		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+      			fmt.Print(s, " ")
+      			next.ServeHTTP(w, r)
+      			fmt.Print("/", s, " ")
+      		})
+      	}
+      }
+
+      func main() {
+      	h := http.HandlerFunc(func(http.ResponseWriter, *http.Request) { fmt.Print("H ") })
+      	app := tag("1")(tag("2")(tag("3")(h)))
+      	app.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest("GET", "/", nil))
+      	fmt.Println()
+      }
+    answer: "1 2 3 H /3 /2 /1"
+    explanation: "tag(\"1\") enveloppe tout le reste : il est le plus à l'extérieur. La requête descend 1, 2, 3, le handler, et la réponse remonte 3, 2, 1. Vérifié avec Go 1.27."
+    concept: gob-ch01-chain-order
+    difficulty: 1
+  - id: q3
+    type: single
+    prompt: "Un middleware de contrôle d'accès écrit `http.Error(w, \"forbidden\", 403)` mais oublie `return`. Que se passe-t-il pour un utilisateur sans droit ?"
+    choices:
+      - "Il reçoit 403, rien d'autre"
+      - "Le handler s'exécute aussi : ses effets ont lieu (écriture en base…) et son corps est ajouté derrière le message, avec un statut 403"
+      - "Le serveur panique"
+      - "Il reçoit 200"
+    answer: 1
+    explanation: "http.Error ne termine pas la fonction. next.ServeHTTP est appelé : le handler agit, et son corps suit « forbidden ». Le statut reste 403, le premier écrit, et le second WriteHeader est journalisé comme superflu."
+    concept: gob-ch01-short-circuit
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Pourquoi comparer un jeton avec `subtle.ConstantTimeCompare` plutôt qu'avec `!=` ?"
+    choices:
+      - "C'est plus rapide"
+      - "!= s'arrête au premier octet différent : le temps de réponse révèle combien d'octets sont justes, et permet de deviner le jeton"
+      - "!= ne fonctionne pas sur les chaînes longues"
+      - "Pour accepter les jetons en minuscules"
+    answer: 1
+    explanation: "Une comparaison classique fuit de l'information par le temps (attaque temporelle). ConstantTimeCompare examine tous les octets quelle que soit la position de la différence."
+    concept: gob-ch01-short-circuit
+    difficulty: 2
+  - id: q5
+    type: multiple
+    prompt: "Un middleware doit ajouter `Server-Timing` avec la durée du handler. Lesquelles de ces approches fonctionnent ?"
+    choices:
+      - "Poser l'en-tête après next.ServeHTTP"
+      - "Envelopper le ResponseWriter et poser l'en-tête dans WriteHeader et dans le premier Write, juste avant de déléguer"
+      - "Dans l'enveloppe, poser aussi l'en-tête après next si le handler n'a rien écrit"
+      - "Appeler w.WriteHeader(200) avant next pour réserver la place"
+    answer: [1, 2]
+    explanation: "Après un Write du handler, les en-têtes sont figés. L'enveloppe intervient juste avant l'envoi ; si rien n'a été écrit, les en-têtes partent après le retour du middleware, donc il est encore temps. Appeler WriteHeader avant next figerait des en-têtes vides."
+    concept: gob-ch01-after-headers
+    difficulty: 3
+  - id: q6
+    type: single
+    prompt: "Dans quel ordre placer ces middlewares, de l'extérieur vers l'intérieur, pour que toute requête, même celle qui panique, ait une ligne de journal avec son vrai statut ?"
+    choices:
+      - "Recover, Logger, Auth"
+      - "Logger, Recover, Auth"
+      - "Auth, Logger, Recover"
+      - "L'ordre n'a pas d'importance"
+    answer: 1
+    explanation: "Logger doit être à l'extérieur de Recover : Recover transforme la panique en 500 et rend la main normalement, puis Logger journalise ce 500. Auth vient après, pour que les refus soient journalisés aussi."
+    concept: gob-ch01-chain-order
+    difficulty: 2

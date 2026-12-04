@@ -1,0 +1,21 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.6
+    source: tests
+  - id: errors
+    label: "Conception des erreurs"
+    weight: 0.25
+    source: ai
+    levels:
+      4: "Les handlers renvoient une error enrichie avec %w ; un seul adaptateur choisit le statut et écrit la réponse ; le stockage reste sans HTTP et la traduction domaine → HTTP est regroupée à un endroit (errors.Is, errors.AsType) ; aucune comparaison avec == ni assertion directe ; le detail d'un 4xx est un message public choisi, jamais err.Error()"
+      2: "Les tests passent, mais la traduction est dispersée dans les handlers, ou certains messages publics sont construits à partir de err.Error()"
+      0: "Messages internes renvoyés au client, ou http.Error encore utilisé dans les handlers"
+  - id: observability
+    label: "Journaux et ordre de la pile"
+    weight: 0.15
+    source: ai
+    levels:
+      4: "RequestID, puis AccessLog, puis Recover autour du routeur, avec une justification ; tous les journaux de requête passent par les fonctions …Context ; une erreur après le début de la réponse est seulement journalisée ; l'export vide son tampon avec http.NewResponseController et s'arrête à la première erreur d'écriture"
+      2: "Ordre correct, mais certains journaux sans contexte, ou l'enveloppe de suivi sans Unwrap"
+      0: "Paniques sans ligne d'accès 500, ou journaux sans request_id"

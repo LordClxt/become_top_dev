@@ -1,0 +1,86 @@
+id: gob-ch01-l02-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quel type de clé recommande la documentation de context.WithValue ?"
+    choices:
+      - "Une chaîne, préfixée par le nom du paquet"
+      - "Un type défini par le paquet, souvent non exporté, comme type ctxKey struct{}"
+      - "Un entier unique"
+      - "N'importe quel type : la clé n'a pas d'importance"
+    answer: 1
+    explanation: "Une clé de type intégré (string, int) peut entrer en collision avec celle d'un autre paquet. Un type défini et non exporté ne peut être créé que par son paquet."
+    concept: gob-ch01-context-keys
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"context"
+      	"fmt"
+      )
+
+      type key struct{}
+
+      func main() {
+      	parent := context.WithValue(context.Background(), key{}, "a")
+      	child := context.WithValue(parent, key{}, "b")
+      	fmt.Println(parent.Value(key{}), child.Value(key{}))
+      	id, ok := context.Background().Value(key{}).(string)
+      	fmt.Printf("%q %v\n", id, ok)
+      }
+    answer: "a b\n\"\" false"
+    explanation: "WithValue ne modifie pas le parent : il crée un enfant qui masque la valeur pour ses propres descendants. Sur un contexte sans la clé, Value renvoie nil, et l'assertion à deux valeurs donne \"\" et false. Vérifié avec Go 1.27."
+    concept: gob-ch01-with-context
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Ce middleware n'a aucun effet : le handler ne trouve jamais l'identifiant. Pourquoi ?\n\n```go\nfunc reqID(next http.Handler) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tr.WithContext(WithID(r.Context(), newID()))\n\t\tnext.ServeHTTP(w, r)\n\t})\n}\n```"
+    choices:
+      - "newID renvoie une chaîne vide"
+      - "WithContext renvoie une nouvelle requête, qui est jetée : next reçoit l'ancienne"
+      - "Il faut appeler r.Context().Set"
+      - "WithID doit être appelé après next"
+    answer: 1
+    explanation: "WithContext ne modifie pas r. Écris next.ServeHTTP(w, r.WithContext(...))."
+    concept: gob-ch01-with-context
+    difficulty: 1
+  - id: q4
+    type: multiple
+    prompt: "Pourquoi valider un X-Request-Id reçu avant de le reprendre ?"
+    choices:
+      - "Il vient du client, qui peut y mettre n'importe quoi"
+      - "Un saut de ligne ou du HTML dans le journal permettrait de falsifier des lignes ou d'attaquer l'outil qui les affiche"
+      - "Une valeur énorme gonflerait chaque ligne de journal"
+      - "Go refuse les en-têtes de plus de 16 caractères"
+    answer: [0, 1, 2]
+    explanation: "Toute entrée du client est hostile par défaut. Une longueur bornée et une liste de caractères sûrs suffisent ; sinon, on crée un identifiant."
+    concept: gob-ch01-request-id
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Ton slog.Handler ajoute request_id. Après `log := base.With(\"service\", \"comptoir\")`, les lignes de `log` n'ont plus request_id. Quelle est la cause la plus probable ?"
+    choices:
+      - "With efface les valeurs du contexte"
+      - "WithAttrs renvoie le handler intérieur (h.inner.WithAttrs(as)) au lieu d'une nouvelle enveloppe"
+      - "Il faut appeler log.WithContext"
+      - "slog ne permet qu'un seul attribut par logger"
+    answer: 1
+    explanation: "With appelle WithAttrs sur le handler. Si celui-ci renvoie le handler intérieur nu, l'enveloppe qui lit le contexte disparaît pour ce logger."
+    concept: gob-ch01-slog-context
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Un collègue propose de ranger le *sql.DB dans le contexte de chaque requête « pour ne pas le passer partout ». Que lui répondre ?"
+    choices:
+      - "Bonne idée, c'est la pratique recommandée"
+      - "Non : c'est une dépendance de l'application, pas une donnée de la requête ; elle se passe au constructeur, où la signature la montre et le compilateur la vérifie"
+      - "Non, le contexte ne peut porter que des chaînes"
+      - "Oui, mais avec une clé string"
+    answer: 1
+    explanation: "La documentation réserve les valeurs du contexte aux données propres à la requête. Une dépendance cachée dans le contexte rend le code difficile à lire et à tester, et son absence devient une panique à l'exécution."
+    concept: gob-ch01-context-misuse
+    difficulty: 1

@@ -1,0 +1,88 @@
+id: gob-ch01-l03-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quel est l'intérêt principal d'un handler de forme `func(w, r) error` adapté en http.Handler ?"
+    choices:
+      - "Il est plus rapide"
+      - "La traduction des erreurs en réponses HTTP se fait à un seul endroit, de façon cohérente, et le handler ne peut plus oublier un return après une réponse d'erreur"
+      - "Il évite d'avoir à écrire des tests"
+      - "Il permet de renvoyer plusieurs réponses"
+    answer: 1
+    explanation: "Chaque handler renvoie son erreur ; l'adaptateur choisit le statut, le format et ce qui est journalisé."
+    concept: gob-ch01-error-handlers
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"errors"
+      	"fmt"
+      )
+
+      type NotFound struct{ ID string }
+
+      func (e *NotFound) Error() string { return "not found: " + e.ID }
+
+      func main() {
+      	err := fmt.Errorf("handler: %w", fmt.Errorf("store: %w", &NotFound{ID: "42"}))
+      	_, direct := err.(*NotFound)
+      	nf, found := errors.AsType[*NotFound](err)
+      	fmt.Println(direct, found, nf.ID)
+      	fmt.Println(err)
+      }
+    answer: "false true 42\nhandler: store: not found: 42"
+    explanation: "L'assertion directe ne regarde que l'erreur extérieure, une *fmt.wrapError. AsType parcourt les deux enveloppes et trouve le *NotFound. Le message complet garde tout le contexte, utile pour le journal. Vérifié avec Go 1.27."
+    concept: gob-ch01-status-from-error
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Avec `fmt.Errorf(\"checkout: %v\", declinedErr)`, l'adaptateur répond 500 au lieu de 402. Pourquoi ?"
+    choices:
+      - "%v ne formate pas les erreurs"
+      - "%v copie le message mais n'enveloppe pas l'erreur : errors.As ne trouve plus la méthode StatusCode"
+      - "declinedErr doit être un pointeur"
+      - "Il faut appeler errors.Unwrap deux fois"
+    answer: 1
+    explanation: "Seul %w crée une erreur qui a une méthode Unwrap. Avec %v, la chaîne est coupée."
+    concept: gob-ch01-status-from-error
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Pour une erreur 500 due à une panne de la base, que doit faire l'adaptateur ?"
+    choices:
+      - "Répondre un problem+json avec title « Internal Server Error »"
+      - "Mettre le message de la base dans detail"
+      - "Journaliser l'erreur complète en ERROR, avec méthode et chemin"
+      - "Servir Content-Type: application/problem+json"
+    answer: [0, 2, 3]
+    explanation: "Le message interne reste dans le journal. Le client reçoit un titre générique, et pourra citer l'identifiant de requête."
+    concept: gob-ch01-no-leak
+    difficulty: 1
+  - id: q5
+    type: single
+    prompt: "Selon la RFC 9457, que vaut le type d'un problème quand le champ `type` est absent ?"
+    choices:
+      - "Il est invalide"
+      - "about:blank : le problème n'a pas d'autre sens que son statut HTTP"
+      - "La valeur de instance"
+      - "https://httpstatuses.com/<status>"
+    answer: 1
+    explanation: "about:blank est la valeur par défaut. Le titre devrait alors être le texte du statut, comme « Not Found »."
+    concept: gob-ch01-problem-json
+    difficulty: 1
+  - id: q6
+    type: single
+    prompt: "Comment l'adaptateur peut-il savoir qu'un handler a déjà commencé sa réponse avant de renvoyer une erreur ?"
+    choices:
+      - "En lisant w.Header()"
+      - "En passant au handler une enveloppe du ResponseWriter qui note le premier WriteHeader ou Write (et qui a Unwrap)"
+      - "En appelant w.WriteHeader(0) pour tester"
+      - "C'est impossible"
+    answer: 1
+    explanation: "http.ResponseWriter n'expose pas cette information. Une enveloppe qui la note suffit ; Unwrap garde Flush et les délais accessibles."
+    concept: gob-ch01-error-after-write
+    difficulty: 2

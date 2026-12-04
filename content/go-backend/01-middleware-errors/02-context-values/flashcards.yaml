@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "Clé de contexte sûre ?"
+    back: "type ctxKey struct{} non exporté ; WithX(ctx, v) et FromContext(ctx) (T, bool) dans le même paquet."
+    concept: gob-ch01-context-keys
+  - id: fc2
+    front: "r.WithContext(ctx) ?"
+    back: "Renvoie une copie de la requête. À passer à next ; seules les couches intérieures voient la valeur."
+    concept: gob-ch01-with-context
+  - id: fc3
+    front: "Identifiant de requête ?"
+    back: "Repris de X-Request-Id s'il est sûr (longueur, caractères), créé sinon (crypto/rand), posé dans la réponse avant next, mis dans le contexte."
+    concept: gob-ch01-request-id
+  - id: fc4
+    front: "slog et le contexte ?"
+    back: "Les handlers fournis ignorent ctx. Envelopper Handle pour ajouter request_id ; WithAttrs et WithGroup renvoient une nouvelle enveloppe."
+    concept: gob-ch01-slog-context
+  - id: fc5
+    front: "Que mettre dans le contexte ?"
+    back: "Ce qui décrit la requête (identifiant, utilisateur, trace). Pas les dépendances (base, config) ni les options : arguments ou champs."
+    concept: gob-ch01-context-misuse

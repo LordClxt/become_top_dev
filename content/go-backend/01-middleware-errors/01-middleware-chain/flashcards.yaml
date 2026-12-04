@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Type d'un middleware net/http ?"
+    back: "func(http.Handler) http.Handler : il reçoit next et renvoie un handler qui agit avant et après next.ServeHTTP."
+    concept: gob-ch01-middleware
+  - id: fc2
+    front: "Chain(h, A, B, C) : qui est à l'extérieur ?"
+    back: "A. Envelopper de la fin vers le début. La requête traverse A, B, C ; la réponse remonte C, B, A."
+    concept: gob-ch01-chain-order
+  - id: fc3
+    front: "Une panique et le code « après next » ?"
+    back: "Sauté dans chaque couche qui ne la rattrape pas (pas de defer). Le journal doit être à l'extérieur de Recover."
+    concept: gob-ch01-chain-order
+  - id: fc4
+    front: "Court-circuiter ?"
+    back: "Répondre sans appeler next, puis return. Rien de plus profond ne s'exécute."
+    concept: gob-ch01-short-circuit
+  - id: fc5
+    front: "Un en-tête qui dépend de la réponse ?"
+    back: "Envelopper w : le poser dans WriteHeader et au premier Write, ou après next si rien n'a été écrit. Ajouter Unwrap."
+    concept: gob-ch01-after-headers
+  - id: fc6
+    front: "Les trois niveaux d'une fabrique de middleware ?"
+    back: "Configuration (une fois), enveloppe (une fois par handler enveloppé), handler intérieur (à chaque requête, en parallèle)."
+    concept: gob-ch01-middleware-config

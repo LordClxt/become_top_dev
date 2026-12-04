@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "Quand recover() arrête-t-il une panique ?"
+    back: "Appelé directement par une fonction différée, dans la goroutine qui panique. Ailleurs, il renvoie nil."
+    concept: gob-ch01-recover
+  - id: fc2
+    front: "Panique après le début de la réponse ?"
+    back: "Journaliser, puis panic(http.ErrAbortHandler) : connexion coupée, pas de 500 collé au corps, pas de pile dans le journal du serveur."
+    concept: gob-ch01-abort-after-write
+  - id: fc3
+    front: "Panique dans une goroutine lancée par un handler ?"
+    back: "Elle arrête tout le processus. Chaque goroutine lancée commence par un defer avec recover."
+    concept: gob-ch01-goroutine-panic
+  - id: fc4
+    front: "Contenu d'une ligne de journal d'accès ?"
+    back: "method, route (r.Pattern), status, bytes, duration (+ request_id par le contexte), écrite dans un defer ; ERROR pour 5xx."
+    concept: gob-ch01-access-log
+  - id: fc5
+    front: "Ordre de la pile d'observation ?"
+    back: "RequestID → AccessLog → Recover → routeur."
+    concept: gob-ch01-stack-order

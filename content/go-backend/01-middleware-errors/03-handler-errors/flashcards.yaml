@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Handler qui peut échouer ?"
+    back: "type HandlerFunc func(w, r) error + un adaptateur Handle(h) http.Handler qui traduit l'erreur à un seul endroit."
+    concept: gob-ch01-error-handlers
+  - id: fc2
+    front: "Trouver le statut d'une erreur enveloppée ?"
+    back: "errors.AsType[interface{ error; StatusCode() int }](err), errors.Is(err, ErrSentinel). Jamais == ni assertion directe."
+    concept: gob-ch01-status-from-error
+  - id: fc3
+    front: "%w ou %v dans fmt.Errorf ?"
+    back: "%w enveloppe (Is/As traversent) ; %v copie le message et coupe la chaîne."
+    concept: gob-ch01-status-from-error
+  - id: fc4
+    front: "Champs de problem+json (RFC 9457) ?"
+    back: "type (about:blank), title (texte du statut), status (= statut HTTP), detail (aider le client), instance."
+    concept: gob-ch01-problem-json
+  - id: fc5
+    front: "Que montrer au client ?"
+    back: "4xx : le message public de l'erreur qui a choisi le statut. 5xx : rien de plus que le titre ; l'erreur complète va au journal."
+    concept: gob-ch01-no-leak
+  - id: fc6
+    front: "Erreur après le début de la réponse ?"
+    back: "Statut déjà parti : ne rien écrire, journaliser. L'adaptateur le sait grâce à une enveloppe qui note la première écriture."
+    concept: gob-ch01-error-after-write
