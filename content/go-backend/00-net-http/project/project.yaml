@@ -1,0 +1,14 @@
+id: gob-ch00-project
+title: "Atelier : le routeur, les groupes et le démarrage d'un mini-framework"
+pitch: "Atelier est le mini-framework que tu construis tout au long du parcours, pièce par pièce, avant de lire Laravel Go. Première pièce : une application qui enregistre ses routes avec des méthodes (Get, Post…), les range en groupes avec préfixes et middlewares, refuse de démarrer en listant toutes ses routes invalides, nomme ses routes pour construire leurs URL, répond à /up avant tout middleware, et démarre puis s'arrête comme un serveur de production."
+running_project: gob-atelier
+kind: code
+language: go
+difficulty: 4
+xp: 260
+timeout_s: 180
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["atelier.go"]
+concepts: [gob-ch00-handler, gob-ch00-patterns, gob-ch00-precedence, gob-ch00-405, gob-ch00-server-timeouts, gob-ch00-shutdown-wait, gob-ch00-shutdown-force]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

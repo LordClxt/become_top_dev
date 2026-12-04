@@ -1,0 +1,111 @@
+id: gob-ch00-l03-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quel délai de http.Server protège d'abord contre une attaque slowloris ?"
+    choices:
+      - "WriteTimeout"
+      - "IdleTimeout"
+      - "ReadHeaderTimeout"
+      - "Aucun : il faut un pare-feu"
+    answer: 2
+    explanation: "Le slowloris envoie ses en-têtes au compte-gouttes. ReadHeaderTimeout borne leur lecture et ferme la connexion à l'échéance."
+    concept: gob-ch00-server-timeouts
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Pourquoi la documentation conseille-t-elle ReadHeaderTimeout plutôt que ReadTimeout ?"
+    choices:
+      - "ReadTimeout n'existe plus"
+      - "ReadTimeout couvre aussi le corps : il coupe les envois lents légitimes et ne laisse pas chaque handler décider du délai de son corps"
+      - "ReadHeaderTimeout est plus rapide"
+      - "ReadTimeout ne marche qu'en HTTP/2"
+    answer: 1
+    explanation: "ReadTimeout borne toute la requête. Un téléversement lent dépasse un délai pensé pour une petite requête JSON. Avec ReadHeaderTimeout, l'échéance est remise à zéro après les en-têtes, et la route fixe la sienne (SetReadDeadline)."
+    concept: gob-ch00-server-timeouts
+    difficulty: 2
+  - id: q3
+    type: code-output
+    prompt: "Qu'affiche ce programme ? (Le client abandonne au bout de 300 ms.)"
+    code: |
+      package main
+
+      import (
+      	"context"
+      	"fmt"
+      	"net/http"
+      	"net/http/httptest"
+      	"time"
+      )
+
+      func main() {
+      	got := make(chan error, 1)
+      	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+      		select {
+      		case <-time.After(5 * time.Second):
+      			got <- nil
+      		case <-r.Context().Done():
+      			got <- r.Context().Err()
+      		}
+      	}))
+      	defer srv.Close()
+
+      	ctx, cancel := context.WithTimeout(context.Background(), 300*time.Millisecond)
+      	defer cancel()
+      	req, _ := http.NewRequestWithContext(ctx, "GET", srv.URL, nil)
+      	_, err := http.DefaultClient.Do(req)
+      	fmt.Println(err != nil)
+      	fmt.Println(<-got)
+      }
+    answer: "true\ncontext canceled"
+    explanation: "À 300 ms, le client abandonne et ferme la connexion. Côté serveur, le contexte de la requête est annulé : le handler voit context.Canceled (et non DeadlineExceeded : l'échéance appartenait au client, pas au serveur). Sans le select sur r.Context().Done(), il aurait attendu 5 secondes. Vérifié avec Go 1.27."
+    concept: gob-ch00-request-context
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Quelle différence entre `io.LimitReader(r.Body, n)` et `http.MaxBytesReader(w, r.Body, n)` ?"
+    choices:
+      - "Aucune"
+      - "LimitReader s'arrête en silence (fin de flux) ; MaxBytesReader renvoie *http.MaxBytesError et fait fermer la connexion"
+      - "MaxBytesReader lit tout puis tronque"
+      - "LimitReader renvoie 413 automatiquement"
+    answer: 1
+    explanation: "Avec LimitReader, un corps trop gros ressemble à un corps tronqué : le décodeur JSON répond « unexpected EOF », et tu ne peux pas répondre 413. MaxBytesReader distingue le dépassement."
+    concept: gob-ch00-body-limits
+    difficulty: 2
+  - id: q5
+    type: multiple
+    prompt: "Un handler dépasse le délai d'un `http.TimeoutHandler`. Lesquelles de ces affirmations sont vraies ?"
+    choices:
+      - "Le client reçoit 503 avec le message donné"
+      - "Le contexte de la requête passé au handler est annulé avec DeadlineExceeded"
+      - "La goroutine du handler est arrêtée"
+      - "Les écritures suivantes du handler renvoient http.ErrHandlerTimeout"
+    answer: [0, 1, 3]
+    explanation: "Aucune goroutine n'est arrêtée en Go : le handler continue tant qu'il n'écoute pas son contexte. Ses écritures, elles, ne partent plus. Vérifié avec Go 1.27."
+    concept: gob-ch00-timeouts-dont-stop
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Un export CSV de 10 minutes dépasse le WriteTimeout de 60 s du serveur. Quelle est la meilleure correction ?"
+    choices:
+      - "Passer WriteTimeout à 15 minutes pour tout le serveur"
+      - "Dans ce handler seulement, http.NewResponseController(w).SetWriteDeadline(time.Now().Add(15 * time.Minute))"
+      - "Mettre WriteTimeout à zéro"
+      - "Envelopper la route dans http.TimeoutHandler"
+    answer: 1
+    explanation: "ResponseController repousse l'échéance d'une seule réponse. Les autres routes gardent leur protection. TimeoutHandler bornerait le travail sans aider l'envoi, et ne gère pas Flush."
+    concept: gob-ch00-server-timeouts
+    difficulty: 2
+  - id: q7
+    type: single
+    prompt: "Pourquoi appeler `dec.DisallowUnknownFields()` sur le décodeur JSON d'une API ?"
+    choices:
+      - "Pour accélérer le décodage"
+      - "Pour qu'un champ mal orthographié ou non prévu (\"quantity\" au lieu de \"qty\") soit une erreur 400 au lieu d'être ignoré en silence"
+      - "Pour refuser les corps de plus de 1 Mio"
+      - "C'est obligatoire depuis Go 1.22"
+    answer: 1
+    explanation: "Par défaut, encoding/json ignore les champs inconnus : le client croit avoir envoyé une quantité, la commande part avec 0. L'option rend l'erreur visible."
+    concept: gob-ch00-body-limits
+    difficulty: 1

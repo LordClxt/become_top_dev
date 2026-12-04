@@ -1,0 +1,6 @@
+id: gob-ch00-shutdown-timeline
+concept: gob-ch00-shutdown
+format: interactive
+justification: "Pendant un arrêt gracieux, quatre connexions dans des états différents (inactive, requête courte, requête longue, nouvelle connexion) ne subissent pas le même sort, et le résultat dépend du délai de grâce. Avancer dans le temps et changer le délai montre, pour chacune, ce que fait Shutdown, ce que renvoient Serve et Shutdown, et pourquoi main doit attendre Shutdown."
+entry: ShutdownTimeline.tsx
+status: built

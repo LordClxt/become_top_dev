@@ -1,0 +1,12 @@
+id: gob-ch00-l01-lab-measure-writer
+title: "Écrire une réponse JSON et mesurer ce qui part vraiment"
+kind: code
+language: go
+difficulty: 2
+xp: 60
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["web.go"]
+concepts: [gob-ch00-response-order, gob-ch00-implicit-200, gob-ch00-wrap-writer]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "Les quatre délais de http.Server ?"
+    back: "ReadHeaderTimeout (en-têtes), ReadTimeout (toute la requête), WriteTimeout (jusqu'à la fin de la réponse), IdleTimeout (entre deux requêtes). Tous illimités par défaut."
+    concept: gob-ch00-server-timeouts
+  - id: fc2
+    front: "WriteTimeout arrête-t-il le handler ?"
+    back: "Non. Il coupe la connexion ; le handler finit son travail, son contexte n'est pas annulé, et le client reçoit une erreur."
+    concept: gob-ch00-timeouts-dont-stop
+  - id: fc3
+    front: "http.TimeoutHandler ?"
+    back: "503 + message à l'échéance, contexte annulé (DeadlineExceeded), Write → ErrHandlerTimeout. Ne tue pas la goroutine, ne gère pas Flush."
+    concept: gob-ch00-timeouts-dont-stop
+  - id: fc4
+    front: "Quand r.Context() est-il annulé ?"
+    back: "Connexion du client fermée, requête annulée (HTTP/2), ou retour de ServeHTTP. À passer à toute requête SQL ou HTTP."
+    concept: gob-ch00-request-context
+  - id: fc5
+    front: "Limiter le corps d'une requête ?"
+    back: "r.Body = http.MaxBytesReader(w, r.Body, n) ; errors.As(err, &*http.MaxBytesError) → 413."
+    concept: gob-ch00-body-limits
+  - id: fc6
+    front: "Limiter les en-têtes ?"
+    back: "MaxHeaderBytes (1 Mio par défaut ; marge interne de 4096 octets). Au-delà : 431 sans appeler le handler."
+    concept: gob-ch00-body-limits
+  - id: fc7
+    front: "Un délai plus long pour une seule route ?"
+    back: "http.NewResponseController(w).SetWriteDeadline(...) ou SetReadDeadline(...), dans ce handler."
+    concept: gob-ch00-server-timeouts

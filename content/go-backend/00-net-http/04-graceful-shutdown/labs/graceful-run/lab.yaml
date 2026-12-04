@@ -1,0 +1,12 @@
+id: gob-ch00-l04-lab-graceful-run
+title: "Arrêter Comptoir sans couper une commande"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["run.go"]
+concepts: [gob-ch00-shutdown, gob-ch00-shutdown-wait, gob-ch00-shutdown-force]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

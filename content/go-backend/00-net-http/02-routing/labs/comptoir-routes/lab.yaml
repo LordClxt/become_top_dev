@@ -1,0 +1,12 @@
+id: gob-ch00-l02-lab-comptoir-routes
+title: "Réécrire le routeur de Comptoir avec les motifs de Go 1.22"
+kind: code
+language: go
+difficulty: 2
+xp: 70
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["routes.go"]
+concepts: [gob-ch00-patterns, gob-ch00-precedence, gob-ch00-405, gob-ch00-route-pattern]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

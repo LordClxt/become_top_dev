@@ -1,0 +1,20 @@
+id: gob-ch00
+title: "net/http sous le capot"
+subtitle: "Le trajet d'une requête, le routage de Go 1.22, les délais qui protègent le serveur et l'arrêt gracieux"
+source: { book: go-docs, chapter: 1, pages: "#Server", url: "https://pkg.go.dev/net/http#Server" }
+objectives:
+  - "Suivre une requête de la connexion au handler, et écrire une réponse dans le bon ordre : en-têtes, statut, corps"
+  - "Router avec http.ServeMux : méthodes, jokers, {$}, {chemin...}, règle du motif le plus précis, 405 et Allow"
+  - "Protéger un serveur avec des délais et des limites de taille, et réagir à un client qui part"
+  - "Arrêter un serveur sans couper les requêtes en cours, comme le fait Laravel Go"
+mastery_threshold: 0.8
+prerequisites: []
+lessons:
+  - "01-handlers-lifecycle"
+  - "02-routing"
+  - "03-timeouts-limits"
+  - "04-graceful-shutdown"
+xp: { assignment: 150, project: 260, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

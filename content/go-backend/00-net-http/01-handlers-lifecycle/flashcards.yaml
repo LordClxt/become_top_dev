@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "http.Handler ?"
+    back: "Une interface à une méthode : ServeHTTP(ResponseWriter, *Request). http.HandlerFunc(f) en fait une à partir d'une fonction."
+    concept: gob-ch00-handler
+  - id: fc2
+    front: "Goroutines du serveur ?"
+    back: "Une par connexion. Les requêtes d'une même connexion HTTP/1.1 se suivent ; celles de connexions différentes s'exécutent en parallèle."
+    concept: gob-ch00-conn-goroutine
+  - id: fc3
+    front: "L'ordre d'une réponse ?"
+    back: "w.Header().Set(...), puis w.WriteHeader(code), puis w.Write(corps). Le premier WriteHeader ou Write fige statut et en-têtes."
+    concept: gob-ch00-response-order
+  - id: fc4
+    front: "Ce que le serveur complète seul ?"
+    back: "200 si aucun statut ; Content-Type deviné sur 512 octets (JSON → text/plain) ; Content-Length pour un petit corps sans Flush."
+    concept: gob-ch00-implicit-200
+  - id: fc5
+    front: "Panique dans un handler ?"
+    back: "Rattrapée par le serveur : trace dans le journal, connexion coupée, pas de 500. panic(http.ErrAbortHandler) coupe sans trace."
+    concept: gob-ch00-handler-panic
+  - id: fc6
+    front: "rec.Header() ou rec.Result().Header ?"
+    back: "rec.Result().Header : la réponse figée, comme le client la voit. rec.Header() montre aussi les en-têtes posés trop tard."
+    concept: gob-ch00-test-real-response
+  - id: fc7
+    front: "Envelopper un ResponseWriter ?"
+    back: "Garder le premier statut, compter un Write sans WriteHeader comme 200, et ajouter Unwrap() http.ResponseWriter pour ResponseController."
+    concept: gob-ch00-wrap-writer

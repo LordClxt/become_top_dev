@@ -1,0 +1,6 @@
+id: gob-ch00-response-writer
+concept: gob-ch00-response-order
+format: interactive
+justification: "L'ordre en-têtes, statut, corps est invisible dans le code : un en-tête posé trop tard ou un second WriteHeader ne provoque aucune erreur, seulement une réponse différente et une ligne dans le journal. Composer un handler appel par appel et voir, à chaque appel, ce que le client recevra vraiment (statut, en-têtes, corps) et ce que le serveur journalise rend la règle concrète."
+entry: ResponseWriterSim.tsx
+status: built

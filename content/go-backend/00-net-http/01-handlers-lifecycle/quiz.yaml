@@ -1,0 +1,116 @@
+id: gob-ch00-l01-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quelle est la seule méthode qu'une valeur doit avoir pour être un `http.Handler` ?"
+    choices:
+      - "Handle(path string, h Handler)"
+      - "ServeHTTP(ResponseWriter, *Request)"
+      - "ServeHTTP(*Request) (*Response, error)"
+      - "Respond(w io.Writer)"
+    answer: 1
+    explanation: "Handler est une interface à une méthode, ServeHTTP(ResponseWriter, *Request). Un routeur, un middleware ou une application entière la satisfont aussi."
+    concept: gob-ch00-handler
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"net/http"
+      	"net/http/httptest"
+      )
+
+      type greeter string
+
+      func (g greeter) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+      	fmt.Fprintf(w, "%s, %s", g, r.URL.Query().Get("name"))
+      }
+
+      func main() {
+      	var h http.Handler = greeter("Bonjour")
+      	rec := httptest.NewRecorder()
+      	h.ServeHTTP(rec, httptest.NewRequest("GET", "/?name=Ada", nil))
+      	res := rec.Result()
+      	fmt.Println(res.StatusCode, res.Header.Get("Content-Type"))
+      	fmt.Println(rec.Body.String())
+      }
+    answer: "200 text/plain; charset=utf-8\nBonjour, Ada"
+    explanation: "Un type chaîne avec une méthode ServeHTTP est un Handler. Le handler écrit sans WriteHeader : 200 implicite, et Content-Type deviné sur le texte. Le recorder reproduit ces deux règles du serveur. Vérifié avec Go 1.27."
+    concept: gob-ch00-implicit-200
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Dans quel ordre un handler doit-il appeler ces méthodes pour que tout arrive au client ?"
+    choices:
+      - "WriteHeader(201), Header().Set(...), Write(body)"
+      - "Write(body), Header().Set(...), WriteHeader(201)"
+      - "Header().Set(...), WriteHeader(201), Write(body)"
+      - "L'ordre n'a pas d'importance, le serveur envoie tout à la fin"
+    answer: 2
+    explanation: "Les en-têtes d'abord, puis le statut, qui fige les en-têtes, puis le corps. Le serveur met le corps en tampon, mais le statut et les en-têtes sont figés au premier WriteHeader ou Write."
+    concept: gob-ch00-response-order
+    difficulty: 1
+  - id: q4
+    type: single
+    prompt: "Un handler écrit `json.NewEncoder(w).Encode(v)` sans poser d'en-tête. Quel Content-Type reçoit le client ?"
+    choices:
+      - "application/json"
+      - "text/plain; charset=utf-8"
+      - "Aucun"
+      - "application/octet-stream"
+    answer: 1
+    explanation: "Sans Content-Type, le serveur appelle DetectContentType sur les 512 premiers octets. Cet algorithme reconnaît le HTML, les images ou le PDF, pas le JSON : du texte devient text/plain; charset=utf-8."
+    concept: gob-ch00-implicit-200
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Après `http.Error(w, \"bad id\", 400)`, le handler continue et appelle `json.NewEncoder(w).Encode(order)`. Que reçoit le client ?"
+    choices:
+      - "400 et « bad id », le reste est ignoré"
+      - "400 et « bad id » suivi du JSON de la commande ; le serveur journalise un WriteHeader superflu si la suite en appelle un"
+      - "Le JSON avec un statut 200"
+      - "Une panique : on ne peut pas écrire après http.Error"
+    answer: 1
+    explanation: "http.Error ne termine pas le handler : sa documentation dit que l'appelant doit s'assurer qu'aucune autre écriture n'a lieu. Le corps reçoit les deux contenus à la suite. Écris toujours return après http.Error."
+    concept: gob-ch00-response-order
+    difficulty: 2
+  - id: q6
+    type: multiple
+    prompt: "Lesquels de ces en-têtes ou statuts n'arrivent PAS au client ?\n\n```go\nw.Header().Set(\"A\", \"1\")\nw.Write([]byte(\"ok\"))\nw.Header().Set(\"B\", \"2\")\nw.WriteHeader(404)\n```"
+    choices:
+      - "L'en-tête A"
+      - "L'en-tête B"
+      - "Le statut 404"
+      - "Le corps « ok »"
+    answer: [1, 2]
+    explanation: "Write fige le statut à 200 et les en-têtes, dont A. B et le 404 arrivent trop tard. Le corps part normalement."
+    concept: gob-ch00-response-order
+    difficulty: 2
+  - id: q7
+    type: single
+    prompt: "Pourquoi un middleware de mesure qui embarque `http.ResponseWriter` doit-il définir `Unwrap() http.ResponseWriter` ?"
+    choices:
+      - "Pour que le compilateur accepte l'embarquement"
+      - "Pour que http.ResponseController retrouve le ResponseWriter d'origine et ses méthodes Flush, Hijack ou SetWriteDeadline"
+      - "Pour que errors.Unwrap fonctionne sur les erreurs de Write"
+      - "Pour libérer la mémoire de l'enveloppe"
+    answer: 1
+    explanation: "L'interface embarquée n'expose que Header, Write et WriteHeader. ResponseController teste ces méthodes sur w, puis suit Unwrap jusqu'au writer du serveur."
+    concept: gob-ch00-wrap-writer
+    difficulty: 3
+  - id: q8
+    type: single
+    prompt: "Deux requêtes arrivent au même instant sur deux connexions. Que fait le serveur ?"
+    choices:
+      - "Il les met en file et les traite l'une après l'autre"
+      - "Il appelle le handler dans deux goroutines, en parallèle"
+      - "Il refuse la seconde avec 503"
+      - "Il crée un processus par requête"
+    answer: 1
+    explanation: "Serve lance une goroutine par connexion acceptée. Les handlers s'exécutent en parallèle : tout état partagé doit être protégé."
+    concept: gob-ch00-conn-goroutine
+    difficulty: 1

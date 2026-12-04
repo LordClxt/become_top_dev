@@ -1,0 +1,12 @@
+id: gob-ch00-l03-lab-safe-input
+title: "Un serveur qui résiste aux clients lents et aux corps géants"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["input.go"]
+concepts: [gob-ch00-server-timeouts, gob-ch00-body-limits]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

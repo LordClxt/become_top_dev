@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "Syntaxe d'un motif ServeMux ?"
+    back: "[MÉTHODE ][HÔTE]/CHEMIN. {id} = un segment, {reste...} = la fin du chemin, {$} = fin exacte. GET couvre HEAD."
+    concept: gob-ch00-patterns
+  - id: fc2
+    front: "Lire un paramètre de chemin ?"
+    back: "r.PathValue(\"id\"), une chaîne ; \"\" si le motif n'a pas ce joker."
+    concept: gob-ch00-patterns
+  - id: fc3
+    front: "Qui gagne entre deux motifs ?"
+    back: "Le plus précis : celui dont l'ensemble de requêtes est strictement inclus dans l'autre. L'ordre d'enregistrement ne compte pas."
+    concept: gob-ch00-precedence
+  - id: fc4
+    front: "Deux motifs sans gagnant ?"
+    back: "Conflit : Handle panique au démarrage, avec un exemple de chemin ambigu et la ligne de chaque enregistrement."
+    concept: gob-ch00-precedence
+  - id: fc5
+    front: "404, 405 ou 307 ?"
+    back: "Chemin sale ou racine de sous-arbre sans / : 307. Aucun chemin : 404. Chemin connu, méthode inconnue : 405 + Allow."
+    concept: gob-ch00-405
+  - id: fc6
+    front: "r.Pattern ?"
+    back: "Le motif choisi (Go 1.23), rempli pendant le ServeHTTP du ServeMux : à lire après, pour les métriques et les traces."
+    concept: gob-ch00-route-pattern
+  - id: fc7
+    front: "Ouvrir le fichier nommé par {path...} ?"
+    back: "os.OpenInRoot(dir, path) : %2e%2e devient .. dans PathValue, et filepath.Join sortirait du répertoire."
+    concept: gob-ch00-patterns

@@ -1,0 +1,12 @@
+id: gob-ch00-l01-lab-lost-headers
+title: "Débogage : les en-têtes qui n'arrivent jamais"
+kind: code
+language: go
+difficulty: 2
+xp: 60
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["orders.go", "recorder_test.go"]
+concepts: [gob-ch00-response-order, gob-ch00-test-real-response]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

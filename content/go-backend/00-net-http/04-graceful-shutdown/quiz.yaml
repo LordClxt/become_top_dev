@@ -1,0 +1,74 @@
+id: gob-ch00-l04-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Dans quel ordre `Server.Shutdown` procède-t-il ?"
+    choices:
+      - "Fermer toutes les connexions, puis les listeners"
+      - "Fermer les listeners, fermer les connexions inactives, attendre que les actives redeviennent inactives et les fermer"
+      - "Attendre les requêtes, puis fermer les listeners"
+      - "Envoyer 503 à toutes les connexions, puis tout fermer"
+    answer: 1
+    explanation: "C'est l'ordre de la documentation. Fermer les listeners d'abord empêche toute nouvelle connexion pendant l'attente."
+    concept: gob-ch00-shutdown
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Que vaut l'erreur rendue par `srv.ListenAndServe()` après un `srv.Shutdown(ctx)` réussi ?"
+    choices:
+      - "nil"
+      - "http.ErrServerClosed"
+      - "context.Canceled"
+      - "net.ErrClosed"
+    answer: 1
+    explanation: "ListenAndServe ne rend jamais nil : après Shutdown ou Close, il rend http.ErrServerClosed, et il le fait dès le début de l'arrêt."
+    concept: gob-ch00-shutdown-wait
+    difficulty: 1
+  - id: q3
+    type: single
+    prompt: "Ce code ne laisse pas finir les requêtes en cours. Pourquoi ?\n\n```go\nctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM)\ndefer stop()\ngo srv.ListenAndServe()\n<-ctx.Done()\nsrv.Shutdown(ctx)\n```"
+    choices:
+      - "SIGTERM ne peut pas être intercepté"
+      - "ctx est déjà annulé : Shutdown rend aussitôt context.Canceled, et main se termine"
+      - "Il faut appeler Close avant Shutdown"
+      - "ListenAndServe doit être appelé dans main, pas dans une goroutine"
+    answer: 1
+    explanation: "Le contexte passé à Shutdown sert d'échéance. Annulé, il fait rendre la main à Shutdown avant toute attente. Utilise context.WithTimeout(context.Background(), délai)."
+    concept: gob-ch00-signals
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Shutdown vient de rendre `context.DeadlineExceeded`. Que faut-il faire pour que les requêtes restantes s'arrêtent proprement ?"
+    choices:
+      - "Annuler le contexte de base donné au serveur par BaseContext, que les handlers écoutent"
+      - "Appeler srv.Close() pour fermer les connexions"
+      - "Rappeler Shutdown avec un délai plus long, indéfiniment"
+      - "Rien : Shutdown a déjà tout fermé"
+    answer: [0, 1]
+    explanation: "Shutdown ne ferme ni n'annule rien à l'échéance. Le contexte de base prévient les handlers ; Close coupe les connexions."
+    concept: gob-ch00-shutdown-force
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Comptoir a des WebSockets (connexions détournées avec Hijack). Que fait Shutdown pour elles ?"
+    choices:
+      - "Il les ferme avec les autres"
+      - "Il attend leur fermeture"
+      - "Rien : il ne les suit plus ; il faut les prévenir avec RegisterOnShutdown et les attendre soi-même"
+      - "Il leur envoie un message de fermeture WebSocket"
+    answer: 2
+    explanation: "Une connexion détournée n'appartient plus au serveur HTTP. La documentation renvoie à RegisterOnShutdown pour les prévenir."
+    concept: gob-ch00-shutdown
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Kubernetes accorde 30 s entre SIGTERM et SIGKILL. Quel délai de grâce choisir pour Shutdown ?"
+    choices:
+      - "60 s, pour être large"
+      - "Environ 25 s, un peu moins que la plateforme, pour finir et fermer la base avant SIGKILL"
+      - "0 : pas de délai"
+      - "Exactement 30 s"
+    answer: 1
+    explanation: "Il faut sortir seul avant SIGKILL, avec le temps d'arrêter les workers et de fermer les ressources. Laravel Go donne le même conseil pour SERVER_SHUTDOWN_TIMEOUT."
+    concept: gob-ch00-signals
+    difficulty: 1

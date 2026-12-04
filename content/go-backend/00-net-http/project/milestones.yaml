@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Routes, groupes et middlewares"
+    goal: "Get, Post, Put, Patch et Delete enregistrent des motifs ServeMux « MÉTHODE chemin » ; un chemin terminé par / est exact ; Group ajoute un préfixe et des middlewares, les sous-groupes s'additionnent sans se mélanger ; les middlewares globaux de New enveloppent tout, 404 et 405 compris, le premier étant le plus à l'extérieur ; une route invalide ou en conflit ne fait pas paniquer : Err réunit toutes les erreurs avec errors.Join, chacune enveloppant ErrRoute."
+    tests: "go test -race ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Noms, URL et liste des routes"
+    goal: "Name nomme une route (un nom en double est une erreur ErrDuplicateName dans Err) ; URL remplace les jokers {x} et {x...} par des valeurs échappées (les barres d'un {x...} sont gardées), {$} par rien, et refuse un nom inconnu (ErrNoRoute) ou des paramètres manquants, impairs ou en trop (ErrParams) ; Routes renvoie méthode, chemin et nom, triés par chemin puis méthode."
+    tests: "go test -race ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "Démarrer et s'arrêter comme en production"
+    goal: "GET /up répond 200 ok avant tout middleware, puis 503 pendant la vidange ; NewServer pose des délais et une limite d'en-têtes ; Run refuse de démarrer si Err n'est pas nil, sert jusqu'à l'annulation du contexte, vide pendant Drain, attend Shutdown pendant Grace, puis annule les requêtes restantes et ferme les connexions."
+    tests: "go test -race ./... -run TestM3"
+    review: true

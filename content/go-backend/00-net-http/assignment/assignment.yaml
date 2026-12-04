@@ -1,0 +1,12 @@
+id: gob-ch00-assignment
+title: "Comptoir prêt pour la production : routes, journal d'accès, délais et arrêt avec vidange"
+kind: code
+language: go
+difficulty: 4
+xp: 150
+timeout_s: 180
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["app.go"]
+concepts: [gob-ch00-response-order, gob-ch00-wrap-writer, gob-ch00-patterns, gob-ch00-route-pattern, gob-ch00-body-limits, gob-ch00-server-timeouts, gob-ch00-shutdown-wait, gob-ch00-shutdown-force]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

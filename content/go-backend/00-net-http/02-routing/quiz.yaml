@@ -1,0 +1,101 @@
+id: gob-ch00-l02-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quel motif ne répond qu'à la page d'accueil `/`, en GET ?"
+    choices:
+      - "\"GET /\""
+      - "\"GET /{$}\""
+      - "\"GET /{}\""
+      - "\"GET ^/$\""
+    answer: 1
+    explanation: "Un motif terminé par / couvre tout le sous-arbre : \"GET /\" attrape toutes les requêtes GET. {$} ancre la fin du chemin."
+    concept: gob-ch00-patterns
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"net/http"
+      	"net/http/httptest"
+      )
+
+      func main() {
+      	mux := http.NewServeMux()
+      	mux.HandleFunc("GET /b/{bucket}/o/{object...}", func(w http.ResponseWriter, r *http.Request) {
+      		fmt.Printf("%s | %s | %q\n", r.PathValue("bucket"), r.PathValue("object"), r.PathValue("id"))
+      	})
+      	for _, p := range []string{"/b/photos/o/2026/12/chat.jpg", "/b/photos/x/chat.jpg"} {
+      		rec := httptest.NewRecorder()
+      		mux.ServeHTTP(rec, httptest.NewRequest("GET", p, nil))
+      		fmt.Println(rec.Code)
+      	}
+      }
+    answer: "photos | 2026/12/chat.jpg | \"\"\n200\n404"
+    explanation: "{bucket} prend un segment, {object...} tout le reste avec ses barres. PathValue d'un nom absent renvoie une chaîne vide. Le second chemin a x là où le motif exige le littéral o : aucun motif, 404. Vérifié avec Go 1.27."
+    concept: gob-ch00-patterns
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "On enregistre d'abord `/users/{id}`, puis `/users/me`. Quel handler reçoit `GET /users/me` ?"
+    choices:
+      - "/users/{id}, enregistré en premier"
+      - "/users/me, plus précis"
+      - "Aucun : l'enregistrement panique"
+      - "Ça dépend de l'ordre de la map interne"
+    answer: 1
+    explanation: "L'ordre d'enregistrement ne compte pas. /users/me accepte un seul chemin, inclus dans ceux de /users/{id} : il est plus précis et gagne."
+    concept: gob-ch00-precedence
+    difficulty: 1
+  - id: q4
+    type: single
+    prompt: "Seuls `PUT /items/{id}` et `DELETE /items/{id}` sont enregistrés. Que reçoit `GET /items/3` ?"
+    choices:
+      - "404 page not found"
+      - "405, avec Allow: DELETE, PUT"
+      - "405, sans en-tête"
+      - "200, avec le handler PUT"
+    answer: 1
+    explanation: "Le chemin correspond à deux motifs, la méthode à aucun : 405, et Allow liste les méthodes possibles, triées. Vérifié avec Go 1.27."
+    concept: gob-ch00-405
+    difficulty: 1
+  - id: q5
+    type: multiple
+    prompt: "Lesquelles de ces paires de motifs peuvent être enregistrées ensemble sans panique ?"
+    choices:
+      - "\"/images/\" et \"/images/thumbnails/\""
+      - "\"GET /\" et \"/index.html\""
+      - "\"GET /orders/{id}\" et \"GET /orders/{ref}\""
+      - "\"GET /orders/{id}\" et \"/orders/{id}\""
+    answer: [0, 3]
+    explanation: "/images/thumbnails/ est inclus dans /images/ ; GET /orders/{id} est inclus dans /orders/{id} (toutes méthodes). GET / et /index.html sont en conflit : l'un a la méthode plus précise, l'autre le chemin, et c'est l'exemple de la documentation. {id} et {ref} acceptent exactement les mêmes requêtes : le nom du joker ne compte pas, c'est un conflit."
+    concept: gob-ch00-precedence
+    difficulty: 3
+  - id: q6
+    type: single
+    prompt: "Pourquoi étiqueter une métrique avec `r.Pattern` plutôt qu'avec `r.URL.Path` ?"
+    choices:
+      - "r.URL.Path n'est pas disponible dans un middleware"
+      - "r.Pattern regroupe toutes les requêtes d'une route (GET /orders/{id}) ; le chemin crée une série par identifiant"
+      - "r.Pattern est plus rapide à lire"
+      - "r.URL.Path est vide après StripPrefix"
+    answer: 1
+    explanation: "Une étiquette par identifiant fait exploser la cardinalité des métriques. Le motif est borné par le nombre de routes. Lis-le après le routeur, qui le remplit pendant son ServeHTTP."
+    concept: gob-ch00-route-pattern
+    difficulty: 2
+  - id: q7
+    type: single
+    prompt: "Avec `/static/` enregistré, que reçoit `GET /static` ?"
+    choices:
+      - "404"
+      - "Une redirection 307 vers /static/"
+      - "Le handler de /static/, directement"
+      - "405"
+    answer: 1
+    explanation: "Une requête pour la racine d'un sous-arbre, sans la barre finale, est redirigée en ajoutant la barre, sauf si /static est enregistré à part. Go 1.27 répond 307."
+    concept: gob-ch00-405
+    difficulty: 2

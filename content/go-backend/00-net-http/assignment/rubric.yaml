@@ -1,0 +1,21 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.6
+    source: tests
+  - id: responses
+    label: "Réponses HTTP"
+    weight: 0.2
+    source: ai
+    levels:
+      4: "En-têtes posés avant WriteHeader ; le JSON est encodé avant d'écrire quoi que ce soit ; return après chaque http.Error ; décodeur strict (MaxBytesReader, DisallowUnknownFields, une seule valeur) sans message brut de encoding/json ; l'enveloppe du journal garde le premier statut, compte le 200 implicite et expose Unwrap ; étiquette de route lue dans r.Pattern après le routeur"
+      2: "Les tests passent, mais avec une enveloppe sans Unwrap, un encodage directement dans w, ou des messages d'erreur construits au cas par cas"
+      0: "En-têtes posés après l'écriture, ou erreurs internes renvoyées au client"
+  - id: lifecycle
+    label: "Délais et arrêt"
+    weight: 0.2
+    source: ai
+    levels:
+      4: "http.Server avec ReadHeaderTimeout, WriteTimeout, IdleTimeout et MaxHeaderBytes ; l'état de vidange est un atomic ; Serve attend le retour de Shutdown, dont le contexte part de context.Background ; à l'échéance, contexte de base annulé puis Close ; l'erreur de Serve qui échoue seul est renvoyée"
+      2: "Arrêt correct mais serveur sans délais, ou état de vidange partagé sans synchronisation"
+      0: "Serve rend la main avant la fin des requêtes, ou ne s'arrête jamais à l'échéance"

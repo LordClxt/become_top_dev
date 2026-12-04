@@ -1,0 +1,13 @@
+id: gob-ch00-boss
+title: "Boss : le routeur d'Atelier, sans ServeMux"
+kind: code
+language: go
+difficulty: 5
+xp: 300
+timeout_s: 120
+time_limit_min: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["router.go"]
+concepts: [gob-ch00-patterns, gob-ch00-precedence, gob-ch00-405, gob-ch00-route-pattern]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

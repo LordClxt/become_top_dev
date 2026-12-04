@@ -1,0 +1,71 @@
+id: gob
+title: "Go backend : de net/http à Laravel Go"
+# Cours construit sur des documentations gratuites (aucun livre) : `chapter` = numéro de page dans
+# .cache/books/<slug>/toc.md, `pages` = ancre, `url` = page citée (convention de schemas.md).
+# Plan : /Users/apple/OpenBot/Shared/become_top_dev/go-laravel-track-plan.md
+book:
+  title: "Documentation de Laravel Go (0.x)"
+  authors: ["Équipe Laravel"]
+  slug: laravel-go-docs
+books:
+  - title: "Documentation de Go 1.27 (bibliothèque standard, blog go.dev)"
+    authors: ["Équipe Go"]
+    slug: go-docs
+summary: "Chaque pièce d'un framework web Go, construite à la main puis retrouvée dans Laravel Go : serveur HTTP, middlewares, base de données, ORM, files de jobs, validation, sessions, traces et tests d'intégration."
+order: 7
+kind: practical
+language: go
+runtime: "go1.27"
+pilot: "00-net-http"
+running_project:
+  id: gob-atelier
+  title: "Atelier — un mini-framework web maison"
+  pitch: "Un framework minuscule et lisible, construit pièce par pièce : routeur, middlewares, erreurs, base de données, ORM, file de jobs, validation, sessions, traces. Puis Comptoir, une API de commandes écrite dessus, et enfin portée sur Laravel Go."
+requires:
+  - { course: go, through: "13-testing", reason: "Interfaces, erreurs, concurrence, context et tests sont utilisés dans tous les modules." }
+
+tracks:
+  - id: gob-http
+    title: "Le serveur HTTP sous le capot"
+    chapters:
+      - "00-net-http"              # pilote — net/http, routage Go 1.22, délais, arrêt gracieux
+      - "01-middleware-errors"
+  - id: gob-data
+    title: "Les données"
+    chapters:
+      - "02-database-sql"
+      - "03-orm-patterns"
+  - id: gob-background
+    title: "Le travail en arrière-plan"
+    chapters:
+      - "04-production-concurrency"
+      - "05-queues-retries"
+  - id: gob-input-users
+    title: "Les entrées et les utilisateurs"
+    chapters:
+      - "06-validation"
+      - "07-auth-sessions-csrf"
+  - id: gob-production
+    title: "La production"
+    chapters:
+      - "08-observability"
+      - "09-integration-tests"
+  - id: gob-laravel
+    title: "Laravel Go"
+    chapters:
+      - "10-laravel-go-reading"
+      - "11-capstone"
+
+# Titres des modules prévus, affichés sur la carte avant leur génération.
+planned_titles:
+  "01-middleware-errors": "Middlewares, erreurs et journaux"
+  "02-database-sql": "database/sql : pool, transactions et contexte"
+  "03-orm-patterns": "Un ORM par réflexion et génériques"
+  "04-production-concurrency": "La concurrence en production"
+  "05-queues-retries": "Files de jobs et nouvelles tentatives"
+  "06-validation": "Lire et valider les entrées"
+  "07-auth-sessions-csrf": "Authentification, sessions et CSRF"
+  "08-observability": "Journaux, traces et métriques avec OpenTelemetry"
+  "09-integration-tests": "Tests d'intégration"
+  "10-laravel-go-reading": "Laravel Go : lire le framework"
+  "11-capstone": "Capstone : Comptoir en production"

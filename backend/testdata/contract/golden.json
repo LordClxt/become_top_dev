@@ -879,6 +879,150 @@
       "title": "Avancé (facultatif)"
      }
     ]
+   },
+   {
+    "book": {
+     "authors": [
+      "Équipe Laravel"
+     ],
+     "slug": "laravel-go-docs",
+     "title": "Documentation de Laravel Go (0.x)"
+    },
+    "books": [
+     {
+      "authors": [
+       "Équipe Go"
+      ],
+      "slug": "go-docs",
+      "title": "Documentation de Go 1.27 (bibliothèque standard, blog go.dev)"
+     }
+    ],
+    "id": "gob",
+    "kind": "practical",
+    "requires": [
+     {
+      "course_id": "go",
+      "course_title": "Go idiomatique",
+      "met": false,
+      "reason": "Interfaces, erreurs, concurrence, context et tests sont utilisés dans tous les modules.",
+      "through_title": "13-testing"
+     }
+    ],
+    "running_project": {
+     "id": "gob-atelier",
+     "pitch": "Un framework minuscule et lisible, construit pièce par pièce : routeur, middlewares, erreurs, base de données, ORM, file de jobs, validation, sessions, traces. Puis Comptoir, une API de commandes écrite dessus, et enfin portée sur Laravel Go.",
+     "title": "Atelier — un mini-framework web maison"
+    },
+    "slug": "go-backend",
+    "summary": "Chaque pièce d'un framework web Go, construite à la main puis retrouvée dans Laravel Go : serveur HTTP, middlewares, base de données, ORM, files de jobs, validation, sessions, traces et tests d'intégration.",
+    "title": "Go backend : de net/http à Laravel Go",
+    "tracks": [
+     {
+      "chapters": [
+       {
+        "available": true,
+        "id": "gob-ch00",
+        "lesson_count": 4,
+        "slug": "00-net-http",
+        "subtitle": "Le trajet d'une requête, le routage de Go 1.22, les délais qui protègent le serveur et l'arrêt gracieux",
+        "title": "net/http sous le capot"
+       },
+       {
+        "available": false,
+        "slug": "01-middleware-errors",
+        "title": "Middlewares, erreurs et journaux"
+       }
+      ],
+      "id": "gob-http",
+      "optional": false,
+      "title": "Le serveur HTTP sous le capot"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "02-database-sql",
+        "title": "database/sql : pool, transactions et contexte"
+       },
+       {
+        "available": false,
+        "slug": "03-orm-patterns",
+        "title": "Un ORM par réflexion et génériques"
+       }
+      ],
+      "id": "gob-data",
+      "optional": false,
+      "title": "Les données"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "04-production-concurrency",
+        "title": "La concurrence en production"
+       },
+       {
+        "available": false,
+        "slug": "05-queues-retries",
+        "title": "Files de jobs et nouvelles tentatives"
+       }
+      ],
+      "id": "gob-background",
+      "optional": false,
+      "title": "Le travail en arrière-plan"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "06-validation",
+        "title": "Lire et valider les entrées"
+       },
+       {
+        "available": false,
+        "slug": "07-auth-sessions-csrf",
+        "title": "Authentification, sessions et CSRF"
+       }
+      ],
+      "id": "gob-input-users",
+      "optional": false,
+      "title": "Les entrées et les utilisateurs"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "08-observability",
+        "title": "Journaux, traces et métriques avec OpenTelemetry"
+       },
+       {
+        "available": false,
+        "slug": "09-integration-tests",
+        "title": "Tests d'intégration"
+       }
+      ],
+      "id": "gob-production",
+      "optional": false,
+      "title": "La production"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "10-laravel-go-reading",
+        "title": "Laravel Go : lire le framework"
+       },
+       {
+        "available": false,
+        "slug": "11-capstone",
+        "title": "Capstone : Comptoir en production"
+       }
+      ],
+      "id": "gob-laravel",
+      "optional": false,
+      "title": "Laravel Go"
+     }
+    ]
    }
   ],
   "name": "catalog",
@@ -2348,6 +2492,164 @@
       "title": "Avancé (facultatif)"
      }
     ]
+   },
+   {
+    "book": {
+     "authors": [
+      "Équipe Laravel"
+     ],
+     "slug": "laravel-go-docs",
+     "title": "Documentation de Laravel Go (0.x)"
+    },
+    "books": [
+     {
+      "authors": [
+       "Équipe Go"
+      ],
+      "slug": "go-docs",
+      "title": "Documentation de Go 1.27 (bibliothèque standard, blog go.dev)"
+     }
+    ],
+    "id": "gob",
+    "kind": "practical",
+    "requires": [
+     {
+      "course_id": "go",
+      "course_title": "Go idiomatique",
+      "met": false,
+      "reason": "Interfaces, erreurs, concurrence, context et tests sont utilisés dans tous les modules.",
+      "through_title": "13-testing"
+     }
+    ],
+    "running_project": {
+     "id": "gob-atelier",
+     "pitch": "Un framework minuscule et lisible, construit pièce par pièce : routeur, middlewares, erreurs, base de données, ORM, file de jobs, validation, sessions, traces. Puis Comptoir, une API de commandes écrite dessus, et enfin portée sur Laravel Go.",
+     "title": "Atelier — un mini-framework web maison"
+    },
+    "slug": "go-backend",
+    "summary": "Chaque pièce d'un framework web Go, construite à la main puis retrouvée dans Laravel Go : serveur HTTP, middlewares, base de données, ORM, files de jobs, validation, sessions, traces et tests d'intégration.",
+    "title": "Go backend : de net/http à Laravel Go",
+    "tracks": [
+     {
+      "chapters": [
+       {
+        "available": true,
+        "id": "gob-ch00",
+        "lesson_count": 4,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "gob-ch00",
+         "labs_passed": 0,
+         "labs_total": 5,
+         "lessons_done": 0,
+         "lessons_total": 4,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 28,
+         "score": 0,
+         "unlocked": true
+        },
+        "slug": "00-net-http",
+        "subtitle": "Le trajet d'une requête, le routage de Go 1.22, les délais qui protègent le serveur et l'arrêt gracieux",
+        "title": "net/http sous le capot"
+       },
+       {
+        "available": false,
+        "slug": "01-middleware-errors",
+        "title": "Middlewares, erreurs et journaux"
+       }
+      ],
+      "id": "gob-http",
+      "optional": false,
+      "title": "Le serveur HTTP sous le capot"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "02-database-sql",
+        "title": "database/sql : pool, transactions et contexte"
+       },
+       {
+        "available": false,
+        "slug": "03-orm-patterns",
+        "title": "Un ORM par réflexion et génériques"
+       }
+      ],
+      "id": "gob-data",
+      "optional": false,
+      "title": "Les données"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "04-production-concurrency",
+        "title": "La concurrence en production"
+       },
+       {
+        "available": false,
+        "slug": "05-queues-retries",
+        "title": "Files de jobs et nouvelles tentatives"
+       }
+      ],
+      "id": "gob-background",
+      "optional": false,
+      "title": "Le travail en arrière-plan"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "06-validation",
+        "title": "Lire et valider les entrées"
+       },
+       {
+        "available": false,
+        "slug": "07-auth-sessions-csrf",
+        "title": "Authentification, sessions et CSRF"
+       }
+      ],
+      "id": "gob-input-users",
+      "optional": false,
+      "title": "Les entrées et les utilisateurs"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "08-observability",
+        "title": "Journaux, traces et métriques avec OpenTelemetry"
+       },
+       {
+        "available": false,
+        "slug": "09-integration-tests",
+        "title": "Tests d'intégration"
+       }
+      ],
+      "id": "gob-production",
+      "optional": false,
+      "title": "La production"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "10-laravel-go-reading",
+        "title": "Laravel Go : lire le framework"
+       },
+       {
+        "available": false,
+        "slug": "11-capstone",
+        "title": "Capstone : Comptoir en production"
+       }
+      ],
+      "id": "gob-laravel",
+      "optional": false,
+      "title": "Laravel Go"
+     }
+    ]
    }
   ],
   "name": "courses-fresh",
@@ -2874,6 +3176,20 @@
      "quiz_total": 29,
      "score": 0,
      "unlocked": false
+    },
+    "gob-ch00": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "gob-ch00",
+     "labs_passed": 0,
+     "labs_total": 5,
+     "lessons_done": 0,
+     "lessons_total": 4,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 28,
+     "score": 0,
+     "unlocked": true
     },
     "grails-ch00": {
      "boss_passed": false,
@@ -8943,6 +9259,148 @@
    "title": "reflect, unsafe et cgo"
   },
   "name": "chapter:go-ch14",
+  "status": 200
+ },
+ {
+  "body": {
+   "assignment": {
+    "difficulty": 4,
+    "id": "gob-ch00-assignment",
+    "passed": false,
+    "role": "assignment",
+    "title": "Comptoir prêt pour la production : routes, journal d'accès, délais et arrêt avec vidange",
+    "xp": 150
+   },
+   "boss": {
+    "difficulty": 5,
+    "id": "gob-ch00-boss",
+    "passed": false,
+    "role": "boss",
+    "title": "Boss : le routeur d'Atelier, sans ServeMux",
+    "xp": 300
+   },
+   "course": {
+    "id": "gob",
+    "title": "Go backend : de net/http à Laravel Go"
+   },
+   "id": "gob-ch00",
+   "lessons": [
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "gob-ch00-l01",
+     "labs": [
+      {
+       "difficulty": 2,
+       "id": "gob-ch00-l01-lab-measure-writer",
+       "passed": false,
+       "role": "lab",
+       "title": "Écrire une réponse JSON et mesurer ce qui part vraiment",
+       "xp": 60
+      },
+      {
+       "difficulty": 2,
+       "id": "gob-ch00-l01-lab-lost-headers",
+       "passed": false,
+       "role": "lab",
+       "title": "Débogage : les en-têtes qui n'arrivent jamais",
+       "xp": 60
+      }
+     ],
+     "title": "Handlers et trajet d'une requête : ce que net/http fait pour toi",
+     "xp": 70
+    },
+    {
+     "completed": false,
+     "duration_min": 40,
+     "id": "gob-ch00-l02",
+     "labs": [
+      {
+       "difficulty": 2,
+       "id": "gob-ch00-l02-lab-comptoir-routes",
+       "passed": false,
+       "role": "lab",
+       "title": "Réécrire le routeur de Comptoir avec les motifs de Go 1.22",
+       "xp": 70
+      }
+     ],
+     "title": "Router avec http.ServeMux : motifs, précision et 405",
+     "xp": 60
+    },
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "gob-ch00-l03",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "gob-ch00-l03-lab-safe-input",
+       "passed": false,
+       "role": "lab",
+       "title": "Un serveur qui résiste aux clients lents et aux corps géants",
+       "xp": 80
+      }
+     ],
+     "title": "Délais et limites : protéger le serveur des clients lents et gourmands",
+     "xp": 60
+    },
+    {
+     "completed": false,
+     "duration_min": 40,
+     "id": "gob-ch00-l04",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "gob-ch00-l04-lab-graceful-run",
+       "passed": false,
+       "role": "lab",
+       "title": "Arrêter Comptoir sans couper une commande",
+       "xp": 80
+      }
+     ],
+     "title": "L'arrêt gracieux : déployer sans couper une requête",
+     "xp": 60
+    }
+   ],
+   "mastery": {
+    "boss_passed": false,
+    "boss_total": 1,
+    "chapter_id": "gob-ch00",
+    "labs_passed": 0,
+    "labs_total": 5,
+    "lessons_done": 0,
+    "lessons_total": 4,
+    "mastered": false,
+    "quiz_correct": 0,
+    "quiz_total": 28,
+    "score": 0,
+    "unlocked": true
+   },
+   "mastery_threshold": 0.8,
+   "objectives": [
+    "Suivre une requête de la connexion au handler, et écrire une réponse dans le bon ordre : en-têtes, statut, corps",
+    "Router avec http.ServeMux : méthodes, jokers, {$}, {chemin...}, règle du motif le plus précis, 405 et Allow",
+    "Protéger un serveur avec des délais et des limites de taille, et réagir à un client qui part",
+    "Arrêter un serveur sans couper les requêtes en cours, comme le fait Laravel Go"
+   ],
+   "project": {
+    "difficulty": 4,
+    "id": "gob-ch00-project",
+    "passed": false,
+    "role": "project",
+    "title": "Atelier : le routeur, les groupes et le démarrage d'un mini-framework",
+    "xp": 260
+   },
+   "source": {
+    "book": "go-docs",
+    "chapter": 1,
+    "pages": "#Server",
+    "url": "https://pkg.go.dev/net/http#Server"
+   },
+   "subtitle": "Le trajet d'une requête, le routage de Go 1.22, les délais qui protègent le serveur et l'arrêt gracieux",
+   "title": "net/http sous le capot"
+  },
+  "name": "chapter:gob-ch00",
   "status": 200
  },
  {
@@ -38892,6 +39350,820 @@
    "xp": 70
   },
   "name": "lesson:go-ch14-l04",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Le test passe, le client ne reçoit rien\n\nTu écris le premier point d'entrée de Comptoir, une API de commandes : `POST /orders` crée une commande et répond `201 Created` avec l'adresse de la nouvelle ressource dans l'en-tête `Location`. Ton test passe. Le lendemain, la développeuse du front t'écrit : « Je ne reçois pas `Location`, et le JSON arrive en `text/plain`. »\n\nLe code ressemble à ceci :\n\n```go\nw.WriteHeader(http.StatusCreated)\nw.Header().Set(\"Content-Type\", \"application/json\")\nw.Header().Set(\"Location\", \"/orders/7\")\njson.NewEncoder(w).Encode(order)\n```\n\nAucune erreur, aucune panique, rien dans le journal. Le bug vient d'une règle de `net/http` que ni le compilateur ni le serveur ne signalent : **l'ordre d'écriture d'une réponse**. Cette leçon la rend visible, puis suit une requête de l'arrivée de la connexion jusqu'au retour de ton handler. Tout framework web Go, Laravel Go compris, est construit sur ce trajet.\n\n## Un serveur en dix lignes\n\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc main() {\n\thttp.HandleFunc(\"/hello\", func(w http.ResponseWriter, r *http.Request) {\n\t\tfmt.Fprintf(w, \"Bonjour %s\\n\", r.URL.Query().Get(\"name\"))\n\t})\n\thttp.ListenAndServe(\":8080\", nil)\n}\n```\n\nTrois pièces suffisent :\n\n- **`http.Handler`**, une interface à une méthode : `ServeHTTP(ResponseWriter, *Request)`. Toute valeur qui l'a peut répondre à une requête : une fonction, une structure avec des dépendances, un routeur entier.\n- **`http.HandlerFunc`**, un type fonction qui a cette méthode. `http.HandlerFunc(f)` transforme une fonction ordinaire en `Handler` ; `HandleFunc` fait la conversion pour toi.\n- **`http.Server`**, qui écoute, accepte les connexions, lit les requêtes et appelle le handler. `ListenAndServe(\":8080\", nil)` en crée un avec le routeur global `http.DefaultServeMux`. En production, tu créeras toujours ton propre `http.Server` (leçon 3) et ton propre `ServeMux` (leçon 2).\n\nUn routeur est lui-même un `Handler` : il choisit un autre `Handler` et lui passe la requête. Un middleware aussi : il reçoit un `Handler` et en renvoie un autre. Tout l'écosystème web de Go s'emboîte grâce à cette seule interface.\n\n## Le trajet d'une requête\n\nVoici ce que fait le serveur, simplifié, d'après le code de `net/http` :\n\n```text\nServe(listener)\n └─ boucle : conn := Accept()\n     └─ go c.serve(ctx)            ← une goroutine par connexion\n         └─ boucle (keep-alive) :\n             req := readRequest()   lit la ligne de requête et les en-têtes\n             handler.ServeHTTP(w, req)\n             w.finishRequest()      envoie ce qui reste en tampon, complète le corps\n             si la connexion ne peut pas resservir : fermer\n```\n\nDeux conséquences pratiques :\n\n1. **Tes handlers tournent en parallèle.** Deux clients, deux connexions, deux goroutines : le même handler s'exécute en même temps dans les deux. Une variable partagée sans verrou est une course de données.\n2. **Sur une connexion, les requêtes se suivent.** HTTP/1.1 réutilise la connexion (keep-alive) : dans notre essai, quatre `GET` successifs du même client Go ont utilisé une seule connexion. La requête suivante n'est lue qu'après le retour de ton handler. En HTTP/2, une connexion porte plusieurs requêtes simultanées, chacune dans sa goroutine.\n\nQuand ton handler **retourne**, la requête est terminée. La documentation de `Handler` est formelle : « Returning signals that the request is finished; it is not valid to use the ResponseWriter or read from the Request.Body after or concurrently with the completion of the ServeHTTP call. » Une goroutine lancée par le handler ne doit donc plus toucher `w` ni `r.Body`.\n\n::checkpoint{id=\"c5\"}\n\n## L'ordre d'une réponse\n\nUne réponse HTTP part dans cet ordre sur le réseau : la ligne de statut, les en-têtes, une ligne vide, le corps. `ResponseWriter` suit le même ordre, avec trois méthodes :\n\n| Appel | Effet |\n|---|---|\n| `w.Header()` | renvoie la table des en-têtes **à envoyer** ; tu la modifies tant que rien n'est parti |\n| `w.WriteHeader(code)` | choisit le statut et **fige** les en-têtes |\n| `w.Write(b)` | écrit le corps ; s'il n'y a pas eu de `WriteHeader`, appelle d'abord `WriteHeader(200)` |\n\nLa documentation de `ResponseWriter` le dit en une phrase : « Changing the header map after a call to WriteHeader (or Write) has no effect ». Ensuite, la table reste modifiable en mémoire, mais elle ne sera plus jamais lue. Un second `WriteHeader` est ignoré, avec une ligne dans le journal : `http: superfluous response.WriteHeader call`.\n\nLe serveur complète aussi ce que tu n'as pas fourni :\n\n- **Statut :** 200 si tu écris sans l'avoir choisi, ou si le handler n'écrit rien du tout.\n- **`Content-Type` :** s'il manque, le serveur le devine sur les 512 premiers octets avec `DetectContentType`. Il reconnaît le HTML, les images, le PDF… mais pas le JSON, qui devient `text/plain; charset=utf-8`.\n- **`Content-Length` :** ajouté si le corps entier tient dans le tampon (quelques kilo-octets) et que tu n'as pas appelé `Flush`. Sinon, la réponse est envoyée par morceaux (`Transfer-Encoding: chunked`).\n\nLes statuts 204 et 304 n'ont pas de corps : `Write` renvoie alors l'erreur `http.ErrBodyNotAllowed`.\n\n::visual{id=\"gob-ch00-response-writer\"}\n\nAvec ces règles, le bug de Comptoir s'explique : `WriteHeader(201)` a figé des en-têtes encore vides, et les deux `Set` suivants modifient une table que plus personne ne lit. Au premier `Encode`, le serveur devine le type sur `{\"id\":7}` : `text/plain`.\n\nLa correction tient dans l'ordre :\n\n```go\nw.Header().Set(\"Content-Type\", \"application/json\")\nw.Header().Set(\"Location\", \"/orders/7\")\nw.WriteHeader(http.StatusCreated)\njson.NewEncoder(w).Encode(order)\n```\n\n::checkpoint{id=\"c1\"}\n\n::checkpoint{id=\"c2\"}\n\n## Encoder avant d'envoyer\n\nUne dernière subtilité : si `Encode` échoue au milieu (une valeur `math.Inf` ou un canal dans la structure), le statut 201 est déjà parti. Impossible de répondre 500. Les frameworks résolvent ce problème en préparant toute la réponse en mémoire avant d'écrire quoi que ce soit :\n\n```go\nbody, err := json.Marshal(order)\nif err != nil {\n\thttp.Error(w, \"internal error\", http.StatusInternalServerError)\n\treturn\n}\nw.Header().Set(\"Content-Type\", \"application/json\")\nw.WriteHeader(http.StatusCreated)\nw.Write(body)\n```\n\n`http.Error` pose `Content-Type: text/plain; charset=utf-8` et `X-Content-Type-Options: nosniff`, écrit le statut puis le message suivi d'un saut de ligne. Il ne fait **pas** `return` pour toi : un `http.Error` sans `return` laisse le handler continuer, et la suite écrit un second statut et un second corps derrière le premier.\n\n## Tester ce que le client reçoit\n\n`httptest.ResponseRecorder` est un faux `ResponseWriter` qui enregistre la réponse :\n\n```go\nrec := httptest.NewRecorder()\nhandler.ServeHTTP(rec, httptest.NewRequest(\"POST\", \"/orders\", body))\nres := rec.Result()          // la réponse figée, comme le client la verrait\nif res.StatusCode != 201 { … }\nif res.Header.Get(\"Location\") != \"/orders/7\" { … }\n```\n\nLe piège : `rec.Header()` est la **table vivante** du handler. Avec le code fautif du début, `rec.Header().Get(\"Location\")` renvoie bien `/orders/7`, et le test passe. Dans notre essai avec Go 1.27, un en-tête posé après `Write` apparaissait dans `rec.Header()` mais pas dans `rec.Result().Header`. Lis toujours `rec.Result()`, ou lance un vrai serveur avec `httptest.NewServer` quand la couche réseau compte (keep-alive, délais, arrêt).\n\n::checkpoint{id=\"c3\"}\n\n## Quand un handler panique\n\nLa documentation de `Handler` décrit le comportement : le serveur suppose que la panique ne concerne que la requête en cours. Il la rattrape, écrit la trace dans son journal (`http: panic serving 127.0.0.1:…: …` suivi de la pile), et coupe la connexion. Le client ne reçoit **pas** de 500 : il voit une connexion fermée (`EOF` pour un client Go). Le serveur continue de servir les autres requêtes.\n\nDans notre essai, un détail a surpris : quand le `GET` qui panique passe par une connexion déjà utilisée, le client Go considère la coupure comme une connexion morte et **réessaie** la requête. Le handler a paniqué deux ou trois fois pour un seul appel du client. Le client ne réessaie ainsi que les requêtes idempotentes (GET, HEAD, OPTIONS, TRACE, ou une requête qui porte un en-tête `Idempotency-Key`) : un `POST` ne serait pas rejoué.\n\nPour répondre un vrai 500, il faut rattraper la panique soi-même avec un middleware de récupération, au module suivant. Pour interrompre volontairement une réponse, la documentation prévoit `panic(http.ErrAbortHandler)`, qui coupe la connexion sans écrire de trace.\n\n::checkpoint{id=\"c4\"}\n\n## Envelopper le ResponseWriter\n\nPour journaliser le statut et la taille de chaque réponse, on enveloppe `w` :\n\n```go\ntype measuredWriter struct {\n\thttp.ResponseWriter\n\tstatus int\n\tbytes  int\n}\n```\n\nL'enveloppe embarque l'interface et redéfinit `WriteHeader` et `Write`. Trois erreurs reviennent dans les middlewares qu'on trouve en ligne, et le premier lab les corrige :\n\n- **oublier le 200 implicite :** un handler qui appelle seulement `Write` laisse `status` à zéro ;\n- **croire le dernier `WriteHeader`** alors que le serveur garde le premier ;\n- **cacher les méthodes du vrai writer :** embarquer `http.ResponseWriter` ne donne que ses trois méthodes. `Flush`, `Hijack` ou `SetWriteDeadline`, que le vrai writer possède, disparaissent.\n\nDepuis Go 1.20, `http.NewResponseController(w)` cherche ces méthodes sur `w`, puis remonte la chaîne d'enveloppes par une méthode `Unwrap() http.ResponseWriter`. Toute enveloppe doit donc avoir :\n\n```go\nfunc (m *measuredWriter) Unwrap() http.ResponseWriter { return m.ResponseWriter }\n```\n\n::checkpoint{id=\"c6\"}\n\n> **Si tu viens de Java/Groovy :** `http.Handler` joue le rôle de `HttpServlet.service`, et `ResponseWriter` celui de `HttpServletResponse`, avec la même règle : une fois la réponse « committed » (`isCommitted()`), `setStatus` et `setHeader` sont ignorés. La différence est le modèle d'exécution : Tomcat prend un fil dans un pool borné (200 par défaut), Go lance une goroutine par connexion, sans pool à régler. Et il n'y a pas de conteneur : le serveur est une bibliothèque que ton `main` démarre, comme un Spring Boot dont on aurait retiré Tomcat embarqué.\n\n> **Dans Laravel Go :** le framework se branche exactement là où cette leçon s'arrête. Le guide du cycle de vie décrit le point d'entrée : « Go's HTTP server calls your application with a standard *http.Request, and the kernel wraps it in a web.Request » ([Request Lifecycle](https://laravel.com/go/docs/lifecycle)). Ensuite, un handler Laravel ne reçoit pas de `ResponseWriter` : il **renvoie** une réponse (`func Show(r *web.Request) *web.Response`, [Handlers](https://laravel.com/go/docs/handlers)), et c'est le noyau qui l'écrit à la fin : « Once the outermost middleware returns, the kernel writes the response ». L'erreur d'ordre de cette leçon devient impossible, et un middleware peut encore changer le statut ou les en-têtes au retour. Les paniques sont rattrapées aussi : « One failing request never takes down the server. » Et l'application reste un `http.Handler` ordinaire : « Your application is itself an http.Handler. » Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Poser un en-tête après `WriteHeader` ou `Write`** : ignoré sans erreur.\n- **Un `defer` qui pose un en-tête** (durée, cookie) : il s'exécute après le corps, donc trop tard.\n- **`http.Error` sans `return`** : la suite du handler écrit un second statut, journalisé comme superflu, et un second corps.\n- **Compter sur le reniflage pour le JSON** : pose `Content-Type: application/json` toi-même.\n- **Tester `rec.Header()`** au lieu de `rec.Result().Header`.\n- **Partager une variable entre requêtes sans verrou** : chaque connexion a sa goroutine.\n- **Utiliser `w` ou `r.Body` dans une goroutine après le retour du handler.**\n\n## À retenir\n\n- `Handler` est une interface à une méthode ; routeurs, middlewares et frameworks sont des `Handler` qui en appellent d'autres.\n- Une goroutine par connexion ; les requêtes d'une même connexion HTTP/1.1 se suivent.\n- En-têtes, puis statut, puis corps. Le premier `WriteHeader` ou `Write` fige tout.\n- 200 implicite, `Content-Type` deviné, `Content-Length` ajouté pour les petits corps.\n- Une panique coupe la connexion sans 500 ; le serveur continue.\n- Teste `rec.Result()`, et donne `Unwrap` à chaque enveloppe de `ResponseWriter`.\n\n## Pour aller plus loin\n\n- [La documentation du paquet net/http](https://pkg.go.dev/net/http)\n- [httptest.ResponseRecorder](https://pkg.go.dev/net/http/httptest#ResponseRecorder)\n- [http.ResponseController](https://pkg.go.dev/net/http#ResponseController)\n- [Le code de net/http/server.go](https://go.dev/src/net/http/server.go)\n\n> **Source :** documentation de Go 1.27, paquet `net/http` (`Handler`, `ResponseWriter`, `Server`) ; documentation 0.x de Laravel Go, pages Request Lifecycle et Handlers.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "gob",
+    "id": "gob-ch00",
+    "title": "net/http sous le capot"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n)\n\nfunc main() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/json\", func(w http.ResponseWriter, r *http.Request) {\n\t\tw.WriteHeader(201)\n\t\tio.WriteString(w, `{\"id\":1}`)\n\t})\n\tmux.HandleFunc(\"/empty\", func(w http.ResponseWriter, r *http.Request) {})\n\tmux.HandleFunc(\"/nocontent\", func(w http.ResponseWriter, r *http.Request) {\n\t\tw.WriteHeader(204)\n\t\t_, err := io.WriteString(w, \"x\")\n\t\tfmt.Println(err)\n\t})\n\tsrv := httptest.NewServer(mux)\n\tdefer srv.Close()\n\n\tfor _, p := range []string{\"/json\", \"/empty\", \"/nocontent\"} {\n\t\tresp, _ := http.Get(srv.URL + p)\n\t\tbody, _ := io.ReadAll(resp.Body)\n\t\tresp.Body.Close()\n\t\tfmt.Printf(\"%s %d %q %q\\n\", p, resp.StatusCode, resp.Header.Get(\"Content-Type\"), body)\n\t}\n}\n",
+     "id": "c1",
+     "prompt": "Trois handlers, trois requêtes. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n)\n\nfunc main() {\n\tlog.SetFlags(0)\n\tsrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tw.Write([]byte(\"<h1>Comptoir</h1>\"))\n\t\tw.Header().Set(\"X-Late\", \"1\")\n\t\tw.WriteHeader(http.StatusTeapot)\n\t}))\n\tdefer srv.Close()\n\n\tresp, err := http.Get(srv.URL)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tresp.Body.Close()\n\tfmt.Println(resp.StatusCode)\n\tfmt.Println(resp.Header.Get(\"Content-Type\"))\n\tfmt.Printf(\"%q\\n\", resp.Header.Get(\"X-Late\"))\n}\n",
+     "id": "c2",
+     "prompt": "Le handler écrit le corps, puis pose un en-tête, puis choisit un statut. Le journal du serveur est la sortie standard d'erreur, sans date (log.SetFlags(0)). Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "rec.Header().Get(\"Location\") == \"/orders/7\"",
+      "rec.Result().Header.Get(\"Location\") == \"/orders/7\"",
+      "Les deux échouent",
+      "Aucune : le recorder envoie tout"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Un handler fait `w.WriteHeader(201)` puis `w.Header().Set(\"Location\", \"/orders/7\")`. Son test fait `rec := httptest.NewRecorder()`, appelle le handler, puis vérifie l'en-tête. Quelle vérification échoue, comme le vrai client ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Le programme entier s'arrête, comme pour toute panique non rattrapée",
+      "Le client reçoit un 500 Internal Server Error",
+      "Le serveur rattrape la panique, écrit la trace dans son journal et coupe la connexion : le client reçoit une erreur réseau ; les autres requêtes continuent",
+      "La requête reste bloquée jusqu'au délai du client"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Un handler panique (accès à une map nil) pendant une requête GET. Que se passe-t-il ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Deux clients sur deux connexions différentes peuvent exécuter le handler en même temps",
+      "Les requêtes successives d'une même connexion keep-alive sont traitées l'une après l'autre",
+      "net/http protège les variables globales avec un verrou",
+      "go test -race peut détecter le problème si un test envoie des requêtes en parallèle"
+     ],
+     "code": null,
+     "id": "c5",
+     "prompt": "Comptoir garde un compteur de commandes dans une variable `var count int` que son handler incrémente. Lesquelles de ces affirmations sont vraies ?",
+     "revealed": false,
+     "tried": false,
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Flush n'existe plus depuis Go 1.20",
+      "Ton enveloppe n'a pas de méthode Flush ni Unwrap : le contrôleur ne peut pas atteindre le ResponseWriter d'origine",
+      "Il faut appeler WriteHeader avant Flush",
+      "Flush ne marche qu'en HTTP/2"
+     ],
+     "code": null,
+     "id": "c6",
+     "prompt": "Pour mesurer le statut, tu enveloppes w dans une structure qui embarque http.ResponseWriter. Un handler enveloppé appelle `http.NewResponseController(w).Flush()` et reçoit une erreur. Pourquoi ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "gob-ch00-handler",
+     "label": "Un http.Handler est n'importe quelle valeur qui a la méthode ServeHTTP(ResponseWriter, *Request) ; http.HandlerFunc transforme une fonction en Handler"
+    },
+    {
+     "id": "gob-ch00-conn-goroutine",
+     "label": "Le serveur lance une goroutine par connexion ; une connexion keep-alive sert plusieurs requêtes l'une après l'autre ; des requêtes sur des connexions différentes appellent tes handlers en parallèle"
+    },
+    {
+     "id": "gob-ch00-response-order",
+     "label": "Une réponse s'écrit dans un ordre fixe : en-têtes dans w.Header(), puis WriteHeader(statut), puis Write(corps) ; le premier WriteHeader ou Write fige le statut et les en-têtes, la suite est ignorée sans erreur"
+    },
+    {
+     "id": "gob-ch00-implicit-200",
+     "label": "Un Write sans WriteHeader envoie 200 ; sans Content-Type, le serveur le devine sur les 512 premiers octets (le JSON devient text/plain) ; un handler vide répond 200 avec un corps vide"
+    },
+    {
+     "id": "gob-ch00-handler-panic",
+     "label": "Une panique dans un handler est rattrapée par le serveur : trace dans le journal, connexion coupée, le client reçoit une erreur réseau et non un 500 ; le serveur continue"
+    },
+    {
+     "id": "gob-ch00-test-real-response",
+     "label": "Avec httptest.ResponseRecorder, lis rec.Result() : c'est la réponse figée que le client aurait reçue ; rec.Header() est la table vivante, qui montre aussi les en-têtes ajoutés trop tard"
+    },
+    {
+     "id": "gob-ch00-wrap-writer",
+     "label": "Envelopper un ResponseWriter pour mesurer ou modifier la réponse : retenir le premier statut, compter les octets, et exposer Unwrap() pour que http.ResponseController atteigne Flush et les délais"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Une interface à une méthode : ServeHTTP(ResponseWriter, *Request). http.HandlerFunc(f) en fait une à partir d'une fonction.",
+     "concept": "gob-ch00-handler",
+     "front": "http.Handler ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Une par connexion. Les requêtes d'une même connexion HTTP/1.1 se suivent ; celles de connexions différentes s'exécutent en parallèle.",
+     "concept": "gob-ch00-conn-goroutine",
+     "front": "Goroutines du serveur ?",
+     "id": "fc2"
+    },
+    {
+     "back": "w.Header().Set(...), puis w.WriteHeader(code), puis w.Write(corps). Le premier WriteHeader ou Write fige statut et en-têtes.",
+     "concept": "gob-ch00-response-order",
+     "front": "L'ordre d'une réponse ?",
+     "id": "fc3"
+    },
+    {
+     "back": "200 si aucun statut ; Content-Type deviné sur 512 octets (JSON → text/plain) ; Content-Length pour un petit corps sans Flush.",
+     "concept": "gob-ch00-implicit-200",
+     "front": "Ce que le serveur complète seul ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Rattrapée par le serveur : trace dans le journal, connexion coupée, pas de 500. panic(http.ErrAbortHandler) coupe sans trace.",
+     "concept": "gob-ch00-handler-panic",
+     "front": "Panique dans un handler ?",
+     "id": "fc5"
+    },
+    {
+     "back": "rec.Result().Header : la réponse figée, comme le client la voit. rec.Header() montre aussi les en-têtes posés trop tard.",
+     "concept": "gob-ch00-test-real-response",
+     "front": "rec.Header() ou rec.Result().Header ?",
+     "id": "fc6"
+    },
+    {
+     "back": "Garder le premier statut, compter un Write sans WriteHeader comme 200, et ajouter Unwrap() http.ResponseWriter pour ResponseController.",
+     "concept": "gob-ch00-wrap-writer",
+     "front": "Envelopper un ResponseWriter ?",
+     "id": "fc7"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Le code qui traite une requête HTTP. En Go, toute valeur qui implémente l'interface http.Handler, c'est-à-dire la méthode ServeHTTP.",
+     "term": "handler"
+    },
+    {
+     "definition": "Réutilisation d'une même connexion TCP pour plusieurs requêtes successives, au lieu d'en ouvrir une par requête. C'est le comportement par défaut de HTTP/1.1.",
+     "term": "keep-alive"
+    },
+    {
+     "definition": "Deviner le type d'un contenu en regardant ses premiers octets. net/http le fait avec DetectContentType quand le handler n'a pas posé Content-Type.",
+     "term": "reniflage du type (content sniffing)"
+    },
+    {
+     "definition": "Le faux ResponseWriter de net/http/httptest : il enregistre ce que le handler écrit, pour le tester sans ouvrir de connexion.",
+     "term": "ResponseRecorder"
+    }
+   ],
+   "id": "gob-ch00-l01",
+   "labs": [
+    {
+     "difficulty": 2,
+     "id": "gob-ch00-l01-lab-measure-writer",
+     "passed": false,
+     "role": "lab",
+     "title": "Écrire une réponse JSON et mesurer ce qui part vraiment",
+     "xp": 60
+    },
+    {
+     "difficulty": 2,
+     "id": "gob-ch00-l01-lab-lost-headers",
+     "passed": false,
+     "role": "lab",
+     "title": "Débogage : les en-têtes qui n'arrivent jamais",
+     "xp": 60
+    }
+   ],
+   "next_id": "gob-ch00-l02",
+   "previous_id": null,
+   "quiz_id": "gob-ch00-l01-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 6
+   },
+   "source": {
+    "book": "go-docs",
+    "chapter": 1,
+    "pages": "#Handler",
+    "url": "https://pkg.go.dev/net/http#Handler"
+   },
+   "title": "Handlers et trajet d'une requête : ce que net/http fait pour toi",
+   "visuals": {
+    "gob-ch00-response-writer": {
+     "concept": "gob-ch00-response-order",
+     "entry": "ResponseWriterSim.tsx",
+     "format": "interactive",
+     "id": "gob-ch00-response-writer",
+     "justification": "L'ordre en-têtes, statut, corps est invisible dans le code : un en-tête posé trop tard ou un second WriteHeader ne provoque aucune erreur, seulement une réponse différente et une ligne dans le journal. Composer un handler appel par appel et voir, à chaque appel, ce que le client recevra vraiment (statut, en-têtes, corps) et ce que le serveur journalise rend la règle concrète.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 70
+  },
+  "name": "lesson:gob-ch00-l01",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Le DELETE qui affichait la commande\n\nAvant Go 1.22, `http.ServeMux` ne connaissait ni les méthodes ni les paramètres. On écrivait :\n\n```go\nmux.HandleFunc(\"/orders/\", func(w http.ResponseWriter, r *http.Request) {\n\tid := strings.TrimPrefix(r.URL.Path, \"/orders/\")\n\tshowOrder(w, r, id)\n})\n```\n\nCe handler oublie de vérifier la méthode : `DELETE /orders/7` affiche la commande et répond 200. Le client croit l'avoir supprimée. L'article du blog Go qui présente le nouveau routeur part exactement de cet exemple : « Since the method check isn't strictly necessary to satisfy the request, it would be a natural mistake to omit it. »\n\nCe découpage à la main produit d'autres bugs : `/orders/7/` accepté comme `/orders/7`, aucun 405, un `if` par méthode. C'est pour cela que la plupart des projets utilisaient un routeur tiers. Depuis Go 1.22, `ServeMux` fait le travail, et Laravel Go suit ses règles.\n\n## Les motifs\n\nUn motif a trois parties, toutes facultatives : `[MÉTHODE ][HÔTE]/CHEMIN`.\n\n```go\nmux.HandleFunc(\"GET /orders/{id}\", show)                  // GET (et HEAD), deux segments\nmux.HandleFunc(\"DELETE /orders/{id}\", cancel)\nmux.HandleFunc(\"GET /orders/{id}/lines/{n}\", line)\nmux.HandleFunc(\"GET /docs/{path...}\", docs)               // tout le reste du chemin\nmux.HandleFunc(\"GET /{$}\", home)                          // seulement \"/\"\nmux.HandleFunc(\"/static/\", static)                        // toutes méthodes, tout le sous-arbre\nmux.HandleFunc(\"admin.comptoir.test/\", admin)             // un hôte précis\n```\n\nDans le handler, `r.PathValue(\"id\")` renvoie le segment capturé, sous forme de chaîne. Un nom absent du motif renvoie `\"\"`.\n\nLes règles à retenir :\n\n- **Méthode :** sans méthode, le motif accepte tout. `GET` accepte aussi `HEAD`. Les autres méthodes doivent être identiques.\n- **Joker `{id}` :** un segment entier. `/b_{id}` est invalide, et l'enregistrement panique.\n- **Joker `{path...}` :** tout le reste du chemin, barres comprises, donc forcément en dernier.\n- **Barre finale :** `/static/` couvre tout le sous-arbre, comme un `{...}` anonyme.\n- **`{$}` :** ancre la fin. `/` seul attrape toutes les requêtes ; `/{$}` ne prend que la racine.\n\n## Qui gagne ?\n\n`/orders/latest` et `/orders/{id}` correspondent tous deux à `GET /orders/latest`. Beaucoup de routeurs prennent le premier enregistré : déplacer une ligne change alors le comportement. Go a choisi une règle indépendante de l'ordre, que la documentation de `ServeMux` énonce : « If two or more patterns match a request, then the most specific pattern takes precedence. »\n\n« Plus précis » a un sens exact. Chaque motif accepte un **ensemble** de requêtes. Un motif est plus précis qu'un autre si son ensemble est **strictement inclus** dans celui de l'autre. `/orders/latest` accepte un seul chemin, `/orders/{id}` tous les chemins à deux segments qui commencent par `orders` : le premier gagne. `GET /orders/{id}` est plus précis que `/orders/{id}`, qui accepte toutes les méthodes.\n\nPour comparer deux motifs, Go les parcourt segment par segment. Un littéral face à un joker rend le littéral plus précis. Mais si les littéraux sont tantôt d'un côté, tantôt de l'autre, aucun motif n'inclut l'autre : c'est un **conflit**. `HandleFunc` panique alors, au démarrage, avec une explication. Voici le message de Go 1.27 :\n\n```text\npanic: pattern \"/{resource}/latest\" (registered at /w/main.go:44) conflicts with pattern \"/posts/{id}\" (registered at /w/main.go:43):\n/{resource}/latest and /posts/{id} both match some paths, like \"/posts/latest\".\nBut neither is more specific than the other.\n/{resource}/latest matches \"/resource/latest\", but /posts/{id} doesn't.\n/posts/{id} matches \"/posts/id\", but /{resource}/latest doesn't.\n```\n\nUne ambiguïté de routage devient une erreur au démarrage, pas un comportement surprenant en production. Enregistrer deux fois le même motif panique aussi.\n\n::checkpoint{id=\"c1\"}\n\n::checkpoint{id=\"c2\"}\n\n## 404, 405 et redirections\n\nPour une requête, le `ServeMux` procède en trois temps :\n\n1. **Nettoyer.** Un chemin avec `//`, `.` ou `..` est redirigé vers sa forme propre : `GET /orders//7` reçoit `307` vers `/orders/7`. Une racine de sous-arbre sans barre finale aussi : avec `/static/` enregistré, `/static` est redirigé vers `/static/`.\n2. **Chercher les motifs dont le chemin (et l'hôte) correspond.** S'il n'y en a aucun : `404 page not found`.\n3. **Garder ceux dont la méthode correspond.** S'il n'en reste aucun : `405 Method Not Allowed`, avec un en-tête `Allow` qui liste les méthodes possibles, triées (`Allow: DELETE, GET, HEAD`). Sinon, le plus précis gagne.\n\nDans nos essais, les redirections étaient des `307 Temporary Redirect`, qui gardent la méthode et le corps de la requête.\n\n::visual{id=\"gob-ch00-route-precedence\"}\n\nUn piège découle de l'étape 3. Un motif **sans méthode** accepte toutes les méthodes. Si tu ajoutes `/orders/` à côté de `GET /orders/{id}`, `DELETE /orders/7` n'obtient plus de 405 : il tombe dans l'attrape-tout.\n\n::checkpoint{id=\"c3\"}\n\n## Les jokers et les fichiers\n\nLe nettoyage de l'étape 1 ne voit que les `.` et `..` écrits en clair. La documentation le précise : « Escaped path elements such as \"%2e\" for \".\" and \"%2f\" for \"/\" are preserved and aren't considered separators for request routing. » Ensuite, chaque segment est décodé pour le routage. Dans notre essai, `GET /docs/%2e%2e/%2e%2e/etc/passwd` atteignait `GET /docs/{path...}` avec `PathValue(\"path\") == \"../../etc/passwd\"`.\n\nUn `filepath.Join(\"docs\", path)` sort donc du répertoire. Pour ouvrir un fichier nommé par un joker, utilise `os.OpenInRoot(\"docs\", path)` (Go 1.24), qui refuse tout chemin sortant de `docs`, ou `http.FileServerFS` sur un `os.DirFS`.\n\n::checkpoint{id=\"c4\"}\n\n## Savoir quelle route a répondu\n\nDepuis Go 1.23, le `ServeMux` écrit le motif choisi dans **`r.Pattern`**. C'est la bonne étiquette pour les journaux, les métriques et les traces : `GET /orders/{id}` regroupe toutes les commandes, là où `r.URL.Path` créerait une série par identifiant.\n\nLe champ est rempli **pendant** le `ServeHTTP` du `ServeMux`, sur la requête qu'il reçoit. Un middleware placé autour du routeur le lit donc après l'appel :\n\n```go\nfunc Count(next http.Handler, hits *Hits) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tnext.ServeHTTP(w, r)\n\t\tlabel := r.Pattern // \"\" avant l'appel ; \"\" aussi pour un 404\n\t\tif label == \"\" {\n\t\t\tlabel = \"unmatched\"\n\t\t}\n\t\thits.Add(label)\n\t})\n}\n```\n\nUne limite : `http.StripPrefix` passe une **copie** de la requête au handler suivant. Un middleware placé avant un `StripPrefix` voit le motif du routeur extérieur, pas celui du sous-routeur.\n\n::checkpoint{id=\"c5\"}\n\n## Monter un sous-routeur\n\nPour regrouper les routes de l'API sous `/api`, deux options :\n\n```go\n// 1. Préfixer chaque motif (le plus simple, et r.Pattern reste complet)\nmux.HandleFunc(\"GET /api/orders/{id}\", show)\n\n// 2. Monter un ServeMux à part\napi := http.NewServeMux()\napi.HandleFunc(\"GET /orders/{id}\", show)\nmux.Handle(\"/api/\", http.StripPrefix(\"/api\", api))\n```\n\nAvec la seconde, le sous-routeur voit `/orders/9`, ses 405 fonctionnent (`POST /api/orders/9` donne `Allow: GET, HEAD`), et chaque groupe peut recevoir ses propres middlewares. Le projet du module construit une fonction `Group` qui fait la première option proprement.\n\n> **Si tu viens de Java/Groovy :** c'est le travail de `RequestMappingHandlerMapping` dans Spring MVC (`@GetMapping(\"/orders/{id}\")`, `@PathVariable`), ou de `UrlMappings.groovy` dans Grails. Spring choisit aussi le motif le plus précis, mais par un score (moins de variables, moins de jokers, chemin plus long) : il refuse au démarrage deux mappings identiques, et ne détecte deux motifs à égalité qu'au moment de la requête (« Ambiguous handler methods mapped »). Le `ServeMux` raisonne sur les ensembles de requêtes et refuse au démarrage tout recouvrement sans gagnant. Spring répond aussi 405 avec `Allow`.\n\n> **Dans Laravel Go :** le routeur reprend la règle de Go et l'explique en termes de segments : « When several routes match a path, Laravel chooses the most specific route, not the first one you registered. A fixed segment (create) is more specific than a parameter ({user}), and a parameter is more specific than a wildcard ({path...}). » Un conflit arrête l'application : « your application refuses to start, and Laravel names the file and line that registered each route. » Les handlers lisent les paramètres avec le même `r.PathValue`, et le framework ajoute ce que `ServeMux` n'a pas : `r.PathInt`, les paramètres optionnels (`/archive/{year?}/{month?}`), les contraintes (`Where(\"slug\", routing.Matches(...))`), les groupes avec préfixe. La même page signale le piège des fichiers : « If you open a file that a wildcard names, open it with os.OpenInRoot ». Source : [Routing](https://laravel.com/go/docs/routing). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Oublier la méthode dans le motif** : la route accepte `DELETE`, `PUT`… et efface les 405 de ses voisines.\n- **`/` comme page d'accueil** : il attrape tout ; écris `GET /{$}`.\n- **Croire que l'ordre d'enregistrement compte** : seul le plus précis gagne.\n- **`/orders/{id}` et `/orders/{id}/`** : deux chemins différents ; le second ne correspond pas au premier motif.\n- **Ouvrir un fichier avec `filepath.Join` et un joker** : `%2e%2e` donne `..`.\n- **Étiqueter les métriques avec `r.URL.Path`**, ou lire `r.Pattern` avant le routeur.\n\n## À retenir\n\n- `[MÉTHODE ][HÔTE]/CHEMIN`, `{id}`, `{reste...}`, `{$}`, `r.PathValue`.\n- Le motif le plus précis gagne ; un recouvrement sans gagnant panique au démarrage.\n- Chemin inconnu : 404. Méthode inconnue : 405 avec `Allow`. Chemin sale : 307.\n- `r.Pattern`, lu après le routeur, nomme la route pour les métriques.\n\n## Pour aller plus loin\n\n- [Routing Enhancements for Go 1.22, sur le blog Go](https://go.dev/blog/routing-enhancements)\n- [La documentation de http.ServeMux](https://pkg.go.dev/net/http#ServeMux)\n- [os.OpenInRoot et os.Root](https://pkg.go.dev/os#OpenInRoot)\n\n> **Source :** article « Routing Enhancements for Go 1.22 » du blog Go ; documentation de Go 1.27, `http.ServeMux` ; documentation 0.x de Laravel Go, page Routing.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "gob",
+    "id": "gob-ch00",
+    "title": "net/http sous le capot"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n)\n\nfunc main() {\n\tmux := http.NewServeMux()\n\tsay := func(s string) http.HandlerFunc {\n\t\treturn func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, s+\" \"+r.PathValue(\"id\")) }\n\t}\n\tmux.Handle(\"GET /orders/{id}\", say(\"show\"))\n\tmux.Handle(\"GET /orders/latest\", say(\"latest\"))\n\tmux.Handle(\"DELETE /orders/{id}\", say(\"cancel\"))\n\n\tfor _, rq := range [][2]string{\n\t\t{\"GET\", \"/orders/latest\"},\n\t\t{\"DELETE\", \"/orders/latest\"},\n\t\t{\"PUT\", \"/orders/7\"},\n\t\t{\"GET\", \"/orders/7/\"},\n\t} {\n\t\trec := httptest.NewRecorder()\n\t\tmux.ServeHTTP(rec, httptest.NewRequest(rq[0], rq[1], nil))\n\t\tfmt.Printf(\"%d %q %q\\n\", rec.Code, rec.Body.String(), rec.Header().Get(\"Allow\"))\n\t}\n}\n",
+     "id": "c1",
+     "prompt": "Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "\"GET /posts/{id}\" et \"GET /posts/latest\"",
+      "\"/posts/{id}\" et \"/{resource}/latest\"",
+      "\"/images/\" et \"/images/thumbnails/\"",
+      "\"GET /posts/{id}\" et \"POST /posts/{id}\""
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Quelle paire de motifs fait paniquer `HandleFunc` au démarrage ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "405 avec Allow: GET, HEAD",
+      "La page d'aide : /orders/ accepte toutes les méthodes et tout le sous-arbre",
+      "Une panique au démarrage : les motifs sont en conflit",
+      "404"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Un routeur enregistre `GET /orders/{id}` et, plus tard, un collègue ajoute `/orders/` pour servir une page d'aide. Que reçoit maintenant `DELETE /orders/7` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Rien : le ServeMux redirige vers un chemin nettoyé",
+      "\"%2e%2e/%2e%2e/etc/passwd\"",
+      "\"../../etc/passwd\"",
+      "Rien : 404"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Route `GET /docs/{path...}`. Le handler ouvre `filepath.Join(\"docs\", r.PathValue(\"path\"))`. Un client demande `/docs/%2e%2e/%2e%2e/etc/passwd`. Que vaut `PathValue(\"path\")` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "r.URL.Path, lu avant next.ServeHTTP",
+      "r.Pattern, lu avant next.ServeHTTP",
+      "r.Pattern, lu après next.ServeHTTP, avec une étiquette fixe quand il est vide",
+      "r.RequestURI"
+     ],
+     "code": null,
+     "id": "c5",
+     "prompt": "Un middleware compte les requêtes pour des métriques. Quelle étiquette choisir ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "gob-ch00-patterns",
+     "label": "Un motif s'écrit [MÉTHODE ][HÔTE]/CHEMIN ; {nom} prend un segment, {nom...} tout le reste, {$} ancre la fin ; r.PathValue lit la valeur ; GET couvre HEAD"
+    },
+    {
+     "id": "gob-ch00-precedence",
+     "label": "Quand plusieurs motifs correspondent, le plus précis gagne (celui qui correspond à un sous-ensemble strict des requêtes de l'autre) ; si aucun ne l'est, l'enregistrement panique au démarrage"
+    },
+    {
+     "id": "gob-ch00-405",
+     "label": "Un chemin connu avec une méthode inconnue reçoit 405 et un en-tête Allow ; un chemin inconnu reçoit 404 ; un chemin sale ou une racine de sous-arbre sans barre finale reçoit une redirection 307"
+    },
+    {
+     "id": "gob-ch00-route-pattern",
+     "label": "Le ServeMux remplit r.Pattern (Go 1.23) pendant son ServeHTTP : une étiquette de métrique ou de trace par route, et non par chemin"
+    }
+   ],
+   "duration_min": 40,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "[MÉTHODE ][HÔTE]/CHEMIN. {id} = un segment, {reste...} = la fin du chemin, {$} = fin exacte. GET couvre HEAD.",
+     "concept": "gob-ch00-patterns",
+     "front": "Syntaxe d'un motif ServeMux ?",
+     "id": "fc1"
+    },
+    {
+     "back": "r.PathValue(\"id\"), une chaîne ; \"\" si le motif n'a pas ce joker.",
+     "concept": "gob-ch00-patterns",
+     "front": "Lire un paramètre de chemin ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Le plus précis : celui dont l'ensemble de requêtes est strictement inclus dans l'autre. L'ordre d'enregistrement ne compte pas.",
+     "concept": "gob-ch00-precedence",
+     "front": "Qui gagne entre deux motifs ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Conflit : Handle panique au démarrage, avec un exemple de chemin ambigu et la ligne de chaque enregistrement.",
+     "concept": "gob-ch00-precedence",
+     "front": "Deux motifs sans gagnant ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Chemin sale ou racine de sous-arbre sans / : 307. Aucun chemin : 404. Chemin connu, méthode inconnue : 405 + Allow.",
+     "concept": "gob-ch00-405",
+     "front": "404, 405 ou 307 ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Le motif choisi (Go 1.23), rempli pendant le ServeHTTP du ServeMux : à lire après, pour les métriques et les traces.",
+     "concept": "gob-ch00-route-pattern",
+     "front": "r.Pattern ?",
+     "id": "fc6"
+    },
+    {
+     "back": "os.OpenInRoot(dir, path) : %2e%2e devient .. dans PathValue, et filepath.Join sortirait du répertoire.",
+     "concept": "gob-ch00-patterns",
+     "front": "Ouvrir le fichier nommé par {path...} ?",
+     "id": "fc7"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "La chaîne passée à Handle ou HandleFunc, comme \"GET /orders/{id}\" : elle décrit l'ensemble des requêtes que la route accepte.",
+     "term": "motif (pattern)"
+    },
+    {
+     "definition": "Un segment de motif entre accolades, comme {id}, qui correspond à n'importe quel segment de chemin et en garde la valeur.",
+     "term": "joker (wildcard)"
+    },
+    {
+     "definition": "Nombre de valeurs différentes d'une étiquette de métrique. Une étiquette par identifiant de commande crée une série par commande et sature l'outil de métriques.",
+     "term": "cardinalité"
+    }
+   ],
+   "id": "gob-ch00-l02",
+   "labs": [
+    {
+     "difficulty": 2,
+     "id": "gob-ch00-l02-lab-comptoir-routes",
+     "passed": false,
+     "role": "lab",
+     "title": "Réécrire le routeur de Comptoir avec les motifs de Go 1.22",
+     "xp": 70
+    }
+   ],
+   "next_id": "gob-ch00-l03",
+   "previous_id": "gob-ch00-l01",
+   "quiz_id": "gob-ch00-l02-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 5
+   },
+   "source": {
+    "book": "go-docs",
+    "chapter": 2,
+    "pages": "#Precedence",
+    "url": "https://go.dev/blog/routing-enhancements"
+   },
+   "title": "Router avec http.ServeMux : motifs, précision et 405",
+   "visuals": {
+    "gob-ch00-route-precedence": {
+     "concept": "gob-ch00-precedence",
+     "entry": "RoutePrecedence.tsx",
+     "format": "interactive",
+     "id": "gob-ch00-route-precedence",
+     "justification": "La règle « le motif le plus précis gagne » et la différence entre 404, 405 et redirection dépendent de deux tests distincts (le chemin, puis la méthode) que le code ne montre pas. Choisir une requête et voir, pour chaque motif enregistré, si le chemin et la méthode correspondent, puis le gagnant et la réponse exacte relevée avec Go 1.27, rend ces deux étapes visibles.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 60
+  },
+  "name": "lesson:gob-ch00-l02",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Le serveur qui tombe sans qu'on l'attaque\n\nComptoir tourne depuis une semaine. Un matin, le serveur ne répond plus. Pas de pic de trafic, pas de panique dans les journaux, le processeur est au repos. Mais le processus a 50 000 goroutines et a atteint sa limite de descripteurs de fichiers.\n\nLa cause : des clients mobiles sur un réseau instable ouvrent des connexions et ne finissent jamais d'envoyer leurs requêtes. Chaque connexion garde sa goroutine, ses tampons et son descripteur de fichier. Le code de démarrage était :\n\n```go\nhttp.ListenAndServe(\":8080\", mux)\n```\n\nLe serveur créé par `ListenAndServe` n'a **aucun délai**. Le même trou permet une attaque à très faible débit, le **slowloris** : envoyer des en-têtes un octet à la fois sur des milliers de connexions. Le linter de sécurité `gosec` signale d'ailleurs `ListenAndServe` sans délais (règle G114).\n\nUn second problème guette : un client qui envoie un JSON de 2 Gio à `POST /orders`. Sans limite, `json.Decoder` le lit et le serveur manque de mémoire.\n\nCette leçon règle les deux problèmes : les délais du serveur, puis les limites de taille.\n\n## Les quatre délais de http.Server\n\nChaque délai couvre une phase de la vie d'une connexion :\n\n```text\nconnexion   ligne + en-têtes      corps de la requête    handler + envoi de la réponse   attente de la requête suivante\nacceptée ──────────────────────┬─────────────────────┬──────────────────────────────┬──────────────────────────────▶\n           ReadHeaderTimeout   │                     │                              │\n           ◀──────────────────▶│                     │                              │\n           ReadTimeout (toute la requête)            │                              │\n           ◀────────────────────────────────────────▶│                              │\n                               WriteTimeout (repart à la lecture des en-têtes)      │\n                               ◀───────────────────────────────────────────────────▶│\n                                                                                     IdleTimeout\n                                                                                     ◀────────────▶\n```\n\n| Champ | Ce qu'il borne | Si zéro |\n|---|---|---|\n| `ReadHeaderTimeout` | la lecture de la ligne de requête et des en-têtes | prend `ReadTimeout` |\n| `ReadTimeout` | la lecture de toute la requête, corps compris | illimité |\n| `WriteTimeout` | de la fin des en-têtes de la requête à la fin de la réponse | illimité |\n| `IdleTimeout` | l'attente de la requête suivante sur une connexion keep-alive | prend `ReadTimeout` |\n\n`ReadHeaderTimeout` est le plus important : il ferme les connexions slowloris. Dans notre essai, avec 300 ms, le serveur coupait une connexion aux en-têtes inachevés au bout de 300 ms, sans envoyer de réponse. `ReadTimeout` gêne les envois lents légitimes (une photo depuis un mobile) : la documentation conseille de lui préférer `ReadHeaderTimeout`, et de laisser chaque handler décider pour le corps. `IdleTimeout` libère les connexions keep-alive inactives.\n\nUne configuration de départ raisonnable :\n\n```go\nsrv := &http.Server{\n\tAddr:              \":8080\",\n\tHandler:           mux,\n\tReadHeaderTimeout: 5 * time.Second,\n\tReadTimeout:       30 * time.Second,\n\tWriteTimeout:      60 * time.Second,\n\tIdleTimeout:       2 * time.Minute,\n\tMaxHeaderBytes:    32 << 10,\n}\n```\n\n::checkpoint{id=\"c1\"}\n\n## Les délais coupent la connexion, pas le travail\n\nL'erreur classique : croire que `WriteTimeout` arrête un handler trop long. C'est une **échéance sur la connexion TCP** : passé ce délai, les écritures sur le réseau échouent. Le handler n'en sait rien.\n\n::checkpoint{id=\"c2\"}\n\nLe résultat est le pire des deux mondes : le travail est fait jusqu'au bout, et le client reçoit une erreur. Pour borner le **travail**, il faut un contexte avec échéance, et du code qui l'écoute. Deux façons de le poser :\n\n```go\n// 1. Pour un groupe de routes : 503 automatique à l'échéance\nmux.Handle(\"/reports/\", http.TimeoutHandler(reports, 10*time.Second, \"rapport trop long\"))\n\n// 2. Dans le handler, pour une étape précise\nctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)\ndefer cancel()\nrows, err := db.QueryContext(ctx, query)\n```\n\n`TimeoutHandler` lance le handler avec un contexte qui expire, le fait écrire dans un tampon, et répond **503** avec ton message si l'échéance passe avant la fin. Il ne peut pas arrêter la goroutine : dans notre essai, le handler continuait jusqu'à lire `ctx.Done()`, voyait `context deadline exceeded`, et ses `Write` renvoyaient `http: Handler timeout`. Autre limite : `TimeoutHandler` ne gère pas `Flush`, donc pas de réponse en continu derrière lui.\n\n::checkpoint{id=\"c3\"}\n\n## Quand le client s'en va\n\nLe contexte d'une requête entrante est annulé dans trois cas, d'après la documentation de `Request.Context` : la connexion du client se ferme, la requête est annulée (en HTTP/2), ou `ServeHTTP` retourne. Dans notre essai, un client qui abandonnait après 400 ms provoquait `context canceled` dans le handler, dès son départ.\n\nC'est la raison de la règle d'or des handlers Go : **passe `r.Context()` à tout ce qui peut attendre** (base de données, appel HTTP sortant, file de messages). Une requête SQL lancée sans contexte continue pour un client parti.\n\n::checkpoint{id=\"c5\"}\n\n## Étendre un délai pour une seule route\n\nUn export CSV de 500 Mo ne tient pas dans un `WriteTimeout` de 60 secondes. Plutôt que de relever le délai pour tout le serveur, une route peut repousser sa propre échéance avec `http.ResponseController` (Go 1.20) :\n\n```go\nrc := http.NewResponseController(w)\nrc.SetWriteDeadline(time.Now().Add(10 * time.Minute))\n```\n\nDans notre essai, avec un `WriteTimeout` de 300 ms et un handler de 600 ms, la route qui repoussait son échéance répondait `200`, l'autre faisait échouer le client (`EOF`). `SetReadDeadline` fait de même pour un gros envoi. C'est pour cela que ton enveloppe de `ResponseWriter` doit avoir `Unwrap` (leçon 1) : sans elle, `SetWriteDeadline` renvoie une erreur.\n\n## Les limites de taille\n\n**Le corps.** `http.MaxBytesReader(w, r.Body, n)` remplace `r.Body` par un lecteur qui s'arrête à `n` octets. Contrairement à `io.LimitReader`, qui tronque en silence, il renvoie une erreur `*http.MaxBytesError` (« http: request body too large ») et demande au serveur de fermer la connexion après la réponse. À toi de la traduire en **413** :\n\n```go\nr.Body = http.MaxBytesReader(w, r.Body, 1<<20)\nvar o Order\nif err := json.NewDecoder(r.Body).Decode(&o); err != nil {\n\tvar tooBig *http.MaxBytesError\n\tif errors.As(err, &tooBig) {\n\t\thttp.Error(w, \"body too large\", http.StatusRequestEntityTooLarge)\n\t\treturn\n\t}\n\thttp.Error(w, \"malformed JSON\", http.StatusBadRequest)\n\treturn\n}\n```\n\n::checkpoint{id=\"c4\"}\n\n**Les en-têtes.** `MaxHeaderBytes` borne la ligne de requête et les en-têtes ; au-delà, le serveur répond **431 Request Header Fields Too Large** sans appeler ton handler. Le défaut, `DefaultMaxHeaderBytes`, est de 1 Mio : beaucoup pour une API. Une surprise relevée dans notre essai : avec `MaxHeaderBytes: 1024`, un en-tête de 3 000 octets passait encore, et un de 6 000 recevait 431. Le code de `net/http` ajoute une marge de 4096 octets à la limite pour son tampon de lecture.\n\n**Le JSON lui-même.** Le décodeur de `encoding/json` est permissif. Pour une API, trois réglages s'ajoutent à la limite de taille :\n\n- `dec.DisallowUnknownFields()` : un champ inconnu (`\"price\"` dans une commande) est une erreur au lieu d'être ignoré ;\n- vérifier qu'il n'y a **qu'une** valeur : un second `Decode` doit renvoyer `io.EOF` ;\n- ne jamais renvoyer le message brut de `encoding/json` (« cannot unmarshal string into Go struct field order.qty of type int ») : il montre tes types internes. Traduis-le.\n\nLe lab de cette leçon construit ce décodeur strict.\n\n> **Si tu viens de Java/Groovy :** Tomcat règle ces limites dans le connecteur : `connectionTimeout` (60 s par défaut dans Tomcat, proche de `ReadHeaderTimeout`), `keepAliveTimeout`, `maxHttpRequestHeaderSize` (8 Kio par défaut), et Spring Boot les expose sous `server.tomcat.*`. La différence de taille est l'absence de défauts sûrs en Go : un `http.Server` vide n'a aucun délai, là où Tomcat en a. Et comme une servlet bloquée sur JDBC, un handler Go ne s'arrête pas quand le client part ; Go te donne au moins un contexte annulé à transmettre.\n\n> **Dans Laravel Go :** le framework pose ces protections par défaut, route par route. Pour le travail : « each route has 30 seconds to answer. If a route takes longer, the visitor gets a 503 Service Unavailable », et la page précise la même limite que `TimeoutHandler` : « At the deadline, Laravel answers the visitor and cancels the request's context, but it can't stop your handler. Pass r to every query and HTTP call, so their work stops too. » Pour la taille : « Laravel limits every request body, and responds with a 413 Content Too Large when a request goes over a limit », avec 2 Mio par défaut pour un corps JSON ou de formulaire, et `.Limits(web.Limits{...})` pour l'élargir sur une route. Le passage de `r` aux requêtes est d'ailleurs naturel : `*web.Request` embarque `*http.Request` et sert de contexte. Source : [Routing](https://laravel.com/go/docs/routing), sections Request limits et Timeouts. Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **`http.ListenAndServe` en production** : aucun délai.\n- **Compter sur `WriteTimeout` pour arrêter un handler** : il coupe seulement la connexion.\n- **Oublier `r.Context()`** dans les appels à la base ou aux API.\n- **`io.LimitReader` au lieu de `MaxBytesReader`** : le corps est tronqué en silence, et le JSON tronqué donne une erreur trompeuse.\n- **Un `TimeoutHandler` devant une route qui diffuse en continu** : il ne gère pas `Flush`.\n- **Renvoyer les erreurs brutes du décodeur JSON** au client.\n\n## À retenir\n\n- Quatre délais, tous illimités par défaut ; `ReadHeaderTimeout` d'abord.\n- Les délais coupent la connexion ; seul un contexte écouté arrête le travail.\n- `r.Context()` est annulé quand le client part : transmets-le partout.\n- `MaxBytesReader` et 413 pour le corps, `MaxHeaderBytes` et 431 pour les en-têtes, un décodeur JSON strict.\n\n## Pour aller plus loin\n\n- [La documentation de http.Server](https://pkg.go.dev/net/http#Server)\n- [http.TimeoutHandler](https://pkg.go.dev/net/http#TimeoutHandler)\n- [http.MaxBytesReader](https://pkg.go.dev/net/http#MaxBytesReader)\n- [http.ResponseController](https://pkg.go.dev/net/http#ResponseController)\n\n> **Source :** documentation de Go 1.27, paquet `net/http` (`Server`, `TimeoutHandler`, `MaxBytesReader`, `Request.Context`) ; documentation 0.x de Laravel Go, page Routing.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "gob",
+    "id": "gob-ch00",
+    "title": "net/http sous le capot"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "30 secondes, le délai par défaut",
+      "Indéfiniment : ListenAndServe crée un serveur sans aucun délai",
+      "Jusqu'à 1 Mio d'en-têtes reçus, puis 431",
+      "5 secondes, le délai de lecture des en-têtes par défaut"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Comptoir démarre avec `http.ListenAndServe(\":8080\", mux)`. Un client ouvre une connexion, envoie `GET / HTTP/1.1` puis un octet d'en-tête toutes les 10 secondes. Combien de temps le serveur garde-t-il cette connexion ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"time\"\n)\n\nfunc main() {\n\treport := make(chan string, 1)\n\tsrv := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\ttime.Sleep(500 * time.Millisecond) // une requête SQL lente\n\t\t_, err := io.WriteString(w, \"rapport\")\n\t\treport <- fmt.Sprintf(\"handler terminé, Write: %v, contexte: %v\", err, r.Context().Err())\n\t}))\n\tsrv.Config.WriteTimeout = 200 * time.Millisecond\n\tsrv.Start()\n\tdefer srv.Close()\n\n\t_, err := http.Get(srv.URL)\n\tfmt.Println(\"le client a une erreur :\", err != nil)\n\tfmt.Println(<-report)\n}\n",
+     "id": "c2",
+     "prompt": "Le serveur a un WriteTimeout de 200 ms ; le handler met 500 ms. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "La goroutine du handler est tuée",
+      "Le client reçoit 503 « trop lent » ; le contexte de la requête est annulé (DeadlineExceeded) ; le handler continue jusqu'à ce qu'il écoute ce contexte, et ses Write renvoient ErrHandlerTimeout",
+      "Le client reçoit 504 Gateway Timeout",
+      "Rien : TimeoutHandler ne fait que journaliser"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "`http.TimeoutHandler(h, 2*time.Second, \"trop lent\")` enveloppe un handler qui dépasse. Que se passe-t-il à 2 secondes ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n)\n\nfunc main() {\n\trec := httptest.NewRecorder()\n\treq := httptest.NewRequest(\"POST\", \"/\", strings.NewReader(\"hello, world\"))\n\tbody := http.MaxBytesReader(rec, req.Body, 5)\n\tb, err := io.ReadAll(body)\n\tfmt.Printf(\"%q\\n\", b)\n\tfmt.Println(err)\n}\n",
+     "id": "c4",
+     "prompt": "Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "r.Context() est annulé peu après la fermeture de la connexion, avec context.Canceled",
+      "Le pilote de base de données reçoit l'annulation et peut abandonner la requête",
+      "Avec db.Query(...) sans contexte, la requête continuerait ses 20 secondes pour rien",
+      "Le serveur tue la goroutine du handler"
+     ],
+     "code": null,
+     "id": "c5",
+     "prompt": "Un handler d'export lance une requête SQL de 20 secondes avec `db.QueryContext(r.Context(), ...)`. Le client ferme son onglet après 2 secondes. Lesquelles de ces affirmations sont vraies ?",
+     "revealed": false,
+     "tried": false,
+     "type": "multiple"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "gob-ch00-server-timeouts",
+     "label": "http.Server a quatre délais, tous à zéro (illimités) par défaut : ReadHeaderTimeout (en-têtes), ReadTimeout (requête entière), WriteTimeout (jusqu'à la fin de la réponse), IdleTimeout (attente entre deux requêtes d'une connexion keep-alive)"
+    },
+    {
+     "id": "gob-ch00-timeouts-dont-stop",
+     "label": "Les délais du serveur coupent la connexion, pas le handler : il continue de tourner, et son contexte n'est pas annulé par WriteTimeout. Pour borner le travail, il faut un contexte avec échéance (TimeoutHandler ou context.WithTimeout) que le code écoute"
+    },
+    {
+     "id": "gob-ch00-request-context",
+     "label": "r.Context() est annulé quand le client ferme la connexion ou quand ServeHTTP retourne : le passer aux requêtes SQL et aux appels HTTP arrête le travail que plus personne n'attend"
+    },
+    {
+     "id": "gob-ch00-body-limits",
+     "label": "MaxBytesReader limite le corps (erreur *http.MaxBytesError, à traduire en 413) ; MaxHeaderBytes limite les en-têtes (431, avec une marge de 4096 octets) ; le décodeur JSON doit refuser les champs inconnus et les valeurs multiples"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "ReadHeaderTimeout (en-têtes), ReadTimeout (toute la requête), WriteTimeout (jusqu'à la fin de la réponse), IdleTimeout (entre deux requêtes). Tous illimités par défaut.",
+     "concept": "gob-ch00-server-timeouts",
+     "front": "Les quatre délais de http.Server ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Non. Il coupe la connexion ; le handler finit son travail, son contexte n'est pas annulé, et le client reçoit une erreur.",
+     "concept": "gob-ch00-timeouts-dont-stop",
+     "front": "WriteTimeout arrête-t-il le handler ?",
+     "id": "fc2"
+    },
+    {
+     "back": "503 + message à l'échéance, contexte annulé (DeadlineExceeded), Write → ErrHandlerTimeout. Ne tue pas la goroutine, ne gère pas Flush.",
+     "concept": "gob-ch00-timeouts-dont-stop",
+     "front": "http.TimeoutHandler ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Connexion du client fermée, requête annulée (HTTP/2), ou retour de ServeHTTP. À passer à toute requête SQL ou HTTP.",
+     "concept": "gob-ch00-request-context",
+     "front": "Quand r.Context() est-il annulé ?",
+     "id": "fc4"
+    },
+    {
+     "back": "r.Body = http.MaxBytesReader(w, r.Body, n) ; errors.As(err, &*http.MaxBytesError) → 413.",
+     "concept": "gob-ch00-body-limits",
+     "front": "Limiter le corps d'une requête ?",
+     "id": "fc5"
+    },
+    {
+     "back": "MaxHeaderBytes (1 Mio par défaut ; marge interne de 4096 octets). Au-delà : 431 sans appeler le handler.",
+     "concept": "gob-ch00-body-limits",
+     "front": "Limiter les en-têtes ?",
+     "id": "fc6"
+    },
+    {
+     "back": "http.NewResponseController(w).SetWriteDeadline(...) ou SetReadDeadline(...), dans ce handler.",
+     "concept": "gob-ch00-server-timeouts",
+     "front": "Un délai plus long pour une seule route ?",
+     "id": "fc7"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Attaque qui ouvre beaucoup de connexions et envoie les en-têtes très lentement, pour occuper toutes les ressources du serveur sans débit notable.",
+     "term": "slowloris"
+    },
+    {
+     "definition": "Instant au-delà duquel une opération réseau échoue. Les délais de http.Server posent des échéances sur la connexion TCP.",
+     "term": "échéance (deadline)"
+    },
+    {
+     "definition": "Statut renvoyé quand le corps de la requête dépasse la taille acceptée. Son nom était « Payload Too Large » ; Go l'appelle StatusRequestEntityTooLarge.",
+     "term": "413 Content Too Large"
+    }
+   ],
+   "id": "gob-ch00-l03",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "gob-ch00-l03-lab-safe-input",
+     "passed": false,
+     "role": "lab",
+     "title": "Un serveur qui résiste aux clients lents et aux corps géants",
+     "xp": 80
+    }
+   ],
+   "next_id": "gob-ch00-l04",
+   "previous_id": "gob-ch00-l02",
+   "quiz_id": "gob-ch00-l03-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 5
+   },
+   "source": {
+    "book": "go-docs",
+    "chapter": 1,
+    "pages": "#Server",
+    "url": "https://pkg.go.dev/net/http#Server"
+   },
+   "title": "Délais et limites : protéger le serveur des clients lents et gourmands",
+   "visuals": {},
+   "xp": 60
+  },
+  "name": "lesson:gob-ch00-l03",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Le déploiement qui perdait des commandes\n\nComptoir se déploie dix fois par jour. À chaque fois, une poignée de clients reçoit une erreur réseau au moment de valider sa commande, et certaines commandes sont enregistrées en base sans que le client le sache : il réessaie, et paie deux fois.\n\nLe `main` ressemblait à ceci :\n\n```go\nfunc main() {\n\tsrv := &http.Server{Addr: \":8080\", Handler: routes()}\n\tlog.Fatal(srv.ListenAndServe())\n}\n```\n\nAu déploiement, la plateforme envoie **SIGTERM** à l'ancien processus. Sans gestion du signal, Go applique le comportement par défaut : le processus s'arrête tout de suite, au milieu des requêtes. L'**arrêt gracieux** règle ce problème : refuser les nouvelles connexions, laisser finir celles en cours, puis sortir.\n\n## Shutdown\n\n`net/http` fournit l'arrêt gracieux depuis Go 1.8. La documentation de `Server.Shutdown` décrit son fonctionnement en trois étapes : « Shutdown works by first closing all open listeners, then closing all idle connections, and then waiting indefinitely for connections to return to idle and then shut down. »\n\n1. **Fermer les listeners.** Un nouveau client reçoit « connection refused ». Derrière un répartiteur de charge, il est dirigé vers une autre instance.\n2. **Fermer les connexions inactives.** Une connexion keep-alive qui attend sa prochaine requête est fermée tout de suite.\n3. **Attendre les connexions actives.** Chacune finit sa requête, envoie sa réponse, puis est fermée au lieu de rester ouverte en keep-alive.\n\n« Indefinitely » est le mot important : sans échéance dans son contexte, `Shutdown` attend aussi longtemps qu'une requête dure. Avec une échéance, il rend `ctx.Err()` quand elle passe.\n\n::visual{id=\"gob-ch00-shutdown-timeline\"}\n\n::checkpoint{id=\"c2\"}\n\n## Le piège : ErrServerClosed\n\nLa même documentation prévient : « When Shutdown is called, Serve, ServeTLS, ListenAndServe, and ListenAndServeTLS immediately return ErrServerClosed. Make sure the program doesn't exit and waits instead for Shutdown to return. »\n\nDeux bugs découlent de cette phrase. Le premier : traiter `http.ErrServerClosed` comme une erreur, avec `log.Fatal` qui sort aussitôt. Le second, plus sournois : un `main` qui lance `Shutdown` dans une goroutine et se termine quand `ListenAndServe` rend la main.\n\n```go\ngo func() {\n\t<-ctx.Done()\n\tsrv.Shutdown(context.Background())\n}()\nif err := srv.ListenAndServe(); err != http.ErrServerClosed {\n\tlog.Fatal(err)\n}\n// main se termine ici… pendant que Shutdown attend encore les requêtes\n```\n\n::checkpoint{id=\"c1\"}\n\n## Recevoir le signal\n\n`signal.NotifyContext` (Go 1.16) transforme un signal en annulation de contexte :\n\n```go\nfunc main() {\n\tctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)\n\tdefer stop()\n\n\tsrv := &http.Server{Addr: \":8080\", Handler: routes(), ReadHeaderTimeout: 5 * time.Second}\n\tserved := make(chan error, 1)\n\tgo func() { served <- srv.ListenAndServe() }()\n\n\tselect {\n\tcase err := <-served:\n\t\tlog.Fatal(err) // le port est pris, par exemple\n\tcase <-ctx.Done():\n\t}\n\tstop() // un second Ctrl+C arrête le processus tout de suite\n\n\tsctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)\n\tdefer cancel()\n\tif err := srv.Shutdown(sctx); err != nil {\n\t\tlog.Printf(\"arrêt forcé : %v\", err)\n\t\tsrv.Close()\n\t}\n}\n```\n\nTrois détails comptent :\n\n- **Le contexte de `Shutdown` part de `context.Background()`**, pas de `ctx` : celui-ci est déjà annulé, et `Shutdown` rendrait la main tout de suite.\n- **`stop()` après le premier signal** rend aux signaux leur comportement par défaut : un second Ctrl+C tue le processus, pratique quand un arrêt bloque.\n- **`main` attend le retour de `Shutdown`**, pas celui de `ListenAndServe`.\n\n## Quand le délai est dépassé\n\nUne requête d'export de trois minutes ne finira pas dans les 20 secondes. `Shutdown` rend alors `context.DeadlineExceeded`, et c'est tout : il ne ferme rien et n'annule aucun contexte. Dans notre essai, la requête continuait après le retour de `Shutdown`, avec un contexte intact.\n\n::checkpoint{id=\"c3\"}\n\nPour reprendre la main proprement :\n\n1. donner au serveur un **contexte de base** à toi, avec `srv.BaseContext`. Chaque `r.Context()` en dérive ;\n2. à l'échéance, **annuler ce contexte** : les handlers qui l'écoutent (requêtes SQL, appels HTTP) s'arrêtent et peuvent journaliser une cause précise avec `context.WithCancelCause` ;\n3. appeler **`srv.Close()`**, qui ferme toutes les connexions.\n\nLe lab de cette leçon écrit cette fonction `Run`.\n\n## Ce que Shutdown ne voit pas\n\n**Les connexions détournées.** Un WebSocket reprend sa connexion avec `Hijack` : le serveur ne la suit plus, et `Shutdown` ne l'attend pas. `srv.RegisterOnShutdown(f)` enregistre une fonction appelée au début de l'arrêt, pour prévenir ces connexions.\n\n**Le travail en arrière-plan.** Une goroutine lancée par un handler, un consommateur de file ou une tâche planifiée ne sont pas des connexions. Il faut les arrêter toi-même, après le serveur et avant de fermer la base de données. L'ordre complet : arrêter d'accepter, finir les requêtes, arrêter les workers, vider les journaux et les traces, fermer la base.\n\n**Le répartiteur de charge.** Entre le SIGTERM et le moment où le répartiteur cesse d'envoyer du trafic, quelques requêtes peuvent encore arriver. Dans Kubernetes, beaucoup d'équipes font échouer la sonde de disponibilité (readiness) puis attendent quelques secondes avant `Shutdown`.\n\n## Le délai de la plateforme\n\nTon délai de grâce doit être **plus court** que celui de la plateforme, sinon SIGKILL arrive d'abord. `docker stop` attend 10 secondes par défaut (option `-t`) ; Kubernetes, 30 secondes (`terminationGracePeriodSeconds`).\n\nDans Docker, écris `CMD` sous **forme exec** : `CMD [\"/app/comptoir\"]`. Avec la forme shell, `CMD /app/comptoir`, ton binaire peut tourner sous `/bin/sh -c`, et c'est le shell, processus 1, qui reçoit SIGTERM sans forcément le transmettre.\n\n::checkpoint{id=\"c4\"}\n\n> **Si tu viens de Java/Groovy :** Spring Boot active l'arrêt gracieux par défaut depuis la version 3.4 (`server.shutdown=graceful`, délai `spring.lifecycle.timeout-per-shutdown-phase`, 30 s par défaut). Tomcat cesse d'accepter, laisse finir les requêtes, puis le contexte Spring détruit les beans dans l'ordre inverse de leurs dépendances. En Go, rien n'est automatique : c'est ton `main` qui reçoit le signal, appelle `Shutdown`, puis arrête les workers et ferme la base, dans l'ordre que tu écris.\n\n> **Dans Laravel Go :** le framework fait cet arrêt pour toi, avec les mêmes étapes : « When your process manager stops the old server with SIGTERM (or when you press Ctrl+C), Laravel stops accepting new connections and gives the requests in progress time to finish. The server waits up to 20 seconds. » Le délai se règle avec `SERVER_SHUTDOWN_TIMEOUT`, que la documentation conseille de fixer « a little below the time your process manager waits before it kills the process, so the server exits on its own first ». À l'échéance, il fait ce que ton `Run` fera dans le lab : « If a request is still running when the limit runs out, Laravel cancels the request's context and answers with a 503. » Il ferme aussi les flux d'événements tout de suite, pour que les navigateurs se reconnectent au nouveau serveur, et arrête ses tâches planifiées. Source : [Deployment](https://laravel.com/go/docs/deployment), section Stopping gracefully. Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **`log.Fatal(srv.ListenAndServe())`** : `ErrServerClosed` devient une sortie en erreur, sans attendre les requêtes.\n- **Sortir de `main` quand `Serve` rend la main**, au lieu d'attendre `Shutdown`.\n- **Passer à `Shutdown` le contexte déjà annulé par le signal.**\n- **Pas d'échéance du tout** : `Shutdown` attend la plus longue requête, puis SIGKILL tranche.\n- **Un délai de grâce plus long que celui de la plateforme.**\n- **`CMD` en forme shell dans le Dockerfile.**\n- **Oublier les workers et les WebSockets**, que `Shutdown` ne voit pas.\n\n## À retenir\n\n- `Shutdown` : fermer les listeners, fermer les connexions inactives, attendre les actives.\n- `ErrServerClosed` n'est pas une erreur ; c'est le retour de `Shutdown` qu'on attend.\n- `signal.NotifyContext` pour SIGTERM, `context.Background()` pour le délai de `Shutdown`.\n- À l'échéance : annuler le contexte de base, puis `Close`.\n- Un délai plus court que celui de la plateforme, et un binaire en processus 1.\n\n## Pour aller plus loin\n\n- [Server.Shutdown](https://pkg.go.dev/net/http#Server.Shutdown) et [Server.RegisterOnShutdown](https://pkg.go.dev/net/http#Server.RegisterOnShutdown)\n- [signal.NotifyContext](https://pkg.go.dev/os/signal#NotifyContext)\n- [docker container stop](https://docs.docker.com/reference/cli/docker/container/stop/)\n- [Kubernetes : la fin de vie d'un pod](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)\n\n> **Source :** documentation de Go 1.27, paquets `net/http` (`Server.Shutdown`, `Server.Close`, `Server.BaseContext`) et `os/signal` ; documentation 0.x de Laravel Go, page Deployment.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "gob",
+    "id": "gob-ch00",
+    "title": "net/http sous le capot"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"io\"\n\t\"net\"\n\t\"net/http\"\n\t\"time\"\n)\n\nfunc main() {\n\tln, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tsrv := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\ttime.Sleep(600 * time.Millisecond)\n\t\tio.WriteString(w, \"commande enregistrée\")\n\t\tfmt.Println(\"handler : fini\")\n\t})}\n\tserved := make(chan error, 1)\n\tgo func() { served <- srv.Serve(ln) }()\n\n\tgot := make(chan string, 1)\n\tgo func() {\n\t\tresp, err := http.Get(\"http://\" + ln.Addr().String())\n\t\tif err != nil {\n\t\t\tgot <- \"client : \" + err.Error()\n\t\t\treturn\n\t\t}\n\t\tb, _ := io.ReadAll(resp.Body)\n\t\tgot <- \"client : \" + string(b)\n\t}()\n\ttime.Sleep(100 * time.Millisecond)\n\n\tshut := make(chan error, 1)\n\tgo func() { shut <- srv.Shutdown(context.Background()) }()\n\tfmt.Println(\"Serve :\", <-served)\n\tfmt.Println(\"Shutdown :\", <-shut)\n\tfmt.Println(<-got)\n}\n",
+     "id": "c1",
+     "prompt": "Une requête de 600 ms est en cours quand l'arrêt commence. Dans quel ordre les lignes s'affichent-elles ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Elle reste ouverte jusqu'à son IdleTimeout",
+      "Elle est fermée tout de suite",
+      "Elle reçoit une réponse 503",
+      "Shutdown attend qu'elle envoie une requête"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Pendant un Shutdown, un client keep-alive a une connexion ouverte mais aucune requête en cours. Que lui arrive-t-il ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Annulée : Shutdown a fermé sa connexion",
+      "Toujours en cours : Shutdown n'a rien fermé ni annulé ; il faut appeler Close, et annuler le contexte si le handler doit s'arrêter proprement",
+      "Terminée avec un 503",
+      "Mise en pause"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "`srv.Shutdown(ctx)` avec un délai de 5 s rend `context.DeadlineExceeded` : une requête tourne encore. Dans quel état est-elle ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "docker stop envoie SIGTERM, attend 10 s par défaut, puis envoie SIGKILL",
+      "Avec un délai de grâce de 20 s, une requête longue sera tuée par SIGKILL avant la fin du délai",
+      "Avec la forme shell CMD /app/comptoir, c'est /bin/sh qui reçoit SIGTERM, et il ne le transmet pas forcément",
+      "SIGKILL peut être intercepté par signal.NotifyContext"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Comptoir tourne dans Docker avec `CMD [\"/app/comptoir\"]` et un délai de grâce de 20 s. Lesquelles de ces affirmations sont vraies ?",
+     "revealed": false,
+     "tried": false,
+     "type": "multiple"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "gob-ch00-shutdown",
+     "label": "Server.Shutdown ferme les listeners, ferme les connexions inactives, puis attend que les connexions actives finissent leur requête ; il ne gère pas les connexions détournées (WebSocket), à prévenir avec RegisterOnShutdown"
+    },
+    {
+     "id": "gob-ch00-shutdown-wait",
+     "label": "Serve et ListenAndServe rendent http.ErrServerClosed dès le début de Shutdown : ce n'est pas une erreur, et main doit attendre le retour de Shutdown, sinon les requêtes en cours sont coupées"
+    },
+    {
+     "id": "gob-ch00-shutdown-force",
+     "label": "Si le contexte de Shutdown expire, il rend DeadlineExceeded sans rien fermer : il faut alors annuler les contextes des requêtes (BaseContext) et appeler Close, avant que la plateforme n'envoie SIGKILL"
+    },
+    {
+     "id": "gob-ch00-signals",
+     "label": "signal.NotifyContext transforme SIGTERM et Ctrl+C en annulation de contexte ; le délai de grâce doit être plus court que celui de la plateforme (10 s pour docker stop, 30 s par défaut dans Kubernetes)"
+    }
+   ],
+   "duration_min": 40,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Fermer les listeners, fermer les connexions inactives, attendre que les actives finissent puis les fermer.",
+     "concept": "gob-ch00-shutdown",
+     "front": "Les trois étapes de Shutdown ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Rendu par Serve/ListenAndServe dès le début de Shutdown. Pas une erreur. main doit attendre le retour de Shutdown.",
+     "concept": "gob-ch00-shutdown-wait",
+     "front": "http.ErrServerClosed ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Il rend DeadlineExceeded sans rien fermer. Annule le contexte de base (BaseContext), puis srv.Close().",
+     "concept": "gob-ch00-shutdown-force",
+     "front": "Shutdown dépasse son délai ?",
+     "id": "fc3"
+    },
+    {
+     "back": "ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM) ; <-ctx.Done() ; stop().",
+     "concept": "gob-ch00-signals",
+     "front": "Recevoir SIGTERM ?",
+     "id": "fc4"
+    },
+    {
+     "back": "context.WithTimeout(context.Background(), délai), jamais le contexte du signal, déjà annulé.",
+     "concept": "gob-ch00-signals",
+     "front": "Le contexte passé à Shutdown ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Les connexions détournées (WebSocket : RegisterOnShutdown), les goroutines d'arrière-plan, les workers, la base.",
+     "concept": "gob-ch00-shutdown",
+     "front": "Ce que Shutdown ne voit pas ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Arrêt d'un serveur qui refuse les nouvelles connexions mais laisse les requêtes en cours se terminer, dans un délai borné.",
+     "term": "arrêt gracieux"
+    },
+    {
+     "definition": "Signal Unix qui demande poliment à un processus de s'arrêter. Il peut être intercepté. SIGKILL, envoyé ensuite si le processus ne s'arrête pas, ne peut pas l'être.",
+     "term": "SIGTERM"
+    },
+    {
+     "definition": "Temps accordé aux requêtes en cours pour se terminer pendant l'arrêt.",
+     "term": "délai de grâce"
+    },
+    {
+     "definition": "Connexion que le handler a reprise au serveur HTTP avec Hijack, par exemple pour un WebSocket. Le serveur ne la suit plus.",
+     "term": "connexion détournée (hijacked)"
+    }
+   ],
+   "id": "gob-ch00-l04",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "gob-ch00-l04-lab-graceful-run",
+     "passed": false,
+     "role": "lab",
+     "title": "Arrêter Comptoir sans couper une commande",
+     "xp": 80
+    }
+   ],
+   "next_id": null,
+   "previous_id": "gob-ch00-l03",
+   "quiz_id": "gob-ch00-l04-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 4
+   },
+   "source": {
+    "book": "go-docs",
+    "chapter": 1,
+    "pages": "#Server.Shutdown",
+    "url": "https://pkg.go.dev/net/http#Server.Shutdown"
+   },
+   "title": "L'arrêt gracieux : déployer sans couper une requête",
+   "visuals": {
+    "gob-ch00-shutdown-timeline": {
+     "concept": "gob-ch00-shutdown",
+     "entry": "ShutdownTimeline.tsx",
+     "format": "interactive",
+     "id": "gob-ch00-shutdown-timeline",
+     "justification": "Pendant un arrêt gracieux, quatre connexions dans des états différents (inactive, requête courte, requête longue, nouvelle connexion) ne subissent pas le même sort, et le résultat dépend du délai de grâce. Avancer dans le temps et changer le délai montre, pour chacune, ce que fait Shutdown, ce que renvoient Serve et Shutdown, et pourquoi main doit attendre Shutdown.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 60
+  },
+  "name": "lesson:gob-ch00-l04",
   "status": 200
  },
  {
@@ -76012,6 +77284,427 @@
    ]
   },
   "name": "quiz:go-ch14-l04-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "gob-ch00-l01-quiz",
+   "language": "go",
+   "lesson_id": "gob-ch00-l01",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "Handle(path string, h Handler)",
+      "ServeHTTP(ResponseWriter, *Request)",
+      "ServeHTTP(*Request) (*Response, error)",
+      "Respond(w io.Writer)"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "Quelle est la seule méthode qu'une valeur doit avoir pour être un `http.Handler` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n)\n\ntype greeter string\n\nfunc (g greeter) ServeHTTP(w http.ResponseWriter, r *http.Request) {\n\tfmt.Fprintf(w, \"%s, %s\", g, r.URL.Query().Get(\"name\"))\n}\n\nfunc main() {\n\tvar h http.Handler = greeter(\"Bonjour\")\n\trec := httptest.NewRecorder()\n\th.ServeHTTP(rec, httptest.NewRequest(\"GET\", \"/?name=Ada\", nil))\n\tres := rec.Result()\n\tfmt.Println(res.StatusCode, res.Header.Get(\"Content-Type\"))\n\tfmt.Println(rec.Body.String())\n}\n",
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "WriteHeader(201), Header().Set(...), Write(body)",
+      "Write(body), Header().Set(...), WriteHeader(201)",
+      "Header().Set(...), WriteHeader(201), Write(body)",
+      "L'ordre n'a pas d'importance, le serveur envoie tout à la fin"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q3",
+     "prompt": "Dans quel ordre un handler doit-il appeler ces méthodes pour que tout arrive au client ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "application/json",
+      "text/plain; charset=utf-8",
+      "Aucun",
+      "application/octet-stream"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Un handler écrit `json.NewEncoder(w).Encode(v)` sans poser d'en-tête. Quel Content-Type reçoit le client ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "400 et « bad id », le reste est ignoré",
+      "400 et « bad id » suivi du JSON de la commande ; le serveur journalise un WriteHeader superflu si la suite en appelle un",
+      "Le JSON avec un statut 200",
+      "Une panique : on ne peut pas écrire après http.Error"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Après `http.Error(w, \"bad id\", 400)`, le handler continue et appelle `json.NewEncoder(w).Encode(order)`. Que reçoit le client ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "L'en-tête A",
+      "L'en-tête B",
+      "Le statut 404",
+      "Le corps « ok »"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q6",
+     "prompt": "Lesquels de ces en-têtes ou statuts n'arrivent PAS au client ?\n\n```go\nw.Header().Set(\"A\", \"1\")\nw.Write([]byte(\"ok\"))\nw.Header().Set(\"B\", \"2\")\nw.WriteHeader(404)\n```",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Pour que le compilateur accepte l'embarquement",
+      "Pour que http.ResponseController retrouve le ResponseWriter d'origine et ses méthodes Flush, Hijack ou SetWriteDeadline",
+      "Pour que errors.Unwrap fonctionne sur les erreurs de Write",
+      "Pour libérer la mémoire de l'enveloppe"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q7",
+     "prompt": "Pourquoi un middleware de mesure qui embarque `http.ResponseWriter` doit-il définir `Unwrap() http.ResponseWriter` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Il les met en file et les traite l'une après l'autre",
+      "Il appelle le handler dans deux goroutines, en parallèle",
+      "Il refuse la seconde avec 503",
+      "Il crée un processus par requête"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q8",
+     "prompt": "Deux requêtes arrivent au même instant sur deux connexions. Que fait le serveur ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:gob-ch00-l01-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "gob-ch00-l02-quiz",
+   "language": "go",
+   "lesson_id": "gob-ch00-l02",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "\"GET /\"",
+      "\"GET /{$}\"",
+      "\"GET /{}\"",
+      "\"GET ^/$\""
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "Quel motif ne répond qu'à la page d'accueil `/`, en GET ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n)\n\nfunc main() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"GET /b/{bucket}/o/{object...}\", func(w http.ResponseWriter, r *http.Request) {\n\t\tfmt.Printf(\"%s | %s | %q\\n\", r.PathValue(\"bucket\"), r.PathValue(\"object\"), r.PathValue(\"id\"))\n\t})\n\tfor _, p := range []string{\"/b/photos/o/2026/12/chat.jpg\", \"/b/photos/x/chat.jpg\"} {\n\t\trec := httptest.NewRecorder()\n\t\tmux.ServeHTTP(rec, httptest.NewRequest(\"GET\", p, nil))\n\t\tfmt.Println(rec.Code)\n\t}\n}\n",
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "/users/{id}, enregistré en premier",
+      "/users/me, plus précis",
+      "Aucun : l'enregistrement panique",
+      "Ça dépend de l'ordre de la map interne"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q3",
+     "prompt": "On enregistre d'abord `/users/{id}`, puis `/users/me`. Quel handler reçoit `GET /users/me` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "404 page not found",
+      "405, avec Allow: DELETE, PUT",
+      "405, sans en-tête",
+      "200, avec le handler PUT"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q4",
+     "prompt": "Seuls `PUT /items/{id}` et `DELETE /items/{id}` sont enregistrés. Que reçoit `GET /items/3` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "\"/images/\" et \"/images/thumbnails/\"",
+      "\"GET /\" et \"/index.html\"",
+      "\"GET /orders/{id}\" et \"GET /orders/{ref}\"",
+      "\"GET /orders/{id}\" et \"/orders/{id}\""
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q5",
+     "prompt": "Lesquelles de ces paires de motifs peuvent être enregistrées ensemble sans panique ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "r.URL.Path n'est pas disponible dans un middleware",
+      "r.Pattern regroupe toutes les requêtes d'une route (GET /orders/{id}) ; le chemin crée une série par identifiant",
+      "r.Pattern est plus rapide à lire",
+      "r.URL.Path est vide après StripPrefix"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q6",
+     "prompt": "Pourquoi étiqueter une métrique avec `r.Pattern` plutôt qu'avec `r.URL.Path` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "404",
+      "Une redirection 307 vers /static/",
+      "Le handler de /static/, directement",
+      "405"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q7",
+     "prompt": "Avec `/static/` enregistré, que reçoit `GET /static` ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:gob-ch00-l02-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "gob-ch00-l03-quiz",
+   "language": "go",
+   "lesson_id": "gob-ch00-l03",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "WriteTimeout",
+      "IdleTimeout",
+      "ReadHeaderTimeout",
+      "Aucun : il faut un pare-feu"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "Quel délai de http.Server protège d'abord contre une attaque slowloris ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "ReadTimeout n'existe plus",
+      "ReadTimeout couvre aussi le corps : il coupe les envois lents légitimes et ne laisse pas chaque handler décider du délai de son corps",
+      "ReadHeaderTimeout est plus rapide",
+      "ReadTimeout ne marche qu'en HTTP/2"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Pourquoi la documentation conseille-t-elle ReadHeaderTimeout plutôt que ReadTimeout ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"time\"\n)\n\nfunc main() {\n\tgot := make(chan error, 1)\n\tsrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tselect {\n\t\tcase <-time.After(5 * time.Second):\n\t\t\tgot <- nil\n\t\tcase <-r.Context().Done():\n\t\t\tgot <- r.Context().Err()\n\t\t}\n\t}))\n\tdefer srv.Close()\n\n\tctx, cancel := context.WithTimeout(context.Background(), 300*time.Millisecond)\n\tdefer cancel()\n\treq, _ := http.NewRequestWithContext(ctx, \"GET\", srv.URL, nil)\n\t_, err := http.DefaultClient.Do(req)\n\tfmt.Println(err != nil)\n\tfmt.Println(<-got)\n}\n",
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Qu'affiche ce programme ? (Le client abandonne au bout de 300 ms.)",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Aucune",
+      "LimitReader s'arrête en silence (fin de flux) ; MaxBytesReader renvoie *http.MaxBytesError et fait fermer la connexion",
+      "MaxBytesReader lit tout puis tronque",
+      "LimitReader renvoie 413 automatiquement"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Quelle différence entre `io.LimitReader(r.Body, n)` et `http.MaxBytesReader(w, r.Body, n)` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Le client reçoit 503 avec le message donné",
+      "Le contexte de la requête passé au handler est annulé avec DeadlineExceeded",
+      "La goroutine du handler est arrêtée",
+      "Les écritures suivantes du handler renvoient http.ErrHandlerTimeout"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Un handler dépasse le délai d'un `http.TimeoutHandler`. Lesquelles de ces affirmations sont vraies ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Passer WriteTimeout à 15 minutes pour tout le serveur",
+      "Dans ce handler seulement, http.NewResponseController(w).SetWriteDeadline(time.Now().Add(15 * time.Minute))",
+      "Mettre WriteTimeout à zéro",
+      "Envelopper la route dans http.TimeoutHandler"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q6",
+     "prompt": "Un export CSV de 10 minutes dépasse le WriteTimeout de 60 s du serveur. Quelle est la meilleure correction ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Pour accélérer le décodage",
+      "Pour qu'un champ mal orthographié ou non prévu (\"quantity\" au lieu de \"qty\") soit une erreur 400 au lieu d'être ignoré en silence",
+      "Pour refuser les corps de plus de 1 Mio",
+      "C'est obligatoire depuis Go 1.22"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q7",
+     "prompt": "Pourquoi appeler `dec.DisallowUnknownFields()` sur le décodeur JSON d'une API ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:gob-ch00-l03-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "gob-ch00-l04-quiz",
+   "language": "go",
+   "lesson_id": "gob-ch00-l04",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "Fermer toutes les connexions, puis les listeners",
+      "Fermer les listeners, fermer les connexions inactives, attendre que les actives redeviennent inactives et les fermer",
+      "Attendre les requêtes, puis fermer les listeners",
+      "Envoyer 503 à toutes les connexions, puis tout fermer"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "Dans quel ordre `Server.Shutdown` procède-t-il ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "nil",
+      "http.ErrServerClosed",
+      "context.Canceled",
+      "net.ErrClosed"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q2",
+     "prompt": "Que vaut l'erreur rendue par `srv.ListenAndServe()` après un `srv.Shutdown(ctx)` réussi ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "SIGTERM ne peut pas être intercepté",
+      "ctx est déjà annulé : Shutdown rend aussitôt context.Canceled, et main se termine",
+      "Il faut appeler Close avant Shutdown",
+      "ListenAndServe doit être appelé dans main, pas dans une goroutine"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Ce code ne laisse pas finir les requêtes en cours. Pourquoi ?\n\n```go\nctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM)\ndefer stop()\ngo srv.ListenAndServe()\n<-ctx.Done()\nsrv.Shutdown(ctx)\n```",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Annuler le contexte de base donné au serveur par BaseContext, que les handlers écoutent",
+      "Appeler srv.Close() pour fermer les connexions",
+      "Rappeler Shutdown avec un délai plus long, indéfiniment",
+      "Rien : Shutdown a déjà tout fermé"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Shutdown vient de rendre `context.DeadlineExceeded`. Que faut-il faire pour que les requêtes restantes s'arrêtent proprement ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Il les ferme avec les autres",
+      "Il attend leur fermeture",
+      "Rien : il ne les suit plus ; il faut les prévenir avec RegisterOnShutdown et les attendre soi-même",
+      "Il leur envoie un message de fermeture WebSocket"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Comptoir a des WebSockets (connexions détournées avec Hijack). Que fait Shutdown pour elles ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "60 s, pour être large",
+      "Environ 25 s, un peu moins que la plateforme, pour finir et fermer la base avant SIGKILL",
+      "0 : pas de délai",
+      "Exactement 30 s"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q6",
+     "prompt": "Kubernetes accorde 30 s entre SIGTERM et SIGKILL. Quel délai de grâce choisir pour Shutdown ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:gob-ch00-l04-quiz",
   "status": 200
  },
  {
@@ -127767,6 +129460,397 @@
  },
  {
   "body": {
+   "chapter_id": "gob-ch00",
+   "checks": [],
+   "concepts": [
+    "gob-ch00-response-order",
+    "gob-ch00-wrap-writer",
+    "gob-ch00-patterns",
+    "gob-ch00-route-pattern",
+    "gob-ch00-body-limits",
+    "gob-ch00-server-timeouts",
+    "gob-ch00-shutdown-wait",
+    "gob-ch00-shutdown-force"
+   ],
+   "debrief": "",
+   "difficulty": 4,
+   "id": "gob-ch00-assignment",
+   "instructions": "# Comptoir prêt pour la production\n\nCe devoir réunit les quatre leçons du module dans `app.go`. `store.go` fournit le stockage des commandes ; ne le modifie pas. Les tests lancent de vrais serveurs, avec `-race`.\n\n## 1. Les routes (`New` et `ServeHTTP`)\n\n| Route | Réponse |\n|---|---|\n| `GET /up` | `200 ok` : le processus vit (sonde de vie) |\n| `GET /readyz` | `200 ready`, ou `503` pendant la vidange (sonde de disponibilité) |\n| `POST /orders` | crée la commande : `201`, `Location: /orders/<id>`, `Content-Type: application/json`, la commande en JSON suivie d'un saut de ligne |\n| `GET /orders/{id}` | la commande en JSON, ou `404` (identifiant inconnu ou non numérique) |\n\nLe corps de `POST /orders` est un objet `{\"item\": \"...\", \"qty\": N}` :\n\n- `Content-Type` autre que `application/json` : `415` ;\n- plus de 4 Kio : `413` ;\n- JSON invalide, champ inconnu ou plusieurs valeurs : `400` ;\n- `item` vide ou `qty` inférieur ou égal à zéro : `422`.\n\nAucun message brut de `encoding/json` ne doit partir chez le client. Les `404` et `405` des routes inconnues viennent du `ServeMux`.\n\n## 2. Le journal d'accès\n\nChaque requête produit **une** ligne `slog` de message `request`, après la réponse, avec les attributs `method`, `route` (le motif de la route, ou `unmatched`), `status` (le statut réellement envoyé), `bytes` (la taille du corps) et `duration`.\n\n## 3. `Serve(ctx, ln, drain, grace)`\n\nSers l'application sur `ln` avec un `http.Server` qui a des délais et une limite d'en-têtes. À l'annulation de `ctx` :\n\n1. **vidange** : `/readyz` répond `503` pendant `drain`, le temps que le répartiteur de charge retire l'instance, et toutes les autres routes continuent de servir ;\n2. **arrêt gracieux** : `Shutdown`, avec `grace` pour finir les requêtes en cours ; un arrêt propre renvoie `nil` ;\n3. **arrêt forcé** : au-delà de `grace`, annule les contextes des requêtes, ferme les connexions et renvoie une erreur qui enveloppe `context.DeadlineExceeded`.\n\nSi `Serve` échoue tout seul, renvoie son erreur.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "assignment",
+   "rubric": [
+    {
+     "id": "correctness",
+     "label": "Correction (tests)",
+     "source": "tests",
+     "weight": 0.6
+    },
+    {
+     "id": "responses",
+     "label": "Réponses HTTP",
+     "levels": {
+      "0": "En-têtes posés après l'écriture, ou erreurs internes renvoyées au client",
+      "2": "Les tests passent, mais avec une enveloppe sans Unwrap, un encodage directement dans w, ou des messages d'erreur construits au cas par cas",
+      "4": "En-têtes posés avant WriteHeader ; le JSON est encodé avant d'écrire quoi que ce soit ; return après chaque http.Error ; décodeur strict (MaxBytesReader, DisallowUnknownFields, une seule valeur) sans message brut de encoding/json ; l'enveloppe du journal garde le premier statut, compte le 200 implicite et expose Unwrap ; étiquette de route lue dans r.Pattern après le routeur"
+     },
+     "source": "ai",
+     "weight": 0.2
+    },
+    {
+     "id": "lifecycle",
+     "label": "Délais et arrêt",
+     "levels": {
+      "0": "Serve rend la main avant la fin des requêtes, ou ne s'arrête jamais à l'échéance",
+      "2": "Arrêt correct mais serveur sans délais, ou état de vidange partagé sans synchronisation",
+      "4": "http.Server avec ReadHeaderTimeout, WriteTimeout, IdleTimeout et MaxHeaderBytes ; l'état de vidange est un atomic ; Serve attend le retour de Shutdown, dont le contexte part de context.Background ; à l'échéance, contexte de base annulé puis Close ; l'erreur de Serve qui échoue seul est renvoyée"
+     },
+     "source": "ai",
+     "weight": 0.2
+    }
+   ],
+   "source": null,
+   "title": "Comptoir prêt pour la production : routes, journal d'accès, délais et arrêt avec vidange",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "app.go": "// Package comptoir est l'API de commandes de Comptoir.\npackage comptoir\n\nimport (\n\t\"context\"\n\t\"log/slog\"\n\t\"net\"\n\t\"net/http\"\n\t\"time\"\n)\n\n// App est l'application HTTP de Comptoir.\ntype App struct {\n\tstore *Store\n\tlog   *slog.Logger\n}\n\n// New construit l'application.\nfunc New(store *Store, log *slog.Logger) *App {\n\treturn &App{store: store, log: log}\n}\n\n// ServeHTTP fait passer chaque requête par le journal d'accès, puis le routeur.\nfunc (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {\n\thttp.NotFound(w, r)\n}\n\n// Serve sert l'application sur ln jusqu'à l'annulation de ctx. Puis :\n// /readyz répond 503 pendant drain (le répartiteur retire l'instance, les\n// autres routes servent toujours), Shutdown a grace pour finir les requêtes,\n// et au-delà les connexions sont fermées et Serve renvoie une erreur qui\n// enveloppe context.DeadlineExceeded. Un arrêt propre renvoie nil.\nfunc (a *App) Serve(ctx context.Context, ln net.Listener, drain, grace time.Duration) error {\n\treturn http.Serve(ln, a)\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module comptoir\n\ngo 1.27\n",
+     "store.go": "package comptoir\n\nimport \"sync\"\n\n// Ce fichier n'est pas à modifier.\n\n// Order est une commande.\ntype Order struct {\n\tID   int    `json:\"id\"`\n\tItem string `json:\"item\"`\n\tQty  int    `json:\"qty\"`\n}\n\n// Store garde les commandes en mémoire. Sûr en concurrence.\ntype Store struct {\n\tmu     sync.Mutex\n\tnext   int\n\torders map[int]Order\n}\n\n// NewStore renvoie un Store vide.\nfunc NewStore() *Store { return &Store{orders: map[int]Order{}} }\n\n// Add enregistre o, lui attribue un identifiant et la renvoie.\nfunc (s *Store) Add(o Order) Order {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\ts.next++\n\to.ID = s.next\n\ts.orders[o.ID] = o\n\treturn o\n}\n\n// Get renvoie la commande id.\nfunc (s *Store) Get(id int) (Order, bool) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\to, ok := s.orders[id]\n\treturn o, ok\n}\n",
+     "tests/app_test.go": "package comptoir_test\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"io\"\n\t\"log/slog\"\n\t\"net\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\t\"time\"\n\n\t\"comptoir\"\n)\n\ntype syncBuf struct {\n\tmu sync.Mutex\n\tb  bytes.Buffer\n}\n\nfunc (s *syncBuf) Write(p []byte) (int, error) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\treturn s.b.Write(p)\n}\n\nfunc (s *syncBuf) lines(t *testing.T) []map[string]any {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\tvar out []map[string]any\n\tfor _, l := range strings.Split(strings.TrimSpace(s.b.String()), \"\\n\") {\n\t\tif l == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tvar m map[string]any\n\t\tif err := json.Unmarshal([]byte(l), &m); err != nil {\n\t\t\tt.Fatalf(\"ligne de journal illisible %q : %v\", l, err)\n\t\t}\n\t\tif m[\"msg\"] == \"request\" {\n\t\t\tout = append(out, m)\n\t\t}\n\t}\n\treturn out\n}\n\nfunc newApp() (*comptoir.App, *syncBuf) {\n\tbuf := &syncBuf{}\n\tlog := slog.New(slog.NewJSONHandler(buf, nil))\n\treturn comptoir.New(comptoir.NewStore(), log), buf\n}\n\nfunc do(t *testing.T, h http.Handler, method, path, ctype, body string) *http.Response {\n\tt.Helper()\n\tsrv := httptest.NewServer(h)\n\tdefer srv.Close()\n\treq, _ := http.NewRequest(method, srv.URL+path, strings.NewReader(body))\n\tif ctype != \"\" {\n\t\treq.Header.Set(\"Content-Type\", ctype)\n\t}\n\tresp, err := http.DefaultClient.Do(req)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tb, _ := io.ReadAll(resp.Body)\n\tresp.Body.Close()\n\tresp.Body = io.NopCloser(bytes.NewReader(b))\n\treturn resp\n}\n\nfunc text(r *http.Response) string {\n\tb, _ := io.ReadAll(r.Body)\n\treturn string(b)\n}\n\nfunc TestRoutes(t *testing.T) {\n\tapp, _ := newApp()\n\tconst js = \"application/json\"\n\tr := do(t, app, \"POST\", \"/orders\", js, `{\"item\":\"café\",\"qty\":2}`)\n\tif r.StatusCode != 201 || r.Header.Get(\"Location\") != \"/orders/1\" || r.Header.Get(\"Content-Type\") != js {\n\t\tt.Fatalf(\"POST /orders : %d Location=%q Content-Type=%q\", r.StatusCode, r.Header.Get(\"Location\"), r.Header.Get(\"Content-Type\"))\n\t}\n\tif b := text(r); b != \"{\\\"id\\\":1,\\\"item\\\":\\\"café\\\",\\\"qty\\\":2}\\n\" {\n\t\tt.Errorf(\"POST /orders corps = %q\", b)\n\t}\n\tcases := []struct {\n\t\tmethod, path, ctype, body string\n\t\tstatus                    int\n\t}{\n\t\t{\"GET\", \"/orders/1\", \"\", \"\", 200},\n\t\t{\"GET\", \"/orders/2\", \"\", \"\", 404},\n\t\t{\"GET\", \"/orders/abc\", \"\", \"\", 404},\n\t\t{\"DELETE\", \"/orders/1\", \"\", \"\", 405},\n\t\t{\"GET\", \"/up\", \"\", \"\", 200},\n\t\t{\"GET\", \"/readyz\", \"\", \"\", 200},\n\t\t{\"GET\", \"/nope\", \"\", \"\", 404},\n\t\t{\"POST\", \"/orders\", \"text/plain\", `{\"item\":\"thé\",\"qty\":1}`, 415},\n\t\t{\"POST\", \"/orders\", js, `{\"item\":\"thé\",\"qty\":0}`, 422},\n\t\t{\"POST\", \"/orders\", js, `{\"item\":\"\",\"qty\":1}`, 422},\n\t\t{\"POST\", \"/orders\", js, `{\"item\":\"thé\",\"qty\":1,\"price\":3}`, 400},\n\t\t{\"POST\", \"/orders\", js, `{\"item\":\"thé\",`, 400},\n\t\t{\"POST\", \"/orders\", js, `{\"item\":\"a\",\"qty\":1}{\"item\":\"b\",\"qty\":1}`, 400},\n\t\t{\"POST\", \"/orders\", js, `{\"item\":\"` + strings.Repeat(\"x\", 5000) + `\",\"qty\":1}`, 413},\n\t}\n\tfor _, c := range cases {\n\t\tr := do(t, app, c.method, c.path, c.ctype, c.body)\n\t\tif r.StatusCode != c.status {\n\t\t\tt.Errorf(\"%s %s %s : %d, want %d\", c.method, c.path, c.body[:min(len(c.body), 30)], r.StatusCode, c.status)\n\t\t}\n\t\tif b := text(r); c.status >= 400 && strings.Contains(b, \"json:\") {\n\t\t\tt.Errorf(\"%s %s : le message brut de encoding/json part chez le client : %q\", c.method, c.path, b)\n\t\t}\n\t}\n\tif r := do(t, app, \"GET\", \"/orders/1\", \"\", \"\"); text(r) != \"{\\\"id\\\":1,\\\"item\\\":\\\"café\\\",\\\"qty\\\":2}\\n\" || r.Header.Get(\"Content-Type\") != js {\n\t\tt.Errorf(\"GET /orders/1 : %q %q\", text(r), r.Header.Get(\"Content-Type\"))\n\t}\n}\n\nfunc TestAccessLog(t *testing.T) {\n\tapp, buf := newApp()\n\tdo(t, app, \"POST\", \"/orders\", \"application/json\", `{\"item\":\"café\",\"qty\":2}`)\n\tdo(t, app, \"GET\", \"/orders/1\", \"\", \"\")\n\tdo(t, app, \"GET\", \"/orders/9\", \"\", \"\")\n\tdo(t, app, \"PUT\", \"/orders/1\", \"\", \"\")\n\tdo(t, app, \"GET\", \"/zzz\", \"\", \"\")\n\twant := []struct {\n\t\tmethod, route string\n\t\tstatus        float64\n\t\tbytes         float64\n\t}{\n\t\t{\"POST\", \"POST /orders\", 201, 32},\n\t\t{\"GET\", \"GET /orders/{id}\", 200, 32},\n\t\t{\"GET\", \"GET /orders/{id}\", 404, 19},\n\t\t{\"PUT\", \"unmatched\", 405, 19},\n\t\t{\"GET\", \"unmatched\", 404, 19},\n\t}\n\tlines := buf.lines(t)\n\tif len(lines) != len(want) {\n\t\tt.Fatalf(\"%d lignes \\\"request\\\" dans le journal, want %d : %v\", len(lines), len(want), lines)\n\t}\n\tfor i, w := range want {\n\t\tl := lines[i]\n\t\tif l[\"method\"] != w.method || l[\"route\"] != w.route || l[\"status\"] != w.status || l[\"bytes\"] != w.bytes {\n\t\t\tt.Errorf(\"ligne %d = method=%v route=%v status=%v bytes=%v ; want %s %s %v %v\", i, l[\"method\"], l[\"route\"], l[\"status\"], l[\"bytes\"], w.method, w.route, w.status, w.bytes)\n\t\t}\n\t\tif _, ok := l[\"duration\"]; !ok {\n\t\t\tt.Errorf(\"ligne %d sans attribut duration\", i)\n\t\t}\n\t}\n}\n\nfunc TestDrainThenGracefulShutdown(t *testing.T) {\n\tapp, _ := newApp()\n\tln, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\turl := \"http://\" + ln.Addr().String()\n\tctx, cancel := context.WithCancel(context.Background())\n\tdone := make(chan error, 1)\n\tgo func() { done <- app.Serve(ctx, ln, 400*time.Millisecond, 2*time.Second) }()\n\ttime.Sleep(50 * time.Millisecond)\n\tc := &http.Client{Transport: &http.Transport{DisableKeepAlives: true}}\n\tget := func(p string) int {\n\t\tr, err := c.Get(url + p)\n\t\tif err != nil {\n\t\t\treturn -1\n\t\t}\n\t\tr.Body.Close()\n\t\treturn r.StatusCode\n\t}\n\tif s := get(\"/readyz\"); s != 200 {\n\t\tt.Fatalf(\"/readyz avant l'arrêt = %d\", s)\n\t}\n\tcancel()\n\ttime.Sleep(100 * time.Millisecond)\n\tif s := get(\"/readyz\"); s != 503 {\n\t\tt.Errorf(\"/readyz pendant la vidange = %d, want 503\", s)\n\t}\n\tif s := get(\"/up\"); s != 200 {\n\t\tt.Errorf(\"/up pendant la vidange = %d, want 200 : l'instance sert encore\", s)\n\t}\n\tselect {\n\tcase err := <-done:\n\t\tt.Fatalf(\"Serve a rendu la main pendant la vidange : %v\", err)\n\tdefault:\n\t}\n\tselect {\n\tcase err := <-done:\n\t\tif err != nil {\n\t\t\tt.Errorf(\"arrêt propre : Serve = %v, want nil\", err)\n\t\t}\n\tcase <-time.After(3 * time.Second):\n\t\tt.Fatal(\"Serve n'a pas rendu la main\")\n\t}\n\tif s := get(\"/up\"); s != -1 {\n\t\tt.Errorf(\"après l'arrêt, /up = %d, want connexion refusée\", s)\n\t}\n}\n\nfunc TestForcedShutdown(t *testing.T) {\n\tapp, _ := newApp()\n\tln, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tctx, cancel := context.WithCancel(context.Background())\n\tdone := make(chan error, 1)\n\tgo func() { done <- app.Serve(ctx, ln, 0, 200*time.Millisecond) }()\n\t// Un client qui envoie un corps qui n'en finit pas : la requête reste active.\n\tpr, pw := io.Pipe()\n\tdefer pw.Close()\n\tgo func() {\n\t\treq, _ := http.NewRequest(\"POST\", \"http://\"+ln.Addr().String()+\"/orders\", pr)\n\t\treq.Header.Set(\"Content-Type\", \"application/json\")\n\t\thttp.DefaultClient.Do(req)\n\t}()\n\tpw.Write([]byte(`{\"item\":`))\n\ttime.Sleep(100 * time.Millisecond)\n\tcancel()\n\tselect {\n\tcase err := <-done:\n\t\tif !errors.Is(err, context.DeadlineExceeded) {\n\t\t\tt.Errorf(\"Serve = %v, want une erreur qui enveloppe context.DeadlineExceeded\", err)\n\t\t}\n\tcase <-time.After(3 * time.Second):\n\t\tt.Fatal(\"Serve attend indéfiniment la requête restante\")\n\t}\n}\n"
+    }
+   },
+   "xp": 150
+  },
+  "name": "exercise:gob-ch00-assignment",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "gob-ch00",
+   "checks": [],
+   "concepts": [
+    "gob-ch00-patterns",
+    "gob-ch00-precedence",
+    "gob-ch00-405",
+    "gob-ch00-route-pattern"
+   ],
+   "debrief": "",
+   "difficulty": 5,
+   "id": "gob-ch00-boss",
+   "instructions": "# Boss : le routeur d'Atelier, sans ServeMux\n\nAtelier s'appuie sur `http.ServeMux`. Pour comprendre ce qu'il fait vraiment, écris ton propre routeur, avec les mêmes règles de précision, sans importer de routeur. Pas d'indice : la leçon 2 contient tout ce qu'il faut.\n\n## L'API\n\n```go\nrt := router.New()\nerr := rt.Handle(\"GET\", \"/orders/{id}\", show)   // erreur au lieu d'une panique\nrt.ServeHTTP(w, r)\n```\n\n## Les motifs\n\n- Un chemin commence par `/` et se découpe en segments.\n- Un segment est un littéral, un joker `{nom}` (un segment **non vide**), ou un joker `{nom...}` (tout le reste du chemin, éventuellement vide, barres comprises), forcément en dernier.\n- Un joker occupe un segment entier ; un nom de joker est non vide et unique dans le motif.\n- La méthode est non vide et sans espace. `GET` couvre aussi `HEAD`.\n- Pas de `{$}`, pas de sous-arbre implicite : `/` ne correspond qu'à `/`, et `/files/{p...}` correspond à `/files/` mais pas à `/files`.\n- Un motif invalide renvoie une erreur qui enveloppe `ErrBadPattern`.\n\n## La précision et les conflits\n\nUn motif est **plus précis** qu'un autre s'il correspond à un sous-ensemble strict de ses chemins. Comme dans `ServeMux`, deux motifs qui ont des chemins en commun sans que l'un soit plus précis sont **en conflit** : `Handle` renvoie une erreur qui enveloppe `ErrConflict`, et n'enregistre rien.\n\nUne simplification par rapport à `ServeMux` : la comparaison porte sur les **chemins seuls**, sans regarder les méthodes. Donc :\n\n- même forme de chemin et mêmes noms de jokers, méthode différente : permis (`GET /x` et `POST /x`) ;\n- même forme et même méthode : conflit ;\n- même forme avec des noms de jokers différents (`/orders/{id}` et `/orders/{ref}`) : conflit, quelles que soient les méthodes.\n\nL'ordre d'enregistrement ne doit jamais changer le résultat.\n\n## Le choix d'une route\n\nPour une requête :\n\n1. garde les motifs dont le chemin correspond ; aucun : `404` avec `http.NotFound` ;\n2. parmi eux, garde ceux qui acceptent la méthode ; aucun : `405`, corps `Method Not Allowed`, et en-tête `Allow` avec toutes les méthodes acceptées par les motifs de l'étape 1 (plus `HEAD` si `GET` en fait partie), triées et séparées par `, ` ;\n3. sinon, le plus précis gagne. Remplis les valeurs des jokers avec `r.SetPathValue` et `r.Pattern` avec `\"MÉTHODE /motif\"`, la méthode étant celle de la route choisie (`GET` pour une requête `HEAD` servie par une route `GET`).\n\nLe routeur doit supporter des appels concurrents à `ServeHTTP` une fois les routes enregistrées (`-race`).\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "boss",
+   "rubric": [],
+   "source": null,
+   "title": "Boss : le routeur d'Atelier, sans ServeMux",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "router.go": "// Package router est le routeur d'Atelier, écrit sans http.ServeMux.\npackage router\n\nimport (\n\t\"errors\"\n\t\"net/http\"\n)\n\n// Erreurs d'enregistrement.\nvar (\n\tErrBadPattern = errors.New(\"router: bad pattern\")\n\tErrConflict   = errors.New(\"router: conflicting patterns\")\n)\n\n// Router associe des motifs « MÉTHODE /chemin » à des handlers.\ntype Router struct{}\n\n// New renvoie un routeur vide.\nfunc New() *Router { return &Router{} }\n\n// Handle enregistre h pour method et path. Rien n'est enregistré en cas d'erreur.\nfunc (rt *Router) Handle(method, path string, h http.Handler) error {\n\treturn nil\n}\n\n// ServeHTTP choisit la route la plus précise ; 404 si aucun chemin ne\n// correspond, 405 avec Allow si aucune méthode ne correspond.\nfunc (rt *Router) ServeHTTP(w http.ResponseWriter, r *http.Request) {\n\thttp.NotFound(w, r)\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module router\n\ngo 1.27\n",
+     "tests/router_test.go": "package router_test\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\n\t\"router\"\n)\n\nfunc h(name string, keys ...string) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tvar b strings.Builder\n\t\tb.WriteString(name)\n\t\tfor _, k := range keys {\n\t\t\tfmt.Fprintf(&b, \" %s=%s\", k, r.PathValue(k))\n\t\t}\n\t\tfmt.Fprintf(&b, \" [%s]\", r.Pattern)\n\t\tio.WriteString(w, b.String())\n\t})\n}\n\nfunc must(t *testing.T, rt *router.Router, method, path string, hd http.Handler) {\n\tt.Helper()\n\tif err := rt.Handle(method, path, hd); err != nil {\n\t\tt.Fatalf(\"Handle(%s %s) = %v\", method, path, err)\n\t}\n}\n\nfunc call(rt http.Handler, method, path string) (int, string, string) {\n\trec := httptest.NewRecorder()\n\trt.ServeHTTP(rec, httptest.NewRequest(method, path, nil))\n\tres := rec.Result()\n\tb, _ := io.ReadAll(res.Body)\n\treturn res.StatusCode, strings.TrimSpace(string(b)), res.Header.Get(\"Allow\")\n}\n\ntype tc struct {\n\tmethod, path string\n\tstatus       int\n\tbody, allow  string\n}\n\nfunc check(t *testing.T, rt http.Handler, cases []tc) {\n\tt.Helper()\n\tfor _, c := range cases {\n\t\ts, b, a := call(rt, c.method, c.path)\n\t\tif s != c.status || b != c.body || a != c.allow {\n\t\t\tt.Errorf(\"%s %s = %d %q Allow=%q ; want %d %q Allow=%q\", c.method, c.path, s, b, a, c.status, c.body, c.allow)\n\t\t}\n\t}\n}\n\nfunc TestMatchAndPrecedence(t *testing.T) {\n\troutes := []struct{ m, p, name string }{\n\t\t{\"GET\", \"/orders/{id}\", \"show\"},\n\t\t{\"GET\", \"/orders/latest\", \"latest\"},\n\t\t{\"DELETE\", \"/orders/{id}\", \"cancel\"},\n\t\t{\"POST\", \"/orders\", \"create\"},\n\t\t{\"GET\", \"/orders/{id}/lines/{n}\", \"line\"},\n\t\t{\"GET\", \"/files/{path...}\", \"file\"},\n\t\t{\"GET\", \"/files/public/{path...}\", \"public\"},\n\t\t{\"GET\", \"/a/{x}/c\", \"axc\"},\n\t\t{\"GET\", \"/a/{p...}\", \"arest\"},\n\t\t{\"GET\", \"/\", \"home\"},\n\t}\n\tcases := []tc{\n\t\t{\"GET\", \"/orders/7\", 200, \"show id=7 [GET /orders/{id}]\", \"\"},\n\t\t{\"GET\", \"/orders/latest\", 200, \"latest id= [GET /orders/latest]\", \"\"},\n\t\t{\"HEAD\", \"/orders/latest\", 200, \"latest id= [GET /orders/latest]\", \"\"},\n\t\t{\"DELETE\", \"/orders/latest\", 200, \"cancel id=latest [DELETE /orders/{id}]\", \"\"},\n\t\t{\"GET\", \"/orders/7/lines/2\", 200, \"line id=7 n=2 [GET /orders/{id}/lines/{n}]\", \"\"},\n\t\t{\"GET\", \"/files/a/b.pdf\", 200, \"file path=a/b.pdf [GET /files/{path...}]\", \"\"},\n\t\t{\"GET\", \"/files/\", 200, \"file path= [GET /files/{path...}]\", \"\"},\n\t\t{\"GET\", \"/files/public/x/y\", 200, \"public path=x/y [GET /files/public/{path...}]\", \"\"},\n\t\t{\"GET\", \"/a/b/c\", 200, \"axc x=b [GET /a/{x}/c]\", \"\"},\n\t\t{\"GET\", \"/a/b/d\", 200, \"arest p=b/d [GET /a/{p...}]\", \"\"},\n\t\t{\"GET\", \"/\", 200, \"home [GET /]\", \"\"},\n\t\t{\"GET\", \"/files\", 404, \"404 page not found\", \"\"},\n\t\t{\"GET\", \"/orders/7/\", 404, \"404 page not found\", \"\"},\n\t\t{\"GET\", \"/orders/\", 404, \"404 page not found\", \"\"},\n\t\t{\"GET\", \"/nope\", 404, \"404 page not found\", \"\"},\n\t\t{\"PUT\", \"/orders/7\", 405, \"Method Not Allowed\", \"DELETE, GET, HEAD\"},\n\t\t{\"GET\", \"/orders\", 405, \"Method Not Allowed\", \"POST\"},\n\t\t{\"POST\", \"/orders/latest\", 405, \"Method Not Allowed\", \"DELETE, GET, HEAD\"},\n\t}\n\tkeys := map[string][]string{\"show\": {\"id\"}, \"latest\": {\"id\"}, \"cancel\": {\"id\"}, \"line\": {\"id\", \"n\"}, \"file\": {\"path\"}, \"public\": {\"path\"}, \"axc\": {\"x\"}, \"arest\": {\"p\"}}\n\t// L'ordre d'enregistrement ne doit rien changer.\n\tfor _, reverse := range []bool{false, true} {\n\t\trt := router.New()\n\t\tfor i := range routes {\n\t\t\tr := routes[i]\n\t\t\tif reverse {\n\t\t\t\tr = routes[len(routes)-1-i]\n\t\t\t}\n\t\t\tmust(t, rt, r.m, r.p, h(r.name, keys[r.name]...))\n\t\t}\n\t\tcheck(t, rt, cases)\n\t}\n}\n\nfunc TestConflicts(t *testing.T) {\n\tcases := []struct {\n\t\tfirst, second [2]string\n\t\tok            bool\n\t}{\n\t\t{[2]string{\"GET\", \"/posts/{id}\"}, [2]string{\"GET\", \"/{resource}/latest\"}, false},\n\t\t{[2]string{\"GET\", \"/{a}/{b}\"}, [2]string{\"GET\", \"/x/{p...}\"}, false},\n\t\t{[2]string{\"GET\", \"/x\"}, [2]string{\"GET\", \"/x\"}, false},\n\t\t{[2]string{\"GET\", \"/orders/{id}\"}, [2]string{\"GET\", \"/orders/{ref}\"}, false},\n\t\t{[2]string{\"GET\", \"/files/{p...}\"}, [2]string{\"POST\", \"/files/{q...}\"}, false},\n\t\t{[2]string{\"GET\", \"/x\"}, [2]string{\"POST\", \"/x\"}, true},\n\t\t{[2]string{\"GET\", \"/orders/{id}\"}, [2]string{\"POST\", \"/orders/{id}\"}, true},\n\t\t{[2]string{\"GET\", \"/images/{p...}\"}, [2]string{\"GET\", \"/images/thumbs/{p...}\"}, true},\n\t\t{[2]string{\"GET\", \"/a/{x}\"}, [2]string{\"GET\", \"/b/{x}\"}, true},\n\t\t{[2]string{\"GET\", \"/a/{x}\"}, [2]string{\"GET\", \"/a/{x}/b\"}, true},\n\t}\n\tfor _, c := range cases {\n\t\trt := router.New()\n\t\tmust(t, rt, c.first[0], c.first[1], h(\"first\"))\n\t\terr := rt.Handle(c.second[0], c.second[1], h(\"second\"))\n\t\tif c.ok && err != nil {\n\t\t\tt.Errorf(\"%v puis %v : %v, want nil\", c.first, c.second, err)\n\t\t}\n\t\tif !c.ok && !errors.Is(err, router.ErrConflict) {\n\t\t\tt.Errorf(\"%v puis %v : %v, want ErrConflict\", c.first, c.second, err)\n\t\t}\n\t\tif !c.ok {\n\t\t\t// Rien n'a été enregistré : la première route répond toujours seule.\n\t\t\ts, b, _ := call(rt, c.first[0], strings.NewReplacer(\"{id}\", \"1\", \"{a}\", \"x\", \"{b}\", \"y\", \"{p...}\", \"z\", \"{x}\", \"q\").Replace(c.first[1]))\n\t\t\tif s != 200 || !strings.HasPrefix(b, \"first\") {\n\t\t\t\tt.Errorf(\"après un conflit refusé, %v répond %d %q\", c.first, s, b)\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc TestBadPatterns(t *testing.T) {\n\tbad := [][2]string{\n\t\t{\"GET\", \"orders\"},\n\t\t{\"GET\", \"/b_{x}\"},\n\t\t{\"GET\", \"/{x}y\"},\n\t\t{\"GET\", \"/{p...}/x\"},\n\t\t{\"GET\", \"/{x}/{x}\"},\n\t\t{\"GET\", \"/{}\"},\n\t\t{\"\", \"/x\"},\n\t\t{\"GET POST\", \"/x\"},\n\t}\n\tfor _, b := range bad {\n\t\trt := router.New()\n\t\tif err := rt.Handle(b[0], b[1], h(\"x\")); !errors.Is(err, router.ErrBadPattern) {\n\t\t\tt.Errorf(\"Handle(%q, %q) = %v, want ErrBadPattern\", b[0], b[1], err)\n\t\t}\n\t}\n}\n\nfunc TestConcurrentServe(t *testing.T) {\n\trt := router.New()\n\tmust(t, rt, \"GET\", \"/orders/{id}\", h(\"show\", \"id\"))\n\tmust(t, rt, \"GET\", \"/orders/latest\", h(\"latest\"))\n\tvar wg sync.WaitGroup\n\tfor i := range 50 {\n\t\twg.Go(func() {\n\t\t\tpath := fmt.Sprintf(\"/orders/%d\", i)\n\t\t\tif _, b, _ := call(rt, \"GET\", path); b != fmt.Sprintf(\"show id=%d [GET /orders/{id}]\", i) {\n\t\t\t\tt.Errorf(\"%s = %q\", path, b)\n\t\t\t}\n\t\t})\n\t}\n\twg.Wait()\n}\n"
+    }
+   },
+   "xp": 300
+  },
+  "name": "exercise:gob-ch00-boss",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "gob-ch00",
+   "checks": [],
+   "concepts": [
+    "gob-ch00-response-order",
+    "gob-ch00-test-real-response"
+   ],
+   "debrief": "",
+   "difficulty": 2,
+   "id": "gob-ch00-l01-lab-lost-headers",
+   "instructions": "# Débogage : les en-têtes qui n'arrivent jamais\n\nLe front de Comptoir signale quatre problèmes avec les handlers de commandes :\n\n1. après `POST /orders`, le navigateur ne trouve pas l'en-tête `Location` et lit le JSON comme du texte ;\n2. l'en-tête `Server-Timing`, censé afficher la durée dans les outils du navigateur, n'apparaît jamais ;\n3. un JSON invalide renvoie **deux** messages d'erreur collés, et le journal du serveur affiche `http: superfluous response.WriteHeader call` ;\n4. `GET /orders?id=42` (commande inconnue) répond **200**, et les commandes trouvées sont mises en cache malgré `Cache-Control: no-store`.\n\nPourtant, le test du dépôt, `recorder_test.go`, passe. Commence par comprendre pourquoi il ment, puis corrige `orders.go`.\n\nLes tests cachés lancent un vrai serveur et lisent la réponse comme un client. Les réponses attendues : `201` avec `Location: /orders/<id>`, `Content-Type: application/json` et `Server-Timing: app;dur=<millisecondes avec 3 décimales>` ; `400 invalid JSON` seul ; `404 order not found`.\n\nBonus : corrige aussi `recorder_test.go` pour qu'il échoue sur le code d'origine.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "gob-ch00-l01",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Débogage : les en-têtes qui n'arrivent jamais",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "orders.go": "// Package orders contient les handlers de commandes de Comptoir.\npackage orders\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"net/http\"\n\t\"strconv\"\n\t\"sync\"\n\t\"time\"\n)\n\n// Order est une commande.\ntype Order struct {\n\tID   int    `json:\"id\"`\n\tItem string `json:\"item\"`\n\tQty  int    `json:\"qty\"`\n}\n\n// Store garde les commandes en mémoire.\ntype Store struct {\n\tmu     sync.Mutex\n\tnext   int\n\torders map[int]Order\n}\n\n// NewStore renvoie un Store vide.\nfunc NewStore() *Store { return &Store{orders: map[int]Order{}} }\n\nfunc (s *Store) add(o Order) Order {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\ts.next++\n\to.ID = s.next\n\ts.orders[o.ID] = o\n\treturn o\n}\n\nfunc (s *Store) find(id int) (Order, bool) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\to, ok := s.orders[id]\n\treturn o, ok\n}\n\n// Create traite POST /orders : 201, Location, Server-Timing et la commande en JSON.\nfunc (s *Store) Create(w http.ResponseWriter, r *http.Request) {\n\tstart := time.Now()\n\tdefer func() {\n\t\tw.Header().Set(\"Server-Timing\", fmt.Sprintf(\"app;dur=%.3f\", float64(time.Since(start).Microseconds())/1000))\n\t}()\n\tvar in Order\n\tif err := json.NewDecoder(r.Body).Decode(&in); err != nil {\n\t\thttp.Error(w, \"invalid JSON\", http.StatusBadRequest)\n\t}\n\tif in.Qty <= 0 {\n\t\thttp.Error(w, \"qty must be positive\", http.StatusUnprocessableEntity)\n\t\treturn\n\t}\n\to := s.add(in)\n\tw.WriteHeader(http.StatusCreated)\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.Header().Set(\"Location\", fmt.Sprintf(\"/orders/%d\", o.ID))\n\tjson.NewEncoder(w).Encode(o)\n}\n\n// Show traite GET /orders?id=N : la commande, ou 404.\nfunc (s *Store) Show(w http.ResponseWriter, r *http.Request) {\n\tid, err := strconv.Atoi(r.URL.Query().Get(\"id\"))\n\tif err != nil {\n\t\thttp.Error(w, \"bad id\", http.StatusBadRequest)\n\t\treturn\n\t}\n\to, ok := s.find(id)\n\tif !ok {\n\t\tw.Write([]byte(\"order not found\\n\"))\n\t\tw.WriteHeader(http.StatusNotFound)\n\t\treturn\n\t}\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tjson.NewEncoder(w).Encode(o)\n\tw.Header().Set(\"Cache-Control\", \"no-store\")\n}\n",
+     "recorder_test.go": "package orders\n\nimport (\n\t\"net/http/httptest\"\n\t\"strings\"\n\t\"testing\"\n)\n\n// Ce test passe. Pourtant, en production, le client ne reçoit pas Location.\n// Pourquoi ? Compare rec.Header() et rec.Result().Header.\nfunc TestCreateWithRecorder(t *testing.T) {\n\ts := NewStore()\n\trec := httptest.NewRecorder()\n\treq := httptest.NewRequest(\"POST\", \"/orders\", strings.NewReader(`{\"item\":\"café\",\"qty\":2}`))\n\ts.Create(rec, req)\n\tif rec.Code != 201 {\n\t\tt.Fatalf(\"code = %d\", rec.Code)\n\t}\n\tif got := rec.Header().Get(\"Location\"); got != \"/orders/1\" {\n\t\tt.Errorf(\"Location = %q\", got)\n\t}\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module comptoir/orders\n\ngo 1.27\n",
+     "tests/orders_http_test.go": "package orders_test\n\nimport (\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"regexp\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\n\t\"comptoir/orders\"\n)\n\nfunc server(t *testing.T) *httptest.Server {\n\tt.Helper()\n\ts := orders.NewStore()\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"POST /orders\", s.Create)\n\tmux.HandleFunc(\"GET /orders\", s.Show)\n\tsrv := httptest.NewServer(mux)\n\tt.Cleanup(srv.Close)\n\treturn srv\n}\n\nfunc do(t *testing.T, method, url, body string) (*http.Response, string) {\n\tt.Helper()\n\treq, _ := http.NewRequest(method, url, strings.NewReader(body))\n\tresp, err := http.DefaultClient.Do(req)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tdefer resp.Body.Close()\n\tb, _ := io.ReadAll(resp.Body)\n\treturn resp, string(b)\n}\n\nfunc TestCreateHeadersReachClient(t *testing.T) {\n\tsrv := server(t)\n\tresp, body := do(t, \"POST\", srv.URL+\"/orders\", `{\"item\":\"café\",\"qty\":2}`)\n\tif resp.StatusCode != 201 {\n\t\tt.Fatalf(\"statut %d, want 201\", resp.StatusCode)\n\t}\n\tif got := resp.Header.Get(\"Location\"); got != \"/orders/1\" {\n\t\tt.Errorf(\"Location reçu par le client = %q, want /orders/1\", got)\n\t}\n\tif got := resp.Header.Get(\"Content-Type\"); got != \"application/json\" {\n\t\tt.Errorf(\"Content-Type reçu = %q, want application/json\", got)\n\t}\n\tif got := resp.Header.Get(\"Server-Timing\"); !regexp.MustCompile(`^app;dur=\\d+\\.\\d{3}$`).MatchString(got) {\n\t\tt.Errorf(\"Server-Timing reçu = %q, want app;dur=<ms>\", got)\n\t}\n\tif body != \"{\\\"id\\\":1,\\\"item\\\":\\\"café\\\",\\\"qty\\\":2}\\n\" {\n\t\tt.Errorf(\"corps = %q\", body)\n\t}\n}\n\nfunc TestCreateInvalidJSONStopsThere(t *testing.T) {\n\tsrv := server(t)\n\tresp, body := do(t, \"POST\", srv.URL+\"/orders\", `{\"item\":`)\n\tif resp.StatusCode != 400 || body != \"invalid JSON\\n\" {\n\t\tt.Errorf(\"JSON invalide : %d %q, want 400 \\\"invalid JSON\\\\n\\\" et rien d'autre\", resp.StatusCode, body)\n\t}\n\tresp, body = do(t, \"POST\", srv.URL+\"/orders\", `{\"item\":\"thé\",\"qty\":0}`)\n\tif resp.StatusCode != 422 || body != \"qty must be positive\\n\" {\n\t\tt.Errorf(\"qty 0 : %d %q, want 422\", resp.StatusCode, body)\n\t}\n}\n\nfunc TestShow(t *testing.T) {\n\tsrv := server(t)\n\tdo(t, \"POST\", srv.URL+\"/orders\", `{\"item\":\"café\",\"qty\":2}`)\n\tresp, body := do(t, \"GET\", srv.URL+\"/orders?id=1\", \"\")\n\tif resp.StatusCode != 200 || resp.Header.Get(\"Cache-Control\") != \"no-store\" {\n\t\tt.Errorf(\"commande 1 : %d, Cache-Control %q, want 200 et no-store\", resp.StatusCode, resp.Header.Get(\"Cache-Control\"))\n\t}\n\tif !strings.Contains(body, `\"item\":\"café\"`) {\n\t\tt.Errorf(\"corps = %q\", body)\n\t}\n\tresp, body = do(t, \"GET\", srv.URL+\"/orders?id=42\", \"\")\n\tif resp.StatusCode != 404 {\n\t\tt.Errorf(\"commande inconnue : statut %d, want 404\", resp.StatusCode)\n\t}\n\tif body != \"order not found\\n\" {\n\t\tt.Errorf(\"commande inconnue : corps %q\", body)\n\t}\n}\n\nfunc TestConcurrentCreates(t *testing.T) {\n\tsrv := server(t)\n\tvar wg sync.WaitGroup\n\tfor range 20 {\n\t\twg.Go(func() { do(t, \"POST\", srv.URL+\"/orders\", `{\"item\":\"x\",\"qty\":1}`) })\n\t}\n\twg.Wait()\n\tresp, _ := do(t, \"GET\", srv.URL+\"/orders?id=20\", \"\")\n\tif resp.StatusCode != 200 {\n\t\tt.Errorf(\"après 20 créations, commande 20 : %d\", resp.StatusCode)\n\t}\n}\n"
+    }
+   },
+   "xp": 60
+  },
+  "name": "exercise:gob-ch00-l01-lab-lost-headers",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "gob-ch00",
+   "checks": [],
+   "concepts": [
+    "gob-ch00-response-order",
+    "gob-ch00-implicit-200",
+    "gob-ch00-wrap-writer"
+   ],
+   "debrief": "",
+   "difficulty": 2,
+   "id": "gob-ch00-l01-lab-measure-writer",
+   "instructions": "# Écrire une réponse JSON et mesurer ce qui part vraiment\n\nComptoir, l'API de commandes que tu construis, a deux aides HTTP dans `web.go`. Elles ont l'air justes. Elles mentent toutes les deux.\n\n## 1. `WriteJSON(w, status, v) error`\n\nLe client reçoit `text/plain` au lieu de `application/json`, et un objet impossible à encoder part avec un statut 200 et un corps vide. Corrige :\n\n- les en-têtes `Content-Type: application/json` et `X-Content-Type-Options: nosniff` doivent arriver au client ;\n- le statut demandé doit partir ;\n- le corps est le JSON suivi d'un saut de ligne (comme `json.Encoder`) ;\n- si `v` ne s'encode pas (par exemple `math.Inf(1)`), rien ne doit être parti : réponds 500 avec `http.Error` et renvoie l'erreur d'encodage.\n\n## 2. `Measure(next, record) http.Handler`\n\n`Measure` doit appeler `record(status, bytes)` **une fois**, après le handler, avec le statut **réellement envoyé** au client et le nombre d'octets du corps. Aujourd'hui, il rate le 200 implicite, compte zéro octet, et croit le second `WriteHeader` (que le serveur ignore).\n\nContrainte : un handler enveloppé doit encore pouvoir appeler `http.NewResponseController(w).Flush()`. Le contrôleur cherche une méthode `Unwrap() http.ResponseWriter` sur ton enveloppe.\n\nLes tests lancent un vrai serveur (`httptest.NewServer`) : ce que tu vois est ce que le client reçoit.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "gob-ch00-l01",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Écrire une réponse JSON et mesurer ce qui part vraiment",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "web.go": "// Package web contient les aides HTTP de Comptoir.\npackage web\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\n// WriteJSON encode v en JSON et l'écrit avec le statut donné. Si v ne peut\n// pas être encodé, rien n'a encore été envoyé : WriteJSON répond 500 et\n// renvoie l'erreur.\nfunc WriteJSON(w http.ResponseWriter, status int, v any) error {\n\tw.WriteHeader(status)\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\treturn json.NewEncoder(w).Encode(v)\n}\n\n// Measure enveloppe next et appelle record une fois la réponse terminée,\n// avec le statut réellement envoyé et le nombre d'octets du corps.\nfunc Measure(next http.Handler, record func(status, bytes int)) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tmw := &measuredWriter{ResponseWriter: w}\n\t\tnext.ServeHTTP(mw, r)\n\t\trecord(mw.status, mw.bytes)\n\t})\n}\n\ntype measuredWriter struct {\n\thttp.ResponseWriter\n\tstatus int\n\tbytes  int\n}\n\nfunc (m *measuredWriter) WriteHeader(code int) {\n\tm.status = code\n\tm.ResponseWriter.WriteHeader(code)\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module comptoir/web\n\ngo 1.27\n",
+     "tests/web_test.go": "package web_test\n\nimport (\n\t\"bufio\"\n\t\"io\"\n\t\"math\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\t\"time\"\n\n\t\"comptoir/web\"\n)\n\n// Les tests passent par un vrai serveur : un httptest.ResponseRecorder\n// montrerait des en-têtes modifiés après coup, que le réseau ne voit pas.\nfunc serve(t *testing.T, h http.Handler) *httptest.Server {\n\tt.Helper()\n\tsrv := httptest.NewServer(h)\n\tt.Cleanup(srv.Close)\n\treturn srv\n}\n\nfunc get(t *testing.T, url string) (*http.Response, string) {\n\tt.Helper()\n\tresp, err := http.Get(url)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tdefer resp.Body.Close()\n\tb, _ := io.ReadAll(resp.Body)\n\treturn resp, string(b)\n}\n\nfunc TestWriteJSON(t *testing.T) {\n\tvar gotErr error\n\tsrv := serve(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tswitch r.URL.Path {\n\t\tcase \"/ok\":\n\t\t\tgotErr = web.WriteJSON(w, http.StatusCreated, map[string]int{\"id\": 7})\n\t\tcase \"/bad\":\n\t\t\tgotErr = web.WriteJSON(w, http.StatusOK, map[string]float64{\"x\": math.Inf(1)})\n\t\t}\n\t}))\n\tresp, body := get(t, srv.URL+\"/ok\")\n\tif resp.StatusCode != 201 || body != \"{\\\"id\\\":7}\\n\" {\n\t\tt.Errorf(\"/ok : %d %q, want 201 et {\\\"id\\\":7} suivi d'un saut de ligne\", resp.StatusCode, body)\n\t}\n\tif ct := resp.Header.Get(\"Content-Type\"); ct != \"application/json\" {\n\t\tt.Errorf(\"Content-Type = %q, want application/json (un en-tête se fixe avant WriteHeader)\", ct)\n\t}\n\tif v := resp.Header.Get(\"X-Content-Type-Options\"); v != \"nosniff\" {\n\t\tt.Errorf(\"X-Content-Type-Options = %q, want nosniff\", v)\n\t}\n\tif gotErr != nil {\n\t\tt.Errorf(\"WriteJSON(/ok) = %v\", gotErr)\n\t}\n\tresp, body = get(t, srv.URL+\"/bad\")\n\tif resp.StatusCode != 500 {\n\t\tt.Errorf(\"/bad : statut %d, want 500 : encode avant d'envoyer quoi que ce soit\", resp.StatusCode)\n\t}\n\tif strings.Contains(body, \"{\") {\n\t\tt.Errorf(\"/bad : corps %q, ne doit pas contenir de JSON partiel\", body)\n\t}\n\tif gotErr == nil {\n\t\tt.Error(\"/bad : WriteJSON doit renvoyer l'erreur d'encodage\")\n\t}\n}\n\ntype rec struct {\n\tmu     sync.Mutex\n\tstatus int\n\tbytes  int\n\tcalls  int\n}\n\nfunc (r *rec) record(status, bytes int) {\n\tr.mu.Lock()\n\tdefer r.mu.Unlock()\n\tr.status, r.bytes = status, bytes\n\tr.calls++\n}\n\nfunc (r *rec) get() (int, int, int) {\n\tr.mu.Lock()\n\tdefer r.mu.Unlock()\n\treturn r.status, r.bytes, r.calls\n}\n\nfunc TestMeasure(t *testing.T) {\n\tcases := []struct {\n\t\tname          string\n\t\th             http.HandlerFunc\n\t\tstatus, bytes int\n\t}{\n\t\t{\"Write sans WriteHeader\", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(\"hello\")) }, 200, 5},\n\t\t{\"rien du tout\", func(w http.ResponseWriter, r *http.Request) {}, 200, 0},\n\t\t{\"WriteHeader puis deux Write\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tw.WriteHeader(404)\n\t\t\tw.Write([]byte(\"not \"))\n\t\t\tw.Write([]byte(\"found\"))\n\t\t}, 404, 9},\n\t\t{\"deux WriteHeader\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tw.WriteHeader(201)\n\t\t\tw.WriteHeader(500)\n\t\t}, 201, 0},\n\t\t{\"Write puis WriteHeader\", func(w http.ResponseWriter, r *http.Request) {\n\t\t\tw.Write([]byte(\"ok\"))\n\t\t\tw.WriteHeader(500)\n\t\t}, 200, 2},\n\t\t{\"http.Error\", func(w http.ResponseWriter, r *http.Request) { http.Error(w, \"nope\", 403) }, 403, 5},\n\t}\n\tfor _, c := range cases {\n\t\tt.Run(c.name, func(t *testing.T) {\n\t\t\tvar r rec\n\t\t\tsrv := serve(t, web.Measure(c.h, r.record))\n\t\t\tresp, _ := get(t, srv.URL)\n\t\t\tstatus, bytes, calls := r.get()\n\t\t\tif calls != 1 {\n\t\t\t\tt.Fatalf(\"record appelé %d fois, want 1\", calls)\n\t\t\t}\n\t\t\tif status != c.status || status != resp.StatusCode || bytes != c.bytes {\n\t\t\t\tt.Errorf(\"record(%d, %d), réponse réelle %d ; want record(%d, %d)\", status, bytes, resp.StatusCode, c.status, c.bytes)\n\t\t\t}\n\t\t})\n\t}\n}\n\nfunc TestMeasureKeepsFlush(t *testing.T) {\n\tvar r rec\n\tsrv := serve(t, web.Measure(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {\n\t\trc := http.NewResponseController(w)\n\t\tw.Write([]byte(\"first\\n\"))\n\t\tif err := rc.Flush(); err != nil {\n\t\t\thttp.Error(w, err.Error(), 500)\n\t\t\treturn\n\t\t}\n\t\ttime.Sleep(300 * time.Millisecond)\n\t\tw.Write([]byte(\"second\\n\"))\n\t}), r.record))\n\tstart := time.Now()\n\tresp, err := http.Get(srv.URL)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tdefer resp.Body.Close()\n\tline, err := bufio.NewReader(resp.Body).ReadString('\\n')\n\tif err != nil || line != \"first\\n\" {\n\t\tt.Fatalf(\"première ligne = %q, %v\", line, err)\n\t}\n\tif d := time.Since(start); d > 250*time.Millisecond {\n\t\tt.Errorf(\"la première ligne est arrivée après %v : Flush n'a pas traversé l'enveloppe (ajoute Unwrap)\", d)\n\t}\n}\n"
+    }
+   },
+   "xp": 60
+  },
+  "name": "exercise:gob-ch00-l01-lab-measure-writer",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "gob-ch00",
+   "checks": [],
+   "concepts": [
+    "gob-ch00-patterns",
+    "gob-ch00-precedence",
+    "gob-ch00-405",
+    "gob-ch00-route-pattern"
+   ],
+   "debrief": "",
+   "difficulty": 2,
+   "id": "gob-ch00-l02-lab-comptoir-routes",
+   "instructions": "# Réécrire le routeur de Comptoir avec les motifs de Go 1.22\n\nLe routeur de Comptoir date d'avant Go 1.22 : un préfixe `/orders/`, un `strings.Split`, et des `if r.Method == …`. Le résultat :\n\n- `PUT /orders` liste les commandes au lieu de répondre 405 ;\n- `PATCH /orders/7` affiche la commande ;\n- `GET /orders/7/` (barre finale) affiche aussi la commande ;\n- `POST /orders/7/lines/2` et `POST /docs/…` sont acceptés ;\n- `DELETE /orders/latest` exécute `latest` au lieu d'annuler la commande dont l'identifiant est `latest`.\n\n## 1. `Routes()`\n\nRéécris `Routes` avec un motif par route, sans aucun découpage de chemin à la main. Les handlers de `handlers.go` lisent leurs paramètres avec `r.PathValue`.\n\n| Requête | Handler |\n|---|---|\n| `GET /` (exactement) | `home` |\n| `GET /orders` | `list` |\n| `POST /orders` | `create` |\n| `GET /orders/latest` | `latest` |\n| `GET /orders/{id}` | `show` |\n| `DELETE /orders/{id}` | `cancel` |\n| `GET /orders/{id}/lines/{n}` | `line` |\n| `GET /docs/` suivi de n'importe quel chemin | `docs`, avec la valeur `path` |\n\nTout le reste doit recevoir le 404 ou le 405 (avec l'en-tête `Allow`) du `ServeMux`, sans que tu les écrives.\n\n## 2. `Count(next, hits)`\n\n`Count` compte aujourd'hui une étiquette par **chemin** : `GET /orders/1`, `GET /orders/2`… Avec un million de commandes, cela fait un million de séries dans ton outil de métriques. Compte plutôt par **motif de route** (`GET /orders/{id}`), et range les requêtes sans route sous `\"unmatched\"`.\n\nIndice : le motif choisi est disponible dans un champ de `*http.Request` depuis Go 1.23, mais seulement à partir d'un certain moment.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "gob-ch00-l02",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Réécrire le routeur de Comptoir avec les motifs de Go 1.22",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "routes.go": "// Package api déclare les routes HTTP de Comptoir.\npackage api\n\nimport (\n\t\"net/http\"\n\t\"strings\"\n)\n\n// Routes renvoie le routeur de Comptoir. Ce code date d'avant Go 1.22 : un\n// préfixe par ressource, et le découpage du chemin à la main.\nfunc Routes() *http.ServeMux {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) {\n\t\tif r.URL.Path == \"/\" {\n\t\t\thome(w, r)\n\t\t\treturn\n\t\t}\n\t\thttp.NotFound(w, r)\n\t})\n\tmux.HandleFunc(\"/orders\", func(w http.ResponseWriter, r *http.Request) {\n\t\tif r.Method == http.MethodPost {\n\t\t\tcreate(w, r)\n\t\t\treturn\n\t\t}\n\t\tlist(w, r)\n\t})\n\tmux.HandleFunc(\"/orders/\", func(w http.ResponseWriter, r *http.Request) {\n\t\trest := strings.Trim(strings.TrimPrefix(r.URL.Path, \"/orders/\"), \"/\")\n\t\tparts := strings.Split(rest, \"/\")\n\t\tswitch {\n\t\tcase len(parts) == 1 && parts[0] == \"latest\":\n\t\t\tlatest(w, r)\n\t\tcase len(parts) == 1:\n\t\t\tr.SetPathValue(\"id\", parts[0])\n\t\t\tif r.Method == http.MethodDelete {\n\t\t\t\tcancel(w, r)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tshow(w, r)\n\t\tcase len(parts) == 3 && parts[1] == \"lines\":\n\t\t\tr.SetPathValue(\"id\", parts[0])\n\t\t\tr.SetPathValue(\"n\", parts[2])\n\t\t\tline(w, r)\n\t\tdefault:\n\t\t\thttp.NotFound(w, r)\n\t\t}\n\t})\n\tmux.HandleFunc(\"/docs/\", func(w http.ResponseWriter, r *http.Request) {\n\t\tr.SetPathValue(\"path\", strings.TrimPrefix(r.URL.Path, \"/docs/\"))\n\t\tdocs(w, r)\n\t})\n\treturn mux\n}\n\n// Count enveloppe next et compte chaque requête dans hits.\nfunc Count(next http.Handler, hits *Hits) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\thits.Add(r.Method + \" \" + r.URL.Path)\n\t\tnext.ServeHTTP(w, r)\n\t})\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module comptoir/api\n\ngo 1.27\n",
+     "handlers.go": "package api\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"sync\"\n)\n\n// Les handlers de Comptoir, réduits à l'essentiel : chacun écrit son nom et\n// les valeurs de chemin qu'il lit. Ce fichier n'est pas à modifier.\n\nfunc home(w http.ResponseWriter, r *http.Request)   { fmt.Fprint(w, \"home\") }\nfunc list(w http.ResponseWriter, r *http.Request)   { fmt.Fprint(w, \"list\") }\nfunc latest(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, \"latest\") }\n\nfunc create(w http.ResponseWriter, r *http.Request) {\n\tw.WriteHeader(http.StatusCreated)\n\tfmt.Fprint(w, \"create\")\n}\n\nfunc show(w http.ResponseWriter, r *http.Request) { fmt.Fprintf(w, \"show %s\", r.PathValue(\"id\")) }\n\nfunc cancel(w http.ResponseWriter, r *http.Request) {\n\tfmt.Fprintf(w, \"cancel %s\", r.PathValue(\"id\"))\n}\n\nfunc line(w http.ResponseWriter, r *http.Request) {\n\tfmt.Fprintf(w, \"line %s/%s\", r.PathValue(\"id\"), r.PathValue(\"n\"))\n}\n\nfunc docs(w http.ResponseWriter, r *http.Request) { fmt.Fprintf(w, \"docs %s\", r.PathValue(\"path\")) }\n\n// Hits compte les requêtes par étiquette. Sûr en concurrence.\ntype Hits struct {\n\tmu sync.Mutex\n\tm  map[string]int\n}\n\n// Add ajoute une requête à l'étiquette label.\nfunc (h *Hits) Add(label string) {\n\th.mu.Lock()\n\tdefer h.mu.Unlock()\n\tif h.m == nil {\n\t\th.m = map[string]int{}\n\t}\n\th.m[label]++\n}\n\n// Snapshot renvoie une copie des compteurs.\nfunc (h *Hits) Snapshot() map[string]int {\n\th.mu.Lock()\n\tdefer h.mu.Unlock()\n\tout := make(map[string]int, len(h.m))\n\tfor k, v := range h.m {\n\t\tout[k] = v\n\t}\n\treturn out\n}\n",
+     "tests/routes_test.go": "package api_test\n\nimport (\n\t\"io\"\n\t\"maps\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\n\t\"comptoir/api\"\n)\n\nfunc call(t *testing.T, h http.Handler, method, path string) (int, string, string) {\n\tt.Helper()\n\trec := httptest.NewRecorder()\n\th.ServeHTTP(rec, httptest.NewRequest(method, path, nil))\n\tres := rec.Result()\n\tb, _ := io.ReadAll(res.Body)\n\treturn res.StatusCode, strings.TrimSpace(string(b)), res.Header.Get(\"Allow\")\n}\n\nfunc TestRoutes(t *testing.T) {\n\tmux := api.Routes()\n\tcases := []struct {\n\t\tmethod, path string\n\t\tstatus       int\n\t\tbody, allow  string\n\t}{\n\t\t{\"GET\", \"/\", 200, \"home\", \"\"},\n\t\t{\"GET\", \"/about\", 404, \"404 page not found\", \"\"},\n\t\t{\"GET\", \"/orders\", 200, \"list\", \"\"},\n\t\t{\"HEAD\", \"/orders\", 200, \"list\", \"\"}, // GET couvre HEAD ; le recorder garde le corps, un vrai serveur ne l'envoie pas\n\t\t{\"POST\", \"/orders\", 201, \"create\", \"\"},\n\t\t{\"PUT\", \"/orders\", 405, \"Method Not Allowed\", \"GET, HEAD, POST\"},\n\t\t{\"GET\", \"/orders/latest\", 200, \"latest\", \"\"},\n\t\t{\"GET\", \"/orders/7\", 200, \"show 7\", \"\"},\n\t\t{\"DELETE\", \"/orders/7\", 200, \"cancel 7\", \"\"},\n\t\t{\"PATCH\", \"/orders/7\", 405, \"Method Not Allowed\", \"DELETE, GET, HEAD\"},\n\t\t{\"DELETE\", \"/orders/latest\", 200, \"cancel latest\", \"\"},\n\t\t{\"GET\", \"/orders/7/\", 404, \"404 page not found\", \"\"},\n\t\t{\"GET\", \"/orders/7/lines/2\", 200, \"line 7/2\", \"\"},\n\t\t{\"GET\", \"/orders/7/lines\", 404, \"404 page not found\", \"\"},\n\t\t{\"POST\", \"/orders/7/lines/2\", 405, \"Method Not Allowed\", \"GET, HEAD\"},\n\t\t{\"GET\", \"/docs/guide/intro.md\", 200, \"docs guide/intro.md\", \"\"},\n\t\t{\"POST\", \"/docs/guide/intro.md\", 405, \"Method Not Allowed\", \"GET, HEAD\"},\n\t}\n\tfor _, c := range cases {\n\t\tstatus, body, allow := call(t, mux, c.method, c.path)\n\t\tif status != c.status || body != c.body || allow != c.allow {\n\t\t\tt.Errorf(\"%s %s = %d %q Allow=%q ; want %d %q Allow=%q\", c.method, c.path, status, body, allow, c.status, c.body, c.allow)\n\t\t}\n\t}\n}\n\nfunc TestCountByPattern(t *testing.T) {\n\tvar hits api.Hits\n\th := api.Count(api.Routes(), &hits)\n\treqs := []string{\"GET /orders/1\", \"GET /orders/2\", \"GET /orders/3\", \"DELETE /orders/3\", \"GET /orders/latest\", \"GET /nope\", \"GET /x/y\"}\n\tvar wg sync.WaitGroup\n\tfor _, rq := range reqs {\n\t\tm, p, _ := strings.Cut(rq, \" \")\n\t\twg.Go(func() { call(t, h, m, p) })\n\t}\n\twg.Wait()\n\twant := map[string]int{\n\t\t\"GET /orders/{id}\":    3,\n\t\t\"DELETE /orders/{id}\": 1,\n\t\t\"GET /orders/latest\":  1,\n\t\t\"unmatched\":           2,\n\t}\n\tif got := hits.Snapshot(); !maps.Equal(got, want) {\n\t\tt.Errorf(\"compteurs = %v\\nwant %v\\n(étiquette = motif de la route, pas le chemin : un compteur par commande ferait exploser les métriques)\", got, want)\n\t}\n}\n"
+    }
+   },
+   "xp": 70
+  },
+  "name": "exercise:gob-ch00-l02-lab-comptoir-routes",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "gob-ch00",
+   "checks": [],
+   "concepts": [
+    "gob-ch00-server-timeouts",
+    "gob-ch00-body-limits"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "gob-ch00-l03-lab-safe-input",
+   "instructions": "# Un serveur qui résiste aux clients lents et aux corps géants\n\nComptoir part en production. Deux aides de `input.go` sont encore naïves.\n\n## 1. `NewServer(addr, h)`\n\nIl renvoie un `http.Server` sans aucun délai : un client qui envoie ses en-têtes octet par octet garde une goroutine et une connexion pour toujours. Donne-lui :\n\n- un `ReadHeaderTimeout` de 10 secondes au plus ;\n- un `WriteTimeout` de 2 minutes au plus ;\n- un `IdleTimeout` de 5 minutes au plus ;\n- un `MaxHeaderBytes` de 64 Kio au plus (le défaut est 1 Mio).\n\nUn `ReadTimeout` est permis, pas exigé.\n\n## 2. `DecodeJSON(w, r, dst, max)`\n\nIl doit lire un corps JSON dans `dst` en refusant tout ce qui n'est pas exactement une valeur JSON attendue, et renvoyer un `*RequestError` avec le bon statut et un message sûr à montrer au client :\n\n| Cas | Statut | Message |\n|---|---|---|\n| `Content-Type` absent ou autre que `application/json` (paramètres comme `charset` acceptés) | 415 | `Content-Type must be application/json` |\n| corps plus grand que `max` octets, même après une valeur valide | 413 | `body exceeds <max> bytes` |\n| corps vide | 400 | `empty body` |\n| erreur de syntaxe | 400 | `malformed JSON at byte <offset>` (le `Offset` de `*json.SyntaxError`) |\n| JSON tronqué | 400 | `malformed JSON` |\n| champ du mauvais type | 400 | `field \"<nom>\" has the wrong type` |\n| champ inconnu | 400 | `unknown field \"<nom>\"` |\n| plusieurs valeurs à la suite | 400 | `body must contain a single JSON value` |\n\nLe message d'erreur brut de `encoding/json` ne doit jamais partir chez le client : il révèle les noms de tes types Go.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "gob-ch00-l03",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Un serveur qui résiste aux clients lents et aux corps géants",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "input.go": "// Package web contient les aides HTTP de Comptoir.\npackage web\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"net/http\"\n)\n\n// NewServer renvoie le serveur HTTP de Comptoir, avec des délais et des\n// limites qui le protègent des clients lents ou trop gourmands.\nfunc NewServer(addr string, h http.Handler) *http.Server {\n\treturn &http.Server{Addr: addr, Handler: h}\n}\n\n// RequestError est une erreur due à la requête du client : Status est le\n// statut HTTP à renvoyer, Msg un message sûr à lui montrer.\ntype RequestError struct {\n\tStatus int\n\tMsg    string\n}\n\nfunc (e *RequestError) Error() string { return fmt.Sprintf(\"%d %s\", e.Status, e.Msg) }\n\n// DecodeJSON lit le corps JSON de r dans dst. Le corps est limité à max\n// octets. Toute erreur renvoyée est un *RequestError.\nfunc DecodeJSON(w http.ResponseWriter, r *http.Request, dst any, max int64) error {\n\tif err := json.NewDecoder(r.Body).Decode(dst); err != nil {\n\t\treturn &RequestError{Status: http.StatusBadRequest, Msg: err.Error()}\n\t}\n\treturn nil\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module comptoir/web\n\ngo 1.27\n",
+     "tests/input_test.go": "package web_test\n\nimport (\n\t\"errors\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strconv\"\n\t\"strings\"\n\t\"testing\"\n\t\"time\"\n\n\t\"comptoir/web\"\n)\n\ntype order struct {\n\tItem string `json:\"item\"`\n\tQty  int    `json:\"qty\"`\n}\n\nfunc TestNewServer(t *testing.T) {\n\th := http.NotFoundHandler()\n\ts := web.NewServer(\":8080\", h)\n\tif s.Addr != \":8080\" || s.Handler == nil {\n\t\tt.Fatalf(\"Addr/Handler mal recopiés : %q %v\", s.Addr, s.Handler)\n\t}\n\tcheck := func(name string, d, max time.Duration) {\n\t\tif d <= 0 || d > max {\n\t\t\tt.Errorf(\"%s = %v, want entre 0 (exclu) et %v\", name, d, max)\n\t\t}\n\t}\n\tcheck(\"ReadHeaderTimeout\", s.ReadHeaderTimeout, 10*time.Second)\n\tcheck(\"WriteTimeout\", s.WriteTimeout, 2*time.Minute)\n\tcheck(\"IdleTimeout\", s.IdleTimeout, 5*time.Minute)\n\tif s.MaxHeaderBytes <= 0 || s.MaxHeaderBytes > 64<<10 {\n\t\tt.Errorf(\"MaxHeaderBytes = %d, want entre 1 et 64 Kio (le défaut est 1 Mio)\", s.MaxHeaderBytes)\n\t}\n}\n\n// server lance un vrai serveur dont le handler décode une commande avec une limite de 64 octets.\nfunc server(t *testing.T) string {\n\tt.Helper()\n\tsrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tvar o order\n\t\tif err := web.DecodeJSON(w, r, &o, 64); err != nil {\n\t\t\tvar re *web.RequestError\n\t\t\tif !errors.As(err, &re) {\n\t\t\t\thttp.Error(w, \"not a *RequestError: \"+err.Error(), 500)\n\t\t\t\treturn\n\t\t\t}\n\t\t\thttp.Error(w, re.Msg, re.Status)\n\t\t\treturn\n\t\t}\n\t\tw.Write([]byte(o.Item + \" x\" + strconv.Itoa(o.Qty)))\n\t}))\n\tt.Cleanup(srv.Close)\n\treturn srv.URL\n}\n\nfunc TestDecodeJSON(t *testing.T) {\n\turl := server(t)\n\tcases := []struct {\n\t\tname, ctype, body string\n\t\tstatus            int\n\t\tmsg               string\n\t}{\n\t\t{\"valide\", \"application/json\", `{\"item\":\"café\",\"qty\":2}`, 200, \"café x2\"},\n\t\t{\"charset accepté\", \"application/json; charset=utf-8\", `{\"item\":\"thé\",\"qty\":1}`, 200, \"thé x1\"},\n\t\t{\"mauvais type de contenu\", \"text/plain\", `{\"item\":\"thé\",\"qty\":1}`, 415, \"Content-Type must be application/json\"},\n\t\t{\"pas de type de contenu\", \"\", `{\"item\":\"thé\",\"qty\":1}`, 415, \"Content-Type must be application/json\"},\n\t\t{\"vide\", \"application/json\", ``, 400, \"empty body\"},\n\t\t{\"syntaxe\", \"application/json\", `{\"item\":\"thé\",,}`, 400, \"malformed JSON at byte 16\"},\n\t\t{\"tronqué\", \"application/json\", `{\"item\":\"th`, 400, \"malformed JSON\"},\n\t\t{\"mauvais type\", \"application/json\", `{\"item\":\"thé\",\"qty\":\"deux\"}`, 400, `field \"qty\" has the wrong type`},\n\t\t{\"champ inconnu\", \"application/json\", `{\"item\":\"thé\",\"qty\":1,\"price\":0}`, 400, `unknown field \"price\"`},\n\t\t{\"deux valeurs\", \"application/json\", `{\"item\":\"a\",\"qty\":1}{\"item\":\"b\",\"qty\":2}`, 400, \"body must contain a single JSON value\"},\n\t\t{\"trop gros\", \"application/json\", `{\"item\":\"` + strings.Repeat(\"x\", 200) + `\",\"qty\":1}`, 413, \"body exceeds 64 bytes\"},\n\t\t{\"trop gros après la valeur\", \"application/json\", `{\"item\":\"a\",\"qty\":1}` + strings.Repeat(\" \", 100), 413, \"body exceeds 64 bytes\"},\n\t}\n\tfor _, c := range cases {\n\t\tt.Run(c.name, func(t *testing.T) {\n\t\t\treq, _ := http.NewRequest(\"POST\", url, strings.NewReader(c.body))\n\t\t\tif c.ctype != \"\" {\n\t\t\t\treq.Header.Set(\"Content-Type\", c.ctype)\n\t\t\t}\n\t\t\tresp, err := http.DefaultClient.Do(req)\n\t\t\tif err != nil {\n\t\t\t\tt.Fatal(err)\n\t\t\t}\n\t\t\tdefer resp.Body.Close()\n\t\t\tb, _ := io.ReadAll(resp.Body)\n\t\t\tif got := strings.TrimSpace(string(b)); resp.StatusCode != c.status || got != c.msg {\n\t\t\t\tt.Errorf(\"%d %q, want %d %q\", resp.StatusCode, got, c.status, c.msg)\n\t\t\t}\n\t\t})\n\t}\n}\n"
+    }
+   },
+   "xp": 80
+  },
+  "name": "exercise:gob-ch00-l03-lab-safe-input",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "gob-ch00",
+   "checks": [],
+   "concepts": [
+    "gob-ch00-shutdown",
+    "gob-ch00-shutdown-wait",
+    "gob-ch00-shutdown-force"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "gob-ch00-l04-lab-graceful-run",
+   "instructions": "# Arrêter Comptoir sans couper une commande\n\nÀ chaque déploiement, la plateforme envoie `SIGTERM` à l'ancien processus. Le `main` de Comptoir annule alors un contexte (avec `signal.NotifyContext`) et appelle `Run`. Aujourd'hui, `Run` a trois défauts :\n\n1. il renvoie `http: Server closed` lors d'un arrêt parfaitement normal, et `main` le journalise comme une erreur fatale ;\n2. il rend la main **dès le début** de l'arrêt : `main` se termine, et les commandes en cours sont coupées net ;\n3. si une requête dépasse le délai de grâce, rien ne se passe : le processus attend, puis la plateforme le tue.\n\nRéécris `Run(ctx, srv, ln, grace)` :\n\n- sers `srv` sur `ln` ; si `Serve` échoue tout seul (listener fermé…), renvoie son erreur aussitôt ;\n- à l'annulation de `ctx`, lance `srv.Shutdown` avec un délai de `grace`, et **attends qu'il se termine** ;\n- arrêt propre : renvoie `nil` ;\n- délai dépassé : annule le contexte de toutes les requêtes restantes avec la cause `ErrShutdown`, ferme les connexions (`srv.Close`), puis renvoie une erreur qui enveloppe `context.DeadlineExceeded`.\n\nPour annuler les contextes de requête, donne au serveur un contexte de base à toi : le champ `srv.BaseContext`.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "gob-ch00-l04",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Arrêter Comptoir sans couper une commande",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "run.go": "// Package server démarre et arrête le serveur HTTP de Comptoir.\npackage server\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"net\"\n\t\"net/http\"\n\t\"time\"\n)\n\n// ErrShutdown est la cause d'annulation des contextes de requête quand le\n// délai de grâce est dépassé.\nvar ErrShutdown = errors.New(\"server: shutdown grace period exceeded\")\n\n// Run sert srv sur ln jusqu'à l'annulation de ctx, puis l'arrête avec\n// grâce : plus de nouvelles connexions, et jusqu'à grace pour finir les\n// requêtes en cours. Au-delà, les contextes des requêtes restantes sont\n// annulés (cause ErrShutdown), les connexions fermées, et Run renvoie une\n// erreur qui enveloppe context.DeadlineExceeded. Un arrêt propre renvoie nil.\nfunc Run(ctx context.Context, srv *http.Server, ln net.Listener, grace time.Duration) error {\n\tgo func() {\n\t\t<-ctx.Done()\n\t\tsctx, cancel := context.WithTimeout(context.Background(), grace)\n\t\tdefer cancel()\n\t\tsrv.Shutdown(sctx)\n\t}()\n\treturn srv.Serve(ln)\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module comptoir/server\n\ngo 1.27\n",
+     "tests/run_test.go": "package server_test\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"io\"\n\t\"net\"\n\t\"net/http\"\n\t\"sync/atomic\"\n\t\"testing\"\n\t\"time\"\n\n\t\"comptoir/server\"\n)\n\ntype result struct {\n\terr error\n\tat  time.Duration\n}\n\nfunc start(t *testing.T, h http.Handler, grace time.Duration) (string, context.CancelFunc, <-chan result, time.Time) {\n\tt.Helper()\n\tln, err := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tctx, cancel := context.WithCancel(context.Background())\n\tt.Cleanup(cancel)\n\tdone := make(chan result, 1)\n\tt0 := time.Now()\n\tgo func() {\n\t\terr := server.Run(ctx, &http.Server{Handler: h}, ln, grace)\n\t\tdone <- result{err, time.Since(t0)}\n\t}()\n\treturn \"http://\" + ln.Addr().String(), cancel, done, t0\n}\n\nfunc client() *http.Client {\n\treturn &http.Client{Transport: &http.Transport{DisableKeepAlives: true}, Timeout: 5 * time.Second}\n}\n\nfunc wait(t *testing.T, done <-chan result) result {\n\tt.Helper()\n\tselect {\n\tcase r := <-done:\n\t\treturn r\n\tcase <-time.After(5 * time.Second):\n\t\tt.Fatal(\"Run n'a pas rendu la main en 5 s\")\n\t\treturn result{}\n\t}\n}\n\nfunc TestCleanShutdownWaitsForInFlight(t *testing.T) {\n\tvar finished atomic.Int64\n\tstarted := make(chan struct{})\n\th := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tclose(started)\n\t\ttime.Sleep(400 * time.Millisecond)\n\t\tio.WriteString(w, \"commande enregistrée\")\n\t\tfinished.Store(time.Now().UnixNano())\n\t})\n\turl, cancel, done, _ := start(t, h, 2*time.Second)\n\n\ttype resp struct {\n\t\tstatus int\n\t\tbody   string\n\t\terr    error\n\t}\n\tgot := make(chan resp, 1)\n\tgo func() {\n\t\tr, err := client().Get(url)\n\t\tif err != nil {\n\t\t\tgot <- resp{err: err}\n\t\t\treturn\n\t\t}\n\t\tb, _ := io.ReadAll(r.Body)\n\t\tr.Body.Close()\n\t\tgot <- resp{r.StatusCode, string(b), nil}\n\t}()\n\t<-started\n\tcancel()\n\n\ttime.Sleep(100 * time.Millisecond)\n\tif _, err := client().Get(url); err == nil {\n\t\tt.Error(\"une nouvelle connexion est acceptée après le début de l'arrêt\")\n\t}\n\n\tr := wait(t, done)\n\tif r.err != nil {\n\t\tt.Errorf(\"arrêt propre : Run = %v, want nil (http.ErrServerClosed n'est pas une erreur ici)\", r.err)\n\t}\n\tif f := finished.Load(); f == 0 || time.Now().UnixNano() < f {\n\t\tt.Error(\"Run a rendu la main avant la fin de la requête en cours : main se serait terminé et l'aurait coupée\")\n\t}\n\tc := <-got\n\tif c.err != nil || c.status != 200 || c.body != \"commande enregistrée\" {\n\t\tt.Errorf(\"requête en cours : %d %q %v, want 200 \\\"commande enregistrée\\\"\", c.status, c.body, c.err)\n\t}\n}\n\nfunc TestIdleServerStopsQuickly(t *testing.T) {\n\t_, cancel, done, _ := start(t, http.NotFoundHandler(), 2*time.Second)\n\ttime.Sleep(50 * time.Millisecond)\n\tcancel()\n\tr := wait(t, done)\n\tif r.err != nil {\n\t\tt.Errorf(\"Run = %v, want nil\", r.err)\n\t}\n\tif r.at > time.Second {\n\t\tt.Errorf(\"serveur inactif arrêté en %v, want moins d'une seconde\", r.at)\n\t}\n}\n\nfunc TestForcedShutdownCancelsRequests(t *testing.T) {\n\tcause := make(chan error, 1)\n\tstarted := make(chan struct{})\n\th := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tclose(started)\n\t\tselect {\n\t\tcase <-r.Context().Done():\n\t\t\tcause <- context.Cause(r.Context())\n\t\tcase <-time.After(10 * time.Second):\n\t\t\tcause <- nil\n\t\t}\n\t})\n\turl, cancel, done, t0 := start(t, h, 300*time.Millisecond)\n\tgo client().Get(url)\n\t<-started\n\tcancelAt := time.Since(t0)\n\tcancel()\n\n\tr := wait(t, done)\n\tif !errors.Is(r.err, context.DeadlineExceeded) {\n\t\tt.Errorf(\"délai de grâce dépassé : Run = %v, want une erreur qui enveloppe context.DeadlineExceeded\", r.err)\n\t}\n\tif d := r.at - cancelAt; d < 250*time.Millisecond || d > 2*time.Second {\n\t\tt.Errorf(\"Run a rendu la main %v après l'annulation, want environ le délai de grâce (300 ms)\", d)\n\t}\n\tselect {\n\tcase c := <-cause:\n\t\tif !errors.Is(c, server.ErrShutdown) {\n\t\t\tt.Errorf(\"cause d'annulation vue par le handler = %v, want server.ErrShutdown\", c)\n\t\t}\n\tcase <-time.After(2 * time.Second):\n\t\tt.Error(\"le contexte de la requête restante n'a pas été annulé\")\n\t}\n}\n\nfunc TestServeErrorIsReturned(t *testing.T) {\n\tln, err := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tln.Close()\n\terrc := make(chan error, 1)\n\tgo func() { errc <- server.Run(context.Background(), &http.Server{}, ln, time.Second) }()\n\tselect {\n\tcase err := <-errc:\n\t\tif err == nil || errors.Is(err, http.ErrServerClosed) {\n\t\t\tt.Errorf(\"listener fermé : Run = %v, want l'erreur de Serve\", err)\n\t\t}\n\tcase <-time.After(2 * time.Second):\n\t\tt.Error(\"Run attend ctx alors que Serve a échoué\")\n\t}\n}\n"
+    }
+   },
+   "xp": 80
+  },
+  "name": "exercise:gob-ch00-l04-lab-graceful-run",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "gob-ch00",
+   "checks": [],
+   "concepts": [
+    "gob-ch00-handler",
+    "gob-ch00-patterns",
+    "gob-ch00-precedence",
+    "gob-ch00-405",
+    "gob-ch00-server-timeouts",
+    "gob-ch00-shutdown-wait",
+    "gob-ch00-shutdown-force"
+   ],
+   "debrief": "",
+   "difficulty": 4,
+   "id": "gob-ch00-project",
+   "instructions": "# Atelier : le routeur, les groupes et le démarrage d'un mini-framework\n\n**Atelier** est le mini-framework que tu construis tout au long du parcours « Go backend ». Chaque module y ajoute une pièce que Laravel Go possède aussi : ici, l'application et ses routes. Au module 10, tu liras le code de Laravel Go en reconnaissant chaque pièce.\n\nAtelier ne réécrit pas le routage : il s'appuie sur `http.ServeMux`, comme Laravel Go suit ses règles. Son travail est l'ergonomie et la sûreté autour.\n\n## Jalon 1 : routes, groupes et middlewares\n\n```go\napp := atelier.New(logRequests)               // middlewares globaux\napp.Get(\"/\", home)\napi := app.Group(\"/api\", requireToken)\nv1 := api.Group(\"/v1\")\nv1.Get(\"/orders/{id}\", showOrder)             // GET /api/v1/orders/{id}\nv1.Post(\"/orders\", createOrder)\n```\n\n- Chaque méthode enregistre le motif `MÉTHODE préfixe+chemin` dans un `ServeMux`. Un chemin terminé par `/` est **exact** dans Atelier : `app.Get(\"/\", home)` ne doit pas attraper toutes les requêtes. Ajoute `{$}` au motif.\n- Les middlewares d'un groupe enveloppent ses routes ; un sous-groupe ajoute les siens après ceux du parent. Attention à `append` : deux sous-groupes ne doivent pas partager la slice de leur parent.\n- Les middlewares de `New` enveloppent **toute** requête, 404 et 405 compris. Dans toutes les listes, le premier middleware est le plus à l'extérieur.\n- `ServeMux.Handle` panique sur un motif invalide ou en conflit. Atelier ne panique pas : il rattrape, garde l'erreur (enveloppant `ErrRoute`) et continue. `Err()` les renvoie **toutes** avec `errors.Join`, comme Laravel Go liste tous les problèmes avant de refuser de démarrer.\n\n## Jalon 2 : noms, URL et liste des routes\n\n```go\napp.Get(\"/orders/{id}\", show).Name(\"orders.show\")\nu, err := app.URL(\"orders.show\", \"id\", \"42\")   // \"/orders/42\"\n```\n\n- Les valeurs sont échappées avec `url.PathEscape`. Pour un joker `{chemin...}`, échappe chaque segment et garde les barres.\n- Erreurs : nom inconnu (`ErrNoRoute`), paramètre manquant, nombre impair d'arguments ou paramètre inconnu (`ErrParams`), nom déjà pris (`ErrDuplicateName`, rangé dans `Err`).\n- `Routes()` renvoie la liste des routes, triée par chemin puis par méthode : c'est l'équivalent de `laravel route:list`.\n\n## Jalon 3 : démarrer et s'arrêter\n\n- `GET /up` répond `200 ok` **avant** les middlewares globaux (une sonde de santé ne doit pas passer par l'authentification), puis `503` pendant la vidange.\n- `NewServer()` renvoie un `http.Server` avec `ReadHeaderTimeout`, `WriteTimeout`, `IdleTimeout` et `MaxHeaderBytes`.\n- `Run(ctx, ln, opts)` renvoie `Err()` sans servir si des routes sont invalides. Sinon il sert jusqu'à l'annulation de `ctx`, puis : vidange pendant `opts.Drain`, `Shutdown` avec `opts.Grace`, et à l'échéance, annulation des contextes de requête et `Close`. Un arrêt propre renvoie `nil`.\n\nCe jalon est relu : la revue regarde l'ordre d'application des middlewares, la gestion des paniques de `ServeMux` et la séquence d'arrêt.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [
+    {
+     "goal": "Get, Post, Put, Patch et Delete enregistrent des motifs ServeMux « MÉTHODE chemin » ; un chemin terminé par / est exact ; Group ajoute un préfixe et des middlewares, les sous-groupes s'additionnent sans se mélanger ; les middlewares globaux de New enveloppent tout, 404 et 405 compris, le premier étant le plus à l'extérieur ; une route invalide ou en conflit ne fait pas paniquer : Err réunit toutes les erreurs avec errors.Join, chacune enveloppant ErrRoute.",
+     "id": "m1",
+     "review": false,
+     "tests": "go test -race ./... -run TestM1",
+     "title": "Routes, groupes et middlewares"
+    },
+    {
+     "goal": "Name nomme une route (un nom en double est une erreur ErrDuplicateName dans Err) ; URL remplace les jokers {x} et {x...} par des valeurs échappées (les barres d'un {x...} sont gardées), {$} par rien, et refuse un nom inconnu (ErrNoRoute) ou des paramètres manquants, impairs ou en trop (ErrParams) ; Routes renvoie méthode, chemin et nom, triés par chemin puis méthode.",
+     "id": "m2",
+     "review": false,
+     "tests": "go test -race ./... -run TestM2",
+     "title": "Noms, URL et liste des routes"
+    },
+    {
+     "goal": "GET /up répond 200 ok avant tout middleware, puis 503 pendant la vidange ; NewServer pose des délais et une limite d'en-têtes ; Run refuse de démarrer si Err n'est pas nil, sert jusqu'à l'annulation du contexte, vide pendant Drain, attend Shutdown pendant Grace, puis annule les requêtes restantes et ferme les connexions.",
+     "id": "m3",
+     "review": true,
+     "tests": "go test -race ./... -run TestM3",
+     "title": "Démarrer et s'arrêter comme en production"
+    }
+   ],
+   "palette": [],
+   "role": "project",
+   "rubric": [],
+   "source": null,
+   "title": "Atelier : le routeur, les groupes et le démarrage d'un mini-framework",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "atelier.go": "// Package atelier est un mini-framework web construit sur net/http.\npackage atelier\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"net\"\n\t\"net/http\"\n\t\"time\"\n)\n\n// Erreurs renvoyées par Err, URL et Run.\nvar (\n\tErrRoute         = errors.New(\"atelier: invalid route\")\n\tErrDuplicateName = errors.New(\"atelier: duplicate route name\")\n\tErrNoRoute       = errors.New(\"atelier: no route with this name\")\n\tErrParams        = errors.New(\"atelier: wrong route parameters\")\n)\n\n// Middleware enveloppe un handler.\ntype Middleware func(http.Handler) http.Handler\n\n// RouteInfo décrit une route enregistrée.\ntype RouteInfo struct {\n\tMethod, Path, Name string\n}\n\n// App est une application Atelier. Elle implémente http.Handler.\ntype App struct {\n\t// TODO\n}\n\n// New crée une application ; mws enveloppent toutes les requêtes, routées\n// ou non, le premier étant le plus à l'extérieur.\nfunc New(mws ...Middleware) *App {\n\treturn &App{}\n}\n\n// ServeHTTP répond à /up avant tout middleware, puis passe la requête aux\n// middlewares globaux et au routeur.\nfunc (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {\n\thttp.NotFound(w, r)\n}\n\n// Route est une route enregistrée.\ntype Route struct {\n\t// TODO\n}\n\n// Name donne un nom à la route, pour URL.\nfunc (rt *Route) Name(name string) *Route { return rt }\n\n// Group regroupe des routes sous un préfixe et des middlewares.\ntype Group struct {\n\t// TODO\n}\n\n// Group crée un groupe de routes.\nfunc (a *App) Group(prefix string, mws ...Middleware) *Group { return &Group{} }\n\n// Group crée un sous-groupe : préfixes et middlewares s'ajoutent à ceux du parent.\nfunc (g *Group) Group(prefix string, mws ...Middleware) *Group { return &Group{} }\n\nfunc (a *App) Get(path string, h http.HandlerFunc) *Route    { return nil }\nfunc (a *App) Post(path string, h http.HandlerFunc) *Route   { return nil }\nfunc (a *App) Put(path string, h http.HandlerFunc) *Route    { return nil }\nfunc (a *App) Patch(path string, h http.HandlerFunc) *Route  { return nil }\nfunc (a *App) Delete(path string, h http.HandlerFunc) *Route { return nil }\n\nfunc (g *Group) Get(path string, h http.HandlerFunc) *Route    { return nil }\nfunc (g *Group) Post(path string, h http.HandlerFunc) *Route   { return nil }\nfunc (g *Group) Put(path string, h http.HandlerFunc) *Route    { return nil }\nfunc (g *Group) Patch(path string, h http.HandlerFunc) *Route  { return nil }\nfunc (g *Group) Delete(path string, h http.HandlerFunc) *Route { return nil }\n\n// Err renvoie toutes les erreurs d'enregistrement, réunies, ou nil.\nfunc (a *App) Err() error { return nil }\n\n// Routes renvoie les routes triées par chemin puis par méthode.\nfunc (a *App) Routes() []RouteInfo { return nil }\n\n// URL construit le chemin de la route nommée name. params donne les\n// valeurs des jokers par paires nom, valeur.\nfunc (a *App) URL(name string, params ...string) (string, error) {\n\treturn \"\", ErrNoRoute\n}\n\n// RunOptions règle l'arrêt de Run.\ntype RunOptions struct {\n\tDrain time.Duration // /up répond 503 pendant ce temps avant Shutdown\n\tGrace time.Duration // délai laissé aux requêtes en cours\n}\n\n// NewServer renvoie le http.Server de l'application, avec des délais sûrs.\nfunc (a *App) NewServer() *http.Server {\n\treturn &http.Server{Handler: a}\n}\n\n// Run refuse de démarrer si des routes sont invalides, puis sert l'application\n// sur ln jusqu'à l'annulation de ctx et l'arrête avec vidange et grâce.\nfunc (a *App) Run(ctx context.Context, ln net.Listener, opts RunOptions) error {\n\treturn http.Serve(ln, a)\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module atelier\n\ngo 1.27\n",
+     "tests/milestones_test.go": "package atelier_test\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"net\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"slices\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\t\"time\"\n\n\t\"atelier\"\n)\n\nfunc say(s string) http.HandlerFunc {\n\treturn func(w http.ResponseWriter, r *http.Request) {\n\t\tfmt.Fprintf(w, \"%s|%s\", s, r.PathValue(\"id\"))\n\t}\n}\n\n// tag ajoute son nom à l'en-tête X-Trace, à l'aller.\nfunc tag(name string) atelier.Middleware {\n\treturn func(next http.Handler) http.Handler {\n\t\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\t\tw.Header().Add(\"X-Trace\", name)\n\t\t\tnext.ServeHTTP(w, r)\n\t\t})\n\t}\n}\n\nfunc call(h http.Handler, method, path string) (int, string, []string, string) {\n\trec := httptest.NewRecorder()\n\th.ServeHTTP(rec, httptest.NewRequest(method, path, nil))\n\tres := rec.Result()\n\tb, _ := io.ReadAll(res.Body)\n\treturn res.StatusCode, strings.TrimSpace(string(b)), res.Header.Values(\"X-Trace\"), res.Header.Get(\"Allow\")\n}\n\n// ---------- M1 : routes, groupes, middlewares, erreurs d'enregistrement ----------\n\nfunc TestM1Routes(t *testing.T) {\n\tapp := atelier.New()\n\tapp.Get(\"/\", say(\"home\"))\n\tapp.Get(\"/orders/{id}\", say(\"show\"))\n\tapp.Post(\"/orders\", say(\"create\"))\n\tapp.Put(\"/orders/{id}\", say(\"put\"))\n\tapp.Patch(\"/orders/{id}\", say(\"patch\"))\n\tapp.Delete(\"/orders/{id}\", say(\"delete\"))\n\tif err := app.Err(); err != nil {\n\t\tt.Fatalf(\"Err() = %v\", err)\n\t}\n\tcases := []struct {\n\t\tmethod, path string\n\t\tstatus       int\n\t\tbody, allow  string\n\t}{\n\t\t{\"GET\", \"/orders/7\", 200, \"show|7\", \"\"},\n\t\t{\"POST\", \"/orders\", 200, \"create|\", \"\"},\n\t\t{\"PUT\", \"/orders/7\", 200, \"put|7\", \"\"},\n\t\t{\"PATCH\", \"/orders/7\", 200, \"patch|7\", \"\"},\n\t\t{\"DELETE\", \"/orders/7\", 200, \"delete|7\", \"\"},\n\t\t{\"POST\", \"/orders/7\", 405, \"Method Not Allowed\", \"DELETE, GET, HEAD, PATCH, PUT\"},\n\t\t{\"GET\", \"/\", 200, \"home|\", \"\"},\n\t\t{\"GET\", \"/nope\", 404, \"404 page not found\", \"\"},\n\t}\n\tfor _, c := range cases {\n\t\ts, b, _, allow := call(app, c.method, c.path)\n\t\tif s != c.status || b != c.body || allow != c.allow {\n\t\t\tt.Errorf(\"%s %s = %d %q Allow=%q ; want %d %q Allow=%q\", c.method, c.path, s, b, allow, c.status, c.body, c.allow)\n\t\t}\n\t}\n}\n\nfunc TestM1GroupsAndMiddlewareOrder(t *testing.T) {\n\tapp := atelier.New(tag(\"global1\"), tag(\"global2\"))\n\tapi := app.Group(\"/api\", tag(\"api\"))\n\tv1 := api.Group(\"/v1\", tag(\"v1a\"), tag(\"v1b\"))\n\tv1.Get(\"/orders/{id}\", say(\"v1show\"))\n\tapi.Get(\"/health\", say(\"health\"))\n\tadmin := app.Group(\"/admin\", tag(\"admin\"))\n\tadmin.Delete(\"/orders/{id}\", say(\"purge\"))\n\tif err := app.Err(); err != nil {\n\t\tt.Fatalf(\"Err() = %v\", err)\n\t}\n\ts, b, trace, _ := call(app, \"GET\", \"/api/v1/orders/3\")\n\tif s != 200 || b != \"v1show|3\" || !slices.Equal(trace, []string{\"global1\", \"global2\", \"api\", \"v1a\", \"v1b\"}) {\n\t\tt.Errorf(\"GET /api/v1/orders/3 = %d %q trace=%v ; want 200 v1show|3 [global1 global2 api v1a v1b]\", s, b, trace)\n\t}\n\t_, _, trace, _ = call(app, \"GET\", \"/api/health\")\n\tif !slices.Equal(trace, []string{\"global1\", \"global2\", \"api\"}) {\n\t\tt.Errorf(\"trace /api/health = %v : les middlewares de v1 ne doivent pas s'y appliquer\", trace)\n\t}\n\t_, _, trace, _ = call(app, \"DELETE\", \"/admin/orders/1\")\n\tif !slices.Equal(trace, []string{\"global1\", \"global2\", \"admin\"}) {\n\t\tt.Errorf(\"trace /admin = %v\", trace)\n\t}\n\ts, _, trace, _ = call(app, \"GET\", \"/missing\")\n\tif s != 404 || !slices.Equal(trace, []string{\"global1\", \"global2\"}) {\n\t\tt.Errorf(\"404 : %d trace=%v ; les middlewares globaux enveloppent aussi les 404\", s, trace)\n\t}\n}\n\nfunc TestM1GroupDoesNotLeak(t *testing.T) {\n\tapp := atelier.New()\n\tbase := app.Group(\"/a\", tag(\"a\"))\n\tb1 := base.Group(\"/b\", tag(\"b\"))\n\tb2 := base.Group(\"/c\", tag(\"c\"))\n\tb1.Get(\"/x\", say(\"bx\"))\n\tb2.Get(\"/x\", say(\"cx\"))\n\t_, _, t1, _ := call(app, \"GET\", \"/a/b/x\")\n\t_, _, t2, _ := call(app, \"GET\", \"/a/c/x\")\n\tif !slices.Equal(t1, []string{\"a\", \"b\"}) || !slices.Equal(t2, []string{\"a\", \"c\"}) {\n\t\tt.Errorf(\"traces %v et %v ; want [a b] et [a c] : deux sous-groupes partagent la slice de middlewares du parent\", t1, t2)\n\t}\n}\n\nfunc TestM1RegistrationErrorsAreCollected(t *testing.T) {\n\tapp := atelier.New()\n\tapp.Get(\"/posts/{id}\", say(\"a\"))\n\tapp.Get(\"/{resource}/latest\", say(\"b\"))\n\tapp.Get(\"/b_{x}\", say(\"c\"))\n\tapp.Get(\"/ok\", say(\"ok\"))\n\terr := app.Err()\n\tif !errors.Is(err, atelier.ErrRoute) {\n\t\tt.Fatalf(\"Err() = %v, want une erreur qui enveloppe ErrRoute\", err)\n\t}\n\tjoined, ok := err.(interface{ Unwrap() []error })\n\tif !ok || len(joined.Unwrap()) != 2 {\n\t\tt.Errorf(\"Err() doit réunir les 2 erreurs avec errors.Join (toutes les erreurs à la fois) : %v\", err)\n\t}\n\tif s, _, _, _ := call(app, \"GET\", \"/ok\"); s != 200 {\n\t\tt.Errorf(\"les routes valides restent enregistrées : /ok = %d\", s)\n\t}\n}\n\n// ---------- M2 : noms, URL, liste des routes ----------\n\nfunc TestM2URL(t *testing.T) {\n\tapp := atelier.New()\n\tapp.Get(\"/orders/{id}\", say(\"show\")).Name(\"orders.show\")\n\tapp.Group(\"/shops/{shop}\").Get(\"/files/{path...}\", say(\"file\")).Name(\"files\")\n\tapp.Get(\"/{$}\", say(\"home\")).Name(\"home\")\n\tcases := []struct {\n\t\tname   string\n\t\tparams []string\n\t\twant   string\n\t\terr    error\n\t}{\n\t\t{\"orders.show\", []string{\"id\", \"42\"}, \"/orders/42\", nil},\n\t\t{\"orders.show\", []string{\"id\", \"a b/c\"}, \"/orders/a%20b%2Fc\", nil},\n\t\t{\"files\", []string{\"shop\", \"lyon\", \"path\", \"docs/a b.pdf\"}, \"/shops/lyon/files/docs/a%20b.pdf\", nil},\n\t\t{\"home\", nil, \"/\", nil},\n\t\t{\"nope\", nil, \"\", atelier.ErrNoRoute},\n\t\t{\"orders.show\", nil, \"\", atelier.ErrParams},\n\t\t{\"orders.show\", []string{\"id\"}, \"\", atelier.ErrParams},\n\t\t{\"orders.show\", []string{\"id\", \"1\", \"x\", \"2\"}, \"\", atelier.ErrParams},\n\t}\n\tfor _, c := range cases {\n\t\tgot, err := app.URL(c.name, c.params...)\n\t\tif c.err != nil {\n\t\t\tif !errors.Is(err, c.err) {\n\t\t\t\tt.Errorf(\"URL(%q, %q) erreur = %v, want %v\", c.name, c.params, err, c.err)\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\t\tif err != nil || got != c.want {\n\t\t\tt.Errorf(\"URL(%q, %q) = %q, %v ; want %q\", c.name, c.params, got, err, c.want)\n\t\t}\n\t}\n\t// L'URL construite atteint bien la route.\n\tu, _ := app.URL(\"orders.show\", \"id\", \"a b\")\n\tif _, b, _, _ := call(app, \"GET\", u); b != \"show|a b\" {\n\t\tt.Errorf(\"GET %s = %q, want show|a b\", u, b)\n\t}\n}\n\nfunc TestM2DuplicateNameAndRoutes(t *testing.T) {\n\tapp := atelier.New()\n\tapp.Post(\"/orders\", say(\"create\")).Name(\"orders.store\")\n\tapp.Get(\"/orders/{id}\", say(\"show\")).Name(\"orders.show\")\n\tapp.Get(\"/orders\", say(\"list\")).Name(\"orders.index\")\n\tapp.Delete(\"/orders/{id}\", say(\"delete\")).Name(\"orders.show\")\n\tif err := app.Err(); !errors.Is(err, atelier.ErrDuplicateName) {\n\t\tt.Errorf(\"Err() = %v, want ErrDuplicateName\", err)\n\t}\n\twant := []atelier.RouteInfo{\n\t\t{Method: \"GET\", Path: \"/orders\", Name: \"orders.index\"},\n\t\t{Method: \"POST\", Path: \"/orders\", Name: \"orders.store\"},\n\t\t{Method: \"DELETE\", Path: \"/orders/{id}\", Name: \"\"},\n\t\t{Method: \"GET\", Path: \"/orders/{id}\", Name: \"orders.show\"},\n\t}\n\tif got := app.Routes(); !slices.Equal(got, want) {\n\t\tt.Errorf(\"Routes() = %v\\nwant %v\", got, want)\n\t}\n}\n\n// ---------- M3 : /up, délais, démarrage refusé, arrêt avec vidange ----------\n\nfunc TestM3UpBypassesMiddleware(t *testing.T) {\n\tblocked := func(http.Handler) http.Handler {\n\t\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { http.Error(w, \"forbidden\", 403) })\n\t}\n\tapp := atelier.New(blocked)\n\tapp.Get(\"/x\", say(\"x\"))\n\tif s, b, _, _ := call(app, \"GET\", \"/up\"); s != 200 || b != \"ok\" {\n\t\tt.Errorf(\"/up = %d %q, want 200 ok avant tout middleware\", s, b)\n\t}\n\tif s, _, _, _ := call(app, \"GET\", \"/x\"); s != 403 {\n\t\tt.Errorf(\"/x = %d, want 403 (le middleware global s'applique)\", s)\n\t}\n}\n\nfunc TestM3ServerTimeouts(t *testing.T) {\n\ts := atelier.New().NewServer()\n\tif s.Handler == nil || s.ReadHeaderTimeout <= 0 || s.ReadHeaderTimeout > 10*time.Second ||\n\t\ts.WriteTimeout <= 0 || s.IdleTimeout <= 0 || s.MaxHeaderBytes <= 0 || s.MaxHeaderBytes > 64<<10 {\n\t\tt.Errorf(\"NewServer : Handler=%v ReadHeaderTimeout=%v WriteTimeout=%v IdleTimeout=%v MaxHeaderBytes=%d\",\n\t\t\ts.Handler != nil, s.ReadHeaderTimeout, s.WriteTimeout, s.IdleTimeout, s.MaxHeaderBytes)\n\t}\n}\n\nfunc TestM3RunRefusesInvalidApp(t *testing.T) {\n\tapp := atelier.New()\n\tapp.Get(\"/a/{x\", say(\"bad\"))\n\tln, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tdefer ln.Close()\n\terrc := make(chan error, 1)\n\tgo func() { errc <- app.Run(context.Background(), ln, atelier.RunOptions{Grace: time.Second}) }()\n\tselect {\n\tcase err := <-errc:\n\t\tif !errors.Is(err, atelier.ErrRoute) {\n\t\t\tt.Errorf(\"Run = %v, want ErrRoute\", err)\n\t\t}\n\tcase <-time.After(2 * time.Second):\n\t\tt.Fatal(\"Run a démarré une application aux routes invalides\")\n\t}\n}\n\nfunc TestM3RunDrainsThenStops(t *testing.T) {\n\tapp := atelier.New()\n\tstarted := make(chan struct{})\n\tvar once sync.Once\n\tapp.Post(\"/orders\", func(w http.ResponseWriter, r *http.Request) {\n\t\tonce.Do(func() { close(started) })\n\t\ttime.Sleep(500 * time.Millisecond)\n\t\tio.WriteString(w, \"saved\")\n\t})\n\tln, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\turl := \"http://\" + ln.Addr().String()\n\tctx, cancel := context.WithCancel(context.Background())\n\tdone := make(chan error, 1)\n\tgo func() {\n\t\tdone <- app.Run(ctx, ln, atelier.RunOptions{Drain: 200 * time.Millisecond, Grace: 2 * time.Second})\n\t}()\n\tc := &http.Client{Transport: &http.Transport{DisableKeepAlives: true}}\n\tslow := make(chan string, 1)\n\tgo func() {\n\t\tr, err := c.Post(url+\"/orders\", \"text/plain\", nil)\n\t\tif err != nil {\n\t\t\tslow <- \"error: \" + err.Error()\n\t\t\treturn\n\t\t}\n\t\tb, _ := io.ReadAll(r.Body)\n\t\tr.Body.Close()\n\t\tslow <- string(b)\n\t}()\n\t<-started\n\tcancel()\n\ttime.Sleep(50 * time.Millisecond)\n\tif r, err := c.Get(url + \"/up\"); err != nil || r.StatusCode != 503 {\n\t\tt.Errorf(\"/up pendant la vidange : %v %v, want 503\", r, err)\n\t}\n\tselect {\n\tcase err := <-done:\n\t\tif err != nil {\n\t\t\tt.Errorf(\"Run = %v, want nil\", err)\n\t\t}\n\tcase <-time.After(3 * time.Second):\n\t\tt.Fatal(\"Run n'a pas rendu la main\")\n\t}\n\tif got := <-slow; got != \"saved\" {\n\t\tt.Errorf(\"requête en cours : %q, want saved\", got)\n\t}\n}\n"
+    }
+   },
+   "xp": 260
+  },
+  "name": "exercise:gob-ch00-project",
+  "status": 200
+ },
+ {
+  "body": {
    "chapter_id": "grails-ch00",
    "checks": [],
    "concepts": [
@@ -141055,6 +143139,164 @@
       "title": "Avancé (facultatif)"
      }
     ]
+   },
+   {
+    "book": {
+     "authors": [
+      "Équipe Laravel"
+     ],
+     "slug": "laravel-go-docs",
+     "title": "Documentation de Laravel Go (0.x)"
+    },
+    "books": [
+     {
+      "authors": [
+       "Équipe Go"
+      ],
+      "slug": "go-docs",
+      "title": "Documentation de Go 1.27 (bibliothèque standard, blog go.dev)"
+     }
+    ],
+    "id": "gob",
+    "kind": "practical",
+    "requires": [
+     {
+      "course_id": "go",
+      "course_title": "Go idiomatique",
+      "met": false,
+      "reason": "Interfaces, erreurs, concurrence, context et tests sont utilisés dans tous les modules.",
+      "through_title": "13-testing"
+     }
+    ],
+    "running_project": {
+     "id": "gob-atelier",
+     "pitch": "Un framework minuscule et lisible, construit pièce par pièce : routeur, middlewares, erreurs, base de données, ORM, file de jobs, validation, sessions, traces. Puis Comptoir, une API de commandes écrite dessus, et enfin portée sur Laravel Go.",
+     "title": "Atelier — un mini-framework web maison"
+    },
+    "slug": "go-backend",
+    "summary": "Chaque pièce d'un framework web Go, construite à la main puis retrouvée dans Laravel Go : serveur HTTP, middlewares, base de données, ORM, files de jobs, validation, sessions, traces et tests d'intégration.",
+    "title": "Go backend : de net/http à Laravel Go",
+    "tracks": [
+     {
+      "chapters": [
+       {
+        "available": true,
+        "id": "gob-ch00",
+        "lesson_count": 4,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "gob-ch00",
+         "labs_passed": 0,
+         "labs_total": 5,
+         "lessons_done": 0,
+         "lessons_total": 4,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 28,
+         "score": 0,
+         "unlocked": true
+        },
+        "slug": "00-net-http",
+        "subtitle": "Le trajet d'une requête, le routage de Go 1.22, les délais qui protègent le serveur et l'arrêt gracieux",
+        "title": "net/http sous le capot"
+       },
+       {
+        "available": false,
+        "slug": "01-middleware-errors",
+        "title": "Middlewares, erreurs et journaux"
+       }
+      ],
+      "id": "gob-http",
+      "optional": false,
+      "title": "Le serveur HTTP sous le capot"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "02-database-sql",
+        "title": "database/sql : pool, transactions et contexte"
+       },
+       {
+        "available": false,
+        "slug": "03-orm-patterns",
+        "title": "Un ORM par réflexion et génériques"
+       }
+      ],
+      "id": "gob-data",
+      "optional": false,
+      "title": "Les données"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "04-production-concurrency",
+        "title": "La concurrence en production"
+       },
+       {
+        "available": false,
+        "slug": "05-queues-retries",
+        "title": "Files de jobs et nouvelles tentatives"
+       }
+      ],
+      "id": "gob-background",
+      "optional": false,
+      "title": "Le travail en arrière-plan"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "06-validation",
+        "title": "Lire et valider les entrées"
+       },
+       {
+        "available": false,
+        "slug": "07-auth-sessions-csrf",
+        "title": "Authentification, sessions et CSRF"
+       }
+      ],
+      "id": "gob-input-users",
+      "optional": false,
+      "title": "Les entrées et les utilisateurs"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "08-observability",
+        "title": "Journaux, traces et métriques avec OpenTelemetry"
+       },
+       {
+        "available": false,
+        "slug": "09-integration-tests",
+        "title": "Tests d'intégration"
+       }
+      ],
+      "id": "gob-production",
+      "optional": false,
+      "title": "La production"
+     },
+     {
+      "chapters": [
+       {
+        "available": false,
+        "slug": "10-laravel-go-reading",
+        "title": "Laravel Go : lire le framework"
+       },
+       {
+        "available": false,
+        "slug": "11-capstone",
+        "title": "Capstone : Comptoir en production"
+       }
+      ],
+      "id": "gob-laravel",
+      "optional": false,
+      "title": "Laravel Go"
+     }
+    ]
    }
   ],
   "name": "courses-after",
@@ -141951,6 +144193,20 @@
      "quiz_total": 29,
      "score": 0,
      "unlocked": false
+    },
+    "gob-ch00": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "gob-ch00",
+     "labs_passed": 0,
+     "labs_total": 5,
+     "lessons_done": 0,
+     "lessons_total": 4,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 28,
+     "score": 0,
+     "unlocked": true
     },
     "grails-ch00": {
      "boss_passed": false,

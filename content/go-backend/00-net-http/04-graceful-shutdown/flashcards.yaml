@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Les trois étapes de Shutdown ?"
+    back: "Fermer les listeners, fermer les connexions inactives, attendre que les actives finissent puis les fermer."
+    concept: gob-ch00-shutdown
+  - id: fc2
+    front: "http.ErrServerClosed ?"
+    back: "Rendu par Serve/ListenAndServe dès le début de Shutdown. Pas une erreur. main doit attendre le retour de Shutdown."
+    concept: gob-ch00-shutdown-wait
+  - id: fc3
+    front: "Shutdown dépasse son délai ?"
+    back: "Il rend DeadlineExceeded sans rien fermer. Annule le contexte de base (BaseContext), puis srv.Close()."
+    concept: gob-ch00-shutdown-force
+  - id: fc4
+    front: "Recevoir SIGTERM ?"
+    back: "ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM) ; <-ctx.Done() ; stop()."
+    concept: gob-ch00-signals
+  - id: fc5
+    front: "Le contexte passé à Shutdown ?"
+    back: "context.WithTimeout(context.Background(), délai), jamais le contexte du signal, déjà annulé."
+    concept: gob-ch00-signals
+  - id: fc6
+    front: "Ce que Shutdown ne voit pas ?"
+    back: "Les connexions détournées (WebSocket : RegisterOnShutdown), les goroutines d'arrière-plan, les workers, la base."
+    concept: gob-ch00-shutdown

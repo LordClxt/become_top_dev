@@ -1,0 +1,6 @@
+id: gob-ch00-route-precedence
+concept: gob-ch00-precedence
+format: interactive
+justification: "La règle « le motif le plus précis gagne » et la différence entre 404, 405 et redirection dépendent de deux tests distincts (le chemin, puis la méthode) que le code ne montre pas. Choisir une requête et voir, pour chaque motif enregistré, si le chemin et la méthode correspondent, puis le gagnant et la réponse exacte relevée avec Go 1.27, rend ces deux étapes visibles."
+entry: RoutePrecedence.tsx
+status: built
