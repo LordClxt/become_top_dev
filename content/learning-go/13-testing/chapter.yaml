@@ -1,0 +1,22 @@
+id: go-ch13
+title: "Écrire des tests"
+subtitle: "Des tests qui vérifient vraiment : tables, bornes et mutants, fuzzing, benchmarks, doublures et détecteur de courses"
+source: { chapter: 15, pages: "395-432" }
+objectives:
+  - "Écrire des tests Go idiomatiques : tables, sous-tests, aides qui se nettoient seules, tests en boîte noire"
+  - "Juger une suite de tests par les bugs qu'elle attrape, pas par sa couverture : bornes et test de mutation"
+  - "Trouver les entrées imprévues avec le fuzzing, et en faire des tests de non-régression"
+  - "Mesurer avant d'optimiser avec les benchmarks, les compteurs d'allocations et pprof"
+  - "Isoler les dépendances avec des stubs et httptest, séparer les tests d'intégration, et traquer les courses avec -race"
+mastery_threshold: 0.8
+prerequisites: [go-ch12]
+lessons:
+  - "01-basics"
+  - "02-table-coverage"
+  - "03-fuzzing"
+  - "04-benchmarks-profiling"
+  - "05-doubles-race"
+xp: { assignment: 150, project: 260, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

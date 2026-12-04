@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Squelette d'une cible de fuzz ?"
+    back: "func FuzzX(f *testing.F) { f.Add(graine) ; f.Fuzz(func(t *testing.T, data []byte) { … }) }"
+    concept: go-fuzz-target
+  - id: fc2
+    front: "Lancer le fuzzer 30 secondes ?"
+    back: "go test -fuzz=FuzzX -fuzztime=30s (une seule cible à la fois)."
+    concept: go-fuzz-target
+  - id: fc3
+    front: "Deux propriétés classiques d'une cible de fuzz ?"
+    back: "Pas de panique (une erreur propre) ; l'aller-retour : Decode(Encode(x)) == x pour tout x accepté."
+    concept: go-fuzz-property
+  - id: fc4
+    front: "Où le fuzzer écrit-il une entrée qui fait échouer la cible ?"
+    back: "Dans testdata/fuzz/FuzzX/, au format « go test fuzz v1 ». À commiter : go test la rejoue ensuite."
+    concept: go-fuzz-corpus
+  - id: fc5
+    front: "Relancer une seule entrée du corpus ?"
+    back: "go test -run=FuzzX/<nom du fichier>"
+    concept: go-fuzz-corpus
+  - id: fc6
+    front: "La trouvaille la plus fréquente du fuzzing ?"
+    back: "Une taille lue dans l'entrée et jamais bornée : make qui panique (négatif) ou épuise la mémoire (énorme)."
+    concept: go-fuzz-findings

@@ -1,0 +1,115 @@
+id: go-ch13-l04-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Selon le livre, que faire avant de passer du temps à optimiser une fonction ?"
+    choices:
+      - "La réécrire en assembleur"
+      - "Vérifier que c'est nécessaire : si le programme est assez rapide et sa mémoire acceptable pour le besoin métier, le temps est mieux employé ailleurs"
+      - "Ajouter t.Parallel()"
+      - "Supprimer ses tests"
+    answer: 1
+    explanation: "Puis, s'il faut optimiser, mesurer avant et après."
+    concept: go-bench-basics
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Quelle commande lance tous les benchmarks d'un paquet, avec la mémoire, sans lancer les tests ?"
+    choices:
+      - "go test -bench"
+      - "go test -run='^$' -bench=. -benchmem"
+      - "go bench ./..."
+      - "go test -v -count=1"
+    answer: 1
+    explanation: "-bench prend une expression régulière. -run='^$' ne correspond à aucun test, et évite de les relancer."
+    concept: go-bench-basics
+    difficulty: 2
+  - id: q3
+    type: multiple
+    prompt: "Quels avantages b.Loop() apporte-t-il par rapport à une boucle sur b.N ?"
+    choices:
+      - "La préparation placée avant la boucle n'est pas chronométrée"
+      - "Le compilateur ne peut pas supprimer les appels faits dans la boucle"
+      - "Le benchmark tourne sans go test"
+      - "La fonction Benchmark n'est appelée qu'une fois"
+    answer: [0, 1, 3]
+    explanation: "Vérifié avec Go 1.27 : un seul appel de la fonction, et un temps par opération qui exclut la préparation."
+    concept: go-bench-loop
+    difficulty: 2
+  - id: q4
+    type: code-output
+    prompt: "Combien d'allocations par appel ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"strings"
+      	"testing"
+      )
+
+      var parts = []string{"a", "b", "c", "d"}
+
+      func concat() string {
+      	s := ""
+      	for _, p := range parts {
+      		s += p
+      	}
+      	return s
+      }
+
+      func builder() string {
+      	var b strings.Builder
+      	b.Grow(4)
+      	for _, p := range parts {
+      		b.WriteString(p)
+      	}
+      	return b.String()
+      }
+
+      func main() {
+      	fmt.Println(testing.AllocsPerRun(100, func() { _ = concat() }))
+      	fmt.Println(testing.AllocsPerRun(100, func() { _ = builder() }))
+      }
+    answer: |
+      3
+      1
+    explanation: "\"\" + \"a\" donne \"a\" sans copie ; chacune des trois concaténations suivantes crée une nouvelle chaîne. Le Builder réserve 4 octets une fois et String() les renvoie sans copie. Vérifié avec Go 1.27."
+    concept: go-bench-optimize
+    difficulty: 3
+  - id: q5
+    type: single
+    prompt: "Tu veux qu'un test échoue si une modification fait repasser une fonction de 1 à 50 allocations. Que choisis-tu ?"
+    choices:
+      - "Un benchmark avec une limite de temps"
+      - "testing.AllocsPerRun dans un test ordinaire, comparé à un budget"
+      - "Un profil CPU"
+      - "go vet"
+    answer: 1
+    explanation: "Le nombre d'allocations ne dépend pas de la machine, contrairement au temps : c'est une mesure stable à tester."
+    concept: go-bench-allocs
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Dans un profil CPU, une fonction a flat = 2 % et cum = 80 %. Que faire ?"
+    choices:
+      - "L'optimiser en priorité"
+      - "Regarder les fonctions qu'elle appelle : c'est là que va le temps"
+      - "Rien : 2 % est négligeable, donc tout va bien"
+      - "Augmenter -benchtime"
+    answer: 1
+    explanation: "Elle passe peu de temps dans son propre code, mais 80 % du temps total se trouve dans ce qu'elle appelle."
+    concept: go-pprof
+    difficulty: 2
+  - id: q7
+    type: single
+    prompt: "Deux séries de benchmarks donnent 1050 ns/op et 1020 ns/op. Peut-on conclure que la seconde version est plus rapide ?"
+    choices:
+      - "Oui, 30 ns de moins"
+      - "Pas sans plusieurs mesures : lancer -count=10 pour chaque version et comparer avec benchstat, qui dit si l'écart dépasse le bruit"
+      - "Non, les benchmarks sont toujours faux"
+      - "Oui, si GOMAXPROCS est identique"
+    answer: 1
+    explanation: "3 % d'écart peut venir d'une autre tâche sur la machine, de la fréquence du processeur ou du ramasse-miettes."
+    concept: go-bench-basics
+    difficulty: 2

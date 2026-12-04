@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Les règles métier, bornes comprises"
+    goal: "job_test.go vérifie Validate (sortes connues, payload de MaxPayload et MaxPayload+1 octets, priorités -1, 0, 9 et 10, erreurs reconnues par errors.Is) et Backoff (0 avant la première reprise, doublement, plafond de 10 s) : 11 mutants éliminés."
+    tests: "go test ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "L'API avec une file doublure"
+    goal: "api_test.go teste POST /jobs et GET /jobs/{id} avec httptest et un stub de Queue à champs de fonctions : statuts 201, 400, 404, 500 et 503, corps et Content-Type de la réponse, job réellement transmis à la file, identifiant demandé à la file : 11 mutants éliminés."
+    tests: "go test ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "La file en mémoire, sous la concurrence"
+    goal: "memqueue_test.go vérifie la capacité (place libérée par Take), les identifiants, l'ordre de Take (priorité puis ancienneté) et Get, et fait tourner Enqueue, Len, Get et Take depuis plusieurs goroutines : 9 mutants éliminés, dont deux courses que seul go test -race révèle."
+    tests: "go test ./... -run TestM3"
+    review: true

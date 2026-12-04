@@ -1,0 +1,12 @@
+id: go-ch13-l03-lab-fuzz-the-batch
+title: "Fuzzer le format des lots de jobs"
+kind: code
+language: go
+difficulty: 4
+xp: 100
+timeout_s: 180
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["batch_fuzz_test.go", "batch.go"]
+concepts: [go-fuzz-target, go-fuzz-property, go-fuzz-corpus, go-fuzz-findings]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

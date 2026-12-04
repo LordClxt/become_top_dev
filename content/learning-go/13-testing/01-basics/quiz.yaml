@@ -1,0 +1,134 @@
+id: go-ch13-l01-quiz
+questions:
+  - id: q1
+    type: multiple
+    prompt: "Lesquelles de ces fonctions go test exécute-t-il comme des tests, si elles sont dans `store_test.go` ?"
+    choices:
+      - "func TestSave(t *testing.T)"
+      - "func testSave(t *testing.T)"
+      - "func Test_save(t *testing.T)"
+      - "func TestLoad(t *testing.T) error"
+    answer: [0, 2]
+    explanation: "Le nom doit commencer par Test (avec une majuscule) et la fonction ne renvoie rien. Test_save est la convention du livre pour une fonction non exportée. Une fonction TestLoad qui renvoie une erreur n'a pas la bonne signature : go vet la signale."
+    concept: go-test-basics
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Un test vérifie les 5 champs d'une structure renvoyée par une fonction. Que choisir pour chaque vérification ?"
+    choices:
+      - "t.Fatalf, pour s'arrêter au premier champ faux"
+      - "t.Errorf, pour voir tous les champs faux en une seule exécution"
+      - "panic, pour que l'erreur soit visible"
+      - "log.Fatal"
+    answer: 1
+    explanation: "Les champs sont indépendants : Errorf les signale tous. Fatal sert quand la suite du test n'a plus de sens, par exemple après l'échec de l'ouverture d'un fichier."
+    concept: go-test-error-fatal
+    difficulty: 1
+  - id: q3
+    type: code-output
+    prompt: "Qu'affiche ce programme ? Il imite l'ordre d'exécution des `defer` d'un test et de ses `t.Cleanup`."
+    code: |
+      package main
+
+      import "fmt"
+
+      func main() {
+      	var cleanups []func()
+      	cleanup := func(f func()) { cleanups = append(cleanups, f) }
+
+      	func() { // la fonction de test
+      		cleanup(func() { fmt.Println("remove dir") })
+      		defer fmt.Println("close file")
+      		cleanup(func() { fmt.Println("restore env") })
+      		fmt.Println("test body")
+      	}()
+
+      	for i := len(cleanups) - 1; i >= 0; i-- { // ce que fait testing à la fin du test
+      		cleanups[i]()
+      	}
+      }
+    answer: |
+      test body
+      close file
+      restore env
+      remove dir
+    explanation: "Les defer s'exécutent quand la fonction de test revient. testing appelle ensuite les nettoyages, du dernier au premier. C'est ce qu'on observe avec t.Cleanup sous Go 1.27."
+    concept: go-test-helpers-cleanup
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Une fonction d'aide `mustOpen(t, path)` appelle `t.Fatal` quand le fichier manque. À quoi sert `t.Helper()` au début de cette fonction ?"
+    choices:
+      - "À rendre l'aide plus rapide"
+      - "À afficher, dans le message d'échec, la ligne du test qui a appelé mustOpen, plutôt que celle de mustOpen"
+      - "À exécuter l'aide une seule fois"
+      - "À empêcher l'aide d'appeler Fatal"
+    answer: 1
+    explanation: "Sans t.Helper, tous les tests qui échouent dans l'aide pointeraient vers la même ligne, celle de l'aide, et tu ne saurais pas lequel des appels a échoué."
+    concept: go-test-helpers-cleanup
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Le livre conseille de copier les variables d'environnement dans une structure de configuration au démarrage. Quel avantage pour les tests ?"
+    choices:
+      - "Aucun : t.Setenv fait tout"
+      - "Le code métier reçoit une structure ordinaire : on le teste avec la valeur voulue, sans toucher à l'environnement du processus, et en parallèle si besoin"
+      - "Les tests tournent sans compilateur"
+      - "Les variables deviennent constantes"
+    answer: 1
+    explanation: "Seule la fonction qui lit l'environnement a besoin de t.Setenv. Le reste du code se teste avec une structure, et rien n'empêche alors t.Parallel."
+    concept: go-test-setenv-testdata
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Un test lit `testdata/input.json`. Depuis quel répertoire ce chemin relatif est-il résolu ?"
+    choices:
+      - "Celui où tu as tapé go test"
+      - "La racine du module"
+      - "Le répertoire du paquet testé : go test y place le répertoire courant pour chaque paquet"
+      - "Le répertoire temporaire du binaire de test"
+    answer: 2
+    explanation: "Chaque paquet lit donc son propre testdata, même avec go test ./... lancé à la racine."
+    concept: go-test-setenv-testdata
+    difficulty: 2
+  - id: q7
+    type: single
+    prompt: "Pourquoi écrire certains tests dans le paquet `foo_test` plutôt que `foo` ?"
+    choices:
+      - "Ils tournent plus vite"
+      - "Ils n'utilisent que l'API exportée, comme les vrais clients du paquet : un renommage interne ne les casse pas, et ils montrent si l'API suffit"
+      - "Ils peuvent modifier les variables non exportées"
+      - "go test ignore les fichiers du paquet foo"
+    answer: 1
+    explanation: "C'est le test en boîte noire. Les deux sortes de fichiers de test peuvent coexister dans le même répertoire."
+    concept: go-test-blackbox
+    difficulty: 2
+  - id: q8
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"reflect"
+      	"slices"
+      )
+
+      type Job struct {
+      	ID   int
+      	Tags []string
+      }
+
+      func main() {
+      	a := Job{ID: 1, Tags: nil}
+      	b := Job{ID: 1, Tags: []string{}}
+      	fmt.Println(reflect.DeepEqual(a, b))
+      	fmt.Println(a.ID == b.ID && slices.Equal(a.Tags, b.Tags))
+      }
+    answer: |
+      false
+      true
+    explanation: "Job contient une slice : == ne compile pas sur Job. DeepEqual distingue nil et vide ; slices.Equal compare seulement les éléments, et les considère égales."
+    concept: go-test-compare
+    difficulty: 3

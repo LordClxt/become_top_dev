@@ -1,0 +1,6 @@
+id: go-ch13-coverage-vs-mutants
+concept: go-test-coverage-limits
+format: interactive
+justification: "La couverture dit quelles lignes ont tourné, pas si le résultat a été vérifié. Choisir les cas d'une table de tests et voir en même temps les lignes couvertes et les mutants qui survivent montre qu'on atteint 100 % avec des cas comme 2 + 2 et 2 * 2, qui ne distinguent pas une opération d'une autre."
+entry: CoverageVsMutants.tsx
+status: built

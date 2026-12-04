@@ -1,0 +1,12 @@
+id: go-ch13-l05-lab-test-doubles
+title: "Tester les notifications sans réseau ni base"
+kind: code
+language: go
+difficulty: 4
+xp: 100
+timeout_s: 150
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["notify_test.go"]
+concepts: [go-test-stub, go-test-stub-funcfields, go-test-httptest, go-test-mutation]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

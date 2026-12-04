@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "Stub ou mock ?"
+    back: "Un stub renvoie des valeurs prévues ; un mock vérifie les appels reçus (ordre, arguments)."
+    concept: go-test-stub
+  - id: fc2
+    front: "Interface embarquée dans un stub : le piège ?"
+    back: "Les méthodes non écrites passent par le champ embarqué, qui vaut nil : leur appel panique."
+    concept: go-test-stub
+  - id: fc3
+    front: "Stub à champs de fonctions ?"
+    back: "type S struct{ get func(id string) (X, error) } ; func (s S) Get(id string) (X, error) { return s.get(id) }. Chaque cas remplit le champ."
+    concept: go-test-stub-funcfields
+  - id: fc4
+    front: "Tester un client HTTP ?"
+    back: "srv := httptest.NewServer(handler) ; defer srv.Close() ; client avec srv.URL et srv.Client()."
+    concept: go-test-httptest
+  - id: fc5
+    front: "Isoler les tests d'intégration ?"
+    back: "//go:build integration en tête de fichier, et go test -tags integration ; ou une variable d'environnement vérifiée, avec t.Skip et un message."
+    concept: go-test-integration
+  - id: fc6
+    front: "Lancer les tests avec le détecteur de courses ?"
+    back: "go test -race ./... (environ 10 fois plus lent ; toujours en CI)."
+    concept: go-test-race
+  - id: fc7
+    front: "Corriger une course signalée par -race ?"
+    back: "Synchroniser tous les accès (verrou, canal, atomique) ou ne pas partager la donnée. Jamais avec time.Sleep."
+    concept: go-test-race

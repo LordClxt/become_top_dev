@@ -1,0 +1,6 @@
+id: go-ch13-bench-ramp
+concept: go-bench-basics
+format: interactive
+justification: "Le nombre affiché dans la deuxième colonne d'un benchmark, et le fait que la fonction soit appelée plusieurs fois, surprennent : go test relance le benchmark avec un b.N de plus en plus grand jusqu'à atteindre -benchtime. Régler le coût d'une opération et la durée visée, puis voir chaque appel et son b.N, rend visible pourquoi la préparation coûteuse doit sortir de la boucle, et ce que change b.Loop."
+entry: BenchRamp.tsx
+status: built

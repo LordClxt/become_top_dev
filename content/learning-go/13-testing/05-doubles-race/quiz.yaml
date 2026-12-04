@@ -1,0 +1,117 @@
+id: go-ch13-l05-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Pourquoi le livre écrit-il que du code qui dépend d'abstractions est plus facile à tester ?"
+    choices:
+      - "Les interfaces sont plus rapides"
+      - "Le test peut fournir sa propre implémentation de l'interface (un stub) à la place de la base ou du service réel"
+      - "go test sait générer les interfaces"
+      - "Les interfaces évitent les erreurs"
+    answer: 1
+    explanation: "Une dépendance concrète (un *sql.DB, une URL en dur) oblige le test à la reproduire en vrai."
+    concept: go-test-stub
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Deux cas d'un test de table veulent que Subscribers renvoie des listes différentes. Quel stub choisir ?"
+    choices:
+      - "Un stub à réponses fixes avec un switch sur tous les identifiants possibles"
+      - "Un stub dont la méthode appelle un champ de type fonction, rempli différemment dans chaque cas"
+      - "Le vrai Store, avec une base de test"
+      - "Une variable de paquet modifiée par chaque cas"
+    answer: 1
+    explanation: "C'est la seconde technique du livre : chaque cas déclare exactement ce que la dépendance renvoie."
+    concept: go-test-stub-funcfields
+    difficulty: 2
+  - id: q3
+    type: code-output
+    prompt: "Ce stub enregistre ses appels. Qu'affiche le programme ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      type SenderStub struct {
+      	send func(to string) error
+      }
+
+      func (s SenderStub) Send(to string) error { return s.send(to) }
+
+      type Sender interface{ Send(to string) error }
+
+      func notifyAll(s Sender, subs []string) int {
+      	n := 0
+      	for _, sub := range subs {
+      		if err := s.Send(sub); err != nil {
+      			continue
+      		}
+      		n++
+      	}
+      	return n
+      }
+
+      func main() {
+      	var calls []string
+      	stub := SenderStub{send: func(to string) error {
+      		calls = append(calls, to)
+      		if to == "bob" {
+      			return fmt.Errorf("rejected")
+      		}
+      		return nil
+      	}}
+      	fmt.Println(notifyAll(stub, []string{"alice", "bob", "carol"}), calls)
+      }
+    answer: |
+      2 [alice bob carol]
+    explanation: "La fermeture du stub modifie calls, déclarée dans main : le test voit chaque appel, y compris celui qui a échoué."
+    concept: go-test-stub-funcfields
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Lesquelles de ces affirmations sur httptest sont vraies ?"
+    choices:
+      - "httptest.NewServer écoute sur un vrai port local"
+      - "srv.Client() renvoie un client prêt à parler à ce serveur"
+      - "httptest.NewRecorder envoie la requête sur le réseau"
+      - "Il faut fermer le serveur, par exemple avec defer srv.Close()"
+    answer: [0, 1, 3]
+    explanation: "NewRecorder capture la réponse d'un handler appelé directement, sans réseau."
+    concept: go-test-httptest
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Quel argument le livre (après Peter Bourgon) donne-t-il en faveur d'une variable d'environnement plutôt que d'une étiquette de compilation pour les tests d'intégration ?"
+    choices:
+      - "Elle est plus rapide"
+      - "Le t.Skip affiche un message qui dit que le test n'a pas tourné et comment le lancer ; une étiquette oubliée exclut le fichier sans rien dire"
+      - "Les étiquettes ne marchent pas avec go test"
+      - "Les variables d'environnement sont obligatoires en CI"
+    answer: 1
+    explanation: "C'est un compromis entre concision et découvrabilité ; le livre laisse le choix."
+    concept: go-test-integration
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "go test -race passe sur ta suite. Peux-tu conclure qu'il n'y a aucune course dans le code ?"
+    choices:
+      - "Oui"
+      - "Non : le détecteur ne voit que les accès qui ont eu lieu pendant l'exécution ; un chemin concurrent que les tests ne font pas tourner reste invisible"
+      - "Oui, si les tests utilisent t.Parallel"
+      - "Non, -race ne détecte que les panics"
+    answer: 1
+    explanation: "Le livre le précise : il n'est pas garanti de trouver toutes les courses. Mais chacune de celles qu'il trouve doit être corrigée."
+    concept: go-test-race
+    difficulty: 2
+  - id: q7
+    type: single
+    prompt: "Une méthode prend le verrou, puis renvoie la map interne. Pourquoi le détecteur signale-t-il quand même une course ?"
+    choices:
+      - "Il se trompe"
+      - "Le verrou est relâché au retour de la méthode ; l'appelant lit ensuite la map pendant que d'autres goroutines l'écrivent sous le verrou"
+      - "Les maps ne peuvent pas être protégées par un verrou"
+      - "Il faut un RWMutex"
+    answer: 1
+    explanation: "C'est le bug 3 du lab de débogage. Renvoyer une copie (maps.Clone) ou ne jamais exposer la donnée protégée."
+    concept: go-test-race
+    difficulty: 3

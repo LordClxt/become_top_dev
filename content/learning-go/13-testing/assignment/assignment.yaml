@@ -1,0 +1,12 @@
+id: go-ch13-assignment
+title: "Les exercices du livre : couvrir, trouver la course, fuzzer le parseur"
+kind: code
+language: go
+difficulty: 4
+xp: 150
+timeout_s: 240
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["app.go", "parser.go", "app_test.go", "parser_fuzz_test.go"]
+concepts: [go-test-table, go-test-coverage, go-test-httptest, go-test-race, go-fuzz-target, go-fuzz-findings]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

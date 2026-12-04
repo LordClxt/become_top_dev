@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "Squelette d'un test de table ?"
+    back: "tests := []struct{ name string; …; want T }{ … } ; for _, tt := range tests { t.Run(tt.name, func(t *testing.T) { … }) }"
+    concept: go-test-table
+  - id: fc2
+    front: "Lancer un seul cas d'une table ?"
+    back: "go test -run 'TestPrice/unknown_coupon' : le nom du sous-test suit un /, et ses espaces deviennent des _."
+    concept: go-test-table
+  - id: fc3
+    front: "t.Parallel() : deux interdits ?"
+    back: "Un état partagé modifiable entre tests, et t.Setenv (panique)."
+    concept: go-test-parallel
+  - id: fc4
+    front: "Voir les lignes non couvertes ?"
+    back: "go test -coverprofile=c.out puis go tool cover -html=c.out (ou -func=c.out pour un résumé par fonction)."
+    concept: go-test-coverage
+  - id: fc5
+    front: "100 % de couverture, plus de bug ?"
+    back: "Non : couvert veut dire exécuté, pas vérifié. DoMath avec 2 * 2 garde son bug + au lieu de *."
+    concept: go-test-coverage-limits
+  - id: fc6
+    front: "Qu'est-ce qu'un mutant qui survit ?"
+    back: "Une copie du code avec un petit bug que tous les tests laissent passer : il montre un cas manquant, souvent une borne."
+    concept: go-test-mutation
+  - id: fc7
+    front: "Quels cas choisir pour une condition `x >= 10` ?"
+    back: "9 et 10 : juste avant la borne et sur la borne."
+    concept: go-test-mutation

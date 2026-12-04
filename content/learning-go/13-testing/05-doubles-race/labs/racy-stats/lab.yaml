@@ -1,0 +1,12 @@
+id: go-ch13-l05-lab-racy-stats
+title: "Débogage : des statistiques qui mentent sous la charge"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 90
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["stats.go"]
+concepts: [go-test-race, go-test-stub]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

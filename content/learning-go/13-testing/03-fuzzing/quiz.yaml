@@ -1,0 +1,102 @@
+id: go-ch13-l03-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Pourquoi compléter des tests unitaires qui couvrent déjà 100 % du code par du fuzzing ?"
+    choices:
+      - "Le fuzzing est plus rapide"
+      - "Les tests unitaires vérifient les cas auxquels tu as pensé ; le fuzzing génère des entrées que personne n'a imaginées, et la couverture ne dit rien de ces entrées"
+      - "go test exige une cible de fuzz par paquet"
+      - "Le fuzzing remplace la couverture"
+    answer: 1
+    explanation: "ParseData était couvert à 100 % et cachait trois bugs."
+    concept: go-fuzz-findings
+    difficulty: 1
+  - id: q2
+    type: multiple
+    prompt: "Quels types peut-on passer à f.Add ?"
+    choices:
+      - "[]byte"
+      - "string"
+      - "map[string]int"
+      - "float64"
+      - "une structure Job"
+    answer: [0, 1, 3]
+    explanation: "Entiers, flottants, bool, string et []byte. Pour une structure, fuzze ses champs ou des octets que tu décodes."
+    concept: go-fuzz-target
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Dans une cible, Decode(data) renvoie une erreur. Que faire ?"
+    choices:
+      - "t.Fatal : toute erreur est un bug"
+      - "t.Skip : une entrée refusée proprement n'est pas un bug, c'est le comportement attendu"
+      - "Ignorer l'erreur et continuer avec un résultat nil"
+      - "panic"
+    answer: 1
+    explanation: "Le bug serait une panique, ou une erreur sur une donnée que le code a lui-même produite (le second Decode de l'aller-retour)."
+    concept: go-fuzz-property
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Le fuzzer a écrit `testdata/fuzz/FuzzParseData/03f81b40…`. Que faire de ce fichier ?"
+    choices:
+      - "Le supprimer après la correction"
+      - "Le commiter : go test le rejoue à chaque exécution, et le bug corrigé ne peut plus revenir sans qu'un test échoue"
+      - "Le copier dans le cache de Go"
+      - "Le renommer en _test.go"
+    answer: 1
+    explanation: "Le corpus de testdata/fuzz fait partie des tests ordinaires de la cible."
+    concept: go-fuzz-corpus
+    difficulty: 1
+  - id: q5
+    type: code-output
+    prompt: "Un encodeur « nettoie » les noms avant de les écrire. Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"strings"
+      )
+
+      func encode(name string) string { return strings.TrimSpace(name) + "\n" }
+      func decode(line string) string { return strings.TrimSuffix(line, "\n") }
+
+      func main() {
+      	for _, name := range []string{"send-email", " resize", "a b"} {
+      		back := decode(encode(name))
+      		fmt.Printf("%q %v\n", name, back == name)
+      	}
+      }
+    answer: |
+      "send-email" true
+      " resize" false
+      "a b" true
+    explanation: "Une normalisation d'un seul côté casse l'aller-retour pour certaines entrées seulement. Une propriété d'aller-retour fuzzée trouve ces entrées."
+    concept: go-fuzz-property
+    difficulty: 2
+  - id: q6
+    type: single
+    prompt: "Le fichier reçu commence par la ligne `2000000000` et le code fait `make([]Job, 0, count)`. Quelle correction est la bonne ?"
+    choices:
+      - "Remplacer make par append"
+      - "Vérifier 0 <= count <= MaxJobs avant le make, et renvoyer une erreur sinon"
+      - "Recover la panique"
+      - "Augmenter la mémoire du conteneur"
+    answer: 1
+    explanation: "Une taille venue de l'extérieur doit être bornée avant de servir. Sinon, un fichier de quelques octets suffit à épuiser la mémoire du service."
+    concept: go-fuzz-findings
+    difficulty: 2
+  - id: q7
+    type: single
+    prompt: "Le fuzzer tourne 2 minutes sans rien trouver. Qu'en conclure ?"
+    choices:
+      - "Le code n'a plus de bug"
+      - "Rien de définitif : il n'a pas trouvé d'entrée qui viole tes propriétés pendant ce temps, et ne vérifie que ces propriétés"
+      - "La cible est mal écrite"
+      - "Il faut supprimer le corpus"
+    answer: 1
+    explanation: "Le livre le dit : ne rien trouver ne veut pas dire que le code est sans bug."
+    concept: go-fuzz-corpus
+    difficulty: 1

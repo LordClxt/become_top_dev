@@ -1,0 +1,12 @@
+id: go-ch13-l04-lab-alloc-budget
+title: "Un budget d'une allocation"
+kind: code
+language: go
+difficulty: 3
+xp: 90
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["summary.go", "summary_bench_test.go"]
+concepts: [go-bench-basics, go-bench-allocs, go-bench-optimize, go-bench-loop]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

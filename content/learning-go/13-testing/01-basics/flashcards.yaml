@@ -1,0 +1,37 @@
+cards:
+  - id: fc1
+    front: "Les trois règles d'un test Go ?"
+    back: "Un fichier _test.go dans le répertoire du code ; une fonction func TestXxx(t *testing.T) sans valeur de retour ; un échec signalé par une méthode de t."
+    concept: go-test-basics
+  - id: fc2
+    front: "Error ou Fatal ?"
+    back: "Error/Errorf : échec noté, la fonction continue (points indépendants). Fatal/Fatalf : échec, et cette fonction de test s'arrête (la suite n'a plus de sens)."
+    concept: go-test-error-fatal
+  - id: fc3
+    front: "À quoi sert TestMain(m *testing.M) ?"
+    back: "Préparer et nettoyer une seule fois pour tout le paquet, autour de m.Run(). Une seule par paquet."
+    concept: go-test-helpers-cleanup
+  - id: fc4
+    front: "t.Cleanup, t.TempDir, t.Helper ?"
+    back: "Cleanup enregistre un nettoyage (ordre inverse, à la fin du test) ; TempDir crée un répertoire supprimé à la fin ; Helper fait pointer les échecs vers la ligne de l'appelant."
+    concept: go-test-helpers-cleanup
+  - id: fc5
+    front: "t.Setenv et t.Parallel ?"
+    back: "Incompatibles : Setenv change l'environnement de tout le processus. Le test panique."
+    concept: go-test-setenv-testdata
+  - id: fc6
+    front: "Où ranger les fichiers d'exemple d'un test ?"
+    back: "Dans le sous-répertoire testdata du paquet, lus avec un chemin relatif."
+    concept: go-test-setenv-testdata
+  - id: fc7
+    front: "Forcer go test à relancer des tests en cache ?"
+    back: "go test -count=1 ./..."
+    concept: go-test-basics
+  - id: fc8
+    front: "Tester uniquement l'API publique du paquet foo ?"
+    back: "Écrire le fichier de test en package foo_test, qui importe foo comme un client."
+    concept: go-test-blackbox
+  - id: fc9
+    front: "reflect.DeepEqual(nil []int, []int{}) ?"
+    back: "false. slices.Equal les considère égales."
+    concept: go-test-compare

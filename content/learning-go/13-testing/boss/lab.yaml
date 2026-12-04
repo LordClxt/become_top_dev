@@ -1,0 +1,13 @@
+id: go-ch13-boss
+title: "Boss : un moteur de tests de propriétés, avec réduction"
+kind: code
+language: go
+difficulty: 5
+xp: 300
+timeout_s: 120
+time_limit_min: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["quick.go"]
+concepts: [go-fuzz-property, go-fuzz-target, go-test-table, go-test-helpers-cleanup]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

@@ -1,0 +1,21 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.6
+    source: tests
+  - id: tests
+    label: "Qualité des tests"
+    weight: 0.25
+    source: ai
+    levels:
+      4: "Tests de table avec t.Run et des noms parlants ; erreurs vérifiées avec errors.Is ; handler testé avec httptest (statut et corps) ; un test concurrent qui révèle la course avec -race ; cible de fuzz qui vérifie une propriété (pas de panique, ErrSyntax, aller-retour)"
+      2: "Couverture atteinte, mais des cas recopiés au lieu d'une table, des erreurs comparées par leur texte, ou une cible de fuzz qui n'appelle que Parse sans rien vérifier"
+      0: "Tests qui n'affirment rien, ou qui passent sur du code faux"
+  - id: fixes
+    label: "Qualité des corrections"
+    weight: 0.15
+    source: ai
+    levels:
+      4: "Le verrou protège toutes les lectures et écritures de stats ; Parse vérifie le nombre de lignes avant de les lire ; Calc renvoie ErrDivByZero ; aucune correction par time.Sleep ou recover"
+      2: "Les tests passent, mais un recover qui masque une panique, ou un verrou pris plus largement que nécessaire"
+      0: "Courses ou paniques toujours présentes"

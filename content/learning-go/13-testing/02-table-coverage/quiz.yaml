@@ -1,0 +1,112 @@
+id: go-ch13-l02-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quel est l'intérêt principal d'un test de table ?"
+    choices:
+      - "Il tourne plus vite qu'un test classique"
+      - "Il sépare les cas (des données) de la vérification (une boucle) : ajouter un cas, c'est ajouter une ligne, sans recopier la logique"
+      - "Il remplace la couverture"
+      - "Il évite d'écrire des messages d'échec"
+    answer: 1
+    explanation: "Moins de copier-coller, donc moins de valeurs attendues oubliées. Et chaque cas a un nom grâce à t.Run."
+    concept: go-test-table
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Dans une table, le cas « bad_division » appelle t.Fatal. Que deviennent les cas suivants ?"
+    choices:
+      - "Ils ne tournent pas"
+      - "Ils tournent : Fatal n'arrête que le sous-test en cours"
+      - "Ils tournent, mais sont marqués en échec"
+      - "Le paquet entier s'arrête"
+    answer: 1
+    explanation: "Chaque t.Run a son propre *testing.T ; Fatal termine la fonction de ce sous-test, et la boucle du parent continue."
+    concept: go-test-table
+    difficulty: 2
+  - id: q3
+    type: multiple
+    prompt: "Lesquels de ces tests ne doivent pas appeler t.Parallel() ?"
+    choices:
+      - "Un test qui appelle t.Setenv"
+      - "Deux tests qui écrivent dans la même variable de paquet"
+      - "Un test de table dont chaque cas appelle une fonction pure"
+      - "Un test qui crée ses fichiers dans t.TempDir()"
+    answer: [0, 1]
+    explanation: "Setenv change l'environnement de tout le processus, et panique avec Parallel. Une variable partagée rend les résultats aléatoires. Une fonction pure et des répertoires temporaires distincts ne posent pas de problème."
+    concept: go-test-parallel
+    difficulty: 2
+  - id: q4
+    type: code-output
+    prompt: "Ce programme reproduit, sans goroutine, ce que voient des sous-tests parallèles avec l'ancienne sémantique des boucles (une seule variable pour tous les tours). Qu'affiche-t-il ?"
+    code: |
+      package main
+
+      import "fmt"
+
+      func main() {
+      	data := []string{"a", "b", "c"}
+      	var paused []func()
+      	var d string // une seule variable, comme avant Go 1.22
+      	for i := range data {
+      		d = data[i]
+      		paused = append(paused, func() { fmt.Print(d, " ") })
+      	}
+      	for _, f := range paused { // les sous-tests reprennent après la boucle
+      		f()
+      	}
+      	fmt.Println()
+      }
+    answer: |
+      c c c
+    explanation: "Les fonctions capturent la variable, pas sa valeur. Quand elles s'exécutent, la boucle est finie et d vaut \"c\". C'est le bug que Go 1.22 a supprimé en créant une variable par tour."
+    concept: go-test-parallel
+    difficulty: 3
+  - id: q5
+    type: single
+    prompt: "Que montre `go tool cover -html=c.out` ?"
+    choices:
+      - "La liste des tests qui ont échoué"
+      - "Le code source, avec en couleur les instructions exécutées et celles qui ne l'ont jamais été"
+      - "Les mutants qui survivent"
+      - "Le temps passé dans chaque fonction"
+    answer: 1
+    explanation: "Il lit le profil écrit par -coverprofile. Le livre note que vert et rouge posent problème aux daltoniens ; go tool cover -func donne le même résultat en texte, par fonction."
+    concept: go-test-coverage
+    difficulty: 1
+  - id: q6
+    type: single
+    prompt: "Tes tests atteignent 100 % de couverture. Qu'en conclure ?"
+    choices:
+      - "Le code n'a plus de bug"
+      - "Chaque instruction a tourné au moins une fois ; tu ne sais pas si les résultats ont été vérifiés avec des valeurs qui distinguent le bon code d'un code faux"
+      - "Les tests sont trop nombreux"
+      - "Le test de mutation est inutile"
+    answer: 1
+    explanation: "Le livre l'écrit : nécessaire mais pas suffisant. DoMath avec 2 * 2 atteint 100 % et garde son bug."
+    concept: go-test-coverage-limits
+    difficulty: 1
+  - id: q7
+    type: single
+    prompt: "Le code contient `if qty >= 10`. Quel couple de cas élimine à coup sûr les mutants `qty > 10` et `qty >= 9` ?"
+    choices:
+      - "qty = 1 et qty = 50"
+      - "qty = 9 et qty = 10"
+      - "qty = 100 seulement"
+      - "qty = 0 et qty = -1"
+    answer: 1
+    explanation: "`qty > 10` se trompe seulement pour 10, et `qty >= 9` seulement pour 9 : un cas juste avant la borne, un cas dessus."
+    concept: go-test-mutation
+    difficulty: 2
+  - id: q8
+    type: single
+    prompt: "Un mutant survit. Que faire ?"
+    choices:
+      - "Le supprimer de la liste"
+      - "Ajouter un cas dont le résultat attendu diffère entre le code et le mutant ; ou, si aucun cas ne peut les distinguer, constater que le mutant est équivalent au code"
+      - "Augmenter la couverture"
+      - "Ajouter t.Parallel()"
+    answer: 1
+    explanation: "Un mutant équivalent (par exemple `i < n` changé en `i != n` dans une boucle qui va de 0 à n) se comporte exactement comme le code : aucun test ne peut le tuer, et ce n'est pas un défaut des tests."
+    concept: go-test-mutation
+    difficulty: 3

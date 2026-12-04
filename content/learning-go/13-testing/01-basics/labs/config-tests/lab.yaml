@@ -1,0 +1,12 @@
+id: go-ch13-l01-lab-config-tests
+title: "Protéger la configuration de Relay"
+kind: code
+language: go
+difficulty: 2
+xp: 70
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["config_test.go"]
+concepts: [go-test-basics, go-test-blackbox, go-test-helpers-cleanup, go-test-setenv-testdata]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

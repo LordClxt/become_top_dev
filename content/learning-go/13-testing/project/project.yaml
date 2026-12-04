@@ -1,0 +1,14 @@
+id: go-ch13-project
+title: "Relay : une suite de tests qui tient la route"
+pitch: "Relay tourne en production, et personne n'ose plus y toucher : la suite de tests passe, mais elle passerait aussi sur du code faux. Tu écris les tests de la validation des jobs, de l'API HTTP et de la file en mémoire, et tu prouves qu'ils servent : chaque étape est notée par des mutants qu'ils doivent tous éliminer, y compris des courses que seul -race peut voir."
+running_project: go-relay
+kind: code
+language: go
+difficulty: 4
+xp: 260
+timeout_s: 240
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["job_test.go", "api_test.go", "memqueue_test.go"]
+concepts: [go-test-table, go-test-mutation, go-test-stub-funcfields, go-test-httptest, go-test-race, go-test-parallel]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

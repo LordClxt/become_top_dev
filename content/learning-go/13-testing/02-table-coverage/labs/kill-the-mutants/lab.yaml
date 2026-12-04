@@ -1,0 +1,12 @@
+id: go-ch13-l02-lab-kill-the-mutants
+title: "Éliminer les mutants de la fonction de prix"
+kind: code
+language: go
+difficulty: 3
+xp: 90
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["pricing_test.go"]
+concepts: [go-test-table, go-test-coverage-limits, go-test-mutation, go-test-parallel]
+verified: { at: 2026-12-04, solution: pass, starter: fail }
