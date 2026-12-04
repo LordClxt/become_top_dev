@@ -1,0 +1,89 @@
+id: go-ch12-l03-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"context"
+      	"fmt"
+      )
+
+      func main() {
+      	ctx, cancel := context.WithCancel(context.Background())
+      	results := make(chan int)
+      	go func() {
+      		for i := 1; ; i++ {
+      			select {
+      			case results <- i:
+      			case <-ctx.Done():
+      				close(results)
+      				return
+      			}
+      		}
+      	}()
+      	sum := 0
+      	for r := range results {
+      		sum += r
+      		if r == 3 {
+      			cancel()
+      			break
+      		}
+      	}
+      	fmt.Println(sum, ctx.Err())
+      }
+    answer: |
+      6 context canceled
+    explanation: "Le consommateur lit 1, 2, 3, annule et s'en va. Le producteur, bloqué sur l'envoi de 4, voit ctx.Done() dans le même select et s'arrête au lieu de fuir."
+    concept: go-context-done
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "Combien de fois peut-on appeler une fonction cancel ?"
+    choices:
+      - "Une seule : le second appel panique"
+      - "Autant qu'on veut : les appels après le premier ne font rien"
+      - "Une fois par goroutine"
+      - "Une fois, sinon le contexte est recréé"
+    answer: 1
+    explanation: "C'est ce qui permet à plusieurs goroutines d'appeler cancel en cas d'erreur, et à un defer cancel() de rester sans danger."
+    concept: go-context-withcancel
+    difficulty: 1
+  - id: q3
+    type: single
+    prompt: "Un appel `client.Do(req)` est annulé. Quelle condition détecte correctement l'annulation ?"
+    choices:
+      - "`err == context.Canceled`"
+      - "`errors.Is(err, context.Canceled)`"
+      - "`err.Error() == \"context canceled\"`"
+      - "`ctx.Done() == nil`"
+    answer: 1
+    explanation: "Do enveloppe l'erreur dans un *url.Error (Get \"…\": context canceled). Seul errors.Is parcourt l'enveloppe."
+    concept: go-context-done
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Avec errgroup (ou le Group du lab), que renvoie Wait si une tâche échoue avec `boom` et que les autres renvoient ensuite `context canceled` ?"
+    choices:
+      - "context canceled, la dernière erreur"
+      - "boom, la première erreur"
+      - "Une erreur qui joint toutes les erreurs"
+      - "nil"
+    answer: 1
+    explanation: "Les annulations ne sont que des conséquences de la première erreur : c'est elle qu'il faut rapporter. context.Cause(ctx) la renvoie aussi."
+    concept: go-context-cause
+    difficulty: 2
+  - id: q5
+    type: multiple
+    prompt: "Lesquelles de ces affirmations sur l'annulation sont vraies ?"
+    choices:
+      - "Annuler un contexte arrête de force les goroutines qui l'utilisent"
+      - "Le code doit surveiller ctx.Done() pour s'arrêter"
+      - "Le client HTTP et les pilotes de base de données surveillent déjà le contexte qu'on leur passe"
+      - "Annuler un enfant annule aussi son parent"
+    answer: [1, 2]
+    explanation: "Go ne peut pas arrêter une fonction de l'extérieur : l'annulation est coopérative. Elle descend vers les enfants, jamais vers le parent."
+    concept: go-context-withcancel
+    difficulty: 2

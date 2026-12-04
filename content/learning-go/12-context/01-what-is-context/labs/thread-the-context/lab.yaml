@@ -1,0 +1,12 @@
+id: go-ch12-l01-lab-thread-the-context
+title: "Faire suivre le contexte, de la requête au service distant"
+kind: code
+language: go
+difficulty: 2
+xp: 60
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["retry.go"]
+concepts: [go-context-parameter, go-context-http, go-context-tree]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

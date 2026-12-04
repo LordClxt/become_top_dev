@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Les quatre méthodes de context.Context ?"
+    back: "Deadline() (time.Time, bool), Done() <-chan struct{}, Err() error, Value(key any) any."
+    concept: go-context-interface
+  - id: fc2
+    front: "Où placer le contexte dans une signature ?"
+    back: "En premier paramètre, nommé ctx : func Find(ctx context.Context, id string) (Job, error)."
+    concept: go-context-parameter
+  - id: fc3
+    front: "Background ou TODO ?"
+    back: "Background au point d'entrée (main, test). TODO marque un endroit à corriger ; jamais en production."
+    concept: go-context-background
+  - id: fc4
+    front: "Dans quel sens circule l'annulation ?"
+    back: "Du parent vers tous ses descendants. Jamais d'un enfant vers son parent."
+    concept: go-context-tree
+  - id: fc5
+    front: "Ajouter une valeur au contexte d'une requête dans un middleware ?"
+    back: "ctx := ...(r.Context()) ; r = r.WithContext(ctx) ; next.ServeHTTP(w, r). WithContext renvoie une copie."
+    concept: go-context-http
+  - id: fc6
+    front: "Pourquoi ne pas ranger un contexte dans une struct ?"
+    back: "Il appartient à un appel : rangé dans un champ, il reste celui de la requête qui a créé l'objet, terminée depuis."
+    concept: go-context-parameter

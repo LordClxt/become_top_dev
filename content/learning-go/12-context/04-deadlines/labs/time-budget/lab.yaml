@@ -1,0 +1,12 @@
+id: go-ch12-l04-lab-time-budget
+title: "Partager un budget de temps entre plusieurs appels"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["budget.go"]
+concepts: [go-context-withtimeout, go-context-deadline-bounded, go-context-timeout-cause, go-context-own-code]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

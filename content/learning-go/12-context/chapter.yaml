@@ -1,0 +1,20 @@
+id: go-ch12
+title: "Le context"
+subtitle: "Faire suivre une échéance, une annulation et quelques métadonnées tout au long d'une requête, sans magie ni variable cachée"
+source: { chapter: 14, pages: "373-393" }
+objectives:
+  - "Passer le contexte en premier paramètre de la requête HTTP jusqu'aux appels sortants, sans jamais couper la chaîne"
+  - "Ranger des métadonnées de requête avec des clés privées, et distinguer métadonnées et paramètres métier"
+  - "Annuler un travail devenu inutile, surveiller ctx.Done() sans fuite de goroutine, et expliquer pourquoi avec Cause"
+  - "Fixer et découper des échéances, et arrêter proprement un serveur et ses workers"
+mastery_threshold: 0.8
+prerequisites: [go-ch11]
+lessons:
+  - "01-what-is-context"
+  - "02-values"
+  - "03-cancellation"
+  - "04-deadlines"
+xp: { assignment: 150, project: 260, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

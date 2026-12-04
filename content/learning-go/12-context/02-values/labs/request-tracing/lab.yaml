@@ -1,0 +1,12 @@
+id: go-ch12-l02-lab-request-tracing
+title: "Suivre une requête de bout en bout"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["trace.go"]
+concepts: [go-context-value, go-context-keys, go-context-value-usage, go-context-withoutcancel]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

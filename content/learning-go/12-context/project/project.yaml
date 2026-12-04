@@ -1,0 +1,14 @@
+id: go-ch12-project
+title: "Relay : des workers qui savent s'arrêter"
+pitch: "À chaque déploiement, Relay perd des jobs : le serveur coupe les requêtes en plein vol, les workers restent bloqués sur un job qui ne répond plus, et personne ne sait quelle requête HTTP a créé le job qui échoue. Tu donnes à chaque job un délai, à l'arrêt du serveur un délai de grâce, et à chaque ligne de journal l'identifiant de la requête d'origine."
+running_project: go-relay
+kind: code
+language: go
+difficulty: 4
+xp: 260
+timeout_s: 90
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["pool.go", "server.go", "api.go"]
+concepts: [go-context-withtimeout, go-context-timeout-cause, go-context-done, go-context-withoutcancel, go-context-value, go-context-http]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

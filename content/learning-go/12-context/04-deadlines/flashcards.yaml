@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "Limiter une requête à 2 secondes ?"
+    back: "ctx, cancel := context.WithTimeout(ctx, 2*time.Second) ; defer cancel()."
+    concept: go-context-withtimeout
+  - id: fc2
+    front: "Un enfant peut-il avoir plus de temps que son parent ?"
+    back: "Non : son échéance effective est la plus proche de toute la chaîne. Un WithTimeout(3s) sous un parent de 2s expire à 2s."
+    concept: go-context-deadline-bounded
+  - id: fc3
+    front: "Les deux valeurs possibles de ctx.Err() après l'arrêt ?"
+    back: "context.Canceled (cancel explicite) ou context.DeadlineExceeded (échéance)."
+    concept: go-context-err-sentinels
+  - id: fc4
+    front: "Donner une raison à une échéance ?"
+    back: "context.WithTimeoutCause(ctx, d, err) ou WithDeadlineCause ; context.Cause(ctx) renvoie err, Err reste DeadlineExceeded."
+    concept: go-context-timeout-cause
+  - id: fc5
+    front: "Un calcul long sans appel réseau, comment l'arrêter à l'échéance ?"
+    back: "Vérifier context.Cause(ctx) tous les N tours, et renvoyer un résultat partiel avec l'erreur."
+    concept: go-context-own-code

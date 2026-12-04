@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Un délai par job, un arrêt sans fuite"
+    goal: "Chaque job tourne avec son propre délai (WithTimeoutCause et ErrJobTimeout) ; Run s'arrête à la fermeture de la file ou à l'annulation de ctx, sans goroutine bloquée sur un envoi ou une lecture, et renvoie la cause."
+    tests: "go test ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Un arrêt propre du serveur"
+    goal: "Serve laisse finir les requêtes en cours pendant un délai de grâce, refuse les nouvelles, puis annule celles qui restent avec la cause ErrShutdown ; les requêtes partent d'un contexte qui garde les valeurs du programme mais pas son annulation."
+    tests: "go test ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "De la requête HTTP au journal du worker"
+    goal: "Enqueue garde l'identifiant de requête dans le job et n'attend une place dans la file que tant que la requête est active ; le worker remet cet identifiant dans le contexte du job, pour le handler et pour chaque ligne de journal."
+    tests: "go test ./... -run TestM3"
+    review: true

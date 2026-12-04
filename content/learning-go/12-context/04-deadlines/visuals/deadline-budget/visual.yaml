@@ -1,0 +1,6 @@
+id: go-ch12-deadline-budget
+concept: go-context-deadline-bounded
+format: interactive
+justification: "Les échéances imbriquées se lisent mal dans le code : un WithTimeout(3s) peut expirer après 2 s, et une réserve de temps se calcule à partir de l'échéance du parent. Régler le délai de la requête, la durée demandée par un appel et la réserve, puis voir les barres de temps et la valeur d'Err et de Cause à chaque instant, rend ces règles visibles."
+entry: DeadlineBudget.tsx
+status: built

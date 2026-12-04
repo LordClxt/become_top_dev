@@ -1,0 +1,6 @@
+id: go-ch12-context-tree
+concept: go-context-tree
+format: interactive
+justification: "Un contexte est un arbre de valeurs immuables, mais le code n'en montre qu'un maillon à la fois. Annuler un nœud, avancer l'horloge et interroger Value, Deadline et Err depuis n'importe quel nœud fait voir les trois règles : l'annulation descend et ne remonte jamais, un enfant ne vit pas plus longtemps que son parent, et Value remonte la chaîne jusqu'à trouver la clé."
+entry: ContextTree.tsx
+status: built

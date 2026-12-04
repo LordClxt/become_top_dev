@@ -843,8 +843,11 @@
         "title": "La bibliothèque standard"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch12",
+        "lesson_count": 4,
         "slug": "12-context",
+        "subtitle": "Faire suivre une échéance, une annulation et quelques métadonnées tout au long d'une requête, sans magie ni variable cachée",
         "title": "Le context"
        },
        {
@@ -2261,8 +2264,25 @@
         "title": "La bibliothèque standard"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch12",
+        "lesson_count": 4,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "go-ch12",
+         "labs_passed": 0,
+         "labs_total": 5,
+         "lessons_done": 0,
+         "lessons_total": 4,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 20,
+         "score": 0,
+         "unlocked": false
+        },
         "slug": "12-context",
+        "subtitle": "Faire suivre une échéance, une annulation et quelques métadonnées tout au long d'une requête, sans magie ni variable cachée",
         "title": "Le context"
        },
        {
@@ -2770,6 +2790,20 @@
      "mastered": false,
      "quiz_correct": 0,
      "quiz_total": 25,
+     "score": 0,
+     "unlocked": false
+    },
+    "go-ch12": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "go-ch12",
+     "labs_passed": 0,
+     "labs_total": 5,
+     "lessons_done": 0,
+     "lessons_total": 4,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 20,
      "score": 0,
      "unlocked": false
     },
@@ -8403,6 +8437,146 @@
    "title": "La bibliothèque standard"
   },
   "name": "chapter:go-ch11",
+  "status": 200
+ },
+ {
+  "body": {
+   "assignment": {
+    "difficulty": 3,
+    "id": "go-ch12-assignment",
+    "passed": false,
+    "role": "assignment",
+    "title": "Les exercices du livre : délai, somme aléatoire et niveau de journal",
+    "xp": 150
+   },
+   "boss": {
+    "difficulty": 5,
+    "id": "go-ch12-boss",
+    "passed": false,
+    "role": "boss",
+    "title": "Boss : réécrire le package context",
+    "xp": 300
+   },
+   "course": {
+    "id": "go",
+    "title": "Go idiomatique"
+   },
+   "id": "go-ch12",
+   "lessons": [
+    {
+     "completed": false,
+     "duration_min": 40,
+     "id": "go-ch12-l01",
+     "labs": [
+      {
+       "difficulty": 2,
+       "id": "go-ch12-l01-lab-thread-the-context",
+       "passed": false,
+       "role": "lab",
+       "title": "Faire suivre le contexte, de la requête au service distant",
+       "xp": 60
+      }
+     ],
+     "title": "Le contexte : un paramètre qui dit quand s'arrêter",
+     "xp": 50
+    },
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "go-ch12-l02",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch12-l02-lab-request-tracing",
+       "passed": false,
+       "role": "lab",
+       "title": "Suivre une requête de bout en bout",
+       "xp": 80
+      }
+     ],
+     "title": "Les valeurs du contexte : des métadonnées, pas des paramètres cachés",
+     "xp": 60
+    },
+    {
+     "completed": false,
+     "duration_min": 50,
+     "id": "go-ch12-l03",
+     "labs": [
+      {
+       "difficulty": 4,
+       "id": "go-ch12-l03-lab-first-error",
+       "passed": false,
+       "role": "lab",
+       "title": "La première erreur arrête tout le monde",
+       "xp": 90
+      },
+      {
+       "difficulty": 3,
+       "id": "go-ch12-l03-lab-leaky-poller",
+       "passed": false,
+       "role": "lab",
+       "title": "Débogage : le poller qui ne s'arrête jamais (ou trop tôt)",
+       "xp": 80
+      }
+     ],
+     "title": "Annuler : arrêter le travail devenu inutile",
+     "xp": 60
+    },
+    {
+     "completed": false,
+     "duration_min": 45,
+     "id": "go-ch12-l04",
+     "labs": [
+      {
+       "difficulty": 3,
+       "id": "go-ch12-l04-lab-time-budget",
+       "passed": false,
+       "role": "lab",
+       "title": "Partager un budget de temps entre plusieurs appels",
+       "xp": 80
+      }
+     ],
+     "title": "Les échéances : limiter le temps d'une requête",
+     "xp": 60
+    }
+   ],
+   "mastery": {
+    "boss_passed": false,
+    "boss_total": 1,
+    "chapter_id": "go-ch12",
+    "labs_passed": 0,
+    "labs_total": 5,
+    "lessons_done": 0,
+    "lessons_total": 4,
+    "mastered": false,
+    "quiz_correct": 0,
+    "quiz_total": 20,
+    "score": 0,
+    "unlocked": false
+   },
+   "mastery_threshold": 0.8,
+   "objectives": [
+    "Passer le contexte en premier paramètre de la requête HTTP jusqu'aux appels sortants, sans jamais couper la chaîne",
+    "Ranger des métadonnées de requête avec des clés privées, et distinguer métadonnées et paramètres métier",
+    "Annuler un travail devenu inutile, surveiller ctx.Done() sans fuite de goroutine, et expliquer pourquoi avec Cause",
+    "Fixer et découper des échéances, et arrêter proprement un serveur et ses workers"
+   ],
+   "project": {
+    "difficulty": 4,
+    "id": "go-ch12-project",
+    "passed": false,
+    "role": "project",
+    "title": "Relay : des workers qui savent s'arrêter",
+    "xp": 260
+   },
+   "source": {
+    "chapter": 14,
+    "pages": "373-393"
+   },
+   "subtitle": "Faire suivre une échéance, une annulation et quelques métadonnées tout au long d'une requête, sans magie ni variable cachée",
+   "title": "Le context"
+  },
+  "name": "chapter:go-ch12",
   "status": 200
  },
  {
@@ -35721,6 +35895,750 @@
    "xp": 60
   },
   "name": "lesson:go-ch11-l05",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nUn client de Relay demande la relance d'un job, puis ferme son navigateur au bout d'une seconde. Côté serveur, rien ne s'arrête : la requête à la base continue, l'appel au service distant attend sa réponse pendant trente secondes. Multiplie par mille clients impatients, et le serveur passe son temps à travailler pour personne.\n\nPour s'arrêter, le code doit savoir **quand** son travail n'est plus utile. Et un serveur a souvent besoin de faire suivre quelques informations le long d'une requête, comme un identifiant de suivi. Go règle ces deux besoins avec un seul outil : le **contexte**.\n\n## Pas de magie : un paramètre\n\nBeaucoup de langages rangent ces informations dans des variables **thread-local**, attachées au thread qui exécute la requête. Go ne peut pas : une goroutine n'a pas d'identité qu'on pourrait utiliser comme clé. Et le livre ajoute que ces variables « ressemblent à de la magie » : une valeur entre à un endroit et ressort ailleurs.\n\nLe contexte est donc une simple valeur, que l'on passe en paramètre. Par convention, c'est **le premier paramètre**, et il s'appelle `ctx` :\n\n```go\nfunc logic(ctx context.Context, info string) (string, error) {\n\t// …\n}\n```\n\nC'est le pendant de l'autre convention de Go : l'erreur est la dernière valeur de retour.\n\n## L'interface\n\n`context.Context` est une interface de quatre méthodes :\n\n```go\ntype Context interface {\n\tDeadline() (deadline time.Time, ok bool) // l'échéance, s'il y en a une\n\tDone() <-chan struct{}                    // fermé quand le travail doit s'arrêter\n\tErr() error                               // nil tant que Done n'est pas fermé, puis la raison\n\tValue(key any) any                        // une donnée liée à la requête\n}\n```\n\nRetiens surtout `Done` : c'est un canal qui **se ferme** au moment où il faut s'arrêter. Une lecture sur un canal fermé répond tout de suite, ce qui permet de l'attendre dans un `select`, comme au module sur la concurrence. Les leçons suivantes détaillent chaque méthode.\n\n## D'où vient le premier contexte ?\n\nAu point d'entrée du programme (`main`, une commande, un test), il n'existe encore aucun contexte. `context.Background()` en crée un vide : jamais annulé, sans échéance, sans valeur.\n\n`context.TODO()` crée le même contexte vide, mais il dit autre chose : « je ne sais pas encore d'où le contexte doit venir ». C'est un marqueur temporaire. Le livre est net : pas de `context.TODO` en production.\n\n::checkpoint{id=\"c2\"}\n\n## Un arbre de contextes\n\nUn contexte est **immuable**. Pour ajouter une échéance, une possibilité d'annulation ou une valeur, une fonction du package `context` **enveloppe** le contexte existant et renvoie un nouveau contexte, son enfant :\n\n```go\nctx, cancel := context.WithTimeout(parent, 2*time.Second)\ndefer cancel()\n```\n\nComme chaque fonction enveloppe à son tour le contexte qu'elle a reçu, les contextes d'un programme forment un **arbre**, avec `Background` à la racine. Trois règles en découlent :\n\n1. quand un contexte est annulé, **tous ses descendants** le sont aussi ;\n2. l'annulation **ne remonte jamais** vers le parent ;\n3. `Value` cherche la clé dans le contexte, puis dans son parent, et ainsi de suite jusqu'à la racine.\n\nLe visuel montre l'arbre d'une requête. Annule un nœud, avance l'horloge, et interroge les méthodes depuis différents nœuds :\n\n::visual{id=\"go-ch12-context-tree\"}\n\nLe contexte ne sert qu'à faire **descendre** des informations vers le code appelé. Il ne remonte jamais de résultat : pour ça, il y a les valeurs de retour.\n\n## Le contexte dans un serveur HTTP\n\nLe contexte est arrivé dans Go bien après `net/http`. La promesse de compatibilité interdisait de changer l'interface `http.Handler`. L'équipe Go a donc ajouté deux méthodes à `*http.Request` :\n\n- `r.Context()` renvoie le contexte de la requête ;\n- `r.WithContext(ctx)` renvoie **une copie** de la requête qui porte un autre contexte.\n\nLe serveur annule `r.Context()` quand le client ferme la connexion, et quand le handler a terminé. Dans un handler, c'est donc le point de départ de tout le travail :\n\n```go\nfunc (s Service) retry(w http.ResponseWriter, r *http.Request) {\n\terr := s.Retry(r.Context(), r.PathValue(\"id\"))\n\t// …\n}\n```\n\n::checkpoint{id=\"c1\"}\n\nUn middleware qui veut enrichir le contexte suit ce modèle :\n\n```go\nfunc Middleware(next http.Handler) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tctx := r.Context()\n\t\t// envelopper ctx…\n\t\tr = r.WithContext(ctx)\n\t\tnext.ServeHTTP(w, r)\n\t})\n}\n```\n\n::checkpoint{id=\"c5\"}\n\nCôté client, tu connais déjà `http.NewRequestWithContext` : il attache le contexte à la requête sortante, et `client.Do` s'arrête quand ce contexte est annulé. En faisant suivre le contexte de la requête entrante jusqu'à la requête sortante, l'abandon d'un client arrête toute la chaîne.\n\n::checkpoint{id=\"c3\"}\n\n## Où ne pas mettre le contexte\n\nLe contexte appartient à **un appel**, pas à un objet. Un `Store` qui garderait un contexte dans un champ utiliserait celui de la requête qui l'a créé, terminée depuis longtemps. La documentation du package le dit : ne range pas un contexte dans une struct, passe-le à chaque fonction qui en a besoin.\n\n::checkpoint{id=\"c4\"}\n\n> **Sous le capot :** vérifié avec Go 1.27. `fmt.Println(context.Background())` affiche `context.Background`, et un contexte enveloppé décrit toute sa chaîne, par exemple `context.Background.WithValue(main.key, ana).WithCancel`. C'est pratique pour comprendre d'où vient un contexte en débogage. Autre détail : `go vet` refuse un `cancel` ignoré (`ctx, _ := context.WithCancel(…)`) avec le message « the cancel function returned by context.WithCancel should be called, not discarded, to avoid a context leak ». Mais `go test` ne lance pas cette vérification : lance `go vet` toi-même.\n\n> **Si tu viens de Java/Groovy :** le contexte remplace ce que Java range dans des `ThreadLocal` : le `MDC` de SLF4J, le `SecurityContextHolder` de Spring Security, la transaction courante. En Go, rien n'est caché : une fonction qui a besoin du contexte le déclare dans sa signature. L'annulation correspond à `Thread.interrupt()` ou à `Future.cancel(true)`, mais coopérative et explicite : le code appelé surveille `ctx.Done()`.\n\n> **Dans Laravel Go :** chaque requête et chaque commande s'exécutent dans leur propre contexte : « In a handler, the request r is that context ». La documentation reprend la convention du premier paramètre : « give the function a ctx context.Context as its first parameter », et conseille de préférer un `context.Context` à la requête elle-même, car « A function that takes a *web.Request can only run during a request, while a function that takes a context also runs from a job, a command, or a test » ([The Context](https://laravel.com/go/docs/context)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Créer un `context.Background()` au milieu du code** : la chaîne d'annulation est coupée.\n- **Ranger le contexte dans une struct** au lieu de le passer à chaque appel.\n- **Oublier de réaffecter** `r = r.WithContext(ctx)`.\n- **Laisser des `context.TODO()`** en production.\n- **Lancer une goroutine avec `r.Context()`** pour un travail qui doit survivre à la réponse.\n\n## À retenir\n\n- Le contexte est le premier paramètre, `ctx`, passé tel quel jusqu'au bout de la chaîne.\n- `Background` au point d'entrée seulement ; `TODO` jamais en production.\n- Les `With…` enveloppent : un arbre où l'annulation descend et ne remonte jamais.\n- Dans un handler, tout part de `r.Context()` ; vers l'extérieur, `http.NewRequestWithContext`.\n\n## Pour aller plus loin\n\n- [La documentation du package context](https://pkg.go.dev/context)\n- [Le blog Go : Go Concurrency Patterns: Context](https://go.dev/blog/context)\n- [Le blog Go : Contexts and structs](https://go.dev/blog/context-and-structs)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 14, pages 373 à 376.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch12",
+    "title": "Le context"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [
+      "De context.Background(), créé au début du handler",
+      "De r.Context() : il est annulé quand le client abandonne la requête, et il transporte ce que les middlewares y ont ajouté",
+      "D'une variable globale initialisée dans main",
+      "De context.TODO(), en attendant mieux"
+     ],
+     "code": null,
+     "id": "c1",
+     "prompt": "Dans un handler HTTP, d'où doit venir le contexte que tu passes à ta logique métier ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tctx := context.Background()\n\tctx2, cancel := context.WithTimeout(ctx, time.Second)\n\tdefer cancel()\n\n\tfmt.Println(ctx)\n\tfmt.Println(ctx.Done() == nil, ctx2.Done() == nil)\n\t_, ok := ctx.Deadline()\n\tfmt.Println(ok, ctx2.Err())\n}\n",
+     "id": "c2",
+     "prompt": "Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Le serveur distant refuse les requêtes",
+      "Le contexte de la requête est annulé dès que le handler a fini : la goroutine hérite d'un contexte déjà terminé ou sur le point de l'être",
+      "Une goroutine ne peut pas recevoir de contexte",
+      "r.Context() vaut nil après WriteHeader"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Un handler lance `go sendWebhook(r.Context(), job)` puis répond 202 tout de suite. Le webhook échoue toujours avec `context canceled`. Pourquoi ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "`func (s *Store) Find(ctx context.Context, id string) (Job, error)`",
+      "`func (s *Store) Find(id string, ctx context.Context) (Job, error)`",
+      "`type Store struct { ctx context.Context }` puis `func (s *Store) Find(id string) (Job, error)`",
+      "`func Notify(ctx context.Context, j Job) error`"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Lesquelles de ces signatures suivent les conventions du contexte ?",
+     "revealed": false,
+     "tried": false,
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "WithContext ne fonctionne qu'avant ParseForm",
+      "WithContext ne modifie pas r : il renvoie une nouvelle requête, ignorée ici. Il faut r = r.WithContext(ctx)",
+      "Il faut appeler next avant WithContext",
+      "Le contexte d'une requête ne peut pas être remplacé"
+     ],
+     "code": null,
+     "id": "c5",
+     "prompt": "Un middleware écrit `ctx := addTrace(r.Context())`, puis `r.WithContext(ctx)`, puis `next.ServeHTTP(w, r)`. Le handler ne voit pas la trace. Pourquoi ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-context-interface",
+     "label": "context.Context est une interface de quatre méthodes : Deadline, Done, Err et Value ; ce n'est pas une fonction du langage, juste une valeur passée en paramètre"
+    },
+    {
+     "id": "go-context-parameter",
+     "label": "Par convention, le contexte est le premier paramètre d'une fonction et s'appelle ctx ; on le passe tel quel aux fonctions appelées, sans le ranger dans une struct"
+    },
+    {
+     "id": "go-context-background",
+     "label": "context.Background() crée un contexte vide, à utiliser seulement au point d'entrée (main, test) ; context.TODO() marque un endroit à corriger et n'a rien à faire en production"
+    },
+    {
+     "id": "go-context-tree",
+     "label": "Un contexte est immuable : chaque fonction With… enveloppe un parent et renvoie un enfant ; les contextes forment un arbre où l'annulation descend vers les enfants et ne remonte jamais"
+    },
+    {
+     "id": "go-context-http",
+     "label": "Côté serveur, r.Context() donne le contexte de la requête, annulé quand le client part ou quand le handler a fini ; un middleware le remplace avec r.WithContext ; côté client, http.NewRequestWithContext le transmet"
+    }
+   ],
+   "duration_min": 40,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "Deadline() (time.Time, bool), Done() <-chan struct{}, Err() error, Value(key any) any.",
+     "concept": "go-context-interface",
+     "front": "Les quatre méthodes de context.Context ?",
+     "id": "fc1"
+    },
+    {
+     "back": "En premier paramètre, nommé ctx : func Find(ctx context.Context, id string) (Job, error).",
+     "concept": "go-context-parameter",
+     "front": "Où placer le contexte dans une signature ?",
+     "id": "fc2"
+    },
+    {
+     "back": "Background au point d'entrée (main, test). TODO marque un endroit à corriger ; jamais en production.",
+     "concept": "go-context-background",
+     "front": "Background ou TODO ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Du parent vers tous ses descendants. Jamais d'un enfant vers son parent.",
+     "concept": "go-context-tree",
+     "front": "Dans quel sens circule l'annulation ?",
+     "id": "fc4"
+    },
+    {
+     "back": "ctx := ...(r.Context()) ; r = r.WithContext(ctx) ; next.ServeHTTP(w, r). WithContext renvoie une copie.",
+     "concept": "go-context-http",
+     "front": "Ajouter une valeur au contexte d'une requête dans un middleware ?",
+     "id": "fc5"
+    },
+    {
+     "back": "Il appartient à un appel : rangé dans un champ, il reste celui de la requête qui a créé l'objet, terminée depuis.",
+     "concept": "go-context-parameter",
+     "front": "Pourquoi ne pas ranger un contexte dans une struct ?",
+     "id": "fc6"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Valeur de type context.Context qui accompagne un travail : jusqu'à quand il a le droit de tourner, s'il a été annulé, et quelques données liées à la requête.",
+     "term": "contexte"
+    },
+    {
+     "definition": "Information qui accompagne une requête sans faire partie de son contenu métier : identifiant de suivi, utilisateur authentifié, échéance.",
+     "term": "métadonnée de requête"
+    },
+    {
+     "definition": "Variable dont chaque thread a sa propre copie. Java s'en sert pour transporter des métadonnées de requête ; Go n'en a pas.",
+     "term": "thread-local"
+    }
+   ],
+   "id": "go-ch12-l01",
+   "labs": [
+    {
+     "difficulty": 2,
+     "id": "go-ch12-l01-lab-thread-the-context",
+     "passed": false,
+     "role": "lab",
+     "title": "Faire suivre le contexte, de la requête au service distant",
+     "xp": 60
+    }
+   ],
+   "next_id": "go-ch12-l02",
+   "previous_id": null,
+   "quiz_id": "go-ch12-l01-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 5
+   },
+   "source": {
+    "chapter": 14,
+    "pages": "373-376"
+   },
+   "title": "Le contexte : un paramètre qui dit quand s'arrêter",
+   "visuals": {
+    "go-ch12-context-tree": {
+     "concept": "go-context-tree",
+     "entry": "ContextTree.tsx",
+     "format": "interactive",
+     "id": "go-ch12-context-tree",
+     "justification": "Un contexte est un arbre de valeurs immuables, mais le code n'en montre qu'un maillon à la fois. Annuler un nœud, avancer l'horloge et interroger Value, Deadline et Err depuis n'importe quel nœud fait voir les trois règles : l'annulation descend et ne remonte jamais, un enfant ne vit pas plus longtemps que son parent, et Value remonte la chaîne jusqu'à trouver la clé.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 50
+  },
+  "name": "lesson:go-ch12-l01",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nUn client écrit au support : « ma relance a échoué à 10 h 14 ». Dans les journaux de Relay, des milliers de lignes à cette minute-là, mêlant des centaines de requêtes. Pour retrouver les siennes, chaque ligne devrait porter un **identifiant de suivi**, attribué à l'arrivée de la requête et recopié dans chaque appel sortant.\n\nAjouter un paramètre `requestID` à toutes les fonctions ? Ce serait polluer la logique métier avec une information qui ne la concerne pas, et ça ne marcherait pas avec les bibliothèques qui ne connaissent pas ce paramètre. C'est le rôle des **valeurs du contexte**.\n\n## Ranger et lire une valeur\n\n```go\nctx = context.WithValue(ctx, requestIDKey, \"r-42\")\n\nid, ok := ctx.Value(requestIDKey).(string)\n```\n\n`WithValue` ne modifie pas `ctx` : il renvoie un enfant qui porte la paire. `Value` cherche la clé dans le contexte, puis dans son parent, et ainsi de suite. Si aucun maillon n'a la clé, il renvoie `nil`. La clé et la valeur sont de type `any` : il faut une assertion de type, avec la forme « comma ok ».\n\n::checkpoint{id=\"c1\"}\n\n> **Sous le capot :** la recherche est linéaire. Mesuré avec Go 1.27 : 3 ns pour une clé dans le premier maillon, 13 ns à travers 10 maillons, 156 ns à travers 100. Le livre le dit : si ton programme empile des dizaines de valeurs, c'est le signe qu'il faut le revoir, pas d'optimiser `Value`.\n\n## Des clés qui ne peuvent pas entrer en collision\n\nComme pour une map, la clé doit être comparable. Mais n'utilise pas une chaîne comme `\"id\"` : n'importe quel package peut écrire la même.\n\n::checkpoint{id=\"c2\"}\n\nLa solution : une clé d'un **type non exporté**. Aucun code hors de ton package ne peut fabriquer une valeur de ce type, donc aucune collision n'est possible. Deux formes sont courantes :\n\n```go\n// plusieurs clés : un type entier et iota\ntype ctxKey int\n\nconst (\n\t_ ctxKey = iota\n\trequestIDKey\n\tuserKey\n)\n\n// une seule clé : une struct vide\ntype userKey struct{}\n```\n\n## Une API autour de la clé\n\nLa clé reste privée. Le package expose deux fonctions, dont les noms suivent une convention que le livre recommande : `ContextWith…` pour ajouter, `…FromContext` pour lire.\n\n```go\nfunc ContextWithUser(ctx context.Context, user string) context.Context {\n\treturn context.WithValue(ctx, userKey, user)\n}\n\nfunc UserFromContext(ctx context.Context) (string, bool) {\n\tuser, ok := ctx.Value(userKey).(string)\n\treturn user, ok\n}\n```\n\nL'assertion de type est faite une fois, au bon endroit, et personne ne peut ranger une valeur du mauvais type sous ta clé.\n\nUn middleware place ensuite la valeur, en réutilisant le nom `ctx`, comme le veut l'usage :\n\n```go\nctx := r.Context()\nctx = ContextWithUser(ctx, user)\nr = r.WithContext(ctx)\nnext.ServeHTTP(w, r)\n```\n\n## Quoi mettre dans le contexte ?\n\nC'est la question qui compte. La règle du livre :\n\n- une donnée **dont la logique métier a besoin** (l'utilisateur qui fait un virement, son montant) : le handler la lit dans le contexte, puis la passe **en paramètre explicite**. Le livre : « you shouldn't use the context as a way to sneak values past the API » ;\n- une donnée **de gestion** (identifiant de suivi, informations pour les journaux et le traçage) peut rester dans le contexte. Elle traverse la logique métier sans que celle-ci la connaisse, et elle est là quand on écrit un journal ou qu'on appelle un autre service.\n\n::checkpoint{id=\"c3\"}\n\nCe qui n'a rien à faire dans le contexte : les dépendances (une connexion à la base, un client HTTP), qui s'injectent dans une struct, et les paramètres facultatifs d'une fonction.\n\n::checkpoint{id=\"c4\"}\n\n## L'identifiant de suivi, de bout en bout\n\nLe modèle du livre a trois pièces, toutes dans un même petit package :\n\n1. un **middleware** lit l'en-tête de suivi de la requête entrante, ou en crée un, et le range dans le contexte ;\n2. un **logger** qui reçoit un contexte ajoute l'identifiant à chaque ligne ;\n3. une fonction qui **décore les requêtes sortantes** recopie l'identifiant dans leurs en-têtes.\n\nLa logique métier, elle, ne fait que passer `ctx`. Seul `main` sait que ces pièces vont ensemble. Avec `log/slog`, la pièce 2 est un `slog.Handler` qui enveloppe un autre handler : sa méthode `Handle(ctx, record)` reçoit le contexte passé à `log.InfoContext(ctx, …)`. Le lab la construit.\n\n## Un travail qui survit à la réponse\n\nLe contexte d'une requête est annulé à la fin du handler. Pour un travail lancé en arrière-plan, comme un webhook, il faut un contexte qui garde les valeurs (l'identifiant, pour les journaux) mais pas l'annulation. `context.WithoutCancel(ctx)`, arrivé avec Go 1.21, fait exactement ça : vérifié avec Go 1.27, le contexte obtenu a `Err() == nil` et pas d'échéance, même quand son parent est annulé, et il garde les valeurs.\n\n::checkpoint{id=\"c5\"}\n\nUn travail sans limite de temps est un risque : donne-lui ensuite une échéance à lui, avec `context.WithTimeout`, que la leçon sur les délais détaille.\n\n> **Si tu viens de Java/Groovy :** `ContextWithUser` / `UserFromContext` jouent le rôle du `SecurityContextHolder` de Spring, et l'identifiant de suivi celui du `MDC` de SLF4J. Différence majeure : en Java, ces valeurs suivent le **thread** et disparaissent si tu passes le travail à un autre thread (il faut alors recopier le `MDC` à la main). En Go, elles suivent le **contexte** : une goroutine qui reçoit `ctx` les a automatiquement.\n\n> **Dans Laravel Go :** le framework applique la même règle des clés privées : « Keep the context key private to one package, and give that package a function that reads the value, so no other package can overwrite the value or read it as the wrong type ». Son exemple utilise une clé `type contextKey struct{}`. Pour le travail d'arrière-plan, il met en garde : « If you pass r, the goroutine's queries fail as soon as the response is sent, because the request's context has ended by then » ([The Context](https://laravel.com/go/docs/context)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Une chaîne ou un `int` comme clé** : collision possible avec n'importe quel package.\n- **Exporter la clé** au lieu d'exposer `ContextWith…` / `…FromContext`.\n- **Faire passer des paramètres métier par le contexte**, ce qui les cache de la signature.\n- **Oublier `r = r.WithContext(ctx)`** dans le middleware.\n- **Envelopper un `slog.Handler` sans redéfinir `WithAttrs` et `WithGroup`** : après `log.With(…)`, l'enveloppe disparaît.\n- **Lancer un travail d'arrière-plan avec `r.Context()`**, ou avec `Background()`, qui perd l'identifiant.\n\n## À retenir\n\n- `WithValue` enveloppe ; `Value` remonte la chaîne et renvoie `nil` si rien n'est trouvé.\n- Clé d'un type non exporté, et une paire `ContextWithX` / `XFromContext`.\n- Contexte pour les métadonnées de gestion ; paramètres pour les données métier.\n- `context.WithoutCancel` pour garder les valeurs sans l'annulation.\n\n## Pour aller plus loin\n\n- [La documentation de context.WithValue](https://pkg.go.dev/context#WithValue)\n- [La documentation de context.WithoutCancel](https://pkg.go.dev/context#WithoutCancel)\n- [Le guide d'écriture d'un slog.Handler](https://github.com/golang/example/blob/master/slog-handler-guide/README.md)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 14, pages 376 à 382.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch12",
+    "title": "Le context"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n)\n\ntype key int\n\nconst userKey key = 1\n\nfunc main() {\n\tctx := context.WithValue(context.Background(), userKey, \"ana\")\n\tctx2 := context.WithValue(ctx, userKey, \"bob\")\n\tfmt.Println(ctx.Value(userKey), ctx2.Value(userKey), ctx2.Value(1))\n}\n",
+     "id": "c1",
+     "prompt": "Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Le compilateur refuse la seconde",
+      "La dernière écrite masque l'autre : une bibliothèque lit la valeur de l'autre, peut-être d'un autre type, sans erreur",
+      "Value renvoie les deux valeurs dans une tranche",
+      "WithValue panique"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Deux bibliothèques rangent chacune une valeur sous la clé `\"id\"`. Que se passe-t-il ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "En appelant UserFromContext(ctx) au fond de Transfer",
+      "Le handler appelle UserFromContext, puis passe l'utilisateur à Transfer en paramètre explicite",
+      "Par une variable globale mise à jour par le middleware",
+      "En relisant le cookie dans Transfer"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Un middleware place l'utilisateur authentifié dans le contexte. Comment la logique métier `Transfer` doit-elle l'obtenir ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "L'identifiant de suivi de la requête, pour les journaux et les appels sortants",
+      "La connexion à la base de données",
+      "Le montant d'un virement",
+      "L'identifiant de trace d'un outil de traçage distribué"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Lesquelles de ces données ont leur place dans le contexte ?",
+     "revealed": false,
+     "tried": false,
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "r.Context() : il contient l'identifiant",
+      "context.Background() : il ne sera jamais annulé",
+      "context.WithoutCancel(r.Context()) : les valeurs restent, l'annulation de la requête ne s'applique plus",
+      "context.TODO()"
+     ],
+     "code": null,
+     "id": "c5",
+     "prompt": "Après la réponse, le handler doit envoyer un webhook, en gardant l'identifiant de suivi dans les journaux. Quel contexte donner à la goroutine ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-context-value",
+     "label": "context.WithValue(parent, clé, valeur) renvoie un enfant qui porte une paire ; ctx.Value(clé) la cherche en remontant la chaîne jusqu'à la racine, et renvoie nil si elle n'existe pas"
+    },
+    {
+     "id": "go-context-keys",
+     "label": "Une clé de contexte doit être d'un type non exporté (type ctxKey int avec iota, ou type userKey struct{}) : deux packages ne peuvent alors jamais écrire sous la même clé"
+    },
+    {
+     "id": "go-context-value-api",
+     "label": "Un package expose ses valeurs par une paire de fonctions, ContextWithX et XFromContext, qui cachent la clé et l'assertion de type"
+    },
+    {
+     "id": "go-context-value-usage",
+     "label": "Le contexte transporte des métadonnées de gestion (identifiant de suivi, données de journal) ; une donnée dont la logique métier a besoin est extraite dans le handler puis passée en paramètre explicite"
+    },
+    {
+     "id": "go-context-withoutcancel",
+     "label": "context.WithoutCancel garde les valeurs d'un contexte mais pas son annulation ni son échéance : utile pour un travail qui doit survivre à la réponse"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "ctx = context.WithValue(ctx, clé, v) ; v, ok := ctx.Value(clé).(T). Value remonte la chaîne et renvoie nil si rien n'est trouvé.",
+     "concept": "go-context-value",
+     "front": "Ajouter puis lire une valeur de contexte ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Un type non exporté : type ctxKey int avec des constantes iota, ou type userKey struct{}. Jamais une chaîne.",
+     "concept": "go-context-keys",
+     "front": "Quel type pour une clé de contexte ?",
+     "id": "fc2"
+    },
+    {
+     "back": "ContextWithX(ctx, x) context.Context et XFromContext(ctx) (X, bool). La clé reste privée.",
+     "concept": "go-context-value-api",
+     "front": "L'API d'une valeur de contexte ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Données métier : paramètre explicite (le handler les extrait). Métadonnées de gestion (identifiant de suivi, traçage) : contexte.",
+     "concept": "go-context-value-usage",
+     "front": "Contexte ou paramètre ?",
+     "id": "fc4"
+    },
+    {
+     "back": "context.WithoutCancel(r.Context()), puis un WithTimeout à lui : valeurs gardées, annulation de la requête ignorée.",
+     "concept": "go-context-withoutcancel",
+     "front": "Un webhook lancé après la réponse, avec l'identifiant de suivi ?",
+     "id": "fc5"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Valeur unique attribuée à une requête et transmise aux services qu'elle appelle, pour retrouver toutes les traces d'un même travail. On parle aussi de request ID ou de correlation ID.",
+     "term": "identifiant de suivi"
+    },
+    {
+     "definition": "Deux morceaux de code qui rangent des valeurs différentes sous la même clé : l'un écrase ou lit la valeur de l'autre sans le savoir.",
+     "term": "collision de clés"
+    }
+   ],
+   "id": "go-ch12-l02",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch12-l02-lab-request-tracing",
+     "passed": false,
+     "role": "lab",
+     "title": "Suivre une requête de bout en bout",
+     "xp": 80
+    }
+   ],
+   "next_id": "go-ch12-l03",
+   "previous_id": "go-ch12-l01",
+   "quiz_id": "go-ch12-l02-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 5
+   },
+   "source": {
+    "chapter": 14,
+    "pages": "376-382"
+   },
+   "title": "Les valeurs du contexte : des métadonnées, pas des paramètres cachés",
+   "visuals": {},
+   "xp": 60
+  },
+  "name": "lesson:go-ch12-l02",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nLe tableau de bord d'un client demande cinq jobs au service distant, en parallèle. Le deuxième appel échoue au bout de 20 millisecondes : la page affichera une erreur, quoi qu'il arrive. Pourtant, les trois autres appels continuent pendant 5 secondes, occupent des connexions, et leurs résultats partent à la poubelle.\n\nIl faut pouvoir dire au code qui travaille : « arrête, ton résultat n'est plus attendu ». C'est l'**annulation**.\n\n## Créer un contexte annulable\n\n```go\nctx, cancel := context.WithCancel(parent)\ndefer cancel()\n```\n\n`WithCancel` renvoie un enfant de `parent` et une fonction `cancel`. Appeler `cancel` annule l'enfant et tous ses descendants, comme dans l'arbre de la première leçon. Un second appel ne fait rien : on peut appeler `cancel` depuis plusieurs endroits sans danger.\n\n**Toute** fonction `cancel` doit être appelée, même si tout s'est bien passé. Le parent garde une trace de chaque enfant annulable jusqu'à ce que l'un des deux soit annulé : sans appel, le livre prévient que le programme fuit de la mémoire et des goroutines. Le réflexe : `defer cancel()` juste après la création.\n\n::checkpoint{id=\"c2\"}\n\nAttention au « juste après » : le `defer` doit être dans la fonction qui **utilise** le contexte jusqu'au bout. Une fonction qui démarre une goroutine et rend la main tout de suite ne doit pas annuler en sortant ; elle renvoie `cancel` à son appelant. Le lab de débogage contient ce bug.\n\n## Surveiller l'annulation\n\nAnnuler ne stoppe pas une goroutine de force : Go n'a aucun moyen d'arrêter du code de l'extérieur. L'annulation est **coopérative** : le code doit surveiller `ctx.Done()`, un canal fermé au moment de l'annulation.\n\nChaque opération qui peut bloquer reçoit donc un cas de plus dans un `select` :\n\n```go\nselect {\ncase results <- r:\ncase <-ctx.Done():\n\treturn ctx.Err()\n}\n```\n\nSans ce `select`, une goroutine bloquée sur un envoi que plus personne ne lira reste bloquée pour toujours : c'est une **fuite de goroutine**.\n\n::checkpoint{id=\"c3\"}\n\nLes bibliothèques bien écrites font ce travail pour toi. Le client HTTP, par exemple, arrête la requête dès que son contexte est annulé, et `Do` renvoie une erreur qui enveloppe `context.Canceled`. Passe le contexte à ces bibliothèques, et l'annulation se propage toute seule.\n\n## L'exemple du livre : la première erreur arrête tout\n\nDeux goroutines appellent chacune un service en boucle et envoient leurs résultats sur un canal. Si l'une reçoit une erreur, elle appelle `cancel()`. La boucle principale lit les résultats jusqu'à l'annulation :\n\n```go\nloop:\n\tfor {\n\t\tselect {\n\t\tcase s := <-ch:\n\t\t\tfmt.Println(\"in main:\", s)\n\t\tcase <-ctx.Done():\n\t\t\tfmt.Println(\"in main: cancelled!\")\n\t\t\tbreak loop\n\t\t}\n\t}\n\twg.Wait()\n```\n\nL'autre goroutine, en plein appel HTTP, reçoit aussitôt `context canceled` et s'arrête. Ce motif est si courant que l'équipe Go l'a emballé dans `errgroup`, du module `golang.org/x/sync`. Le premier lab te le fait écrire.\n\n## Dire pourquoi : WithCancelCause\n\n`ctx.Err()` ne dit que `context canceled`. Pour savoir **pourquoi**, Go 1.20 a ajouté `WithCancelCause`, dont la fonction d'annulation reçoit une erreur, et `context.Cause` pour la relire :\n\n```go\nctx, cancel := context.WithCancelCause(context.Background())\ndefer cancel(nil)\n// …\ncancel(errors.New(\"bad status\"))\n```\n\n::checkpoint{id=\"c1\"}\n\n`Cause` est une fonction du package, pas une méthode. Ajouter une méthode à l'interface `Context` aurait cassé toutes ses implémentations existantes.\n\n::checkpoint{id=\"c4\"}\n\n> **Sous le capot :** vérifié avec Go 1.27. Si l'on annule avec `cancel(nil)`, `context.Cause` renvoie `context.Canceled`. Si le contexte n'a jamais été annulé, `Cause` renvoie `nil`. Et pour un contexte enfant, `Cause` renvoie la cause de l'annulation qui l'a atteint, même si elle vient d'un ancêtre.\n\n## Réagir à l'annulation : AfterFunc\n\nParfois, il faut faire quelque chose au moment de l'annulation, sans goroutine qui attend `Done` exprès : fermer une connexion, réveiller un `sync.Cond`. `context.AfterFunc(ctx, f)` (Go 1.21) lance `f` dans sa propre goroutine quand `ctx` est annulé. Il renvoie une fonction `stop` qui empêche `f` de démarrer, et renvoie `true` si elle l'a effectivement empêchée.\n\n::checkpoint{id=\"c5\"}\n\n> **Si tu viens de Java/Groovy :** l'annulation ressemble à `Thread.interrupt()` : coopérative, elle ne fait rien si le code ne la vérifie pas. Mais elle concerne tout un arbre de travail, pas un thread, et elle traverse les appels réseau. `errgroup` joue le rôle d'un `CompletableFuture.allOf` qui annulerait les autres futures dès le premier échec, ou d'un `StructuredTaskScope.ShutdownOnFailure`, en préversion depuis Java 21.\n\n> **Dans Laravel Go :** le framework rappelle la même limite : « Go can't stop a running function from outside, so canceling the context doesn't end your handler. Instead, it ends the work that watches the context ». Une requête à la base ou un appel HTTP qui reçoivent le contexte s'arrêtent d'eux-mêmes ([The Context](https://laravel.com/go/docs/context)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Ne pas appeler `cancel`** quand tout va bien.\n- **`defer cancel()` dans une fonction qui rend la main** avant la fin du travail.\n- **Un envoi ou une réception sans cas `<-ctx.Done()`** : fuite de goroutine.\n- **Comparer avec `==`** : `err == context.Canceled` échoue si l'erreur a été enveloppée, comme celles du client HTTP. Utilise `errors.Is`.\n- **Compter sur `ctx.Err()`** pour connaître la raison : utilise `WithCancelCause` et `context.Cause`.\n\n## À retenir\n\n- `ctx, cancel := context.WithCancel(parent)`, puis `defer cancel()`.\n- L'annulation est coopérative : un `<-ctx.Done()` dans chaque `select` qui peut bloquer.\n- Passe le contexte aux bibliothèques : elles s'arrêtent d'elles-mêmes.\n- `WithCancelCause` et `context.Cause` pour savoir pourquoi ; la première cause gagne.\n- `context.AfterFunc` pour réagir à l'annulation.\n\n## Pour aller plus loin\n\n- [La documentation de context.WithCancelCause](https://pkg.go.dev/context#WithCancelCause)\n- [Le package errgroup](https://pkg.go.dev/golang.org/x/sync/errgroup)\n- [Le blog Go : Go Concurrency Patterns: Pipelines and cancellation](https://go.dev/blog/pipelines)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 14, pages 382 à 387.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch12",
+    "title": "Le context"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tctx, cancel := context.WithCancelCause(context.Background())\n\tcancel(errors.New(\"bad status\"))\n\tcancel(errors.New(\"timeout\"))\n\tfmt.Println(ctx.Err())\n\tfmt.Println(context.Cause(ctx))\n}\n",
+     "id": "c1",
+     "prompt": "Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Aucun : cancel ne sert qu'en cas d'erreur",
+      "Le contexte fuit : le parent garde une référence vers cet enfant, avec ses ressources, tant qu'il n'est pas lui-même annulé",
+      "Le programme panique à la sortie de la fonction",
+      "ctx est annulé immédiatement"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Une fonction écrit `ctx, cancel := context.WithCancel(ctx)`, utilise ctx, et ne rappelle jamais cancel quand tout se passe bien. Quel est le problème ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Elle voit l'annulation et s'arrête",
+      "Elle reste bloquée pour toujours sur l'envoi : personne ne lit plus, et la vérification de ctx.Done() n'est jamais atteinte",
+      "L'envoi échoue avec une erreur",
+      "Le canal est fermé automatiquement"
+     ],
+     "code": null,
+     "id": "c3",
+     "prompt": "Une goroutine fait `results <- r` puis vérifie `ctx.Done()`. Le consommateur abandonne et annule ctx. Que devient la goroutine ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Par souci de performance",
+      "Ajouter une méthode à l'interface Context aurait cassé toutes les implémentations existantes ; une fonction du package n'oblige personne à changer",
+      "Parce que les interfaces ne peuvent pas renvoyer d'erreur",
+      "Parce que Cause est réservé aux tests"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Pourquoi `Cause` est-il une fonction du package (`context.Cause(ctx)`) et pas une méthode `ctx.Cause()` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\ta, cancelA := context.WithCancel(context.Background())\n\tb, cancelB := context.WithCancel(context.Background())\n\tcontext.AfterFunc(a, func() { fmt.Println(\"cleanup A\") })\n\tstop := context.AfterFunc(b, func() { fmt.Println(\"cleanup B\") })\n\n\tfmt.Println(stop())\n\tcancelA()\n\tcancelB()\n\ttime.Sleep(10 * time.Millisecond)\n\tfmt.Println(\"end\")\n}\n",
+     "id": "c5",
+     "prompt": "Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-context-withcancel",
+     "label": "context.WithCancel(parent) renvoie un enfant annulable et sa fonction cancel ; appeler cancel ferme Done de l'enfant et de tous ses descendants ; un second appel ne fait rien"
+    },
+    {
+     "id": "go-context-cancel-defer",
+     "label": "Toute fonction cancel doit être appelée, même si le travail a réussi, sinon le contexte fuit ; le réflexe est defer cancel() juste après la création, dans la fonction qui utilise le contexte jusqu'au bout"
+    },
+    {
+     "id": "go-context-done",
+     "label": "Le code surveille l'annulation avec un cas <-ctx.Done() dans chaque select qui peut bloquer : envoi, réception, attente ; ctx.Err() dit ensuite pourquoi"
+    },
+    {
+     "id": "go-context-cause",
+     "label": "WithCancelCause donne une fonction cancel(err) ; context.Cause(ctx) renvoie l'erreur du premier appel, alors que ctx.Err() reste context.Canceled"
+    },
+    {
+     "id": "go-context-afterfunc",
+     "label": "context.AfterFunc(ctx, f) lance f dans sa propre goroutine quand ctx est annulé ; la fonction stop qu'il renvoie l'empêche de s'exécuter si elle n'a pas encore démarré"
+    }
+   ],
+   "duration_min": 50,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "ctx, cancel := context.WithCancel(parent) puis defer cancel(), dans la fonction qui utilise ctx jusqu'au bout.",
+     "concept": "go-context-cancel-defer",
+     "front": "Créer un contexte annulable sans fuite ?",
+     "id": "fc1"
+    },
+    {
+     "back": "select { case out <- v: case <-ctx.Done(): return ctx.Err() }",
+     "concept": "go-context-done",
+     "front": "Envoyer sur un canal sans risquer une fuite ?",
+     "id": "fc2"
+    },
+    {
+     "back": "ctx.Err() : Canceled ou DeadlineExceeded. context.Cause(ctx) : l'erreur passée au premier cancel(err) de WithCancelCause.",
+     "concept": "go-context-cause",
+     "front": "Err ou Cause ?",
+     "id": "fc3"
+    },
+    {
+     "back": "Lance f dans sa propre goroutine quand ctx est annulé. stop() l'empêche de démarrer et renvoie true si elle l'a empêchée.",
+     "concept": "go-context-afterfunc",
+     "front": "Que fait context.AfterFunc(ctx, f) ?",
+     "id": "fc4"
+    },
+    {
+     "back": "errors.Is(err, context.Canceled) : Do enveloppe l'erreur dans un *url.Error.",
+     "concept": "go-context-done",
+     "front": "Détecter l'annulation d'un appel HTTP ?",
+     "id": "fc5"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Signal envoyé au code qui travaille pour lui dire que son résultat n'est plus attendu. En Go, il est coopératif : le code doit le surveiller.",
+     "term": "annulation"
+    },
+    {
+     "definition": "Goroutine bloquée pour toujours (sur un canal que plus personne ne lit, par exemple). Elle garde sa mémoire jusqu'à la fin du programme.",
+     "term": "fuite de goroutine"
+    }
+   ],
+   "id": "go-ch12-l03",
+   "labs": [
+    {
+     "difficulty": 4,
+     "id": "go-ch12-l03-lab-first-error",
+     "passed": false,
+     "role": "lab",
+     "title": "La première erreur arrête tout le monde",
+     "xp": 90
+    },
+    {
+     "difficulty": 3,
+     "id": "go-ch12-l03-lab-leaky-poller",
+     "passed": false,
+     "role": "lab",
+     "title": "Débogage : le poller qui ne s'arrête jamais (ou trop tôt)",
+     "xp": 80
+    }
+   ],
+   "next_id": "go-ch12-l04",
+   "previous_id": "go-ch12-l02",
+   "quiz_id": "go-ch12-l03-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 5
+   },
+   "source": {
+    "chapter": 14,
+    "pages": "382-387"
+   },
+   "title": "Annuler : arrêter le travail devenu inutile",
+   "visuals": {},
+   "xp": 60
+  },
+  "name": "lesson:go-ch12-l03",
+  "status": 200
+ },
+ {
+  "body": {
+   "body": "\n## Pourquoi c'est important\n\nUn serveur est une ressource partagée. Un client qui lance une recherche énorme, ou une base qui ralentit, peut occuper des goroutines, des connexions et de la mémoire au détriment de tous les autres. Le livre liste quatre façons de protéger un serveur :\n\n- limiter le nombre de requêtes simultanées ;\n- limiter le nombre de requêtes en attente ;\n- limiter **le temps** qu'une requête peut prendre ;\n- limiter les ressources (mémoire, disque) qu'une requête utilise.\n\nLes deux premières se font avec des goroutines en nombre fixe et des canaux avec tampon, vus au module sur la concurrence. La troisième, c'est le rôle des **échéances** du contexte. Pour la quatrième, Go ne fournit rien de prêt : `GOMEMLIMIT` limite la mémoire du programme entier, pas d'une requête.\n\n## WithTimeout et WithDeadline\n\nIl faut d'abord connaître ton **enveloppe de performance** : combien de temps une requête peut prendre avant que l'utilisateur la juge trop lente. Ensuite :\n\n```go\nctx, cancel := context.WithTimeout(ctx, 2*time.Second)  // une durée\ndefer cancel()\n\nctx, cancel := context.WithDeadline(ctx, closingTime)  // un instant\ndefer cancel()\n```\n\nLe contexte obtenu s'annule tout seul à l'échéance. La fonction `cancel` permet d'arrêter plus tôt, et **il faut l'appeler quand même** : tant qu'elle ne l'est pas, le contexte garde un minuteur actif jusqu'à l'échéance.\n\n::checkpoint{id=\"c5\"}\n\n`ctx.Deadline()` renvoie l'échéance et un booléen, sur le modèle « comma ok » des maps : `false` s'il n'y en a pas.\n\n## Un enfant ne vit pas plus longtemps que son parent\n\nUne requête a 2 secondes. Elle appelle un service, et tu veux limiter cet appel à 3 secondes. Lequel gagne ? Le plus proche : l'enfant est annulé quand son parent l'est.\n\n::checkpoint{id=\"c1\"}\n\nL'intérêt réel des échéances imbriquées est l'inverse : **découper** le temps de la requête. Si l'appel au service de tarification peut prendre les 2 secondes entières, il ne reste rien pour écrire en base et répondre. Mieux vaut lui donner une part du temps, et garder une réserve. Le visuel montre ces échéances en barres de temps ; règle-les, puis déplace l'instant observé :\n\n::visual{id=\"go-ch12-deadline-budget\"}\n\n## Pourquoi s'est-il arrêté ?\n\n`ctx.Err()` renvoie `nil` tant que le contexte est actif. Ensuite, l'une des deux sentinelles :\n\n- `context.Canceled` après un appel explicite à `cancel` ;\n- `context.DeadlineExceeded` après l'échéance.\n\n::checkpoint{id=\"c2\"}\n\nPour une raison plus précise, Go 1.21 a ajouté `WithTimeoutCause` et `WithDeadlineCause` : l'erreur que tu donnes sera renvoyée par `context.Cause` à l'échéance.\n\n::checkpoint{id=\"c3\"}\n\nLe livre montre aussi la combinaison des deux mécanismes : un `WithTimeout` enveloppé par un `WithCancelCause`. Si une goroutine annule avec `cancel(errors.New(\"bad status\"))`, `Cause` renvoie `bad status` ; si c'est l'échéance qui arrive d'abord, `Cause` renvoie `context deadline exceeded`. Dans les deux cas, il faut différer les deux fonctions d'annulation.\n\n## L'annulation dans ton propre code\n\nLa plupart du temps, ton code n'a rien à faire de plus : il passe le contexte à la base et au client HTTP, qui surveillent l'annulation eux-mêmes. Le livre identifie deux cas où tu dois agir :\n\n1. une fonction qui lit ou écrit des canaux dans un `select` : ajoute un cas `<-ctx.Done()`, comme à la leçon précédente ;\n2. un **calcul long** qui n'appelle rien d'attentif au contexte. Il doit vérifier le contexte de temps en temps :\n\n```go\nfor i, row := range rows {\n\tif i%64 == 0 {\n\t\tif err := context.Cause(ctx); err != nil {\n\t\t\treturn partial, err // un résultat partiel s'il a un sens\n\t\t}\n\t}\n\tpartial += score(row)\n}\n```\n\n::checkpoint{id=\"c4\"}\n\nVérifier à chaque tour coûte un peu ; tous les quelques dizaines ou centaines de tours suffit, tant que l'intervalle entre deux vérifications reste court par rapport à l'échéance.\n\n> **Sous le capot :** vérifié avec Go 1.27. `WithDeadline` sur un parent dont l'échéance est plus proche ne crée pas de minuteur : il se contente d'un enfant annulable qui suit le parent, si bien que `child.Deadline()` renvoie exactement celle du parent. Et `go vet` signale aussi un `cancel` ignoré pour `WithTimeout` et `WithDeadline`, pas seulement pour `WithCancel`.\n\n> **Si tu viens de Java/Groovy :** une échéance de contexte ressemble au `timeout` d'un `@Transactional` ou à `CompletableFuture.orTimeout`, mais elle se propage : un seul délai fixé à l'entrée de la requête borne la base, les appels HTTP et les goroutines lancées en chemin. En Java, chaque client a son propre réglage de délai, sans lien avec le temps qu'il reste à la requête.\n\n> **Dans Laravel Go :** chaque route a un délai, et le framework annule le contexte de la requête quand il est dépassé : « Laravel cancels the context when the visitor leaves (by closing the page, for example), when the route's timeout passes, when the server is shutting down and the request is still running at the deadline, and once Laravel has sent the response ». Pour un calcul sans appel, la documentation donne la même consigne que le livre : « A loop that only computes, without waiting on a query or a call, never sees the cancellation. If the loop runs long, check the context yourself on each pass » ([The Context](https://laravel.com/go/docs/context)). Documentation 0.x consultée le 3 décembre 2026.\n\n## Pièges fréquents\n\n- **Oublier `cancel`** parce que « le délai finira bien par expirer ».\n- **Croire qu'un enfant peut prolonger** le délai de son parent.\n- **Donner tout le temps restant au premier appel**, sans réserve pour la suite.\n- **Un calcul long sans vérification** du contexte.\n- **Tester `err == context.DeadlineExceeded`** sur une erreur enveloppée : `errors.Is`.\n\n## À retenir\n\n- `WithTimeout` (une durée) ou `WithDeadline` (un instant), toujours suivis de `defer cancel()`.\n- L'échéance effective est la plus proche de toute la chaîne de parents.\n- `Err` : `Canceled` ou `DeadlineExceeded` ; `Cause` pour une raison précise, avec les variantes `…Cause`.\n- Découpe le temps de la requête entre ses appels, et garde une réserve.\n- Un calcul long vérifie `context.Cause(ctx)` à intervalles réguliers.\n\n## Pour aller plus loin\n\n- [La documentation de context.WithDeadlineCause](https://pkg.go.dev/context#WithDeadlineCause)\n- [La documentation de context.WithTimeout](https://pkg.go.dev/context#WithTimeout)\n- [La documentation de http.Server et de ses délais](https://pkg.go.dev/net/http#Server)\n\n> **Source :** *Learning Go*, 2e éd., chapitre 14, pages 387 à 392.\n",
+   "cards_rated": 0,
+   "chapter": {
+    "course_id": "go",
+    "id": "go-ch12",
+    "title": "Le context"
+   },
+   "checkpoints": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tparent, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)\n\tdefer cancel()\n\tchild, cancel2 := context.WithTimeout(parent, 300*time.Millisecond)\n\tdefer cancel2()\n\n\tstart := time.Now()\n\t<-child.Done()\n\tfmt.Println(time.Since(start).Truncate(100*time.Millisecond), child.Err())\n}\n",
+     "id": "c1",
+     "prompt": "Le parent expire après 200 ms, l'enfant demande 300 ms. Qu'affiche le programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "context.DeadlineExceeded",
+      "context.Canceled : l'annulation explicite est arrivée avant l'échéance",
+      "nil, jusqu'aux 5 secondes",
+      "Une erreur qui joint les deux"
+     ],
+     "code": null,
+     "id": "c2",
+     "prompt": "Un contexte créé avec `WithTimeout(ctx, 5*time.Second)` est annulé au bout d'une seconde par un appel à cancel(). Que vaut ctx.Err() ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"time\"\n)\n\nvar errSlow = errors.New(\"pricing service too slow\")\n\nfunc main() {\n\tctx, cancel := context.WithTimeoutCause(context.Background(), 10*time.Millisecond, errSlow)\n\tdefer cancel()\n\t<-ctx.Done()\n\tfmt.Println(ctx.Err())\n\tfmt.Println(context.Cause(ctx))\n\tfmt.Println(errors.Is(ctx.Err(), context.DeadlineExceeded), context.Cause(ctx) == errSlow)\n}\n",
+     "id": "c3",
+     "prompt": "Qu'affiche ce programme ?",
+     "revealed": false,
+     "tried": false,
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Go l'interrompt à l'échéance",
+      "Elle va jusqu'au bout : rien dans sa boucle ne regarde le contexte. Il faut tester context.Cause(ctx) régulièrement",
+      "Elle panique à l'échéance",
+      "Le ramasse-miettes l'arrête"
+     ],
+     "code": null,
+     "id": "c4",
+     "prompt": "Une fonction calcule un score sur 10 millions de lignes en mémoire, sans appel réseau. Son contexte expire. Que se passe-t-il si elle ne vérifie jamais le contexte ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Une panique : l'instant est dans le passé",
+      "Un contexte déjà terminé, dont Err vaut context.DeadlineExceeded",
+      "Un contexte sans échéance",
+      "Un contexte qui expire dans une seconde"
+     ],
+     "code": null,
+     "id": "c5",
+     "prompt": "Que donne `context.WithDeadline(ctx, time.Now().Add(-time.Second))` ?",
+     "revealed": false,
+     "tried": false,
+     "type": "single"
+    }
+   ],
+   "completed": false,
+   "concepts": [
+    {
+     "id": "go-context-withtimeout",
+     "label": "context.WithTimeout(parent, durée) et context.WithDeadline(parent, instant) renvoient un enfant annulé automatiquement à l'échéance, et une fonction cancel qu'il faut appeler quand même"
+    },
+    {
+     "id": "go-context-deadline-bounded",
+     "label": "Un enfant ne vit jamais plus longtemps que son parent : son échéance effective est la plus proche de la sienne et de celle de ses ancêtres ; ctx.Deadline() la renvoie avec ok = true"
+    },
+    {
+     "id": "go-context-err-sentinels",
+     "label": "ctx.Err() vaut nil tant que le contexte est actif, puis context.Canceled après un cancel explicite, ou context.DeadlineExceeded après une échéance"
+    },
+    {
+     "id": "go-context-timeout-cause",
+     "label": "WithTimeoutCause et WithDeadlineCause fixent l'erreur que renverra context.Cause quand l'échéance est atteinte ; Err reste context.DeadlineExceeded"
+    },
+    {
+     "id": "go-context-own-code",
+     "label": "Un calcul long qui n'appelle aucune bibliothèque attentive au contexte doit vérifier context.Cause(ctx) à intervalles réguliers, et renvoyer un résultat partiel ou par défaut"
+    }
+   ],
+   "duration_min": 45,
+   "extra": false,
+   "flashcards": [
+    {
+     "back": "ctx, cancel := context.WithTimeout(ctx, 2*time.Second) ; defer cancel().",
+     "concept": "go-context-withtimeout",
+     "front": "Limiter une requête à 2 secondes ?",
+     "id": "fc1"
+    },
+    {
+     "back": "Non : son échéance effective est la plus proche de toute la chaîne. Un WithTimeout(3s) sous un parent de 2s expire à 2s.",
+     "concept": "go-context-deadline-bounded",
+     "front": "Un enfant peut-il avoir plus de temps que son parent ?",
+     "id": "fc2"
+    },
+    {
+     "back": "context.Canceled (cancel explicite) ou context.DeadlineExceeded (échéance).",
+     "concept": "go-context-err-sentinels",
+     "front": "Les deux valeurs possibles de ctx.Err() après l'arrêt ?",
+     "id": "fc3"
+    },
+    {
+     "back": "context.WithTimeoutCause(ctx, d, err) ou WithDeadlineCause ; context.Cause(ctx) renvoie err, Err reste DeadlineExceeded.",
+     "concept": "go-context-timeout-cause",
+     "front": "Donner une raison à une échéance ?",
+     "id": "fc4"
+    },
+    {
+     "back": "Vérifier context.Cause(ctx) tous les N tours, et renvoyer un résultat partiel avec l'erreur.",
+     "concept": "go-context-own-code",
+     "front": "Un calcul long sans appel réseau, comment l'arrêter à l'échéance ?",
+     "id": "fc5"
+    }
+   ],
+   "glossary": [
+    {
+     "definition": "Instant après lequel un travail n'a plus le droit de continuer. En anglais : deadline.",
+     "term": "échéance"
+    },
+    {
+     "definition": "Temps maximal qu'une requête peut prendre avant que l'utilisateur la juge trop lente. Il sert à fixer les échéances.",
+     "term": "enveloppe de performance"
+    }
+   ],
+   "id": "go-ch12-l04",
+   "labs": [
+    {
+     "difficulty": 3,
+     "id": "go-ch12-l04-lab-time-budget",
+     "passed": false,
+     "role": "lab",
+     "title": "Partager un budget de temps entre plusieurs appels",
+     "xp": 80
+    }
+   ],
+   "next_id": null,
+   "previous_id": "go-ch12-l03",
+   "quiz_id": "go-ch12-l04-quiz",
+   "reading": null,
+   "requirement": {
+    "done": 0,
+    "kind": "checkpoints",
+    "total": 5
+   },
+   "source": {
+    "chapter": 14,
+    "pages": "387-392"
+   },
+   "title": "Les échéances : limiter le temps d'une requête",
+   "visuals": {
+    "go-ch12-deadline-budget": {
+     "concept": "go-context-deadline-bounded",
+     "entry": "DeadlineBudget.tsx",
+     "format": "interactive",
+     "id": "go-ch12-deadline-budget",
+     "justification": "Les échéances imbriquées se lisent mal dans le code : un WithTimeout(3s) peut expirer après 2 s, et une réserve de temps se calcule à partir de l'échéance du parent. Régler le délai de la requête, la durée demandée par un appel et la réserve, puis voir les barres de temps et la valeur d'Err et de Cause à chaque instant, rend ces règles visibles.",
+     "params": [],
+     "status": "built"
+    }
+   },
+   "xp": 60
+  },
+  "name": "lesson:go-ch12-l04",
   "status": 200
  },
  {
@@ -71567,6 +72485,315 @@
    ]
   },
   "name": "quiz:go-ch11-l05-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch12-l01-quiz",
+   "language": "go",
+   "lesson_id": "go-ch12-l01",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "Parce que Go n'a pas de threads",
+      "Parce qu'une goroutine n'a pas d'identité utilisable comme clé, et que le passage explicite d'un paramètre évite la « magie »",
+      "Parce que les thread-locals sont trop lents",
+      "Parce que le ramasse-miettes les efface"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "Pourquoi Go n'utilise-t-il pas de variables thread-local pour transporter les métadonnées d'une requête ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tparent, cancel := context.WithCancel(context.Background())\n\tchild, cancelChild := context.WithCancel(parent)\n\tdefer cancel()\n\n\tcancelChild()\n\tfmt.Println(parent.Err(), child.Err())\n\tcancel()\n\tfmt.Println(parent.Err(), child.Err())\n}\n",
+     "difficulty": 2,
+     "id": "q2",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Au début de chaque fonction qui a besoin d'un contexte",
+      "Au point d'entrée : main, une commande, un test, là où aucun contexte n'existe encore",
+      "Dans chaque handler HTTP",
+      "Dans les middlewares"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q3",
+     "prompt": "Où context.Background() a-t-il sa place ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Quand le client ferme la connexion",
+      "Quand le handler a terminé",
+      "Quand le handler appelle WriteHeader",
+      "Jamais : il faut l'annuler soi-même"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Quand le contexte `r.Context()` d'une requête HTTP est-il annulé ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Un canal déjà fermé",
+      "nil : ce contexte ne peut pas être annulé, et une lecture sur ce canal bloquerait pour toujours",
+      "Un canal ouvert qui ne sera jamais fermé, créé à chaque appel",
+      "Il panique"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q5",
+     "prompt": "Que renvoie `Done()` sur `context.Background()` ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch12-l01-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch12-l02-quiz",
+   "language": "go",
+   "lesson_id": "go-ch12-l02",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n)\n\ntype userKey struct{}\n\nfunc main() {\n\tctx := context.WithValue(context.Background(), userKey{}, \"ana\")\n\tu, ok := ctx.Value(userKey{}).(int)\n\tfmt.Println(u, ok)\n\ts, ok := ctx.Value(struct{}{}).(string)\n\tfmt.Printf(\"%q %v\\n\", s, ok)\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "SetUser et GetUser",
+      "ContextWithUser et UserFromContext",
+      "WithUser et User",
+      "PutUser et LoadUser"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q2",
+     "prompt": "Quels noms le livre recommande-t-il pour l'API d'une valeur de contexte « utilisateur » ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Parce que Value compare les clés par leur adresse",
+      "Parce que deux clés ne sont égales que si elles ont le même type, et qu'aucun code hors du package ne peut créer une valeur de ce type",
+      "Parce que le compilateur vérifie l'unicité des clés",
+      "Parce que WithValue refuse les types exportés"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Pourquoi un type de clé non exporté empêche-t-il toute collision ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Handle",
+      "WithAttrs",
+      "WithGroup",
+      "Enabled"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q4",
+     "prompt": "Ton slog.Handler enveloppe un autre handler pour ajouter request_id. Que dois-tu redéfinir pour que `log.With(\"job\", id).InfoContext(ctx, …)` garde l'ajout ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Un contexte avec la même échéance, mais sans l'identifiant",
+      "Un contexte sans échéance, jamais annulé, qui garde l'identifiant",
+      "Une copie exacte de ctx",
+      "Un contexte déjà annulé"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Que donne `context.WithoutCancel(ctx)` si ctx a une échéance dans 2 secondes et porte un identifiant de requête ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch12-l02-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch12-l03-quiz",
+   "language": "go",
+   "lesson_id": "go-ch12-l03",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [],
+     "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tctx, cancel := context.WithCancel(context.Background())\n\tresults := make(chan int)\n\tgo func() {\n\t\tfor i := 1; ; i++ {\n\t\t\tselect {\n\t\t\tcase results <- i:\n\t\t\tcase <-ctx.Done():\n\t\t\t\tclose(results)\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}()\n\tsum := 0\n\tfor r := range results {\n\t\tsum += r\n\t\tif r == 3 {\n\t\t\tcancel()\n\t\t\tbreak\n\t\t}\n\t}\n\tfmt.Println(sum, ctx.Err())\n}\n",
+     "difficulty": 2,
+     "id": "q1",
+     "prompt": "Qu'affiche ce programme ?",
+     "type": "code-output"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Une seule : le second appel panique",
+      "Autant qu'on veut : les appels après le premier ne font rien",
+      "Une fois par goroutine",
+      "Une fois, sinon le contexte est recréé"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q2",
+     "prompt": "Combien de fois peut-on appeler une fonction cancel ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "`err == context.Canceled`",
+      "`errors.Is(err, context.Canceled)`",
+      "`err.Error() == \"context canceled\"`",
+      "`ctx.Done() == nil`"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Un appel `client.Do(req)` est annulé. Quelle condition détecte correctement l'annulation ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "context canceled, la dernière erreur",
+      "boom, la première erreur",
+      "Une erreur qui joint toutes les erreurs",
+      "nil"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Avec errgroup (ou le Group du lab), que renvoie Wait si une tâche échoue avec `boom` et que les autres renvoient ensuite `context canceled` ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Annuler un contexte arrête de force les goroutines qui l'utilisent",
+      "Le code doit surveiller ctx.Done() pour s'arrêter",
+      "Le client HTTP et les pilotes de base de données surveillent déjà le contexte qu'on leur passe",
+      "Annuler un enfant annule aussi son parent"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Lesquelles de ces affirmations sur l'annulation sont vraies ?",
+     "type": "multiple"
+    }
+   ]
+  },
+  "name": "quiz:go-ch12-l03-quiz",
+  "status": 200
+ },
+ {
+  "body": {
+   "id": "go-ch12-l04-quiz",
+   "language": "go",
+   "lesson_id": "go-ch12-l04",
+   "questions": [
+    {
+     "answered": false,
+     "choices": [
+      "WithTimeout prend une durée relative, WithDeadline un instant précis ; les deux renvoient un contexte et une fonction cancel",
+      "WithTimeout n'a pas de fonction cancel",
+      "WithDeadline ne peut pas être annulé avant l'échéance",
+      "Seul WithTimeout borne les enfants"
+     ],
+     "code": null,
+     "difficulty": 1,
+     "id": "q1",
+     "prompt": "Quelle différence entre WithTimeout et WithDeadline ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "WithTimeout(ctx, 2*time.Second)",
+      "L'échéance de la requête moins 300 ms : d, _ := ctx.Deadline() puis WithDeadline(ctx, d.Add(-300*time.Millisecond))",
+      "WithTimeout(context.Background(), 1700*time.Millisecond)",
+      "Aucune : l'échéance de la requête suffit"
+     ],
+     "code": null,
+     "difficulty": 3,
+     "id": "q2",
+     "prompt": "La requête a 2 s. Tu veux garder 300 ms pour répondre après l'appel au service de tarification. Quelle échéance donner à cet appel ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Il faut appeler cancel même si l'échéance a été atteinte",
+      "Un enfant WithTimeout(parent, 10s) peut survivre à un parent qui expire après 1 s",
+      "Deadline() renvoie ok = false pour context.Background()",
+      "Err() vaut DeadlineExceeded si on appelle cancel avant l'échéance"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q3",
+     "prompt": "Lesquelles de ces affirmations sont vraies ?",
+     "type": "multiple"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "Parce que Cause ne fonctionne qu'une fois sur 64",
+      "Pour réduire le coût des vérifications, tant que l'intervalle reste court comparé à l'échéance",
+      "Parce que le contexte n'est mis à jour qu'à chaque milliseconde",
+      "Ce n'est pas utile : une vérification au début suffit"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q4",
+     "prompt": "Dans un calcul long, pourquoi vérifier le contexte tous les 64 tours plutôt qu'à chaque tour ?",
+     "type": "single"
+    },
+    {
+     "answered": false,
+     "choices": [
+      "WithTimeoutCause(ctx, d, errSlow) puis context.Cause(ctx) dans le journal",
+      "WithTimeout, puis remplacer ctx.Err() par errSlow",
+      "WithCancelCause seul",
+      "Un panic avec errSlow"
+     ],
+     "code": null,
+     "difficulty": 2,
+     "id": "q5",
+     "prompt": "Tu veux qu'un journal dise « pricing service too slow » quand l'appel dépasse son délai, sans casser le code qui teste DeadlineExceeded. Que choisis-tu ?",
+     "type": "single"
+    }
+   ]
+  },
+  "name": "quiz:go-ch12-l04-quiz",
   "status": 200
  },
  {
@@ -122078,6 +123305,401 @@
  },
  {
   "body": {
+   "chapter_id": "go-ch12",
+   "checks": [],
+   "concepts": [
+    "go-context-withtimeout",
+    "go-context-http",
+    "go-context-own-code",
+    "go-context-keys",
+    "go-context-value-api"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch12-assignment",
+   "instructions": "# Les exercices du livre : délai, somme aléatoire et niveau de journal\n\nLe chapitre 14 de *Learning Go* se termine par trois exercices. Tu les réalises ici, rendus testables.\n\n## 1. Un middleware de délai (`timeout.go`)\n\n`Timeout(ms)` renvoie un `func(http.Handler) http.Handler` : chaque requête reçoit un contexte qui expire après `ms` millisecondes. Ce contexte **enveloppe** celui de la requête, pour garder ses valeurs et son annulation.\n\n## 2. Une somme jusqu'à 1234 ou 2 secondes (`sum.go`)\n\nLe livre demande d'additionner des nombres aléatoires de 0 à 100 000 000 (exclu) jusqu'à tirer 1234, ou jusqu'à 2 secondes, puis d'afficher la somme, le nombre de tirages et la raison de l'arrêt.\n\n- **`SumUntil(ctx, next, stop)`** fait le travail, avec un générateur et un contexte reçus en paramètres, pour que les tests en aient le contrôle. Le nombre `stop` est compté dans la somme et dans les tirages. La raison vaut `\"number reached\"` ou `\"timeout\"` (contexte terminé, quelle qu'en soit la cause). Si le contexte est déjà terminé, aucun tirage n'a lieu.\n- **`RandomSum()`** est l'exercice tel que le livre l'écrit, avec `math/rand/v2`.\n\n## 3. Le niveau de journal dans le contexte (`level.go`)\n\n- Le type `Level` et les constantes `Debug` et `Info` sont fournis.\n- **`ContextWithLevel`** et **`LevelFromContext`** rangent et lisent le niveau, avec une clé qu'aucun autre package ne peut reproduire.\n- **`LevelMiddleware`** lit le paramètre de requête `log_level`. Seules les valeurs `debug` et `info` (en minuscules) sont rangées ; toute autre valeur, ou son absence, ne range rien.\n- Complète le `TODO` de **`Log`**, dont la logique vient du livre : sans niveau valide dans le contexte, rien n'est écrit.\n\n## Évaluation\n\nLes tests comptent pour la moitié. Le reste porte sur l'usage du contexte (enveloppe, `cancel`, clés) et la lisibilité.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "assignment",
+   "rubric": [
+    {
+     "id": "correctness",
+     "label": "Correction (tests)",
+     "source": "tests",
+     "weight": 0.5
+    },
+    {
+     "id": "context",
+     "label": "Usage du contexte",
+     "levels": {
+      "0": "context.Background() au milieu du code, ou une clé chaîne",
+      "2": "Les tests passent, mais un cancel non différé, une goroutine inutile, ou une clé exportée",
+      "4": "Timeout enveloppe r.Context() et diffère cancel ; SumUntil vérifie le contexte à chaque tour sans goroutine ni sleep ; RandomSum diffère cancel ; clé de niveau d'un type non exporté, cachée derrière ContextWithLevel et LevelFromContext"
+     },
+     "source": "ai",
+     "weight": 0.3
+    },
+    {
+     "id": "readability",
+     "label": "Lisibilité",
+     "levels": {
+      "0": "Difficile à suivre",
+      "2": "Correct, mais une logique de validation dupliquée ou des chaînes en dur au lieu des constantes",
+      "4": "Validation du niveau par un switch sur les constantes, fonctions courtes, commentaires de doc qui commencent par le nom"
+     },
+     "source": "ai",
+     "weight": 0.2
+    }
+   ],
+   "source": null,
+   "title": "Les exercices du livre : délai, somme aléatoire et niveau de journal",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "level.go": "package lab\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"os\"\n)\n\n// Level est un niveau de journal.\ntype Level string\n\n// Les niveaux reconnus.\nconst (\n\tDebug Level = \"debug\"\n\tInfo  Level = \"info\"\n)\n\n// ContextWithLevel renvoie un contexte enfant qui porte le niveau.\nfunc ContextWithLevel(ctx context.Context, l Level) context.Context {\n\treturn ctx\n}\n\n// LevelFromContext lit le niveau.\nfunc LevelFromContext(ctx context.Context) (Level, bool) {\n\treturn \"\", false\n}\n\n// LevelMiddleware lit le paramètre log_level (debug ou info) et le range dans le contexte.\n// Une valeur absente ou invalide ne range rien.\nfunc LevelMiddleware(next http.Handler) http.Handler {\n\treturn next\n}\n\n// Out reçoit les messages de Log.\nvar Out io.Writer = os.Stdout\n\n// Log écrit message si le niveau du contexte le permet.\nfunc Log(ctx context.Context, level Level, message string) {\n\tvar inLevel Level\n\t// TODO lire le niveau dans le contexte et l'affecter à inLevel\n\tif level == Debug && inLevel == Debug {\n\t\tfmt.Fprintln(Out, message)\n\t}\n\tif level == Info && (inLevel == Debug || inLevel == Info) {\n\t\tfmt.Fprintln(Out, message)\n\t}\n}\n",
+     "sum.go": "package lab\n\nimport \"context\"\n\n// Result décrit la fin de SumUntil.\ntype Result struct {\n\tSum        int\n\tIterations int\n\tReason     string // \"number reached\" ou \"timeout\"\n}\n\n// SumUntil additionne les nombres renvoyés par next jusqu'à obtenir stop (compté dans la somme)\n// ou jusqu'à la fin de ctx.\nfunc SumUntil(ctx context.Context, next func() int, stop int) Result {\n\treturn Result{}\n}\n\n// RandomSum est l'exercice du livre : des nombres de 0 à 100 000 000 exclu, jusqu'à 1234 ou 2 secondes.\nfunc RandomSum() Result {\n\treturn Result{}\n}\n",
+     "timeout.go": "package lab\n\nimport \"net/http\"\n\n// Timeout renvoie un middleware qui limite chaque requête à ms millisecondes.\nfunc Timeout(ms int) func(http.Handler) http.Handler {\n\treturn func(next http.Handler) http.Handler {\n\t\treturn next\n\t}\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.24\n",
+     "tests/exercises_test.go": "package lab\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"errors\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc TestTimeoutMiddleware(t *testing.T) {\n\tvar deadline time.Time\n\tvar hasDeadline bool\n\tvar err error\n\th := Timeout(80)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tdeadline, hasDeadline = r.Context().Deadline()\n\t\tselect {\n\t\tcase <-r.Context().Done():\n\t\t\terr = r.Context().Err()\n\t\tcase <-time.After(time.Second):\n\t\t}\n\t}))\n\tstart := time.Now()\n\th.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(\"GET\", \"/\", nil))\n\tif !hasDeadline {\n\t\tt.Fatal(\"le handler ne voit aucune échéance dans r.Context()\")\n\t}\n\tif d := deadline.Sub(start); d < 60*time.Millisecond || d > 120*time.Millisecond {\n\t\tt.Errorf(\"échéance à %v du début, attendu environ 80ms\", d)\n\t}\n\tif !errors.Is(err, context.DeadlineExceeded) {\n\t\tt.Errorf(\"err = %v, attendu context.DeadlineExceeded\", err)\n\t}\n\t// Le middleware garde les valeurs du contexte d'origine.\n\ttype k struct{}\n\tvar seen any\n\th2 := Timeout(1000)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { seen = r.Context().Value(k{}) }))\n\treq := httptest.NewRequest(\"GET\", \"/\", nil)\n\th2.ServeHTTP(httptest.NewRecorder(), req.WithContext(context.WithValue(req.Context(), k{}, \"v\")))\n\tif seen != \"v\" {\n\t\tt.Error(\"le contexte du middleware doit envelopper r.Context(), pas repartir de Background\")\n\t}\n}\n\nfunc seq(nums ...int) func() int {\n\ti := 0\n\treturn func() int {\n\t\tn := nums[i%len(nums)]\n\t\ti++\n\t\treturn n\n\t}\n}\n\nfunc TestSumUntilNumber(t *testing.T) {\n\tr := SumUntil(context.Background(), seq(5, 10, 1234, 7), 1234)\n\tif r != (Result{Sum: 1249, Iterations: 3, Reason: \"number reached\"}) {\n\t\tt.Errorf(\"SumUntil = %+v, attendu {Sum:1249 Iterations:3 Reason:number reached}\", r)\n\t}\n}\n\nfunc TestSumUntilTimeout(t *testing.T) {\n\tctx, cancel := context.WithTimeout(context.Background(), 30*time.Millisecond)\n\tdefer cancel()\n\tcalls := 0\n\tnext := func() int { calls++; return 1 }\n\tstart := time.Now()\n\tr := SumUntil(ctx, next, 1234)\n\tif d := time.Since(start); d > 300*time.Millisecond {\n\t\tt.Fatalf(\"SumUntil a tourné %v avec un contexte de 30ms\", d.Round(time.Millisecond))\n\t}\n\tif r.Reason != \"timeout\" || r.Iterations == 0 || r.Sum != r.Iterations || r.Iterations != calls {\n\t\tt.Errorf(\"SumUntil = %+v (appels : %d) ; attendu Reason timeout et Sum = Iterations = appels\", r, calls)\n\t}\n\tdone, c := context.WithCancel(context.Background())\n\tc()\n\tif r := SumUntil(done, next, 1234); r.Iterations != 0 || r.Reason != \"timeout\" {\n\t\tt.Errorf(\"contexte déjà terminé : %+v, attendu aucune itération\", r)\n\t}\n}\n\nfunc TestLevels(t *testing.T) {\n\tvar buf bytes.Buffer\n\tOut = &buf\n\tvar ctxs []context.Context\n\th := LevelMiddleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tctxs = append(ctxs, r.Context())\n\t}))\n\tfor _, q := range []string{\"debug\", \"info\", \"\", \"trace\", \"DEBUG\"} {\n\t\th.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(\"GET\", \"/?log_level=\"+q, nil))\n\t}\n\twantLevel := []Level{Debug, Info, \"\", \"\", \"\"}\n\tfor i, ctx := range ctxs {\n\t\tl, ok := LevelFromContext(ctx)\n\t\tif l != wantLevel[i] || ok != (wantLevel[i] != \"\") {\n\t\t\tt.Errorf(\"requête %d : LevelFromContext = %q, %v ; attendu %q\", i, l, ok, wantLevel[i])\n\t\t}\n\t}\n\tfor i, ctx := range ctxs {\n\t\tLog(ctx, Debug, \"d\"+string(rune('0'+i)))\n\t\tLog(ctx, Info, \"i\"+string(rune('0'+i)))\n\t}\n\tif got := strings.Fields(buf.String()); strings.Join(got, \" \") != \"d0 i0 i1\" {\n\t\tt.Errorf(\"messages écrits : %q, attendu [d0 i0 i1]\", got)\n\t}\n\tctx := context.WithValue(context.Background(), \"level\", Debug)\n\tif _, ok := LevelFromContext(ctx); ok {\n\t\tt.Error(\"une clé chaîne \\\"level\\\" d'un autre package ne doit pas être lue comme ton niveau\")\n\t}\n}\n"
+    }
+   },
+   "xp": 150
+  },
+  "name": "exercise:go-ch12-assignment",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch12",
+   "checks": [],
+   "concepts": [
+    "go-context-tree",
+    "go-context-withcancel",
+    "go-context-cause",
+    "go-context-deadline-bounded",
+    "go-context-value",
+    "go-context-interface"
+   ],
+   "debrief": "",
+   "difficulty": 5,
+   "id": "go-ch12-boss",
+   "instructions": "# Boss : réécrire le package context\n\nLe package `context` tient en quelques centaines de lignes, et pourtant il porte l'annulation de tous les serveurs Go. Tu le réécris : `Background`, `WithValue`, `WithCancel`, `WithCancelCause`, `WithDeadline`, `WithTimeout` et `Cause`, dans `ctx.go`.\n\nPas d'indice. Le code source de `context` est interdit de copie, mais pas de lecture… après ta propre tentative.\n\n## Règles\n\n- Tes contextes implémentent l'interface `context.Context`. Tu peux utiliser les types `context.Context`, `context.CancelFunc`, `context.CancelCauseFunc`, les erreurs `context.Canceled` et `context.DeadlineExceeded`, et `context.Cause` **seulement** pour lire la cause d'un parent qui ne vient pas de ton package. Tout autre usage du package `context` est refusé par un test.\n- Les tests tournent avec le **détecteur de courses** (`go test -race`) : tout accès concurrent non protégé les fait échouer.\n\n## Ce que tes contextes doivent faire\n\n1. **`Background()`** : jamais annulé, sans échéance, sans valeur.\n2. **`WithValue(parent, key, val)`** : la clé la plus proche gagne ; les clés sont comparées comme des valeurs `any` ; une clé `nil` provoque une panique.\n3. **`WithCancel`**, **`WithCancelCause`** :\n   - annuler un contexte ferme son `Done` et celui de **tous ses descendants**, jamais de ses ancêtres ;\n   - `Err` vaut `context.Canceled` ; un second appel d'annulation ne change rien ;\n   - `Cause` renvoie la cause du **premier** appel (ou `context.Canceled` sans cause), celle de l'ancêtre qui a annulé pour un descendant, et `nil` pour un contexte actif ;\n   - un enfant créé sous un parent déjà annulé naît annulé.\n4. **`WithDeadline`**, **`WithTimeout`** : annulation automatique avec `context.DeadlineExceeded` ; l'échéance d'un enfant ne dépasse jamais celle de son parent (`Deadline` renvoie alors celle du parent) ; une échéance passée donne un contexte déjà terminé.\n5. **Parents étrangers** : un parent de la bibliothèque standard (ou de n'importe quel autre package) doit être pris en compte : ses valeurs, son annulation et sa cause. À l'inverse, `context.WithCancel(tonContexte)` doit fonctionner.\n6. **Ressources** :\n   - créer 1 000 enfants de **tes** contextes ne doit pas lancer 1 000 goroutines ;\n   - une goroutine qui surveille un parent étranger s'arrête dès que l'enfant est annulé ;\n   - un enfant annulé est oublié par son parent : 100 000 enfants créés puis annulés sous un même parent ne doivent pas faire grossir la mémoire.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [],
+   "palette": [],
+   "role": "boss",
+   "rubric": [],
+   "source": null,
+   "title": "Boss : réécrire le package context",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "ctx.go": "// Package lab réécrit l'essentiel du package context de la bibliothèque standard.\npackage lab\n\nimport (\n\t\"context\"\n\t\"time\"\n)\n\ntype emptyCtx struct{}\n\nfunc (emptyCtx) Deadline() (time.Time, bool) { return time.Time{}, false }\nfunc (emptyCtx) Done() <-chan struct{}       { return nil }\nfunc (emptyCtx) Err() error                  { return nil }\nfunc (emptyCtx) Value(any) any               { return nil }\n\n// Background renvoie un contexte vide, jamais annulé.\nfunc Background() context.Context { return emptyCtx{} }\n\n// WithValue renvoie un enfant de parent qui associe val à key.\nfunc WithValue(parent context.Context, key, val any) context.Context {\n\treturn parent\n}\n\n// WithCancel renvoie un enfant annulable de parent.\nfunc WithCancel(parent context.Context) (context.Context, context.CancelFunc) {\n\treturn parent, func() {}\n}\n\n// WithCancelCause est comme WithCancel, mais la fonction d'annulation reçoit une cause.\nfunc WithCancelCause(parent context.Context) (context.Context, context.CancelCauseFunc) {\n\treturn parent, func(error) {}\n}\n\n// WithDeadline renvoie un enfant de parent annulé au plus tard à d.\nfunc WithDeadline(parent context.Context, d time.Time) (context.Context, context.CancelFunc) {\n\treturn parent, func() {}\n}\n\n// WithTimeout équivaut à WithDeadline(parent, time.Now().Add(d)).\nfunc WithTimeout(parent context.Context, d time.Duration) (context.Context, context.CancelFunc) {\n\treturn WithDeadline(parent, time.Now().Add(d))\n}\n\n// Cause renvoie la raison de l'annulation de c, nil s'il est actif.\nfunc Cause(c context.Context) error {\n\treturn nil\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 0,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.24\n",
+     "tests/ctx_test.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"go/ast\"\n\t\"go/parser\"\n\t\"go/token\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"runtime\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc isDone(c context.Context) bool {\n\tselect {\n\tcase <-c.Done():\n\t\treturn true\n\tdefault:\n\t\treturn false\n\t}\n}\n\nfunc eventually(t *testing.T, what string, f func() bool) {\n\tt.Helper()\n\tdeadline := time.Now().Add(time.Second)\n\tfor !f() {\n\t\tif time.Now().After(deadline) {\n\t\t\tt.Fatalf(\"%s : toujours faux après 1s\", what)\n\t\t}\n\t\ttime.Sleep(time.Millisecond)\n\t}\n}\n\nfunc goroutinesBack(t *testing.T, before int, what string) {\n\tt.Helper()\n\tdeadline := time.Now().Add(time.Second)\n\tfor runtime.NumGoroutine() > before {\n\t\tif time.Now().After(deadline) {\n\t\t\tt.Fatalf(\"%s : %d goroutines avant, %d après\", what, before, runtime.NumGoroutine())\n\t\t}\n\t\ttime.Sleep(5 * time.Millisecond)\n\t}\n}\n\n// Le boss interdit de déléguer au package context : seuls ses types et ses erreurs sont permis.\nfunc TestNoDelegation(t *testing.T) {\n\tallowed := map[string]bool{\"Context\": true, \"CancelFunc\": true, \"CancelCauseFunc\": true, \"Canceled\": true, \"DeadlineExceeded\": true, \"Cause\": true}\n\tfiles, _ := filepath.Glob(\"*.go\")\n\tfset := token.NewFileSet()\n\tfor _, f := range files {\n\t\tif strings.HasSuffix(f, \"_test.go\") {\n\t\t\tcontinue\n\t\t}\n\t\tsrc, _ := os.ReadFile(f)\n\t\tfile, err := parser.ParseFile(fset, f, src, 0)\n\t\tif err != nil {\n\t\t\tt.Fatal(err)\n\t\t}\n\t\tast.Inspect(file, func(n ast.Node) bool {\n\t\t\tif sel, ok := n.(*ast.SelectorExpr); ok {\n\t\t\t\tif id, ok := sel.X.(*ast.Ident); ok && id.Name == \"context\" && !allowed[sel.Sel.Name] {\n\t\t\t\t\tt.Errorf(\"%s : context.%s est interdit ; seuls Context, CancelFunc, CancelCauseFunc, Canceled, DeadlineExceeded et Cause (pour lire la cause d'un parent étranger) sont permis\", fset.Position(sel.Pos()), sel.Sel.Name)\n\t\t\t\t}\n\t\t\t}\n\t\t\treturn true\n\t\t})\n\t}\n}\n\nfunc TestBackground(t *testing.T) {\n\tb := Background()\n\tif b.Done() != nil || b.Err() != nil || b.Value(\"x\") != nil || Cause(b) != nil {\n\t\tt.Error(\"Background doit être vide : Done nil, Err nil, Value nil, Cause nil\")\n\t}\n\tif _, ok := b.Deadline(); ok {\n\t\tt.Error(\"Background n'a pas d'échéance\")\n\t}\n}\n\nfunc TestValues(t *testing.T) {\n\ttype k1 struct{}\n\ttype k2 int\n\tc := WithValue(Background(), k1{}, \"ana\")\n\tc2 := WithValue(c, k2(1), 42)\n\tc3 := WithValue(c2, k1{}, \"bob\")\n\tif c3.Value(k1{}) != \"bob\" || c2.Value(k1{}) != \"ana\" || c3.Value(k2(1)) != 42 || c3.Value(1) != nil {\n\t\tt.Error(\"Value : la clé la plus proche gagne, les clés sont comparées avec leur type\")\n\t}\n\tcc, cancel := WithCancel(c3)\n\tdefer cancel()\n\tif cc.Value(k1{}) != \"bob\" {\n\t\tt.Error(\"un contexte annulable doit transmettre Value à son parent\")\n\t}\n\tstd := context.WithValue(context.Background(), k1{}, \"std\")\n\tif WithValue(std, k2(2), 0).Value(k1{}) != \"std\" {\n\t\tt.Error(\"un parent de la bibliothèque standard doit être consulté\")\n\t}\n\tdefer func() {\n\t\tif recover() == nil {\n\t\t\tt.Error(\"WithValue avec une clé nil doit paniquer\")\n\t\t}\n\t}()\n\tWithValue(Background(), nil, 1)\n}\n\nfunc TestCancelTree(t *testing.T) {\n\troot, cancelRoot := WithCancel(Background())\n\ta, cancelA := WithCancel(root)\n\tb, cancelB := WithCancelCause(WithValue(a, \"k\", 1))\n\tc, cancelC := WithCancel(b)\n\tdefer cancelB(nil)\n\tdefer cancelC()\n\tif isDone(root) || isDone(c) || root.Err() != nil {\n\t\tt.Fatal(\"rien ne doit être annulé au départ\")\n\t}\n\tcancelA()\n\tcancelA()\n\tif !isDone(a) || !isDone(b) || !isDone(c) || isDone(root) {\n\t\tt.Fatal(\"annuler a doit annuler b et c, jamais root\")\n\t}\n\tif a.Err() != context.Canceled || c.Err() != context.Canceled || Cause(c) != context.Canceled {\n\t\tt.Errorf(\"Err = %v, %v ; Cause = %v ; attendu context.Canceled\", a.Err(), c.Err(), Cause(c))\n\t}\n\tcancelRoot()\n\n\tp, cp := WithCancelCause(Background())\n\tch, cch := WithCancel(p)\n\tdefer cch()\n\tboom := errors.New(\"boom\")\n\tcp(boom)\n\tcp(errors.New(\"second\"))\n\tif p.Err() != context.Canceled || Cause(p) != boom || Cause(ch) != boom || Cause(WithValue(ch, \"k\", 1)) != boom {\n\t\tt.Errorf(\"Cause = %v / %v, attendu la première cause (boom), propagée aux enfants\", Cause(p), Cause(ch))\n\t}\n\tif Cause(root) != context.Canceled {\n\t\tt.Errorf(\"Cause sans cause = %v, attendu context.Canceled\", Cause(root))\n\t}\n\tif x, cx := WithCancel(p); !isDone(x) || Cause(x) != boom {\n\t\tt.Error(\"un enfant créé sous un parent déjà annulé naît annulé, avec la cause du parent\")\n\t} else {\n\t\tcx()\n\t}\n\tlive, cl := WithCancel(Background())\n\tdefer cl()\n\tif Cause(live) != nil {\n\t\tt.Error(\"Cause d'un contexte actif : nil\")\n\t}\n}\n\nfunc TestDeadlines(t *testing.T) {\n\tparent, cp := WithTimeout(Background(), 80*time.Millisecond)\n\tdefer cp()\n\tchild, cc := WithTimeout(parent, time.Hour)\n\tdefer cc()\n\tpd, ok1 := parent.Deadline()\n\tcd, ok2 := child.Deadline()\n\tif !ok1 || !ok2 || !cd.Equal(pd) {\n\t\tt.Errorf(\"échéance de l'enfant %v, du parent %v : l'enfant ne peut pas dépasser son parent\", cd, pd)\n\t}\n\tstart := time.Now()\n\tselect {\n\tcase <-child.Done():\n\tcase <-time.After(time.Second):\n\t\tt.Fatal(\"l'enfant n'expire pas\")\n\t}\n\tif d := time.Since(start); d < 60*time.Millisecond {\n\t\tt.Errorf(\"expiré trop tôt : %v\", d)\n\t}\n\tif !errors.Is(child.Err(), context.DeadlineExceeded) || Cause(child) != context.DeadlineExceeded {\n\t\tt.Errorf(\"Err = %v, Cause = %v ; attendu context.DeadlineExceeded\", child.Err(), Cause(child))\n\t}\n\tshort, cs := WithTimeout(Background(), time.Hour)\n\tinner, ci := WithDeadline(short, time.Now().Add(30*time.Millisecond))\n\tdefer ci()\n\teventually(t, \"un enfant plus court que son parent expire à sa propre échéance\", func() bool { return isDone(inner) })\n\tif isDone(short) {\n\t\tt.Error(\"l'expiration de l'enfant ne doit pas toucher le parent\")\n\t}\n\tcs()\n\tpast, cpast := WithDeadline(Background(), time.Now().Add(-time.Second))\n\tdefer cpast()\n\tif past.Err() != context.DeadlineExceeded {\n\t\tt.Errorf(\"échéance passée : Err = %v, attendu DeadlineExceeded tout de suite\", past.Err())\n\t}\n\tearly, ce := WithTimeout(Background(), time.Hour)\n\tce()\n\tif early.Err() != context.Canceled {\n\t\tt.Errorf(\"cancel avant l'échéance : Err = %v, attendu Canceled\", early.Err())\n\t}\n}\n\nfunc TestForeignParent(t *testing.T) {\n\tbefore := runtime.NumGoroutine()\n\tstd, cancelStd := context.WithCancelCause(context.Background())\n\tc, cancel := WithCancel(WithValue(std, \"k\", \"v\"))\n\tdefer cancel()\n\tcancelStd(errors.New(\"from std\"))\n\teventually(t, \"l'annulation d'un parent standard doit atteindre l'enfant\", func() bool { return isDone(c) })\n\tif c.Err() != context.Canceled || Cause(c) == nil || Cause(c).Error() != \"from std\" {\n\t\tt.Errorf(\"Err = %v, Cause = %v ; attendu la cause du parent standard\", c.Err(), Cause(c))\n\t}\n\t// Les goroutines qui surveillent un parent étranger doivent s'arrêter quand l'enfant est annulé.\n\tlongStd, cl := context.WithCancel(context.Background())\n\tdefer cl()\n\tfor range 200 {\n\t\t_, cx := WithCancel(longStd)\n\t\tcx()\n\t}\n\tgoroutinesBack(t, before+1, \"200 enfants annulés d'un parent standard\")\n\t// Et la bibliothèque standard doit accepter tes contextes comme parents.\n\tmine, cm := WithCancel(Background())\n\tstdChild, cs := context.WithCancel(mine)\n\tdefer cs()\n\tcm()\n\teventually(t, \"un enfant standard d'un de tes contextes doit être annulé avec lui\", func() bool { return isDone(stdChild) })\n}\n\nfunc TestNoGoroutinePerChild(t *testing.T) {\n\troot, cancel := WithCancel(Background())\n\tdefer cancel()\n\tbefore := runtime.NumGoroutine()\n\tvar cancels []context.CancelFunc\n\tfor range 1000 {\n\t\t_, c := WithCancel(WithValue(root, \"k\", 1))\n\t\tcancels = append(cancels, c)\n\t}\n\tif n := runtime.NumGoroutine() - before; n > 10 {\n\t\tt.Errorf(\"%d goroutines pour 1000 enfants de tes propres contextes : un parent de ton package doit enregistrer ses enfants, sans goroutine\", n)\n\t}\n\tfor _, c := range cancels {\n\t\tc()\n\t}\n}\n\nfunc TestChildrenAreForgotten(t *testing.T) {\n\troot, cancel := WithCancel(Background())\n\tdefer cancel()\n\tvar m1, m2 runtime.MemStats\n\truntime.GC()\n\truntime.ReadMemStats(&m1)\n\tfor range 100_000 {\n\t\t_, c := WithCancel(root)\n\t\tc()\n\t}\n\truntime.GC()\n\truntime.ReadMemStats(&m2)\n\tif grow := int64(m2.HeapAlloc) - int64(m1.HeapAlloc); grow > 4<<20 {\n\t\tt.Errorf(\"le tas a grossi de %d Kio après 100 000 enfants annulés : un enfant annulé doit être retiré de son parent\", grow>>10)\n\t}\n}\n\nfunc TestConcurrentCancel(t *testing.T) {\n\tfor range 50 {\n\t\troot, cancelRoot := WithCancelCause(Background())\n\t\tvar wg sync.WaitGroup\n\t\tvar children []context.Context\n\t\tvar mu sync.Mutex\n\t\tfor i := range 20 {\n\t\t\twg.Add(1)\n\t\t\tgo func() {\n\t\t\t\tdefer wg.Done()\n\t\t\t\tc, cc := WithCancel(root)\n\t\t\t\tmu.Lock()\n\t\t\t\tchildren = append(children, c)\n\t\t\t\tmu.Unlock()\n\t\t\t\tif i%3 == 0 {\n\t\t\t\t\tcc()\n\t\t\t\t} else {\n\t\t\t\t\tdefer cc()\n\t\t\t\t}\n\t\t\t\t_ = c.Err()\n\t\t\t\t_ = Cause(c)\n\t\t\t}()\n\t\t\tif i == 10 {\n\t\t\t\tgo cancelRoot(errors.New(\"race\"))\n\t\t\t}\n\t\t}\n\t\twg.Wait()\n\t\tcancelRoot(errors.New(\"late\"))\n\t\tfor _, c := range children {\n\t\t\tif !isDone(c) {\n\t\t\t\tt.Fatal(\"un enfant créé pendant une annulation concurrente n'a jamais été annulé\")\n\t\t\t}\n\t\t}\n\t}\n}\n"
+    }
+   },
+   "xp": 300
+  },
+  "name": "exercise:go-ch12-boss",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch12",
+   "checks": [],
+   "concepts": [
+    "go-context-parameter",
+    "go-context-http",
+    "go-context-tree"
+   ],
+   "debrief": "",
+   "difficulty": 2,
+   "id": "go-ch12-l01-lab-thread-the-context",
+   "instructions": "# Faire suivre le contexte, de la requête au service distant\n\nLa route `POST /jobs/{id}/retry` de Relay retrouve un job dans le `Store`, puis prévient un service distant. Toutes les fonctions acceptent déjà un `ctx context.Context` en premier paramètre… mais personne ne s'en sert : le handler part de `context.Background()`, `Retry` en fabrique d'autres, et `Notify` construit sa requête sans contexte.\n\nRésultat en production : quand un client abandonne sa requête, le serveur continue d'attendre une base lente et un service distant qui ne répond plus.\n\n## Ce que tu dois faire, dans `retry.go`\n\n1. Dans le handler, pars du contexte de la requête : `r.Context()`.\n2. Dans `Retry`, passe **le même** `ctx` à `Store.Find` et à `Notifier.Notify`. Ne crée aucun contexte avec `context.Background()` ou `context.TODO()`.\n3. Dans `Notify`, construis la requête avec `http.NewRequestWithContext(ctx, …)`. Une erreur de `Do` commence par `notify <id>: ` et enveloppe la cause avec `%w`.\n4. Le handler répond :\n   - 204 si tout va bien ;\n   - 404 si l'erreur enveloppe `ErrNotFound` ;\n   - 503 si le contexte de la requête est terminé (`ctx.Err() != nil`) ;\n   - 500 sinon.\n\n## Comment c'est vérifié\n\nLes tests ajoutent une valeur au contexte de la requête et vérifient que le `Store` la reçoit : c'est la preuve que c'est **le même** contexte qui descend. Ils annulent ensuite une requête après 50 ms et mesurent que le handler rend la main en moins d'une seconde, alors que le `Store` et le service distant mettraient 5 secondes.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch12-l01",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Faire suivre le contexte, de la requête au service distant",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "retry.go": "package lab\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"fmt\"\n\t\"net/http\"\n)\n\n// ErrNotFound signale un job inconnu.\nvar ErrNotFound = errors.New(\"job not found\")\n\n// Job est un travail de Relay.\ntype Job struct {\n\tID   string `json:\"id\"`\n\tKind string `json:\"kind\"`\n}\n\n// Store retrouve les jobs. Une implémentation lente doit pouvoir être interrompue par ctx.\ntype Store interface {\n\tFind(ctx context.Context, id string) (Job, error)\n}\n\n// Notifier prévient un service distant qu'un job est relancé.\ntype Notifier struct {\n\tClient *http.Client\n\tURL    string\n}\n\n// Notify envoie POST {URL} avec le job en JSON.\nfunc (n Notifier) Notify(ctx context.Context, j Job) error {\n\tbody, err := json.Marshal(j)\n\tif err != nil {\n\t\treturn err\n\t}\n\treq, err := http.NewRequest(http.MethodPost, n.URL, bytes.NewReader(body))\n\tif err != nil {\n\t\treturn err\n\t}\n\treq.Header.Set(\"Content-Type\", \"application/json\")\n\tres, err := n.Client.Do(req)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"notify %s: %w\", j.ID, err)\n\t}\n\tdefer res.Body.Close()\n\tif res.StatusCode >= 300 {\n\t\treturn fmt.Errorf(\"notify %s: unexpected status %s\", j.ID, res.Status)\n\t}\n\treturn nil\n}\n\n// Service relance des jobs.\ntype Service struct {\n\tStore    Store\n\tNotifier Notifier\n}\n\n// Retry retrouve le job id puis prévient le service distant.\nfunc (s Service) Retry(ctx context.Context, id string) error {\n\tj, err := s.Store.Find(context.Background(), id)\n\tif err != nil {\n\t\treturn err\n\t}\n\treturn s.Notifier.Notify(context.TODO(), j)\n}\n\n// Handler sert POST /jobs/{id}/retry.\nfunc (s Service) Handler() http.Handler {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"POST /jobs/{id}/retry\", func(w http.ResponseWriter, r *http.Request) {\n\t\tctx := context.Background()\n\t\terr := s.Retry(ctx, r.PathValue(\"id\"))\n\t\tswitch {\n\t\tcase err == nil:\n\t\t\tw.WriteHeader(http.StatusNoContent)\n\t\tcase errors.Is(err, ErrNotFound):\n\t\t\thttp.Error(w, err.Error(), http.StatusNotFound)\n\t\tcase ctx.Err() != nil:\n\t\t\thttp.Error(w, \"request canceled\", http.StatusServiceUnavailable)\n\t\tdefault:\n\t\t\thttp.Error(w, err.Error(), http.StatusInternalServerError)\n\t\t}\n\t})\n\treturn mux\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.24\n",
+     "tests/retry_test.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n\t\"sync/atomic\"\n\t\"testing\"\n\t\"time\"\n)\n\ntype traceKey struct{}\n\n// slowStore attend delay, ou l'annulation de ctx, et note ce qu'il a vu.\ntype slowStore struct {\n\tdelay     time.Duration\n\tsawTrace  atomic.Value\n\tcancelled atomic.Bool\n}\n\nfunc (s *slowStore) Find(ctx context.Context, id string) (Job, error) {\n\tif v, ok := ctx.Value(traceKey{}).(string); ok {\n\t\ts.sawTrace.Store(v)\n\t}\n\tselect {\n\tcase <-time.After(s.delay):\n\tcase <-ctx.Done():\n\t\ts.cancelled.Store(true)\n\t\treturn Job{}, ctx.Err()\n\t}\n\tif id == \"missing\" {\n\t\treturn Job{}, ErrNotFound\n\t}\n\treturn Job{ID: id, Kind: \"email\"}, nil\n}\n\nfunc remote(t *testing.T, delay time.Duration) (*httptest.Server, *atomic.Value) {\n\tvar sawTrace atomic.Value\n\tsrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tsawTrace.Store(r.Header.Get(\"X-Trace\"))\n\t\tselect {\n\t\tcase <-time.After(delay):\n\t\t\tw.WriteHeader(http.StatusAccepted)\n\t\tcase <-r.Context().Done():\n\t\t}\n\t}))\n\tt.Cleanup(srv.Close)\n\treturn srv, &sawTrace\n}\n\nfunc TestRetryOK(t *testing.T) {\n\tsrv, _ := remote(t, 0)\n\ts := Service{Store: &slowStore{}, Notifier: Notifier{Client: &http.Client{Timeout: 5 * time.Second}, URL: srv.URL}}\n\trec := httptest.NewRecorder()\n\ts.Handler().ServeHTTP(rec, httptest.NewRequest(\"POST\", \"/jobs/j1/retry\", nil))\n\tif rec.Code != http.StatusNoContent {\n\t\tt.Fatalf(\"statut %d, attendu 204 : %s\", rec.Code, rec.Body)\n\t}\n\trec = httptest.NewRecorder()\n\ts.Handler().ServeHTTP(rec, httptest.NewRequest(\"POST\", \"/jobs/missing/retry\", nil))\n\tif rec.Code != http.StatusNotFound {\n\t\tt.Fatalf(\"job inconnu : statut %d, attendu 404\", rec.Code)\n\t}\n}\n\nfunc TestStoreSeesRequestContext(t *testing.T) {\n\tsrv, _ := remote(t, 0)\n\tstore := &slowStore{}\n\ts := Service{Store: store, Notifier: Notifier{Client: &http.Client{Timeout: 5 * time.Second}, URL: srv.URL}}\n\treq := httptest.NewRequest(\"POST\", \"/jobs/j1/retry\", nil)\n\treq = req.WithContext(context.WithValue(req.Context(), traceKey{}, \"trace-42\"))\n\ts.Handler().ServeHTTP(httptest.NewRecorder(), req)\n\tif got, _ := store.sawTrace.Load().(string); got != \"trace-42\" {\n\t\tt.Fatalf(\"le Store n'a pas reçu le contexte de la requête (valeur vue : %q) : passe r.Context() à Retry, puis ctx à Find\", got)\n\t}\n}\n\nfunc TestCancelStopsStore(t *testing.T) {\n\tsrv, _ := remote(t, 0)\n\tstore := &slowStore{delay: 5 * time.Second}\n\ts := Service{Store: store, Notifier: Notifier{Client: &http.Client{Timeout: 5 * time.Second}, URL: srv.URL}}\n\tctx, cancel := context.WithCancel(context.Background())\n\ttime.AfterFunc(50*time.Millisecond, cancel)\n\treq := httptest.NewRequest(\"POST\", \"/jobs/j1/retry\", nil).WithContext(ctx)\n\trec := httptest.NewRecorder()\n\tstart := time.Now()\n\ts.Handler().ServeHTTP(rec, req)\n\tif d := time.Since(start); d > time.Second {\n\t\tt.Fatalf(\"le handler a mis %v après l'annulation de la requête : le Store n'a pas reçu son contexte\", d.Round(time.Millisecond))\n\t}\n\tif !store.cancelled.Load() {\n\t\tt.Error(\"le Store n'a pas vu l'annulation\")\n\t}\n\tif rec.Code != http.StatusServiceUnavailable {\n\t\tt.Errorf(\"requête annulée : statut %d, attendu 503\", rec.Code)\n\t}\n}\n\nfunc TestCancelStopsNotify(t *testing.T) {\n\tsrv, _ := remote(t, 5*time.Second)\n\tn := Notifier{Client: &http.Client{}, URL: srv.URL}\n\tctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)\n\tdefer cancel()\n\tstart := time.Now()\n\terr := n.Notify(ctx, Job{ID: \"j1\"})\n\tif d := time.Since(start); d > time.Second {\n\t\tt.Fatalf(\"Notify a attendu %v malgré un contexte de 100 ms : construis la requête avec http.NewRequestWithContext\", d.Round(time.Millisecond))\n\t}\n\tif !errors.Is(err, context.DeadlineExceeded) || !strings.HasPrefix(err.Error(), \"notify j1: \") {\n\t\tt.Errorf(\"err = %v ; attendu une erreur « notify j1: … » qui enveloppe context.DeadlineExceeded\", err)\n\t}\n}\n"
+    }
+   },
+   "xp": 60
+  },
+  "name": "exercise:go-ch12-l01-lab-thread-the-context",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch12",
+   "checks": [],
+   "concepts": [
+    "go-context-value",
+    "go-context-keys",
+    "go-context-value-usage",
+    "go-context-withoutcancel"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch12-l02-lab-request-tracing",
+   "instructions": "# Suivre une requête de bout en bout\n\nQuand un client signale une erreur, l'équipe de Relay veut retrouver **toutes** les lignes de journal de sa requête, y compris celles du service distant appelé en chemin. Il faut pour ça un identifiant de requête qui suive le travail partout, sans l'ajouter en paramètre à chaque fonction métier.\n\nLe code de départ utilise des chaînes comme clés de contexte, et oublie le contexte à plusieurs endroits.\n\n## Ce que tu dois faire, dans `trace.go`\n\n1. **Des clés qui ne peuvent pas entrer en collision.** Remplace les clés `\"request_id\"` et `\"user\"` par des constantes d'un type **non exporté**, créées avec `iota`. Les quatre fonctions `ContextWith…` / `…FromContext` gardent leur signature.\n2. **`Trace`** place l'identifiant (celui de l'en-tête `X-Request-Id`, ou `NewID()`) dans le contexte de la requête passée au handler suivant.\n3. **`Decorate`** ajoute l'en-tête `X-Request-Id` à une requête **sortante** si son contexte porte un identifiant. Sinon, il ne touche à rien.\n4. **`Detach`** renvoie un contexte qui garde les valeurs de `ctx` (l'identifiant, l'utilisateur) mais qui n'est **ni annulé ni limité dans le temps** avec lui. Il servira à lancer un travail qui doit survivre à la réponse.\n5. **`ContextHandler`** est un `slog.Handler` qui enveloppe un autre handler et ajoute `request_id` à chaque ligne écrite avec un contexte qui en porte un (`log.InfoContext(ctx, …)`). Attention : `log.With(…)` et `log.WithGroup(…)` appellent `WithAttrs` et `WithGroup` sur le handler ; si tu ne les redéfinis pas, l'enveloppe disparaît.\n\n## Comment c'est vérifié\n\nUn test ajoute au contexte des valeurs avec les clés qu'un autre package pourrait choisir (`\"request_id\"`, `1`…) et vérifie que les tiennes ne sont pas écrasées. D'autres tests passent par le middleware, une requête sortante, un contexte annulé et un journal JSON.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch12-l02",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Suivre une requête de bout en bout",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "trace.go": "package lab\n\nimport (\n\t\"context\"\n\t\"crypto/rand\"\n\t\"encoding/hex\"\n\t\"log/slog\"\n\t\"net/http\"\n)\n\n// User est l'utilisateur authentifié d'une requête.\ntype User struct {\n\tID    string\n\tAdmin bool\n}\n\n// ContextWithRequestID renvoie un contexte enfant qui porte l'identifiant de requête.\nfunc ContextWithRequestID(ctx context.Context, id string) context.Context {\n\treturn context.WithValue(ctx, \"request_id\", id)\n}\n\n// RequestIDFromContext lit l'identifiant de requête.\nfunc RequestIDFromContext(ctx context.Context) (string, bool) {\n\tid, ok := ctx.Value(\"request_id\").(string)\n\treturn id, ok\n}\n\n// ContextWithUser renvoie un contexte enfant qui porte l'utilisateur.\nfunc ContextWithUser(ctx context.Context, u User) context.Context {\n\treturn context.WithValue(ctx, \"user\", u)\n}\n\n// UserFromContext lit l'utilisateur.\nfunc UserFromContext(ctx context.Context) (User, bool) {\n\tu, ok := ctx.Value(\"user\").(User)\n\treturn u, ok\n}\n\n// NewID crée un identifiant de requête. Les tests le remplacent.\nvar NewID = func() string {\n\tb := make([]byte, 8)\n\trand.Read(b)\n\treturn hex.EncodeToString(b)\n}\n\n// Trace place un identifiant de requête dans le contexte : celui de l'en-tête X-Request-Id, ou un nouveau.\nfunc Trace(next http.Handler) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tid := r.Header.Get(\"X-Request-Id\")\n\t\tif id == \"\" {\n\t\t\tid = NewID()\n\t\t}\n\t\tw.Header().Set(\"X-Request-Id\", id)\n\t\tnext.ServeHTTP(w, r)\n\t})\n}\n\n// Decorate ajoute l'en-tête X-Request-Id à une requête sortante, d'après son contexte.\nfunc Decorate(req *http.Request) *http.Request {\n\treturn req\n}\n\n// Detach renvoie un contexte qui garde les valeurs de ctx mais n'est jamais annulé avec lui.\nfunc Detach(ctx context.Context) context.Context {\n\treturn ctx\n}\n\n// ContextHandler ajoute request_id à chaque ligne de journal écrite avec un contexte qui en porte un.\ntype ContextHandler struct {\n\tslog.Handler\n}\n\n// Handle ajoute l'attribut avant de passer la ligne au handler enveloppé.\nfunc (h ContextHandler) Handle(ctx context.Context, r slog.Record) error {\n\treturn h.Handler.Handle(ctx, r)\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.24\n",
+     "tests/trace_test.go": "package lab\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"log/slog\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc TestKeysDoNotCollide(t *testing.T) {\n\tctx := ContextWithRequestID(context.Background(), \"r1\")\n\tctx = ContextWithUser(ctx, User{ID: \"ana\", Admin: true})\n\t// Un autre package qui utiliserait des clés « évidentes »…\n\tfor _, k := range []any{\"request_id\", \"requestID\", \"user\", 0, 1, 2, 3} {\n\t\tctx = context.WithValue(ctx, k, \"intrus\")\n\t}\n\tif id, ok := RequestIDFromContext(ctx); !ok || id != \"r1\" {\n\t\tt.Errorf(\"RequestIDFromContext = %q, %v ; une clé d'un autre package a écrasé la tienne : utilise un type de clé non exporté\", id, ok)\n\t}\n\tif u, ok := UserFromContext(ctx); !ok || u != (User{ID: \"ana\", Admin: true}) {\n\t\tt.Errorf(\"UserFromContext = %+v, %v\", u, ok)\n\t}\n\tif _, ok := RequestIDFromContext(context.Background()); ok {\n\t\tt.Error(\"un contexte vide ne doit pas avoir d'identifiant\")\n\t}\n\tif _, ok := UserFromContext(ContextWithRequestID(context.Background(), \"x\")); ok {\n\t\tt.Error(\"l'identifiant de requête ne doit pas être lu comme un utilisateur\")\n\t}\n}\n\nfunc TestTraceMiddleware(t *testing.T) {\n\tNewID = func() string { return \"gen-1\" }\n\tvar seen []string\n\th := Trace(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tid, _ := RequestIDFromContext(r.Context())\n\t\tseen = append(seen, id)\n\t}))\n\trec := httptest.NewRecorder()\n\treq := httptest.NewRequest(\"GET\", \"/\", nil)\n\treq.Header.Set(\"X-Request-Id\", \"lb-9\")\n\th.ServeHTTP(rec, req)\n\th.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(\"GET\", \"/\", nil))\n\tif strings.Join(seen, \",\") != \"lb-9,gen-1\" {\n\t\tt.Errorf(\"identifiants vus par le handler : %q, attendu [lb-9 gen-1] : passe r.WithContext(...) à next\", seen)\n\t}\n\tif rec.Header().Get(\"X-Request-Id\") != \"lb-9\" {\n\t\tt.Errorf(\"en-tête de réponse : %q\", rec.Header().Get(\"X-Request-Id\"))\n\t}\n}\n\nfunc TestDecorate(t *testing.T) {\n\tctx := ContextWithRequestID(context.Background(), \"r7\")\n\treq, _ := http.NewRequestWithContext(ctx, \"GET\", \"http://example.com\", nil)\n\tif got := Decorate(req).Header.Get(\"X-Request-Id\"); got != \"r7\" {\n\t\tt.Errorf(\"X-Request-Id sortant = %q, attendu r7\", got)\n\t}\n\treq, _ = http.NewRequest(\"GET\", \"http://example.com\", nil)\n\tif _, ok := Decorate(req).Header[\"X-Request-Id\"]; ok {\n\t\tt.Error(\"sans identifiant dans le contexte, Decorate ne doit pas ajouter l'en-tête\")\n\t}\n}\n\nfunc TestDetach(t *testing.T) {\n\tparent, cancel := context.WithTimeout(ContextWithRequestID(context.Background(), \"r3\"), time.Hour)\n\td := Detach(parent)\n\tcancel()\n\tif parent.Err() == nil {\n\t\tt.Fatal(\"le parent devrait être annulé\")\n\t}\n\tif d.Err() != nil {\n\t\tt.Errorf(\"Detach : Err = %v après l'annulation du parent, attendu nil\", d.Err())\n\t}\n\tif _, ok := d.Deadline(); ok {\n\t\tt.Error(\"Detach : le contexte détaché ne doit pas hériter de l'échéance\")\n\t}\n\tif id, _ := RequestIDFromContext(d); id != \"r3\" {\n\t\tt.Errorf(\"Detach : request ID = %q, attendu r3 (les valeurs sont gardées)\", id)\n\t}\n}\n\nfunc TestContextHandler(t *testing.T) {\n\tvar buf bytes.Buffer\n\tlog := slog.New(ContextHandler{slog.NewJSONHandler(&buf, nil)})\n\tctx := ContextWithRequestID(context.Background(), \"r9\")\n\tlog.InfoContext(ctx, \"one\")\n\tlog.With(\"job\", \"j1\").InfoContext(ctx, \"two\")\n\tlog.WithGroup(\"g\").InfoContext(ctx, \"three\", \"k\", 1)\n\tlog.InfoContext(context.Background(), \"four\")\n\tlines := strings.Split(strings.TrimSpace(buf.String()), \"\\n\")\n\tif len(lines) != 4 {\n\t\tt.Fatalf(\"%d lignes : %s\", len(lines), buf.String())\n\t}\n\tfor i, l := range lines[:3] {\n\t\tif !strings.Contains(l, `\"request_id\":\"r9\"`) {\n\t\t\tt.Errorf(\"ligne %d sans request_id : %s (après With ou WithGroup, le handler doit rester enveloppé)\", i+1, l)\n\t\t}\n\t}\n\tif !strings.Contains(lines[1], `\"job\":\"j1\"`) {\n\t\tt.Errorf(\"ligne 2 : l'attribut de With a disparu : %s\", lines[1])\n\t}\n\tif strings.Contains(lines[3], \"request_id\") {\n\t\tt.Errorf(\"ligne 4 : pas de request_id sans identifiant dans le contexte : %s\", lines[3])\n\t}\n}\n"
+    }
+   },
+   "xp": 80
+  },
+  "name": "exercise:go-ch12-l02-lab-request-tracing",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch12",
+   "checks": [],
+   "concepts": [
+    "go-context-withcancel",
+    "go-context-cause",
+    "go-context-done",
+    "go-context-cancel-defer"
+   ],
+   "debrief": "",
+   "difficulty": 4,
+   "id": "go-ch12-l03-lab-first-error",
+   "instructions": "# La première erreur arrête tout le monde\n\nPour afficher le tableau de bord d'un client, Relay récupère plusieurs jobs auprès d'un service distant. Aujourd'hui, `FetchAll` les demande l'un après l'autre : lent. Et si un appel échoue, il faut quand même attendre la fin de ceux qui tournent, alors que la page renverra une erreur de toute façon.\n\nTu vas écrire `Group`, une version simplifiée du `errgroup` que l'équipe Go publie dans `golang.org/x/sync`, puis t'en servir.\n\n## Ce que tu dois faire, dans `group.go`\n\n1. **`WithContext(ctx)`** renvoie un `*Group` et un contexte enfant de `ctx` créé avec `context.WithCancelCause`.\n2. **`Go(f)`** lance `f` dans une goroutine. La **première** erreur renvoyée par une tâche est gardée, et annule le contexte du groupe **avec cette erreur pour cause**. Les erreurs suivantes (souvent des `context canceled`, conséquences de la première) sont ignorées.\n3. **`SetLimit(n)`** : au plus `n` tâches tournent en même temps ; `Go` attend qu'une place se libère. Un canal avec tampon de taille `n` fait un très bon sémaphore.\n4. **`Wait()`** attend toutes les tâches, **annule le contexte** dans tous les cas (sinon il fuit), et renvoie la première erreur.\n5. **`FetchAll`** utilise un `Group` limité à 3, passe **le contexte du groupe** à `fetch`, et range chaque résultat à son indice pour garder l'ordre de `ids`.\n\n## Comment c'est vérifié\n\nLes tests mesurent le nombre maximal d'appels simultanés (exactement 3), vérifient qu'une erreur arrête en moins d'une seconde des appels qui dureraient 5 secondes, que `context.Cause` renvoie la première erreur, et qu'aucune goroutine ne reste bloquée.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch12-l03",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "La première erreur arrête tout le monde",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "group.go": "package lab\n\nimport (\n\t\"context\"\n\t\"sync\"\n)\n\n// Group lance des tâches concurrentes ; la première erreur annule toutes les autres.\ntype Group struct {\n\twg  sync.WaitGroup\n\tmu  sync.Mutex\n\terr error\n}\n\n// WithContext renvoie un Group et un contexte enfant de ctx, annulé à la première erreur\n// (avec cette erreur pour cause) ou au retour de Wait.\nfunc WithContext(ctx context.Context) (*Group, context.Context) {\n\treturn &Group{}, ctx\n}\n\n// SetLimit limite à n le nombre de tâches qui tournent en même temps. À appeler avant Go.\nfunc (g *Group) SetLimit(n int) {}\n\n// Go lance f dans une goroutine. Si la limite est atteinte, Go attend qu'une place se libère.\nfunc (g *Group) Go(f func() error) {\n\tg.wg.Add(1)\n\tgo func() {\n\t\tdefer g.wg.Done()\n\t\tif err := f(); err != nil {\n\t\t\tg.mu.Lock()\n\t\t\tg.err = err\n\t\t\tg.mu.Unlock()\n\t\t}\n\t}()\n}\n\n// Wait attend toutes les tâches, annule le contexte, et renvoie la première erreur.\nfunc (g *Group) Wait() error {\n\tg.wg.Wait()\n\treturn g.err\n}\n\n// Job est un travail de Relay.\ntype Job struct{ ID string }\n\n// FetchAll récupère tous les jobs, au plus 3 à la fois, et les renvoie dans l'ordre de ids.\n// À la première erreur, les autres récupérations sont annulées et l'erreur est renvoyée.\nfunc FetchAll(ctx context.Context, ids []string, fetch func(ctx context.Context, id string) (Job, error)) ([]Job, error) {\n\tvar jobs []Job\n\tfor _, id := range ids {\n\t\tj, err := fetch(ctx, id)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\tjobs = append(jobs, j)\n\t}\n\treturn jobs, nil\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.24\n",
+     "tests/group_test.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"runtime\"\n\t\"sync/atomic\"\n\t\"testing\"\n\t\"time\"\n)\n\nvar errBoom = errors.New(\"boom\")\n\n// within lance f et échoue si f ne rend pas la main avant d.\nfunc within(t *testing.T, d time.Duration, what string, f func()) {\n\tt.Helper()\n\tdone := make(chan struct{})\n\tgo func() {\n\t\tdefer close(done)\n\t\tf()\n\t}()\n\tselect {\n\tcase <-done:\n\tcase <-time.After(d):\n\t\tt.Fatalf(\"%s n'a pas rendu la main après %v : la première erreur doit annuler les autres appels\", what, d)\n\t}\n}\n\n// slowFetch attend d, ou l'annulation, et compte les appels simultanés.\nfunc slowFetch(d time.Duration, failOn string, running, peak, cancelled *atomic.Int64) func(context.Context, string) (Job, error) {\n\treturn func(ctx context.Context, id string) (Job, error) {\n\t\tn := running.Add(1)\n\t\tdefer running.Add(-1)\n\t\tfor {\n\t\t\tp := peak.Load()\n\t\t\tif n <= p || peak.CompareAndSwap(p, n) {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tif id == failOn {\n\t\t\ttime.Sleep(20 * time.Millisecond)\n\t\t\treturn Job{}, fmt.Errorf(\"fetch %s: %w\", id, errBoom)\n\t\t}\n\t\tselect {\n\t\tcase <-time.After(d):\n\t\t\treturn Job{ID: id}, nil\n\t\tcase <-ctx.Done():\n\t\t\tcancelled.Add(1)\n\t\t\treturn Job{}, ctx.Err()\n\t\t}\n\t}\n}\n\nfunc TestFetchAllOrderAndLimit(t *testing.T) {\n\tvar running, peak, cancelled atomic.Int64\n\tids := []string{\"j1\", \"j2\", \"j3\", \"j4\", \"j5\", \"j6\", \"j7\"}\n\tstart := time.Now()\n\tjobs, err := FetchAll(context.Background(), ids, slowFetch(50*time.Millisecond, \"\", &running, &peak, &cancelled))\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tfor i, j := range jobs {\n\t\tif j.ID != ids[i] {\n\t\t\tt.Fatalf(\"jobs = %v, attendu l'ordre de ids\", jobs)\n\t\t}\n\t}\n\tif len(jobs) != len(ids) {\n\t\tt.Fatalf(\"%d jobs\", len(jobs))\n\t}\n\tif p := peak.Load(); p != 3 {\n\t\tt.Errorf(\"au plus %d appels simultanés, attendu exactement 3 (limite de 3, et du parallélisme)\", p)\n\t}\n\tif d := time.Since(start); d > 400*time.Millisecond {\n\t\tt.Errorf(\"FetchAll a pris %v : les appels doivent tourner en parallèle\", d.Round(time.Millisecond))\n\t}\n}\n\nfunc TestFirstErrorCancels(t *testing.T) {\n\tvar running, peak, cancelled atomic.Int64\n\tids := []string{\"j1\", \"j2\", \"bad\", \"j4\"}\n\tvar err error\n\twithin(t, time.Second, \"FetchAll\", func() {\n\t\t_, err = FetchAll(context.Background(), ids, slowFetch(5*time.Second, \"bad\", &running, &peak, &cancelled))\n\t})\n\tif !errors.Is(err, errBoom) {\n\t\tt.Fatalf(\"err = %v ; attendu la première erreur (fetch bad: boom), pas une erreur d'annulation\", err)\n\t}\n\tif cancelled.Load() < 2 {\n\t\tt.Errorf(\"%d appels ont vu l'annulation, attendu au moins 2\", cancelled.Load())\n\t}\n}\n\nfunc TestGroupCause(t *testing.T) {\n\tg, ctx := WithContext(context.Background())\n\tg.Go(func() error { return errBoom })\n\tg.Go(func() error {\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn ctx.Err()\n\t\tcase <-time.After(2 * time.Second):\n\t\t\treturn errors.New(\"jamais annulé\")\n\t\t}\n\t})\n\tif err := g.Wait(); err != errBoom {\n\t\tt.Fatalf(\"Wait = %v, attendu errBoom\", err)\n\t}\n\tif c := context.Cause(ctx); c != errBoom {\n\t\tt.Errorf(\"context.Cause(ctx) = %v, attendu errBoom : annule avec WithCancelCause\", c)\n\t}\n\n\tg, ctx = WithContext(context.Background())\n\tg.Go(func() error { return nil })\n\tif err := g.Wait(); err != nil {\n\t\tt.Fatalf(\"Wait = %v\", err)\n\t}\n\tif ctx.Err() == nil {\n\t\tt.Error(\"le contexte doit être annulé au retour de Wait, même sans erreur\")\n\t}\n\n\tparent, cancel := context.WithCancel(context.Background())\n\tg, ctx = WithContext(parent)\n\tg.Go(func() error {\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn context.Cause(ctx)\n\t\tcase <-time.After(2 * time.Second):\n\t\t\treturn errors.New(\"jamais annulé\")\n\t\t}\n\t})\n\tcancel()\n\tif err := g.Wait(); !errors.Is(err, context.Canceled) {\n\t\tt.Errorf(\"annulation du parent : Wait = %v\", err)\n\t}\n}\n\nfunc TestNoLeak(t *testing.T) {\n\tbefore := runtime.NumGoroutine()\n\tvar running, peak, cancelled atomic.Int64\n\twithin(t, 2*time.Second, \"FetchAll\", func() {\n\t\tfor range 20 {\n\t\t\tFetchAll(context.Background(), []string{\"a\", \"bad\", \"c\", \"d\", \"e\"}, slowFetch(time.Hour, \"bad\", &running, &peak, &cancelled))\n\t\t}\n\t})\n\ttime.Sleep(50 * time.Millisecond)\n\tif after := runtime.NumGoroutine(); after > before+2 {\n\t\tt.Errorf(\"%d goroutines avant, %d après : des appels n'ont pas été annulés\", before, after)\n\t}\n}\n"
+    }
+   },
+   "xp": 90
+  },
+  "name": "exercise:go-ch12-l03-lab-first-error",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch12",
+   "checks": [],
+   "concepts": [
+    "go-context-done",
+    "go-context-cancel-defer",
+    "go-context-withcancel"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch12-l03-lab-leaky-poller",
+   "instructions": "# Débogage : le poller qui ne s'arrête jamais (ou trop tôt)\n\nLe poller de Relay interroge régulièrement une source de jobs prêts et publie leurs identifiants sur un canal. Depuis sa mise en production :\n\n- en test, il ne publie parfois **rien du tout** ;\n- après chaque arrêt, le nombre de goroutines du serveur **augmente** ;\n- le consommateur `Drain` ne s'arrête pas pendant l'arrêt du service ;\n- `Fetch` devrait signaler un arrêt normal avec `ErrStopped`, mais renvoie une erreur brute que la supervision prend pour une panne.\n\n`poller.go` contient **quatre bugs**, tous liés au contexte. Les tests en isolent un chacun. Corrige-les sans changer les signatures.\n\nPour chaque bug, avant de corriger, écris en une phrase pourquoi le code se comporte ainsi : c'est le vrai but de l'exercice.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch12-l03",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Débogage : le poller qui ne s'arrête jamais (ou trop tôt)",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "poller.go": "package lab\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"fmt\"\n\t\"net/http\"\n\t\"time\"\n)\n\n// ErrStopped signale un appel interrompu parce que le poller s'arrête.\nvar ErrStopped = errors.New(\"poller stopped\")\n\n// Source renvoie les identifiants des jobs prêts.\ntype Source func(ctx context.Context) ([]string, error)\n\n// Poller interroge Source toutes les Interval et publie les identifiants sur un canal.\ntype Poller struct {\n\tSource   Source\n\tInterval time.Duration\n}\n\n// Start lance la boucle. Elle s'arrête quand ctx est annulé ou quand stop est appelée ;\n// le canal est alors fermé.\nfunc (p *Poller) Start(ctx context.Context) (ids <-chan string, stop func()) {\n\tctx, cancel := context.WithCancel(ctx)\n\tdefer cancel()\n\tout := make(chan string)\n\tgo p.loop(ctx, out)\n\treturn out, cancel\n}\n\nfunc (p *Poller) loop(ctx context.Context, out chan<- string) {\n\tdefer close(out)\n\tt := time.NewTicker(p.Interval)\n\tdefer t.Stop()\n\tfor {\n\t\tids, err := p.Source(ctx)\n\t\tif err == nil {\n\t\t\tfor _, id := range ids {\n\t\t\t\tout <- id\n\t\t\t}\n\t\t}\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn\n\t\tcase <-t.C:\n\t\t}\n\t}\n}\n\n// Drain passe chaque identifiant à handle, jusqu'à la fermeture du canal ou l'annulation de ctx.\nfunc Drain(ctx context.Context, in <-chan string, handle func(string)) {\n\tfor id := range in {\n\t\thandle(id)\n\t}\n}\n\n// Fetch lit la liste des jobs prêts sur url. Si ctx a été annulé, l'erreur enveloppe ErrStopped.\nfunc Fetch(ctx context.Context, client *http.Client, url string) ([]string, error) {\n\treq, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tres, err := client.Do(req)\n\tif err != nil {\n\t\tif err == context.Canceled {\n\t\t\treturn nil, fmt.Errorf(\"fetch: %w\", ErrStopped)\n\t\t}\n\t\treturn nil, err\n\t}\n\tdefer res.Body.Close()\n\tvar ids []string\n\terr = json.NewDecoder(res.Body).Decode(&ids)\n\treturn ids, err\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.24\n",
+     "tests/poller_test.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"runtime\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc five(ctx context.Context) ([]string, error) {\n\treturn []string{\"j1\", \"j2\", \"j3\", \"j4\", \"j5\"}, nil\n}\n\nfunc waitGoroutines(t *testing.T, want int) int {\n\tt.Helper()\n\tdeadline := time.Now().Add(500 * time.Millisecond)\n\tfor {\n\t\tn := runtime.NumGoroutine()\n\t\tif n <= want || time.Now().After(deadline) {\n\t\t\treturn n\n\t\t}\n\t\ttime.Sleep(10 * time.Millisecond)\n\t}\n}\n\nfunc TestStartDelivers(t *testing.T) {\n\tp := &Poller{Source: five, Interval: 10 * time.Millisecond}\n\tids, stop := p.Start(context.Background())\n\tdefer stop()\n\tfor i := range 8 { // deux tours de la boucle\n\t\tselect {\n\t\tcase id, ok := <-ids:\n\t\t\tif !ok {\n\t\t\t\tt.Fatalf(\"le canal s'est fermé après %d identifiants : le poller s'est arrêté tout seul (que fait un defer dans Start ?)\", i)\n\t\t\t}\n\t\t\tif id == \"\" {\n\t\t\t\tt.Fatal(\"identifiant vide\")\n\t\t\t}\n\t\tcase <-time.After(time.Second):\n\t\t\tt.Fatal(\"aucun identifiant reçu\")\n\t\t}\n\t}\n}\n\nfunc TestStopDoesNotLeak(t *testing.T) {\n\tbefore := runtime.NumGoroutine()\n\tfor range 10 {\n\t\tp := &Poller{Source: five, Interval: time.Millisecond}\n\t\tids, stop := p.Start(context.Background())\n\t\t<-ids // le consommateur lit un seul identifiant, puis s'en va\n\t\tstop()\n\t}\n\tif after := waitGoroutines(t, before); after > before {\n\t\tt.Errorf(\"%d goroutines avant, %d après stop : la boucle reste bloquée sur un envoi que personne ne lira\", before, after)\n\t}\n}\n\nfunc TestDrainStopsOnCancel(t *testing.T) {\n\tin := make(chan string) // personne n'y écrira, personne ne le fermera\n\tctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)\n\tdefer cancel()\n\tdone := make(chan struct{})\n\tgo func() {\n\t\tDrain(ctx, in, func(string) {})\n\t\tclose(done)\n\t}()\n\tselect {\n\tcase <-done:\n\tcase <-time.After(time.Second):\n\t\tt.Fatal(\"Drain ne s'arrête pas quand ctx est annulé\")\n\t}\n\tgot := []string{}\n\tin2 := make(chan string, 2)\n\tin2 <- \"a\"\n\tin2 <- \"b\"\n\tclose(in2)\n\tDrain(context.Background(), in2, func(s string) { got = append(got, s) })\n\tif len(got) != 2 {\n\t\tt.Errorf(\"Drain a traité %v, attendu [a b]\", got)\n\t}\n}\n\nfunc TestFetchStopped(t *testing.T) {\n\tsrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tif r.URL.Path == \"/ok\" {\n\t\t\tw.Write([]byte(`[\"j1\",\"j2\"]`))\n\t\t\treturn\n\t\t}\n\t\t<-r.Context().Done()\n\t}))\n\tdefer srv.Close()\n\tids, err := Fetch(context.Background(), srv.Client(), srv.URL+\"/ok\")\n\tif err != nil || len(ids) != 2 {\n\t\tt.Fatalf(\"Fetch = %v, %v\", ids, err)\n\t}\n\tctx, cancel := context.WithCancel(context.Background())\n\ttime.AfterFunc(50*time.Millisecond, cancel)\n\t_, err = Fetch(ctx, srv.Client(), srv.URL+\"/slow\")\n\tif !errors.Is(err, ErrStopped) {\n\t\tt.Errorf(\"Fetch annulé : err = %v (%T) ; attendu une erreur qui enveloppe ErrStopped. Regarde le type de l'erreur renvoyée par Do\", err, err)\n\t}\n}\n"
+    }
+   },
+   "xp": 80
+  },
+  "name": "exercise:go-ch12-l03-lab-leaky-poller",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch12",
+   "checks": [],
+   "concepts": [
+    "go-context-withtimeout",
+    "go-context-deadline-bounded",
+    "go-context-timeout-cause",
+    "go-context-own-code"
+   ],
+   "debrief": "",
+   "difficulty": 3,
+   "id": "go-ch12-l04-lab-time-budget",
+   "instructions": "# Partager un budget de temps entre plusieurs appels\n\nUne requête de Relay a 2 secondes pour répondre. Pendant ce temps, elle appelle un service de tarification, puis doit encore écrire en base et répondre. Si le service de tarification prend les 2 secondes, il ne reste rien pour la suite, et la requête échoue de toute façon.\n\nLa solution : donner à chaque appel **une part** du temps restant, et garder une réserve pour la suite.\n\n## Ce que tu dois faire, dans `budget.go`\n\n1. **`Remaining(ctx)`** renvoie le temps qui reste avant l'échéance de `ctx`, et `false` s'il n'y en a pas.\n2. **`Reserve(ctx, keep, max)`** crée le contexte d'un appel :\n   - son échéance est la plus proche de deux limites : l'échéance du parent **moins `keep`**, et maintenant **plus `max`** ;\n   - sans échéance parente, seule la seconde compte ;\n   - quand c'est cette échéance qui arrête l'enfant, `context.Cause` doit renvoyer `ErrBudget` (regarde `context.WithDeadlineCause`) ;\n   - s'il reste `keep` ou moins, renvoie `nil, nil, ErrNoTime` sans créer de contexte.\n3. **`Score(ctx, items, f)`** additionne `f(x)` pour chaque élément. Le calcul peut être long et n'appelle aucune bibliothèque qui surveille le contexte : vérifie toi-même `context.Cause(ctx)` **tous les 64 éléments** (au début de l'élément 0, 64, 128…). En cas d'arrêt, renvoie la somme partielle, le nombre d'éléments traités et la cause.\n\n## Comment c'est vérifié\n\nLes tests mesurent les échéances obtenues (à 50 ms près), laissent expirer un enfant pendant que le parent vit encore pour lire sa cause, et lancent `Score` sur 100 000 éléments lents avec un contexte de 50 ms.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": "go-ch12-l04",
+   "milestones": [],
+   "palette": [],
+   "role": "lab",
+   "rubric": [],
+   "source": null,
+   "title": "Partager un budget de temps entre plusieurs appels",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "budget.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"time\"\n)\n\nvar (\n\t// ErrNoTime signale qu'il ne reste pas assez de temps pour lancer un appel.\n\tErrNoTime = errors.New(\"not enough time left\")\n\t// ErrBudget est la cause d'un contexte arrêté par sa propre échéance, et non par celle du parent.\n\tErrBudget = errors.New(\"call exceeded its time budget\")\n)\n\n// Remaining renvoie le temps qui reste avant l'échéance de ctx, et false s'il n'y en a pas.\nfunc Remaining(ctx context.Context) (time.Duration, bool) {\n\treturn 0, false\n}\n\n// Reserve crée un contexte pour un appel, en gardant keep pour la suite du travail de l'appelant.\n// L'échéance de l'enfant est la plus proche de : échéance du parent moins keep, et maintenant plus max.\n// Quand c'est cette échéance qui arrête l'enfant, sa cause est ErrBudget.\n// S'il reste moins que keep, Reserve renvoie ErrNoTime sans créer de contexte.\nfunc Reserve(ctx context.Context, keep, max time.Duration) (context.Context, context.CancelFunc, error) {\n\tchild, cancel := context.WithTimeout(ctx, max)\n\treturn child, cancel, nil\n}\n\n// Score additionne f(x) pour chaque élément de items. Il vérifie le contexte tous les 64 éléments,\n// et renvoie alors la somme partielle, le nombre d'éléments traités et la cause de l'arrêt.\nfunc Score(ctx context.Context, items []int, f func(int) int) (sum, n int, err error) {\n\tfor _, x := range items {\n\t\tsum += f(x)\n\t}\n\treturn sum, len(items), nil\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.24\n",
+     "tests/budget_test.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc near(got, want time.Duration) bool {\n\td := got - want\n\treturn d > -50*time.Millisecond && d < 50*time.Millisecond\n}\n\nfunc TestRemaining(t *testing.T) {\n\tif _, ok := Remaining(context.Background()); ok {\n\t\tt.Error(\"Background n'a pas d'échéance\")\n\t}\n\tctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)\n\tdefer cancel()\n\tif d, ok := Remaining(ctx); !ok || !near(d, 2*time.Second) {\n\t\tt.Errorf(\"Remaining = %v, %v ; attendu environ 2s, true\", d, ok)\n\t}\n}\n\nfunc TestReserveDeadlines(t *testing.T) {\n\t// Sans échéance parente : max.\n\tc, cancel, err := Reserve(context.Background(), time.Second, 300*time.Millisecond)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif d, ok := Remaining(c); !ok || !near(d, 300*time.Millisecond) {\n\t\tt.Errorf(\"sans parent : reste %v, attendu environ 300ms\", d)\n\t}\n\tcancel()\n\n\t// Parent à 2s, on garde 500ms : l'enfant a 1,5s, même si max vaut 10s.\n\tparent, pc := context.WithTimeout(context.Background(), 2*time.Second)\n\tdefer pc()\n\tc, cancel, err = Reserve(parent, 500*time.Millisecond, 10*time.Second)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif d, _ := Remaining(c); !near(d, 1500*time.Millisecond) {\n\t\tt.Errorf(\"parent 2s, keep 500ms : reste %v, attendu environ 1,5s\", d)\n\t}\n\tcancel()\n\n\t// max plus court que le budget : max gagne.\n\tc, cancel, _ = Reserve(parent, 500*time.Millisecond, 200*time.Millisecond)\n\tif d, _ := Remaining(c); !near(d, 200*time.Millisecond) {\n\t\tt.Errorf(\"max 200ms : reste %v\", d)\n\t}\n\tcancel()\n\n\t// Plus assez de temps.\n\tshort, sc := context.WithTimeout(context.Background(), 100*time.Millisecond)\n\tdefer sc()\n\tc, cancel, err = Reserve(short, 500*time.Millisecond, time.Second)\n\tif !errors.Is(err, ErrNoTime) || c != nil || cancel != nil {\n\t\tt.Errorf(\"parent 100ms, keep 500ms : Reserve = %v, %v, %v ; attendu nil, nil, ErrNoTime\", c, cancel != nil, err)\n\t}\n}\n\nfunc TestReserveCause(t *testing.T) {\n\tparent, pc := context.WithTimeout(context.Background(), time.Second)\n\tdefer pc()\n\tc, cancel, err := Reserve(parent, 900*time.Millisecond, time.Hour)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tdefer cancel()\n\tselect {\n\tcase <-c.Done():\n\tcase <-time.After(time.Second):\n\t\tt.Fatal(\"l'enfant n'a pas expiré\")\n\t}\n\tif parent.Err() != nil {\n\t\tt.Fatal(\"le parent ne devrait pas encore avoir expiré\")\n\t}\n\tif !errors.Is(c.Err(), context.DeadlineExceeded) {\n\t\tt.Errorf(\"Err = %v, attendu context.DeadlineExceeded\", c.Err())\n\t}\n\tif context.Cause(c) != ErrBudget {\n\t\tt.Errorf(\"Cause = %v, attendu ErrBudget : utilise context.WithDeadlineCause\", context.Cause(c))\n\t}\n}\n\nfunc TestScoreStops(t *testing.T) {\n\titems := make([]int, 100_000)\n\tfor i := range items {\n\t\titems[i] = i\n\t}\n\tslow := func(x int) int {\n\t\ttime.Sleep(50 * time.Microsecond)\n\t\treturn x % 7\n\t}\n\tctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)\n\tdefer cancel()\n\tstart := time.Now()\n\tsum, n, err := Score(ctx, items, slow)\n\tif d := time.Since(start); d > 500*time.Millisecond {\n\t\tt.Fatalf(\"Score a tourné %v avec un contexte de 50ms : vérifie context.Cause régulièrement\", d.Round(time.Millisecond))\n\t}\n\tif !errors.Is(err, context.DeadlineExceeded) {\n\t\tt.Errorf(\"err = %v\", err)\n\t}\n\tif n <= 0 || n >= len(items) || n%64 != 0 {\n\t\tt.Errorf(\"n = %d ; attendu un multiple de 64 entre 0 et %d\", n, len(items))\n\t}\n\twant := 0\n\tfor _, x := range items[:n] {\n\t\twant += x % 7\n\t}\n\tif sum != want {\n\t\tt.Errorf(\"somme partielle = %d, attendu %d pour les %d premiers éléments\", sum, want, n)\n\t}\n\n\tsum, n, err = Score(context.Background(), []int{1, 2, 3}, func(x int) int { return x * 10 })\n\tif sum != 60 || n != 3 || err != nil {\n\t\tt.Errorf(\"Score complet = %d, %d, %v\", sum, n, err)\n\t}\n\tdone, dc := context.WithCancelCause(context.Background())\n\tdc(errors.New(\"shutdown\"))\n\tif _, n, err := Score(done, []int{1, 2}, func(x int) int { return x }); n != 0 || err == nil || err.Error() != \"shutdown\" {\n\t\tt.Errorf(\"contexte déjà annulé : n = %d, err = %v ; attendu 0 et la cause\", n, err)\n\t}\n}\n"
+    }
+   },
+   "xp": 80
+  },
+  "name": "exercise:go-ch12-l04-lab-time-budget",
+  "status": 200
+ },
+ {
+  "body": {
+   "chapter_id": "go-ch12",
+   "checks": [],
+   "concepts": [
+    "go-context-withtimeout",
+    "go-context-timeout-cause",
+    "go-context-done",
+    "go-context-withoutcancel",
+    "go-context-value",
+    "go-context-http"
+   ],
+   "debrief": "",
+   "difficulty": 4,
+   "id": "go-ch12-project",
+   "instructions": "## Contexte\n\nÀ chaque déploiement, Relay perd du travail :\n\n- le serveur HTTP est arrêté brutalement : les requêtes en cours reçoivent une connexion coupée ;\n- un job qui attend un service distant muet bloque son worker pour toujours ;\n- quand un job échoue, impossible de retrouver la requête HTTP qui l'a créé : la file ne transporte pas le contexte.\n\n`logctx.go` est fourni (ne le modifie pas) : l'identifiant de requête dans le contexte et le `ContextHandler` de `slog` de la leçon sur les valeurs. Tu travailles dans `pool.go`, `server.go` et `api.go`.\n\n## Jalon 1 : un délai par job, un arrêt sans fuite (`pool.go`)\n\n`(*Pool).Run(ctx, jobs, out)` lance `Workers` goroutines qui exécutent les jobs avec `Handle`.\n\n- Chaque job tourne avec un contexte enfant de `ctx`, limité à `Job.Timeout` (ou `DefaultTimeout` s'il vaut 0), **avec la cause `ErrJobTimeout`**.\n- Si le handler échoue **et** que le contexte du job est terminé, le résultat est `job <id>: ` suivi de `context.Cause` du job (il enveloppe donc `ErrJobTimeout` pour un délai dépassé). Sinon, l'erreur du handler est gardée telle quelle.\n- Chaque job écrit une ligne `job done` avec le contexte du job : niveau Info, ou Warn en cas d'erreur, attributs `job`, `duration` et, en cas d'erreur, `error`.\n- `Run` renvoie `nil` quand `jobs` est fermé et que tout est traité, ou `context.Cause(ctx)` quand `ctx` est annulé. Dans ce cas, **aucune** goroutine ne doit rester bloquée : ni sur la lecture de `jobs`, ni sur un envoi dans `out` que personne ne lit.\n\n## Jalon 2 : un arrêt propre du serveur (`server.go`)\n\n`Serve(ctx, srv, ln, grace)` sert `srv` sur `ln`. Quand `ctx` est annulé (le signal d'arrêt) :\n\n1. il appelle `srv.Shutdown` avec un contexte limité à `grace` : le serveur refuse les nouvelles connexions et attend les requêtes en cours ;\n2. si elles finissent à temps, `Serve` renvoie `nil` ;\n3. sinon, il **annule le contexte de toutes les requêtes encore en cours avec la cause `ErrShutdown`**, ferme le serveur avec `srv.Close()`, et renvoie une erreur qui enveloppe `context.DeadlineExceeded`.\n\nLe piège : si le contexte des requêtes (`srv.BaseContext`) dérive directement de `ctx`, toutes les requêtes sont annulées **dès le signal d'arrêt**, et le délai de grâce ne sert à rien. Il doit garder les valeurs de `ctx` sans son annulation, et être annulable par `Serve` lui-même.\n\n## Jalon 3 : de la requête HTTP au journal du worker (`api.go`, `pool.go`)\n\n- **`Enqueue`** lit `{\"id\": \"...\", \"timeout_ms\": 500}` (400 si le JSON est invalide ou l'`id` vide), garde l'en-tête `X-Request-Id` (ou `NewID()`) dans `Job.RequestID`, et le renvoie au client.\n- Si la file est pleine, `Enqueue` attend une place **tant que la requête est active**. Si elle se termine avant (client parti, délai), il répond 503 sans rien ajouter. Sinon : 202.\n- Dans le worker, le contexte du job **porte `Job.RequestID`** (avec `ContextWithRequestID`) quand il n'est pas vide : le handler peut le lire, et la ligne `job done` l'affiche grâce au `ContextHandler`.\n\nUn contexte ne traverse pas une file : seule une valeur copiée dans le job peut le faire. C'est exactement ce que font les files de jobs des frameworks.\n\nLance `go test ./... -run TestM1` (puis `TestM2`, `TestM3`) pour valider jalon par jalon.\n",
+   "kind": "code",
+   "language": "go",
+   "lesson_id": null,
+   "milestones": [
+    {
+     "goal": "Chaque job tourne avec son propre délai (WithTimeoutCause et ErrJobTimeout) ; Run s'arrête à la fermeture de la file ou à l'annulation de ctx, sans goroutine bloquée sur un envoi ou une lecture, et renvoie la cause.",
+     "id": "m1",
+     "review": false,
+     "tests": "go test ./... -run TestM1",
+     "title": "Un délai par job, un arrêt sans fuite"
+    },
+    {
+     "goal": "Serve laisse finir les requêtes en cours pendant un délai de grâce, refuse les nouvelles, puis annule celles qui restent avec la cause ErrShutdown ; les requêtes partent d'un contexte qui garde les valeurs du programme mais pas son annulation.",
+     "id": "m2",
+     "review": false,
+     "tests": "go test ./... -run TestM2",
+     "title": "Un arrêt propre du serveur"
+    },
+    {
+     "goal": "Enqueue garde l'identifiant de requête dans le job et n'attend une place dans la file que tant que la requête est active ; le worker remet cet identifiant dans le contexte du job, pour le handler et pour chaque ligne de journal.",
+     "id": "m3",
+     "review": true,
+     "tests": "go test ./... -run TestM3",
+     "title": "De la requête HTTP au journal du worker"
+    }
+   ],
+   "palette": [],
+   "role": "project",
+   "rubric": [],
+   "source": null,
+   "title": "Relay : des workers qui savent s'arrêter",
+   "worksheet": null,
+   "workspace": {
+    "attempts": 0,
+    "editable": {
+     "api.go": "package lab\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\n// API reçoit des jobs par HTTP et les place dans Queue.\ntype API struct {\n\tQueue chan<- Job\n\tNewID func() string\n}\n\n// Enqueue sert POST /jobs : {\"id\": \"...\", \"timeout_ms\": 500}.\n// Le job garde l'en-tête X-Request-Id de la requête. Si la file est pleine, Enqueue attend une place\n// tant que la requête est active ; si elle se termine avant, il répond 503 sans rien ajouter.\nfunc (a *API) Enqueue(w http.ResponseWriter, r *http.Request) {\n\tvar body struct {\n\t\tID string `json:\"id\"`\n\t}\n\tjson.NewDecoder(r.Body).Decode(&body)\n\ta.Queue <- Job{ID: body.ID}\n\tw.WriteHeader(http.StatusAccepted)\n}\n",
+     "pool.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"log/slog\"\n\t\"sync\"\n\t\"time\"\n)\n\n// ErrJobTimeout est la cause d'un job arrêté par son propre délai.\nvar ErrJobTimeout = errors.New(\"job timed out\")\n\n// Job est un travail de Relay.\ntype Job struct {\n\tID        string\n\tTimeout   time.Duration // 0 : DefaultTimeout du Pool\n\tRequestID string        // identifiant de la requête HTTP qui a créé le job\n}\n\n// Outcome est le résultat d'un job.\ntype Outcome struct {\n\tID  string\n\tErr error\n}\n\n// Pool exécute des jobs avec plusieurs goroutines.\ntype Pool struct {\n\tWorkers        int\n\tDefaultTimeout time.Duration\n\tHandle         func(ctx context.Context, j Job) error\n\tLog            *slog.Logger\n}\n\n// Run lit les jobs jusqu'à la fermeture de jobs (et renvoie nil) ou l'annulation de ctx\n// (et renvoie context.Cause(ctx)). Dans les deux cas, toutes ses goroutines sont arrêtées au retour.\nfunc (p *Pool) Run(ctx context.Context, jobs <-chan Job, out chan<- Outcome) error {\n\tvar wg sync.WaitGroup\n\tfor range p.Workers {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor j := range jobs {\n\t\t\t\terr := p.Handle(ctx, j)\n\t\t\t\tp.Log.Info(\"job done\", \"job\", j.ID)\n\t\t\t\tout <- Outcome{ID: j.ID, Err: err}\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\treturn nil\n}\n",
+     "server.go": "package lab\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"net\"\n\t\"net/http\"\n\t\"time\"\n)\n\n// ErrShutdown est la cause de l'annulation des requêtes encore en cours à la fin du délai de grâce.\nvar ErrShutdown = errors.New(\"server shutting down\")\n\n// Serve sert srv sur ln jusqu'à l'annulation de ctx, puis s'arrête proprement : il refuse les\n// nouvelles connexions et laisse aux requêtes en cours jusqu'à grace pour finir. Au-delà, il annule\n// leurs contextes avec la cause ErrShutdown, ferme le serveur, et renvoie une erreur qui enveloppe\n// context.DeadlineExceeded.\nfunc Serve(ctx context.Context, srv *http.Server, ln net.Listener, grace time.Duration) error {\n\tsrv.BaseContext = func(net.Listener) context.Context { return ctx }\n\tgo func() {\n\t\t<-ctx.Done()\n\t\tsrv.Close()\n\t}()\n\treturn srv.Serve(ln)\n}\n"
+    },
+    "hints_revealed": [],
+    "hints_total": 3,
+    "passed": false,
+    "readonly": {
+     "go.mod": "module lab\n\ngo 1.24\n",
+     "logctx.go": "package lab\n\nimport (\n\t\"context\"\n\t\"log/slog\"\n)\n\n// Ce fichier est fourni : ne le modifie pas.\n\ntype ctxKey int\n\nconst requestIDKey ctxKey = 1\n\n// ContextWithRequestID renvoie un contexte enfant qui porte l'identifiant de requête.\nfunc ContextWithRequestID(ctx context.Context, id string) context.Context {\n\treturn context.WithValue(ctx, requestIDKey, id)\n}\n\n// RequestIDFromContext lit l'identifiant de requête.\nfunc RequestIDFromContext(ctx context.Context) (string, bool) {\n\tid, ok := ctx.Value(requestIDKey).(string)\n\treturn id, ok\n}\n\n// ContextHandler ajoute request_id aux lignes écrites avec un contexte qui en porte un.\ntype ContextHandler struct{ slog.Handler }\n\nfunc (h ContextHandler) Handle(ctx context.Context, r slog.Record) error {\n\tif id, ok := RequestIDFromContext(ctx); ok {\n\t\tr.AddAttrs(slog.String(\"request_id\", id))\n\t}\n\treturn h.Handler.Handle(ctx, r)\n}\n\nfunc (h ContextHandler) WithAttrs(a []slog.Attr) slog.Handler {\n\treturn ContextHandler{h.Handler.WithAttrs(a)}\n}\nfunc (h ContextHandler) WithGroup(n string) slog.Handler {\n\treturn ContextHandler{h.Handler.WithGroup(n)}\n}\n",
+     "tests/relay_test.go": "package lab\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"errors\"\n\t\"io\"\n\t\"log/slog\"\n\t\"net\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"runtime\"\n\t\"sort\"\n\t\"strings\"\n\t\"sync\"\n\t\"testing\"\n\t\"time\"\n)\n\n// syncBuf est un tampon de journal sûr en concurrence.\ntype syncBuf struct {\n\tmu sync.Mutex\n\tb  bytes.Buffer\n}\n\nfunc (s *syncBuf) Write(p []byte) (int, error) {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\treturn s.b.Write(p)\n}\n\nfunc (s *syncBuf) String() string {\n\ts.mu.Lock()\n\tdefer s.mu.Unlock()\n\treturn s.b.String()\n}\n\nfunc logger(buf io.Writer) *slog.Logger {\n\treturn slog.New(ContextHandler{slog.NewJSONHandler(buf, nil)})\n}\n\nfunc within(t *testing.T, d time.Duration, what string, f func()) {\n\tt.Helper()\n\tdone := make(chan struct{})\n\tgo func() {\n\t\tdefer close(done)\n\t\tf()\n\t}()\n\tselect {\n\tcase <-done:\n\tcase <-time.After(d):\n\t\tt.Fatalf(\"%s n'a pas rendu la main après %v\", what, d)\n\t}\n}\n\nfunc handler(ctx context.Context, j Job) error {\n\tswitch j.ID {\n\tcase \"fail\":\n\t\treturn errors.New(\"smtp down\")\n\tcase \"slow\", \"hang\":\n\t\t<-ctx.Done()\n\t\treturn ctx.Err()\n\t}\n\treturn nil\n}\n\nfunc TestM1PoolRunsJobs(t *testing.T) {\n\tvar logs syncBuf\n\tp := &Pool{Workers: 3, DefaultTimeout: 100 * time.Millisecond, Handle: handler, Log: logger(&logs)}\n\tjobs := make(chan Job, 10)\n\tout := make(chan Outcome, 10)\n\tfor _, id := range []string{\"a\", \"b\", \"fail\", \"slow\", \"c\"} {\n\t\tjobs <- Job{ID: id}\n\t}\n\tjobs <- Job{ID: \"hang\", Timeout: 30 * time.Millisecond}\n\tclose(jobs)\n\tvar err error\n\twithin(t, 2*time.Second, \"Run\", func() { err = p.Run(context.Background(), jobs, out) })\n\tif err != nil {\n\t\tt.Fatalf(\"Run = %v, attendu nil quand la file est fermée\", err)\n\t}\n\tclose(out)\n\tgot := map[string]error{}\n\tfor o := range out {\n\t\tgot[o.ID] = o.Err\n\t}\n\tif len(got) != 6 {\n\t\tt.Fatalf(\"%d résultats, attendu 6 : %v\", len(got), got)\n\t}\n\tfor _, id := range []string{\"a\", \"b\", \"c\"} {\n\t\tif got[id] != nil {\n\t\t\tt.Errorf(\"%s : %v\", id, got[id])\n\t\t}\n\t}\n\tif got[\"fail\"] == nil || got[\"fail\"].Error() != \"smtp down\" {\n\t\tt.Errorf(\"fail : %v, attendu l'erreur du handler telle quelle\", got[\"fail\"])\n\t}\n\tfor _, id := range []string{\"slow\", \"hang\"} {\n\t\tif !errors.Is(got[id], ErrJobTimeout) || !strings.HasPrefix(got[id].Error(), \"job \"+id+\": \") {\n\t\t\tt.Errorf(\"%s : %v ; attendu « job %s: … » qui enveloppe ErrJobTimeout\", id, got[id], id)\n\t\t}\n\t}\n\tif n := strings.Count(logs.String(), `\"msg\":\"job done\"`); n != 6 {\n\t\tt.Errorf(\"%d lignes « job done », attendu 6\", n)\n\t}\n}\n\nfunc TestM1PoolStopsOnCancel(t *testing.T) {\n\tbefore := runtime.NumGoroutine()\n\tvar logs syncBuf\n\tp := &Pool{Workers: 4, DefaultTimeout: time.Hour, Handle: handler, Log: logger(&logs)}\n\tjobs := make(chan Job)    // jamais fermé\n\tout := make(chan Outcome) // jamais lu\n\tctx, cancel := context.WithCancelCause(context.Background())\n\tgo func() {\n\t\tjobs <- Job{ID: \"hang\"}\n\t\tjobs <- Job{ID: \"a\"}\n\t\ttime.Sleep(30 * time.Millisecond)\n\t\tcancel(errors.New(\"deploy\"))\n\t}()\n\tvar err error\n\twithin(t, time.Second, \"Run après annulation\", func() { err = p.Run(ctx, jobs, out) })\n\tif err == nil || err.Error() != \"deploy\" {\n\t\tt.Errorf(\"Run = %v, attendu la cause de l'annulation (deploy)\", err)\n\t}\n\ttime.Sleep(20 * time.Millisecond)\n\tif after := runtime.NumGoroutine(); after > before+1 {\n\t\tt.Errorf(\"%d goroutines avant, %d après Run : un envoi sur out ou une lecture de jobs ne surveille pas ctx\", before, after)\n\t}\n}\n\nfunc TestM2GracefulShutdown(t *testing.T) {\n\tstarted := make(chan struct{}, 1)\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/slow\", func(w http.ResponseWriter, r *http.Request) {\n\t\tstarted <- struct{}{}\n\t\tselect {\n\t\tcase <-time.After(150 * time.Millisecond):\n\t\t\tw.Write([]byte(\"done\"))\n\t\tcase <-r.Context().Done():\n\t\t\thttp.Error(w, \"cancelled\", 503)\n\t\t}\n\t})\n\tln, err := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tctx, stop := context.WithCancel(context.Background())\n\tserved := make(chan error, 1)\n\tgo func() { served <- Serve(ctx, &http.Server{Handler: mux}, ln, time.Second) }()\n\n\tresc := make(chan string, 1)\n\tgo func() {\n\t\tres, err := http.Get(\"http://\" + ln.Addr().String() + \"/slow\")\n\t\tif err != nil {\n\t\t\tresc <- \"error: \" + err.Error()\n\t\t\treturn\n\t\t}\n\t\tb, _ := io.ReadAll(res.Body)\n\t\tres.Body.Close()\n\t\tresc <- string(b)\n\t}()\n\t<-started\n\tstop() // le signal d'arrêt arrive pendant la requête\n\tif got := <-resc; got != \"done\" {\n\t\tt.Errorf(\"requête en cours au signal d'arrêt : %q, attendu \\\"done\\\" : elle doit pouvoir finir pendant le délai de grâce\", got)\n\t}\n\tselect {\n\tcase err := <-served:\n\t\tif err != nil {\n\t\t\tt.Errorf(\"Serve = %v, attendu nil après un arrêt propre\", err)\n\t\t}\n\tcase <-time.After(2 * time.Second):\n\t\tt.Fatal(\"Serve ne rend pas la main\")\n\t}\n\tif _, err := http.Get(\"http://\" + ln.Addr().String() + \"/slow\"); err == nil {\n\t\tt.Error(\"le serveur accepte encore des requêtes après l'arrêt\")\n\t}\n}\n\nfunc TestM2ForcedShutdown(t *testing.T) {\n\tstarted := make(chan struct{}, 1)\n\tcause := make(chan error, 1)\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/hang\", func(w http.ResponseWriter, r *http.Request) {\n\t\tstarted <- struct{}{}\n\t\t<-r.Context().Done()\n\t\tcause <- context.Cause(r.Context())\n\t})\n\tln, err := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\ttype k struct{}\n\tctx, stop := context.WithCancel(context.WithValue(context.Background(), k{}, \"app\"))\n\tserved := make(chan error, 1)\n\tsrv := &http.Server{Handler: mux}\n\tgo func() { served <- Serve(ctx, srv, ln, 100*time.Millisecond) }()\n\tgo http.Get(\"http://\" + ln.Addr().String() + \"/hang\")\n\t<-started\n\tstart := time.Now()\n\tstop()\n\tselect {\n\tcase err := <-served:\n\t\tif !errors.Is(err, context.DeadlineExceeded) {\n\t\t\tt.Errorf(\"Serve = %v, attendu une erreur qui enveloppe context.DeadlineExceeded\", err)\n\t\t}\n\t\tif d := time.Since(start); d < 80*time.Millisecond || d > time.Second {\n\t\t\tt.Errorf(\"Serve a rendu la main après %v, attendu environ le délai de grâce (100ms)\", d.Round(time.Millisecond))\n\t\t}\n\tcase <-time.After(2 * time.Second):\n\t\tt.Fatal(\"Serve ne rend pas la main après le délai de grâce\")\n\t}\n\tselect {\n\tcase c := <-cause:\n\t\tif c != ErrShutdown {\n\t\t\tt.Errorf(\"cause vue par la requête bloquée : %v, attendu ErrShutdown\", c)\n\t\t}\n\tcase <-time.After(time.Second):\n\t\tt.Fatal(\"la requête bloquée n'a jamais vu son contexte annulé\")\n\t}\n\tif srv.BaseContext == nil || srv.BaseContext(ln).Value(k{}) != \"app\" {\n\t\tt.Error(\"le contexte des requêtes doit garder les valeurs de ctx (BaseContext)\")\n\t}\n}\n\nfunc TestM3EnqueueKeepsRequestID(t *testing.T) {\n\tq := make(chan Job, 1)\n\tapi := &API{Queue: q, NewID: func() string { return \"gen-1\" }}\n\th := http.HandlerFunc(api.Enqueue)\n\n\treq := httptest.NewRequest(\"POST\", \"/jobs\", strings.NewReader(`{\"id\":\"j1\",\"timeout_ms\":250}`))\n\treq.Header.Set(\"X-Request-Id\", \"lb-5\")\n\trec := httptest.NewRecorder()\n\th.ServeHTTP(rec, req)\n\tif rec.Code != http.StatusAccepted || rec.Header().Get(\"X-Request-Id\") != \"lb-5\" {\n\t\tt.Fatalf(\"POST /jobs : %d, X-Request-Id %q\", rec.Code, rec.Header().Get(\"X-Request-Id\"))\n\t}\n\tif j := <-q; j != (Job{ID: \"j1\", Timeout: 250 * time.Millisecond, RequestID: \"lb-5\"}) {\n\t\tt.Errorf(\"job en file = %+v\", j)\n\t}\n\n\trec = httptest.NewRecorder()\n\th.ServeHTTP(rec, httptest.NewRequest(\"POST\", \"/jobs\", strings.NewReader(`{\"id\":\"j2\"}`)))\n\tif j := <-q; rec.Code != 202 || j.RequestID != \"gen-1\" {\n\t\tt.Errorf(\"sans en-tête : statut %d, RequestID %q, attendu gen-1\", rec.Code, j.RequestID)\n\t}\n\n\trec = httptest.NewRecorder()\n\th.ServeHTTP(rec, httptest.NewRequest(\"POST\", \"/jobs\", strings.NewReader(`{\"name\":\"x\"}`)))\n\tif rec.Code != 400 {\n\t\tt.Errorf(\"corps sans id : statut %d, attendu 400\", rec.Code)\n\t}\n}\n\nfunc TestM3EnqueueFullQueue(t *testing.T) {\n\tq := make(chan Job, 1)\n\tq <- Job{ID: \"busy\"}\n\tapi := &API{Queue: q, NewID: func() string { return \"x\" }}\n\tctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)\n\tdefer cancel()\n\treq := httptest.NewRequest(\"POST\", \"/jobs\", strings.NewReader(`{\"id\":\"j9\"}`)).WithContext(ctx)\n\trec := httptest.NewRecorder()\n\twithin(t, time.Second, \"Enqueue sur une file pleine\", func() { api.Enqueue(rec, req) })\n\tif rec.Code != http.StatusServiceUnavailable {\n\t\tt.Errorf(\"file pleine et requête terminée : statut %d, attendu 503\", rec.Code)\n\t}\n\tif len(q) != 1 || (<-q).ID != \"busy\" {\n\t\tt.Error(\"le job ne doit pas avoir été ajouté\")\n\t}\n}\n\nfunc TestM3WorkerLogsRequestID(t *testing.T) {\n\tvar logs syncBuf\n\tvar seen []string\n\tvar mu sync.Mutex\n\tp := &Pool{Workers: 2, DefaultTimeout: time.Second, Log: logger(&logs), Handle: func(ctx context.Context, j Job) error {\n\t\tid, _ := RequestIDFromContext(ctx)\n\t\tmu.Lock()\n\t\tseen = append(seen, j.ID+\"=\"+id)\n\t\tmu.Unlock()\n\t\treturn nil\n\t}}\n\tjobs := make(chan Job, 3)\n\tjobs <- Job{ID: \"a\", RequestID: \"r-1\"}\n\tjobs <- Job{ID: \"b\", RequestID: \"r-2\"}\n\tjobs <- Job{ID: \"c\"}\n\tclose(jobs)\n\tout := make(chan Outcome, 3)\n\twithin(t, time.Second, \"Run\", func() { p.Run(context.Background(), jobs, out) })\n\tsort.Strings(seen)\n\tif strings.Join(seen, \" \") != \"a=r-1 b=r-2 c=\" {\n\t\tt.Errorf(\"identifiants vus par le handler : %v ; attendu a=r-1 b=r-2 c= : le contexte du job doit porter son RequestID\", seen)\n\t}\n\tfor _, want := range []string{`\"job\":\"a\",\"duration\"`, `\"request_id\":\"r-1\"`, `\"request_id\":\"r-2\"`} {\n\t\tif !strings.Contains(logs.String(), want) {\n\t\t\tt.Errorf(\"journal sans %s :\\n%s\", want, logs.String())\n\t\t}\n\t}\n\tfor _, l := range strings.Split(strings.TrimSpace(logs.String()), \"\\n\") {\n\t\tif strings.Contains(l, `\"job\":\"c\"`) && strings.Contains(l, \"request_id\") {\n\t\t\tt.Errorf(\"le job c n'a pas d'identifiant, sa ligne ne doit pas en avoir : %s\", l)\n\t\t}\n\t}\n}\n"
+    }
+   },
+   "xp": 260
+  },
+  "name": "exercise:go-ch12-project",
+  "status": 200
+ },
+ {
+  "body": {
    "chapter_id": "grails-ch00",
    "checks": [],
    "concepts": [
@@ -135288,8 +136910,25 @@
         "title": "La bibliothèque standard"
        },
        {
-        "available": false,
+        "available": true,
+        "id": "go-ch12",
+        "lesson_count": 4,
+        "mastery": {
+         "boss_passed": false,
+         "boss_total": 1,
+         "chapter_id": "go-ch12",
+         "labs_passed": 0,
+         "labs_total": 5,
+         "lessons_done": 0,
+         "lessons_total": 4,
+         "mastered": false,
+         "quiz_correct": 0,
+         "quiz_total": 20,
+         "score": 0,
+         "unlocked": false
+        },
         "slug": "12-context",
+        "subtitle": "Faire suivre une échéance, une annulation et quelques métadonnées tout au long d'une requête, sans magie ni variable cachée",
         "title": "Le context"
        },
        {
@@ -136167,6 +137806,20 @@
      "mastered": false,
      "quiz_correct": 0,
      "quiz_total": 25,
+     "score": 0,
+     "unlocked": false
+    },
+    "go-ch12": {
+     "boss_passed": false,
+     "boss_total": 1,
+     "chapter_id": "go-ch12",
+     "labs_passed": 0,
+     "labs_total": 5,
+     "lessons_done": 0,
+     "lessons_total": 4,
+     "mastered": false,
+     "quiz_correct": 0,
+     "quiz_total": 20,
      "score": 0,
      "unlocked": false
     },

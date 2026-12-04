@@ -1,0 +1,77 @@
+id: go-ch12-l01-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Pourquoi Go n'utilise-t-il pas de variables thread-local pour transporter les métadonnées d'une requête ?"
+    choices:
+      - "Parce que Go n'a pas de threads"
+      - "Parce qu'une goroutine n'a pas d'identité utilisable comme clé, et que le passage explicite d'un paramètre évite la « magie »"
+      - "Parce que les thread-locals sont trop lents"
+      - "Parce que le ramasse-miettes les efface"
+    answer: 1
+    explanation: "Le livre donne les deux raisons : pas d'identité de goroutine, et des valeurs qui entrent à un endroit pour ressortir ailleurs sans que le code le montre."
+    concept: go-context-parameter
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"context"
+      	"fmt"
+      )
+
+      func main() {
+      	parent, cancel := context.WithCancel(context.Background())
+      	child, cancelChild := context.WithCancel(parent)
+      	defer cancel()
+
+      	cancelChild()
+      	fmt.Println(parent.Err(), child.Err())
+      	cancel()
+      	fmt.Println(parent.Err(), child.Err())
+      }
+    answer: |
+      <nil> context canceled
+      context canceled context canceled
+    explanation: "Annuler l'enfant ne touche pas le parent : l'annulation ne remonte jamais. Annuler le parent annule tous ses descendants ; un enfant déjà annulé garde son erreur."
+    concept: go-context-tree
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Où context.Background() a-t-il sa place ?"
+    choices:
+      - "Au début de chaque fonction qui a besoin d'un contexte"
+      - "Au point d'entrée : main, une commande, un test, là où aucun contexte n'existe encore"
+      - "Dans chaque handler HTTP"
+      - "Dans les middlewares"
+    answer: 1
+    explanation: "Partout ailleurs, un contexte existe déjà et il faut le faire suivre. Créer un Background au milieu du code coupe la chaîne d'annulation et perd les valeurs."
+    concept: go-context-background
+    difficulty: 1
+  - id: q4
+    type: multiple
+    prompt: "Quand le contexte `r.Context()` d'une requête HTTP est-il annulé ?"
+    choices:
+      - "Quand le client ferme la connexion"
+      - "Quand le handler a terminé"
+      - "Quand le handler appelle WriteHeader"
+      - "Jamais : il faut l'annuler soi-même"
+    answer: [0, 1]
+    explanation: "Vérifié avec Go 1.27 dans les deux cas : un client qui abandonne, et le retour du handler, ferment Done avec context canceled. WriteHeader n'a aucun effet sur le contexte."
+    concept: go-context-http
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Que renvoie `Done()` sur `context.Background()` ?"
+    choices:
+      - "Un canal déjà fermé"
+      - "nil : ce contexte ne peut pas être annulé, et une lecture sur ce canal bloquerait pour toujours"
+      - "Un canal ouvert qui ne sera jamais fermé, créé à chaque appel"
+      - "Il panique"
+    answer: 1
+    explanation: "Le livre le signale : Done renvoie nil pour un contexte non annulable. Dans un select, ce cas ne se déclenche jamais ; seul, <-ctx.Done() bloquerait le programme."
+    concept: go-context-interface
+    difficulty: 3

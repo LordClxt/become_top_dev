@@ -1,0 +1,13 @@
+id: go-ch12-boss
+title: "Boss : réécrire le package context"
+kind: code
+language: go
+difficulty: 5
+xp: 300
+timeout_s: 120
+time_limit_min: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["ctx.go"]
+concepts: [go-context-tree, go-context-withcancel, go-context-cause, go-context-deadline-bounded, go-context-value, go-context-interface]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

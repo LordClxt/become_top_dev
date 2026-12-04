@@ -1,0 +1,12 @@
+id: go-ch12-l03-lab-first-error
+title: "La première erreur arrête tout le monde"
+kind: code
+language: go
+difficulty: 4
+xp: 90
+timeout_s: 60
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["group.go"]
+concepts: [go-context-withcancel, go-context-cause, go-context-done, go-context-cancel-defer]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

@@ -1,0 +1,76 @@
+id: go-ch12-l02-quiz
+questions:
+  - id: q1
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"context"
+      	"fmt"
+      )
+
+      type userKey struct{}
+
+      func main() {
+      	ctx := context.WithValue(context.Background(), userKey{}, "ana")
+      	u, ok := ctx.Value(userKey{}).(int)
+      	fmt.Println(u, ok)
+      	s, ok := ctx.Value(struct{}{}).(string)
+      	fmt.Printf("%q %v\n", s, ok)
+      }
+    answer: |
+      0 false
+      "" false
+    explanation: "La valeur existe, mais c'est une chaîne : l'assertion vers int échoue sans paniquer grâce à la forme comma ok. struct{}{} est d'un autre type que userKey{} : ce n'est pas la même clé."
+    concept: go-context-keys
+    difficulty: 2
+  - id: q2
+    type: single
+    prompt: "Quels noms le livre recommande-t-il pour l'API d'une valeur de contexte « utilisateur » ?"
+    choices:
+      - "SetUser et GetUser"
+      - "ContextWithUser et UserFromContext"
+      - "WithUser et User"
+      - "PutUser et LoadUser"
+    answer: 1
+    explanation: "ContextWith… pour créer le contexte enfant qui porte la valeur, …FromContext pour la lire, avec un booléen ok."
+    concept: go-context-value-api
+    difficulty: 1
+  - id: q3
+    type: single
+    prompt: "Pourquoi un type de clé non exporté empêche-t-il toute collision ?"
+    choices:
+      - "Parce que Value compare les clés par leur adresse"
+      - "Parce que deux clés ne sont égales que si elles ont le même type, et qu'aucun code hors du package ne peut créer une valeur de ce type"
+      - "Parce que le compilateur vérifie l'unicité des clés"
+      - "Parce que WithValue refuse les types exportés"
+    answer: 1
+    explanation: "Les clés sont comparées comme des valeurs de type any : même type dynamique et même valeur. Un autre package ne peut pas nommer ton type, donc pas fabriquer ta clé."
+    concept: go-context-keys
+    difficulty: 2
+  - id: q4
+    type: multiple
+    prompt: "Ton slog.Handler enveloppe un autre handler pour ajouter request_id. Que dois-tu redéfinir pour que `log.With(\"job\", id).InfoContext(ctx, …)` garde l'ajout ?"
+    choices:
+      - "Handle"
+      - "WithAttrs"
+      - "WithGroup"
+      - "Enabled"
+    answer: [0, 1, 2]
+    explanation: "Handle ajoute l'attribut. WithAttrs et WithGroup, hérités par intégration, renverraient le handler intérieur sans l'enveloppe. Enabled peut être hérité tel quel."
+    concept: go-context-value
+    difficulty: 3
+  - id: q5
+    type: single
+    prompt: "Que donne `context.WithoutCancel(ctx)` si ctx a une échéance dans 2 secondes et porte un identifiant de requête ?"
+    choices:
+      - "Un contexte avec la même échéance, mais sans l'identifiant"
+      - "Un contexte sans échéance, jamais annulé, qui garde l'identifiant"
+      - "Une copie exacte de ctx"
+      - "Un contexte déjà annulé"
+    answer: 1
+    explanation: "Vérifié avec Go 1.27 : Deadline renvoie ok = false, Err reste nil après l'annulation du parent, Value trouve toujours les valeurs."
+    concept: go-context-withoutcancel
+    difficulty: 2

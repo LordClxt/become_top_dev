@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "Créer un contexte annulable sans fuite ?"
+    back: "ctx, cancel := context.WithCancel(parent) puis defer cancel(), dans la fonction qui utilise ctx jusqu'au bout."
+    concept: go-context-cancel-defer
+  - id: fc2
+    front: "Envoyer sur un canal sans risquer une fuite ?"
+    back: "select { case out <- v: case <-ctx.Done(): return ctx.Err() }"
+    concept: go-context-done
+  - id: fc3
+    front: "Err ou Cause ?"
+    back: "ctx.Err() : Canceled ou DeadlineExceeded. context.Cause(ctx) : l'erreur passée au premier cancel(err) de WithCancelCause."
+    concept: go-context-cause
+  - id: fc4
+    front: "Que fait context.AfterFunc(ctx, f) ?"
+    back: "Lance f dans sa propre goroutine quand ctx est annulé. stop() l'empêche de démarrer et renvoie true si elle l'a empêchée."
+    concept: go-context-afterfunc
+  - id: fc5
+    front: "Détecter l'annulation d'un appel HTTP ?"
+    back: "errors.Is(err, context.Canceled) : Do enveloppe l'erreur dans un *url.Error."
+    concept: go-context-done

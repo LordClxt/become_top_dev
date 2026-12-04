@@ -1,0 +1,62 @@
+id: go-ch12-l04-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Quelle différence entre WithTimeout et WithDeadline ?"
+    choices:
+      - "WithTimeout prend une durée relative, WithDeadline un instant précis ; les deux renvoient un contexte et une fonction cancel"
+      - "WithTimeout n'a pas de fonction cancel"
+      - "WithDeadline ne peut pas être annulé avant l'échéance"
+      - "Seul WithTimeout borne les enfants"
+    answer: 0
+    explanation: "WithTimeout(ctx, d) équivaut à WithDeadline(ctx, time.Now().Add(d))."
+    concept: go-context-withtimeout
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "La requête a 2 s. Tu veux garder 300 ms pour répondre après l'appel au service de tarification. Quelle échéance donner à cet appel ?"
+    choices:
+      - "WithTimeout(ctx, 2*time.Second)"
+      - "L'échéance de la requête moins 300 ms : d, _ := ctx.Deadline() puis WithDeadline(ctx, d.Add(-300*time.Millisecond))"
+      - "WithTimeout(context.Background(), 1700*time.Millisecond)"
+      - "Aucune : l'échéance de la requête suffit"
+    answer: 1
+    explanation: "Partir de l'échéance réelle du parent tient compte du temps déjà écoulé. Un nouveau Background perdrait l'annulation de la requête."
+    concept: go-context-deadline-bounded
+    difficulty: 3
+  - id: q3
+    type: multiple
+    prompt: "Lesquelles de ces affirmations sont vraies ?"
+    choices:
+      - "Il faut appeler cancel même si l'échéance a été atteinte"
+      - "Un enfant WithTimeout(parent, 10s) peut survivre à un parent qui expire après 1 s"
+      - "Deadline() renvoie ok = false pour context.Background()"
+      - "Err() vaut DeadlineExceeded si on appelle cancel avant l'échéance"
+    answer: [0, 2]
+    explanation: "Appeler cancel libère le contexte dans tous les cas. Un enfant est borné par son parent. Un cancel explicite donne context.Canceled."
+    concept: go-context-err-sentinels
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Dans un calcul long, pourquoi vérifier le contexte tous les 64 tours plutôt qu'à chaque tour ?"
+    choices:
+      - "Parce que Cause ne fonctionne qu'une fois sur 64"
+      - "Pour réduire le coût des vérifications, tant que l'intervalle reste court comparé à l'échéance"
+      - "Parce que le contexte n'est mis à jour qu'à chaque milliseconde"
+      - "Ce n'est pas utile : une vérification au début suffit"
+    answer: 1
+    explanation: "Chaque vérification a un petit coût. L'important est que le temps entre deux vérifications reste négligeable devant l'échéance."
+    concept: go-context-own-code
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Tu veux qu'un journal dise « pricing service too slow » quand l'appel dépasse son délai, sans casser le code qui teste DeadlineExceeded. Que choisis-tu ?"
+    choices:
+      - "WithTimeoutCause(ctx, d, errSlow) puis context.Cause(ctx) dans le journal"
+      - "WithTimeout, puis remplacer ctx.Err() par errSlow"
+      - "WithCancelCause seul"
+      - "Un panic avec errSlow"
+    answer: 0
+    explanation: "Err reste context.DeadlineExceeded, et Cause renvoie errSlow : les deux besoins sont couverts."
+    concept: go-context-timeout-cause
+    difficulty: 2

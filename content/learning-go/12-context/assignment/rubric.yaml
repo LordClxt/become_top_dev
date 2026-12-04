@@ -1,0 +1,21 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.5
+    source: tests
+  - id: context
+    label: "Usage du contexte"
+    weight: 0.3
+    source: ai
+    levels:
+      4: "Timeout enveloppe r.Context() et diffère cancel ; SumUntil vérifie le contexte à chaque tour sans goroutine ni sleep ; RandomSum diffère cancel ; clé de niveau d'un type non exporté, cachée derrière ContextWithLevel et LevelFromContext"
+      2: "Les tests passent, mais un cancel non différé, une goroutine inutile, ou une clé exportée"
+      0: "context.Background() au milieu du code, ou une clé chaîne"
+  - id: readability
+    label: "Lisibilité"
+    weight: 0.2
+    source: ai
+    levels:
+      4: "Validation du niveau par un switch sur les constantes, fonctions courtes, commentaires de doc qui commencent par le nom"
+      2: "Correct, mais une logique de validation dupliquée ou des chaînes en dur au lieu des constantes"
+      0: "Difficile à suivre"

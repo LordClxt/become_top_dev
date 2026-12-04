@@ -1,0 +1,21 @@
+cards:
+  - id: fc1
+    front: "Ajouter puis lire une valeur de contexte ?"
+    back: "ctx = context.WithValue(ctx, clé, v) ; v, ok := ctx.Value(clé).(T). Value remonte la chaîne et renvoie nil si rien n'est trouvé."
+    concept: go-context-value
+  - id: fc2
+    front: "Quel type pour une clé de contexte ?"
+    back: "Un type non exporté : type ctxKey int avec des constantes iota, ou type userKey struct{}. Jamais une chaîne."
+    concept: go-context-keys
+  - id: fc3
+    front: "L'API d'une valeur de contexte ?"
+    back: "ContextWithX(ctx, x) context.Context et XFromContext(ctx) (X, bool). La clé reste privée."
+    concept: go-context-value-api
+  - id: fc4
+    front: "Contexte ou paramètre ?"
+    back: "Données métier : paramètre explicite (le handler les extrait). Métadonnées de gestion (identifiant de suivi, traçage) : contexte."
+    concept: go-context-value-usage
+  - id: fc5
+    front: "Un webhook lancé après la réponse, avec l'identifiant de suivi ?"
+    back: "context.WithoutCancel(r.Context()), puis un WithTimeout à lui : valeurs gardées, annulation de la requête ignorée."
+    concept: go-context-withoutcancel
