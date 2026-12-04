@@ -1,0 +1,86 @@
+id: go-ch14-l04-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Ce fichier ne compile pas : `C.add` est inconnu. Pourquoi ?\n\n```go\n/*\nint add(int a, int b) { return a + b; }\n*/\n\nimport \"C\"\n```"
+    choices:
+      - "Il manque #include <stdio.h>"
+      - "La ligne vide sépare le commentaire de import \"C\" : ce n'est plus le préambule, et cgo ne voit pas add"
+      - "add est un mot réservé en Go"
+      - "Il faut écrire C.Add avec une majuscule"
+    answer: 1
+    explanation: "Le préambule doit précéder immédiatement import \"C\". Avec une ligne vide, le commentaire est un commentaire ordinaire."
+    concept: go-cgo-basics
+    difficulty: 1
+  - id: q2
+    type: single
+    prompt: "Un fichier Go contient `//export doubler` et, dans son préambule, la définition complète d'une fonction C `int add(int a, int b) { … }`. Que se passe-t-il ?"
+    choices:
+      - "Tout fonctionne"
+      - "Erreur à l'édition des liens : le préambule d'un fichier qui exporte est copié dans deux fichiers C, et ne doit contenir que des déclarations ; la définition va dans un fichier .c"
+      - "doubler n'est pas exportée"
+      - "Le programme plante à l'exécution"
+    answer: 1
+    explanation: "Le livre le signale : quand tu exportes, tu ne peux plus écrire de code C dans le préambule, seulement des en-têtes comme extern int add(int a, int b);. Avec Go 1.27, l'éditeur de liens répond « multiple definition of `add' »."
+    concept: go-cgo-basics
+    difficulty: 2
+  - id: q3
+    type: multiple
+    prompt: "Lesquelles de ces opérations allouent une mémoire C que ton code Go doit libérer avec `C.free` ?"
+    choices:
+      - "C.CString(s)"
+      - "C.CBytes(b)"
+      - "C.GoString(p)"
+      - "C.GoBytes(p, n)"
+    answer: [0, 1]
+    explanation: "CString et CBytes copient vers une mémoire malloc. GoString et GoBytes copient dans la mémoire Go, gérée par le ramasse-miettes."
+    concept: go-cgo-memory
+    difficulty: 2
+  - id: q4
+    type: single
+    prompt: "Pourquoi ne peut-on pas passer à C l'adresse d'une `Person{Name string; Age int}` ?"
+    choices:
+      - "Parce que C ne connaît pas les structures"
+      - "Parce qu'une string contient un pointeur vers ses octets : la structure contient donc un pointeur Go, que le ramasse-miettes ne pourrait plus suivre si C le gardait"
+      - "Parce que Age est un int et pas un C.int"
+      - "Parce que Person n'est pas exportée"
+    answer: 1
+    explanation: "C'est l'exemple du livre. La solution est un cgo.Handle : C ne reçoit qu'un entier, et la Person reste en mémoire Go."
+    concept: go-cgo-memory
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Que se passe-t-il si un programme appelle un million de fois une fonction qui fait `h := cgo.NewHandle(v)` sans jamais `h.Delete()` ?"
+    choices:
+      - "Rien : le ramasse-miettes libère les handles"
+      - "Un million de valeurs restent référencées par la table des handles et ne sont jamais libérées : une fuite de mémoire"
+      - "Le programme panique au deuxième appel"
+      - "Les handles sont réutilisés automatiquement"
+    answer: 1
+    explanation: "La table du runtime garde chaque valeur tant que son handle existe : c'est ce qui la protège pendant que C détient l'entier. Seul Delete la libère."
+    concept: go-cgo-handle
+    difficulty: 2
+  - id: q6
+    type: multiple
+    prompt: "Quels coûts cgo ajoute-t-il à un projet ?"
+    choices:
+      - "Des dizaines de nanosecondes par appel de Go vers C"
+      - "Un compilateur C nécessaire sur chaque machine de build"
+      - "Un binaire qui dépend en général de la libc du système"
+      - "L'impossibilité d'utiliser des goroutines"
+    answer: [0, 1, 2]
+    explanation: "Les goroutines fonctionnent toujours ; un appel C bloquant occupe simplement un thread système pendant sa durée. Les trois autres coûts sont réels, et la compilation croisée devient difficile."
+    concept: go-cgo-cost
+    difficulty: 2
+  - id: q7
+    type: single
+    prompt: "Tu dois appeler `printf` depuis Go avec cgo. Que fais-tu ?"
+    choices:
+      - "C.printf(C.CString(\"%d\"), 3)"
+      - "Écrire dans le préambule une petite fonction C non variadique, par exemple void say(const char *s) { printf(\"%s\", s); }, et appeler C.say"
+      - "Utiliser unsafe pour appeler printf"
+      - "C'est impossible"
+    answer: 1
+    explanation: "cgo ne sait pas appeler une fonction variadique (il répond « unexpected type: ... »). Une fonction C intermédiaire à nombre d'arguments fixe contourne la limite. En pratique, fmt suffit."
+    concept: go-cgo-basics
+    difficulty: 2

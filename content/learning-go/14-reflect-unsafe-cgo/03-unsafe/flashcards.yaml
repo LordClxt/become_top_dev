@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "Sizeof d'une slice, d'une chaîne, d'une map, d'un any (64 bits) ?"
+    back: "24, 16, 8 et 16 octets : la valeur elle-même (en-tête ou pointeur), jamais ce qu'elle désigne."
+    concept: go-unsafe-layout
+  - id: fc2
+    front: "D'où vient le remplissage d'une structure ?"
+    back: "Chaque champ commence à un multiple de son alignement, et la taille est arrondie au plus grand alignement. Ranger du plus grand au plus petit le réduit."
+    concept: go-unsafe-layout
+  - id: fc3
+    front: "Lire des octets réseau dans une structure avec unsafe : trois précautions ?"
+    back: "Vérifier la longueur ; vérifier que la disposition correspond au format ; corriger l'ordre des octets (bits.ReverseBytes) si la machine est little-endian."
+    concept: go-unsafe-binary
+  - id: fc4
+    front: "Détecter l'ordre des octets de la machine sans unsafe ?"
+    back: "binary.NativeEndian (Go 1.21) : NativeEndian.Uint16([]byte{0x00, 0xFF}) == 0xFF00 sur une machine little-endian."
+    concept: go-unsafe-binary
+  - id: fc5
+    front: "Règle d'or du uintptr ?"
+    back: "Ce n'est qu'un nombre : jamais de uintptr gardé en variable puis reconverti. Utilise unsafe.Add, ou une seule expression."
+    concept: go-unsafe-rules
+  - id: fc6
+    front: "unsafe.Slice, SliceData, String, StringData ?"
+    back: "Slice(ptr, n) : slice depuis un pointeur. SliceData(s) : pointeur du premier élément. String(ptr, n) et StringData(s) : chaîne ↔ octets sans copie (ne plus modifier les octets)."
+    concept: go-unsafe-rules
+  - id: fc7
+    front: "checkptr ?"
+    back: "-gcflags=-d=checkptr, activé par -race, -msan, -asan. Vérifie certaines conversions unsafe à l'exécution (débordement, arithmétique invalide), pas toutes."
+    concept: go-unsafe-checkptr

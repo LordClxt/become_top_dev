@@ -1,0 +1,12 @@
+id: go-ch14-l01-lab-env-binder
+title: "Remplir la configuration de Relay depuis l'environnement"
+kind: code
+language: go
+difficulty: 3
+xp: 80
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["envbind.go"]
+concepts: [go-reflect-type-kind, go-reflect-struct-tags, go-reflect-set]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

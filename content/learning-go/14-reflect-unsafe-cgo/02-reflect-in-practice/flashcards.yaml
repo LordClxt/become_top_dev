@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Les trois étapes d'un encodeur par réflexion ?"
+    back: "Vérifier la forme (kind slice, élément struct) ; lire noms et étiquettes sur le type, une fois ; convertir chaque valeur selon son kind."
+    concept: go-reflect-marshal
+  - id: fc2
+    front: "Pourquoi Unmarshal prend-il un pointeur ?"
+    back: "Il doit modifier la variable de l'appelant : sans pointeur, la valeur reçue est une copie non adressable, et Set panique."
+    concept: go-reflect-marshal
+  - id: fc3
+    front: "reflect.MakeFunc ?"
+    back: "Fabrique une fonction d'un type donné à partir de func([]reflect.Value) []reflect.Value. Récupère-la avec Interface() et une assertion. Erreurs de type = paniques."
+    concept: go-reflect-makefunc
+  - id: fc4
+    front: "Ce que reflect ne peut pas créer ?"
+    back: "Des méthodes. Donc aucun type qui implémente une interface pendant l'exécution (pas de Proxy à la Java)."
+    concept: go-reflect-limits
+  - id: fc5
+    front: "Génériques ou réflexion ?"
+    back: "Même algorithme pour plusieurs types : génériques (rapide, vérifié). Champs, étiquettes, nombre d'arguments inconnus : réflexion, aux frontières du programme."
+    concept: go-reflect-cost
+  - id: fc6
+    front: "Le coût de Filter par réflexion selon le livre ?"
+    back: "Plus de 50 fois plus lent et des milliers d'allocations par appel ; et surtout, plus de vérification des types à la compilation."
+    concept: go-reflect-cost

@@ -1,0 +1,16 @@
+milestones:
+  - id: m1
+    title: "Un nom pour chaque type de job"
+    goal: "Name renvoie JobName() si le job l'implémente (même pour un pointeur nil), sinon le chemin du paquet et le nom du type sans l'étoile ; Register refuse nil, les types qui ne sont pas des structures et les noms en double, sans rien enregistrer de l'appel en cas d'erreur ; Names renvoie les noms triés."
+    tests: "go test -race ./... -run TestM1"
+    review: false
+  - id: m2
+    title: "Encoder, décoder, exécuter"
+    goal: "Encode produit un Payload {name, data} pour un type enregistré (et refuse un autre type qui porterait le même nom) ; Decode recrée une nouvelle valeur du type enregistré, par pointeur ou par valeur, lit les anciens payloads, et distingue ErrUnknownJob de ErrBadPayload ; Run passe le contexte à Handle et transforme une panique en *PanicError, y compris sous la concurrence."
+    tests: "go test -race ./... -run TestM2"
+    review: false
+  - id: m3
+    title: "Refuser ce qu'une file ne peut pas stocker"
+    goal: "Register parcourt récursivement les champs exportés (pointeurs, slices, tableaux, maps, structures imbriquées, types récursifs) et refuse un job dont un champ ne se stocke pas en JSON (fonction, canal, complexe, map à clé non textuelle ni entière), avec une *FieldError qui donne le chemin du champ ; json:\"-\" et les champs non exportés sont ignorés."
+    tests: "go test -race ./... -run TestM3"
+    review: true

@@ -1,0 +1,12 @@
+id: go-ch14-assignment
+title: "Les exercices du livre : un validateur par étiquettes, des octets bien rangés, une bibliothèque C"
+kind: code
+language: go
+difficulty: 4
+xp: 160
+timeout_s: 180
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["validate.go", "orders.go", "calc.go"]
+concepts: [go-reflect-struct-tags, go-reflect-type-kind, go-unsafe-layout, go-cgo-basics, go-cgo-memory]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

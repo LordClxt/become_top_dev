@@ -1,0 +1,6 @@
+id: go-ch14-settable
+concept: go-reflect-set
+format: interactive
+justification: "La règle « une valeur reflect n'est modifiable que si elle est adressable et ne passe pas par un champ non exporté » est abstraite, et les trois paniques qu'elle produit se ressemblent. Choisir une expression reflect, voir où elle pointe (une copie ou la variable d'origine), ses drapeaux CanAddr et CanSet, puis le résultat exact de SetInt(20), relie chaque message de panique à sa cause."
+entry: ReflectSettable.tsx
+status: built

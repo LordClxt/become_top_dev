@@ -1,0 +1,12 @@
+id: go-ch14-l03-lab-wire-header
+title: "L'en-tête binaire de Relay : remplissage, ordre des octets et unsafe"
+kind: code
+language: go
+difficulty: 3
+xp: 90
+timeout_s: 150
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["frame.go", "header.go"]
+concepts: [go-unsafe-layout, go-unsafe-binary, go-unsafe-rules]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

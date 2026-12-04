@@ -1,0 +1,25 @@
+cards:
+  - id: fc1
+    front: "Le préambule cgo ?"
+    back: "Le commentaire collé à import \"C\" (sans ligne vide) : code ou déclarations C, #include, directives #cgo. cgo en fait le pseudo-paquet C."
+    concept: go-cgo-basics
+  - id: fc2
+    front: "Appeler Go depuis C ?"
+    back: "//export nom avant la fonction ; le C inclut _cgo_export.h ; le préambule de ce fichier ne contient plus que des déclarations."
+    concept: go-cgo-basics
+  - id: fc3
+    front: "Les deux règles des pointeurs Go passés à C ?"
+    back: "La mémoire pointée ne contient pas de pointeurs Go ; C ne garde pas le pointeur après le retour de l'appel."
+    concept: go-cgo-memory
+  - id: fc4
+    front: "Qui libère quoi ?"
+    back: "C.CString et C.CBytes : C.free. Mémoire renvoyée par une bibliothèque : sa fonction de libération. GoString et GoBytes : rien, c'est de la mémoire Go."
+    concept: go-cgo-memory
+  - id: fc5
+    front: "cgo.Handle ?"
+    back: "NewHandle(v) donne un entier que C peut garder ; Handle(x).Value() rend v ; Delete() libère l'entrée, sinon fuite."
+    concept: go-cgo-handle
+  - id: fc6
+    front: "Pourquoi « cgo is not Go » pour les performances ?"
+    back: "~40 ns par appel (29× un appel C→C selon le livre), compilateur C requis, libc, compilation croisée compliquée. À réserver à l'intégration."
+    concept: go-cgo-cost

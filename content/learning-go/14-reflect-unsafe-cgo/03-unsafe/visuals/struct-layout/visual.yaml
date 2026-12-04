@@ -1,0 +1,6 @@
+id: go-ch14-struct-layout
+concept: go-unsafe-layout
+format: interactive
+justification: "La taille d'une structure n'est pas la somme de ses champs : le compilateur insère du remplissage pour que chaque champ commence à une adresse multiple de son alignement, puis arrondit la taille totale. Déplacer les champs un par un et voir la grille des octets, les trous et unsafe.Sizeof changer rend la règle « du plus grand alignement au plus petit » évidente, mieux qu'un tableau d'offsets."
+entry: StructLayout.tsx
+status: built

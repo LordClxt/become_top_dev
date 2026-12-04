@@ -1,0 +1,21 @@
+criteria:
+  - id: correctness
+    label: "Correction (tests)"
+    weight: 0.6
+    source: tests
+  - id: reflection
+    label: "Usage de la réflexion"
+    weight: 0.2
+    source: ai
+    levels:
+      4: "Le kind est testé avant chaque appel spécifique (pointeur nil, non-structure) ; les étiquettes sont lues sur le type avec Lookup ; Kind() plutôt que Name() pour reconnaître le texte ; erreurs typées réunies par errors.Join ; Layout lit Offset et Type.Size() sans unsafe"
+      2: "Les tests passent, mais avec des appels qui paniqueraient sur une autre entrée, ou des erreurs construites par concaténation de chaînes"
+      0: "Validation qui panique, ou qui ignore les types nommés et les champs non exportés"
+  - id: cgo
+    label: "Frontière cgo"
+    weight: 0.2
+    source: ai
+    levels:
+      4: "Aucune copie inutile : la slice est prêtée à C par unsafe.SliceData ; le résultat de mc_apply est lu dans une variable C.double locale ; les codes de retour C sont traduits en erreurs Go sentinelles ; aucune mémoire C allouée à libérer"
+      2: "Fonctionne, mais en copiant la slice (C.malloc, boucle) ou en traduisant les erreurs par des chaînes"
+      0: "Pointeurs Go conservés par C, ou erreurs C ignorées"

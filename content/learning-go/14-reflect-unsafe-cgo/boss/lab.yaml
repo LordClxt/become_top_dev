@@ -1,0 +1,13 @@
+id: go-ch14-boss
+title: "Boss : un conteneur d'injection de dépendances par réflexion"
+kind: code
+language: go
+difficulty: 5
+xp: 300
+timeout_s: 120
+time_limit_min: 120
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["di.go"]
+concepts: [go-reflect-type-kind, go-reflect-makefunc, go-reflect-make, go-reflect-cost]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

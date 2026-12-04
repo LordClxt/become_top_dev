@@ -1,0 +1,29 @@
+cards:
+  - id: fc1
+    front: "reflect.TypeOf ou reflect.ValueOf ?"
+    back: "TypeOf décrit le type (nom, kind, champs, étiquettes). ValueOf contient la valeur et son type, pour la lire, la modifier ou en créer."
+    concept: go-reflect-why
+  - id: fc2
+    front: "Name() ou Kind() ?"
+    back: "Name : le nom déclaré (Celsius, Duration ; vide pour []int ou *T). Kind : la nature (float64, int64, slice, ptr). Teste le kind presque toujours."
+    concept: go-reflect-type-kind
+  - id: fc3
+    front: "Que renvoie Elem() sur un reflect.Type ?"
+    back: "Le type pointé (pointeur) ou le type des éléments (slice, tableau, canal, map). Sur un autre kind, il panique."
+    concept: go-reflect-type-kind
+  - id: fc4
+    front: "Get ou Lookup sur une étiquette ?"
+    back: "Tag.Get(\"db\") renvoie la valeur ou \"\". Tag.Lookup(\"db\") renvoie aussi un booléen, pour distinguer une clé absente d'une valeur vide."
+    concept: go-reflect-struct-tags
+  - id: fc5
+    front: "Les deux conditions de CanSet() ?"
+    back: "Valeur adressable (ValueOf(&x).Elem(), ou un champ d'une telle valeur) et atteinte sans passer par un champ non exporté."
+    concept: go-reflect-set
+  - id: fc6
+    front: "Créer par réflexion un *T, une []T, une map[K]V ?"
+    back: "reflect.New(t), reflect.MakeSlice(typeDeLaSlice, len, cap), reflect.MakeMap(typeDeLaMap). reflect.TypeFor[T]() donne un type sans valeur."
+    concept: go-reflect-make
+  - id: fc7
+    front: "IsValid, IsNil, IsZero ?"
+    back: "IsValid : faux pour ValueOf(nil). IsNil : seulement pointeur, slice, map, func, chan, interface (sinon panique). IsZero : valeur zéro de son type."
+    concept: go-reflect-nil

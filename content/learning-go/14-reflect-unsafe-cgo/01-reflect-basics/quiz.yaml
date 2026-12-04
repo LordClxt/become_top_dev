@@ -1,0 +1,146 @@
+id: go-ch14-l01-quiz
+questions:
+  - id: q1
+    type: single
+    prompt: "Dans quel cas le livre considère-t-il la réflexion comme le bon outil ?"
+    choices:
+      - "Pour remplacer les interfaces dans le code métier"
+      - "Aux frontières du programme : convertir des données qui entrent ou sortent (JSON, base de données, configuration) vers des types que la bibliothèque ne connaît pas à l'avance"
+      - "Pour rendre le code plus rapide"
+      - "Pour accéder aux champs non exportés des autres paquets"
+    answer: 1
+    explanation: "encoding/json, database/sql ou fmt travaillent sur tes types sans les connaître. Dans le code métier, un type précis, une interface ou un générique est plus sûr et plus rapide."
+    concept: go-reflect-why
+    difficulty: 1
+  - id: q2
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"reflect"
+      	"time"
+      )
+
+      func main() {
+      	t := reflect.TypeOf(time.Second)
+      	fmt.Println(t.Name(), t.Kind(), t.String())
+      	m := reflect.TypeOf(map[string][]int{})
+      	fmt.Printf("%q %v %v\n", m.Name(), m.Kind(), m.Elem().Kind())
+      }
+    answer: |
+      Duration int64 time.Duration
+      "" map slice
+    explanation: "time.Duration s'appelle Duration, est de kind int64, et String() ajoute le nom du paquet. Une map n'a pas de nom ; Elem() donne le type des valeurs, []int, de kind slice. Vérifié avec Go 1.27."
+    concept: go-reflect-type-kind
+    difficulty: 2
+  - id: q3
+    type: single
+    prompt: "Un encodeur doit traiter de la même façon `string`, `type Token string` et `type Email string`. Que teste-t-il ?"
+    choices:
+      - "t.Name() == \"string\""
+      - "t.Kind() == reflect.String"
+      - "t.String() == \"string\""
+      - "t == reflect.TypeOf(\"\")"
+    answer: 1
+    explanation: "Les trois types ont des noms différents mais le même kind. Les trois autres tests ne reconnaissent que string lui-même."
+    concept: go-reflect-type-kind
+    difficulty: 1
+  - id: q4
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"reflect"
+      )
+
+      type User struct {
+      	Name  string `json:"name" db:"user_name"`
+      	Age   int    `json:"age,omitempty"`
+      	token string `json:"-"`
+      }
+
+      func main() {
+      	t := reflect.TypeOf(User{})
+      	for i := range t.NumField() {
+      		f := t.Field(i)
+      		db, ok := f.Tag.Lookup("db")
+      		fmt.Println(f.Name, f.Tag.Get("json"), db, ok, f.IsExported())
+      	}
+      }
+    answer: |
+      Name name user_name true true
+      Age age,omitempty  false true
+      token -  false false
+    explanation: "Get renvoie toute la valeur, options comprises : c'est à toi de couper à la virgule. Lookup distingue une clé absente (false) d'une valeur vide. Les champs non exportés apparaissent aussi dans NumField. Vérifié avec Go 1.27."
+    concept: go-reflect-struct-tags
+    difficulty: 2
+  - id: q5
+    type: single
+    prompt: "Pourquoi `json.Unmarshal(data, cfg)` ne peut-il pas remplir `cfg`, une variable de type `Config` passée sans `&` ?"
+    choices:
+      - "Parce que json ne gère pas les structures"
+      - "Parce qu'il reçoit une copie de cfg dans un any : par réflexion, cette copie n'est pas adressable, donc pas modifiable, et la modifier ne changerait pas ta variable"
+      - "Parce que Config doit implémenter une interface"
+      - "Parce que les champs doivent avoir des étiquettes"
+    answer: 1
+    explanation: "C'est la règle de CanSet. json.Unmarshal le détecte et renvoie une *json.InvalidUnmarshalError au lieu de paniquer."
+    concept: go-reflect-set
+    difficulty: 2
+  - id: q6
+    type: multiple
+    prompt: "Lesquelles de ces valeurs `v` ont `v.CanSet() == true`, avec `x := 1` et `type S struct{ N int; n int }`, `var s S` ?"
+    choices:
+      - "reflect.ValueOf(&x).Elem()"
+      - "reflect.ValueOf(x)"
+      - "reflect.ValueOf(&s).Elem().Field(0)"
+      - "reflect.ValueOf(&s).Elem().Field(1)"
+      - "reflect.New(reflect.TypeFor[int]()).Elem()"
+    answer: [0, 2, 4]
+    explanation: "Une valeur atteinte par un pointeur et Elem() est modifiable, comme le champ exporté qu'on en tire, et comme la valeur pointée par le résultat de reflect.New. La copie de x et le champ non exporté n ne le sont pas. Vérifié avec Go 1.27."
+    concept: go-reflect-set
+    difficulty: 2
+  - id: q7
+    type: code-output
+    prompt: "Qu'affiche ce programme ?"
+    code: |
+      package main
+
+      import (
+      	"fmt"
+      	"reflect"
+      )
+
+      func main() {
+      	var s []int
+      	fmt.Println(reflect.ValueOf(s).IsNil(), reflect.ValueOf(s).IsZero())
+      	fmt.Println(reflect.ValueOf([]int{}).IsNil(), reflect.ValueOf([]int{}).IsZero())
+      	fmt.Println(reflect.ValueOf(0).IsZero())
+      	defer func() { fmt.Println("panic:", recover() != nil) }()
+      	fmt.Println(reflect.ValueOf(0).IsNil())
+      }
+    answer: |
+      true true
+      false false
+      true
+      panic: true
+    explanation: "Une slice nil est nil et zéro ; une slice vide n'est ni l'une ni l'autre. 0 est la valeur zéro d'un int, mais IsNil sur un int panique : ce kind ne peut pas être nil. Vérifié avec Go 1.27."
+    concept: go-reflect-nil
+    difficulty: 3
+  - id: q8
+    type: single
+    prompt: "Ton code reçoit `t reflect.Type`, le type d'un champ `*Config`. Comment créer une nouvelle `Config` et l'affecter au champ `fv` ?"
+    choices:
+      - "fv.Set(reflect.New(t))"
+      - "fv.Set(reflect.New(t.Elem()))"
+      - "fv.Set(reflect.ValueOf(Config{}))"
+      - "fv.SetZero()"
+    answer: 1
+    explanation: "reflect.New(T) renvoie un *T. Le champ est de type *Config : il faut New(Config), c'est-à-dire New(t.Elem()). New(t) renverrait un **Config, et Set paniquerait. SetZero mettrait nil."
+    concept: go-reflect-make
+    difficulty: 2

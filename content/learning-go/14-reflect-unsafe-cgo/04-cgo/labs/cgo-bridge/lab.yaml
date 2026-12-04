@@ -1,0 +1,12 @@
+id: go-ch14-l04-lab-cgo-bridge
+title: "Envelopper la bibliothèque C de Relay"
+kind: code
+language: go
+difficulty: 3
+xp: 90
+timeout_s: 150
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["clib.go"]
+concepts: [go-cgo-basics, go-cgo-memory, go-cgo-handle]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

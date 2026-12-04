@@ -1,0 +1,20 @@
+id: go-ch14
+title: "reflect, unsafe et cgo"
+subtitle: "Enfreindre les règles de Go aux frontières du programme, en sachant pourquoi : réflexion, mémoire brute et code C"
+source: { chapter: 16, pages: "433-464" }
+objectives:
+  - "Lire et modifier des valeurs de types inconnus avec reflect : Type, Kind, Value, étiquettes, valeurs modifiables"
+  - "Écrire un encodeur par réflexion robuste, et savoir quand un générique ou une interface fait mieux"
+  - "Comprendre la disposition des structures en mémoire et lire un format binaire avec ou sans unsafe"
+  - "Appeler une bibliothèque C avec cgo sans fuite ni violation des règles de pointeurs, et en mesurer le coût"
+mastery_threshold: 0.8
+prerequisites: [go-ch13]
+lessons:
+  - "01-reflect-basics"
+  - "02-reflect-in-practice"
+  - "03-unsafe"
+  - "04-cgo"
+xp: { assignment: 160, project: 260, boss: 300 }
+boss: boss
+assignment: assignment
+project: project

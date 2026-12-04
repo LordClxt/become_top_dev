@@ -1,0 +1,12 @@
+id: go-ch14-l01-lab-reflect-panics
+title: "Débogage : la page d'administration qui panique"
+kind: code
+language: go
+difficulty: 3
+xp: 70
+timeout_s: 90
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["inspect.go"]
+concepts: [go-reflect-type-kind, go-reflect-set, go-reflect-nil]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

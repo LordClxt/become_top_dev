@@ -1,0 +1,14 @@
+id: go-ch14-project
+title: "Relay : retrouver le type d'un job à partir de son nom"
+pitch: "La file de Relay stocke des octets, mais un worker doit exécuter un SendEmail ou un ResizeImage. Tu écris le registre qui fait le lien, comme celui des files de Laravel Go : un nom stable pour chaque type de job, l'encodage du job en JSON, la recréation d'une valeur du bon type par réflexion, l'exécution protégée contre les paniques, et le refus, dès l'enregistrement, des jobs qu'une file ne peut pas stocker."
+running_project: go-relay
+kind: code
+language: go
+difficulty: 4
+xp: 260
+timeout_s: 180
+entrypoint: starter/
+test_command: "go test -race ./..."
+files_editable: ["registry.go"]
+concepts: [go-reflect-type-kind, go-reflect-make, go-reflect-struct-tags, go-reflect-marshal, go-reflect-cost]
+verified: { at: 2026-12-04, solution: pass, starter: fail }

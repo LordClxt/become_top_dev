@@ -1,0 +1,12 @@
+id: go-ch14-l02-lab-csv-codec
+title: "Durcir le CSV du livre pour les rapports de Relay"
+kind: code
+language: go
+difficulty: 3
+xp: 90
+timeout_s: 120
+entrypoint: starter/
+test_command: "go test ./..."
+files_editable: ["csvx.go"]
+concepts: [go-reflect-marshal, go-reflect-set, go-reflect-make]
+verified: { at: 2026-12-04, solution: pass, starter: fail }
