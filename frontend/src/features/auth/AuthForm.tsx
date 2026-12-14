@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router'
+import { Eye, EyeOff } from 'lucide-react'
 import type { ComponentProps, FormEvent, ReactNode } from 'react'
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { SliceMeter } from '@/components/SliceMeter'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 /** Cadre commun des pages de connexion et d'inscription. */
 export function AuthForm({
@@ -65,22 +67,42 @@ type FieldProps = Omit<ComponentProps<'input'>, 'id' | 'onChange'> & {
   onValue: (value: string) => void
 }
 
-export function Field({ label, hint, invalid, onValue, ...input }: FieldProps) {
+export function Field({ label, hint, invalid, onValue, type, ...input }: FieldProps) {
   const id = useId()
   const hintId = useId()
+  const [visible, setVisible] = useState(false)
+  const isPassword = type === 'password'
+  const VisibilityIcon = visible ? EyeOff : Eye
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-medium">
         {label}
       </label>
-      <input
-        id={id}
-        aria-invalid={invalid || undefined}
-        aria-describedby={hint ? hintId : undefined}
-        onChange={(e) => onValue(e.target.value)}
-        className="h-12 w-full rounded-md border border-line bg-surface px-3 text-base outline-none transition-colors focus:border-accent aria-invalid:border-fail"
-        {...input}
-      />
+      <div className="relative">
+        <input
+          id={id}
+          type={isPassword && visible ? 'text' : type}
+          aria-invalid={invalid || undefined}
+          aria-describedby={hint ? hintId : undefined}
+          onChange={(e) => onValue(e.target.value)}
+          className={cn(
+            'h-12 w-full rounded-lg border border-line bg-surface px-3 text-base outline-none transition-colors duration-(--dur-fast) focus:border-accent focus:ring-2 focus:ring-accent/15 aria-invalid:border-fail aria-invalid:focus:ring-fail/15',
+            isPassword && 'pr-12',
+          )}
+          {...input}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+            aria-controls={id}
+            onClick={() => setVisible((value) => !value)}
+            className="absolute inset-y-1 right-1 grid w-10 place-items-center rounded-md text-muted transition-colors duration-(--dur-fast) hover:bg-surface-2 hover:text-text"
+          >
+            <VisibilityIcon className="size-5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
       {hint && (
         <p id={hintId} className="mt-2 text-xs text-muted">
           {hint}
